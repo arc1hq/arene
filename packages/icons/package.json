@@ -1,0 +1,27 @@
+{
+  "name": "@carbon/icons",
+  "version": "0.0.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    "./*": "./src/icons/*.tsx"
+  },
+  "scripts": {
+    "lint": "oxlint .",
+    "fmt": "oxfmt --write .",
+    "fmt:check": "oxfmt --check .",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^1.25.0"
+  },
+  "devDependencies": {
+    "@carbon/typescript-config": "workspace:*",
+    "@types/react": "^19.2.17",
+    "react": "^19.2.7",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  }
+}
