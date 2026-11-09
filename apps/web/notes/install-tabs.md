@@ -7,9 +7,12 @@ its "Also adds" line from the registry and keeps the hand-written steps as the
 Manual panel. `installation.mdx` writes `<InstallTabs>` by hand.
 
 - The switch is the segmented `TabsList` (a well with a raised key), not the
-  line variant. When the tabs sit directly under a heading, which is every
-  component page's `## Installation`, `remarkRegistrySource` passes `inline`
-  and from `sm` up the list is lifted into the heading's row, aligned right.
+  line variant. When the tabs sit directly under an `h2` (every component
+  page's `## Installation`, and `## Setup` on the installation page),
+  `remarkRegistrySource` passes `inline`, generated or hand-written alike, and
+  from `sm` up the list is lifted into the heading's row, aligned right. Keep
+  prose out from between that heading and the tabs: a switch floating between
+  paragraphs reads as a stray button.
   The heading stays in the MDX so the TOC and its anchor are untouched. The
   offset is derived from typeset rather than tuned: the element after an `h2`
   gets a `1em` top margin and the `h2` line box is `1.25 × 1.4 = 1.75em`, so
@@ -18,8 +21,7 @@ Manual panel. `installation.mdx` writes `<InstallTabs>` by hand.
   production stylesheet StyleX's margin wins over typeset's `h2 + *` rule and
   in dev it loses, so both have to say `1em` for the offset to hold. Change
   typeset's heading size or flow and this moves. Below `sm`,
-  and on the installation page where no heading precedes the tabs, the list
-  stays in flow above the panels.
+  or without an `h2` right before it, the list stays in flow above the panels.
 - The choice persists through `useTabGroup` under the `install-method` group,
   so picking Manual on one page holds on the next and survives a reload. The
   stored value is read after mount, so prerendered HTML always shows Command.

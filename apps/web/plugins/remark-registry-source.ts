@@ -42,6 +42,7 @@ type Node = {
   meta?: string
   value?: string
   url?: string
+  depth?: number
 }
 
 type CodeNode = Node & { type: "code"; lang: string; value: string }
@@ -178,7 +179,17 @@ function assertManualDependencies(name: string, dependencies: string[], manual: 
   )
 }
 
-function expandInstall(node: Node, parent: Node | undefined, registry: Registry, file: File) {
+function placeInline(node: Node, parent: Node | undefined) {
+  const siblings = parent?.children ?? []
+  const previous = siblings[siblings.indexOf(node) - 1]
+  if (previous?.type !== "heading" || previous.depth !== 2) return
+  node.attributes = [
+    ...(node.attributes ?? []).filter((attribute) => attribute.name !== "inline"),
+    { type: "mdxJsxAttribute", name: "inline", value: null },
+  ]
+}
+
+function expandInstall(node: Node, registry: Registry, file: File) {
   const name = attr(node, "name")
   if (!name) throw new Error("<ComponentInstall> needs a `name` attribute")
 
@@ -209,10 +220,7 @@ function expandInstall(node: Node, parent: Node | undefined, registry: Registry,
   }
 
   node.name = "InstallTabs"
-  const siblings = parent?.children ?? []
-  const previous = siblings[siblings.indexOf(node) - 1]
-  node.attributes =
-    previous?.type === "heading" ? [{ type: "mdxJsxAttribute", name: "inline", value: null }] : []
+  node.attributes = []
   node.children = [
     tab("command", [
       { type: "code", lang: "bash", value: `npx shadcn@latest add ${registryNamespace}/${name}` },
@@ -237,7 +245,7 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
     walk(tree, (node, parent) => {
       if (node.type !== "mdxJsxFlowElement" && node.type !== "mdxJsxTextElement") return
 
-      if (node.name === "ComponentInstall") {
+      if (node.name === "ComponentInstall" || node.name === "InstallTabs") {
         installs.push({ node, parent })
         return
       }
@@ -285,10 +293,12 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
 
     await Promise.all(jobs)
 
-    if (installs.length > 0) {
+    const expansions = installs.filter(({ node }) => node.name === "ComponentInstall")
+    if (expansions.length > 0) {
       const registry = await buildRegistry()
-      for (const { node, parent } of installs) expandInstall(node, parent, registry, file)
+      for (const { node } of expansions) expandInstall(node, registry, file)
     }
+    for (const { node, parent } of installs) placeInline(node, parent)
 
     if (demoImports.size > 0) {
       const demos = path.resolve(file.cwd, ROOTS.demo.dir)
