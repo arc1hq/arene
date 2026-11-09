@@ -1,0 +1,218 @@
+---
+title: Context Menu
+description: Displays a menu of actions, opened by a right click or a long press.
+group: Components
+---
+
+<ComponentPreview name="context-menu-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx lucide-react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` and `state-styles.ts`
+from the same page. The popup surface is shared, and the items read their
+highlighted and disabled styles from Base UI's state. Include `interop.css`
+for item icon sizing.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="context-menu" title="components/ui/context-menu.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@ui/base/context-menu"
+```
+
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Rename</ContextMenuItem>
+    <ContextMenuItem>Duplicate</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+`ContextMenuTrigger` renders a bare `<div>` with no size and no appearance. Give
+it both, or pass the element you already have through `render`. A right click or
+a half-second long press opens the menu.
+
+:::note
+The menu anchors to the point that opened it, not to the trigger box. `side` and
+`align` are measured from the cursor, so a trigger that fills the viewport still
+gets a menu beside the pointer.
+:::
+
+## Basic
+
+The content holds items directly. Nothing has to be grouped.
+
+<ComponentPreview name="context-menu-basic" />
+
+## Submenu
+
+Nest secondary actions in a `ContextMenuSub`. A submenu anchors to its trigger
+row rather than to the cursor.
+
+<ComponentPreview name="context-menu-submenu" />
+
+## Shortcuts
+
+Use `ContextMenuShortcut` to show a key combination at the trailing edge of an
+item. It displays the key only. Wire the binding yourself.
+
+<ComponentPreview name="context-menu-shortcuts" />
+
+## Groups
+
+Wrap related items in a `ContextMenuGroup`, name it with `ContextMenuLabel` and
+divide groups with `ContextMenuSeparator`. A screen reader announces the label
+as the name of its group.
+
+<ComponentPreview name="context-menu-groups" />
+
+## Icons
+
+Place an icon before the label. The item sizes it.
+
+<ComponentPreview name="context-menu-icons" />
+
+## Checkboxes
+
+Use `ContextMenuCheckboxItem` for items that toggle. Pass `checked` and
+`onCheckedChange` to control it, or `defaultChecked` to leave it uncontrolled.
+
+<ComponentPreview name="context-menu-checkboxes" />
+
+## Radio group
+
+Use `ContextMenuRadioGroup` to hold one value across its `ContextMenuRadioItem`s.
+Pass `value` and `onValueChange`, or `defaultValue`.
+
+<ComponentPreview name="context-menu-radio" />
+
+## Destructive
+
+Set `variant="destructive"` on an item to colour it and its icon.
+
+<ComponentPreview name="context-menu-destructive" />
+
+## Sides
+
+Set `side` to move the menu around the cursor. Use `"inline-start"` or
+`"inline-end"` instead of `"left"` or `"right"` to have the side follow the
+writing direction.
+
+<ComponentPreview name="context-menu-sides" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `ContextMenu` part of the same name and accepts its
+props. See the
+[Base UI reference](https://base-ui.com/react/components/context-menu) for the
+full list. Each styled part also takes `xstyle` and `className`. The items and
+`ContextMenuSubTrigger` take `style` as well, which is real inline CSS applied
+over the compiled styles rather than a StyleX override.
+
+`ContextMenu` takes the `Menu` root's props apart from `modal`, `openOnHover`,
+`delay` and `closeDelay`, which a context menu has no use for.
+
+### ContextMenuContent
+
+| Prop          | Type                                                                       | Default   |
+| ------------- | -------------------------------------------------------------------------- | --------- |
+| `side`        | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"right"` |
+| `sideOffset`  | `number`                                                                   | `0`       |
+| `align`       | `"start" \| "center" \| "end"`                                             | `"start"` |
+| `alignOffset` | `number`                                                                   | `4`       |
+
+The defaults place the menu below and to the right of the pointer, the way a
+native menu does. The popup is never narrower than `9rem`. Set a wider floor
+through `xstyle`.
+
+### ContextMenuSubContent
+
+The same props, with `alignOffset={-3}` as its default, which pulls the submenu
+back by the popup padding so its first item lines up with the row that opened
+it.
+
+### ContextMenuItem
+
+| Prop       | Type                         | Default     |
+| ---------- | ---------------------------- | ----------- |
+| `variant`  | `"default" \| "destructive"` | `"default"` |
+| `inset`    | `boolean`                    | —           |
+| `disabled` | `boolean`                    | —           |
+
+`inset` pads the leading edge by the width of an indicator column, so a plain
+item lines up with checkbox and radio items beside it. `ContextMenuLabel`,
+`ContextMenuSubTrigger`, `ContextMenuCheckboxItem` and `ContextMenuRadioItem`
+take `inset` too.
+
+### ContextMenuCheckboxItem
+
+| Prop              | Type                         | Default |
+| ----------------- | ---------------------------- | ------- |
+| `checked`         | `boolean`                    | —       |
+| `defaultChecked`  | `boolean`                    | —       |
+| `onCheckedChange` | `(checked: boolean) => void` | —       |
+
+### ContextMenuRadioGroup
+
+| Prop            | Type                      | Default |
+| --------------- | ------------------------- | ------- |
+| `value`         | `string`                  | —       |
+| `defaultValue`  | `string`                  | —       |
+| `onValueChange` | `(value: string) => void` | —       |
+
+### Data attributes
+
+| Attribute                                  | On          | Effect                                                     |
+| ------------------------------------------ | ----------- | ---------------------------------------------------------- |
+| `data-slot="context-menu-trigger"`         | the trigger | Targets the area from a parent                             |
+| `data-slot="context-menu-content"`         | the popup   | Popup surface                                              |
+| `data-side`, `data-align`                  | the popup   | Base UI writes them. `data-side` picks the slide direction |
+| `data-starting-style`, `data-ending-style` | the popup   | Base UI writes them while the popup animates in or out     |
+| `data-slot="context-menu-item"`            | an item     | Targets items from a parent                                |
+| `data-variant`                             | an item     | Reflects the `variant` prop                                |
+| `data-inset`                               | an item     | Present when `inset` is set                                |
+| `data-highlighted`, `data-disabled`        | an item     | Base UI writes them                                        |

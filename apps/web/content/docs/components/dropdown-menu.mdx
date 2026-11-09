@@ -1,0 +1,211 @@
+---
+title: Dropdown Menu
+description: Displays a menu of actions or functions, opened from a button.
+group: Components
+---
+
+<ComponentPreview name="dropdown-menu-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx lucide-react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` and `state-styles.ts`
+from the same page. `states.ts` holds the popup surface and the highlighted and
+dimmed item styles. The items and the submenu trigger read their Base UI state
+through `state-styles.ts`. Include `interop.css` for item icon sizing and the open
+background on button triggers.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="dropdown-menu" title="components/ui/dropdown-menu.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Button } from "@ui/base/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@ui/base/dropdown-menu"
+```
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem>Log out</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+Pass the trigger element through `render`. Base UI merges `aria-haspopup` and
+`aria-expanded` into it and the `Button` keeps its styles.
+
+## Basic
+
+Use `DropdownMenuLabel` to name a group and `DropdownMenuSeparator` to divide
+groups.
+
+<ComponentPreview name="dropdown-menu-basic" />
+
+## Submenu
+
+Nest secondary actions in a `DropdownMenuSub`.
+
+<ComponentPreview name="dropdown-menu-submenu" />
+
+## Shortcuts
+
+Use `DropdownMenuShortcut` to show a key combination at the trailing edge of an
+item. It displays the key only. Wire the binding yourself.
+
+<ComponentPreview name="dropdown-menu-shortcuts" />
+
+## Icons
+
+Place an icon before the label. The item sizes it.
+
+<ComponentPreview name="dropdown-menu-icons" />
+
+## Checkboxes
+
+Use `DropdownMenuCheckboxItem` for items that toggle. Pass `checked` and
+`onCheckedChange` to control it, or `defaultChecked` to leave it uncontrolled.
+
+<ComponentPreview name="dropdown-menu-checkboxes" />
+
+## Radio group
+
+Use `DropdownMenuRadioGroup` to hold one value across its
+`DropdownMenuRadioItem`s. Pass `value` and `onValueChange`, or `defaultValue`.
+
+<ComponentPreview name="dropdown-menu-radio-group" />
+
+## Destructive
+
+Set `variant="destructive"` on an item to colour it and its icon.
+
+<ComponentPreview name="dropdown-menu-destructive" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `Menu` part of the same name and accepts its
+props. See the [Base UI reference](https://base-ui.com/react/components/menu)
+for the full list. Each styled part also takes `xstyle` and `className`. The
+items and `DropdownMenuSubTrigger` also take `style`, which is real inline CSS
+merged over the style their Base UI state resolves to.
+
+### DropdownMenuContent
+
+| Prop          | Type                                                                       | Default    |
+| ------------- | -------------------------------------------------------------------------- | ---------- |
+| `side`        | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `sideOffset`  | `number`                                                                   | `4`        |
+| `align`       | `"start" \| "center" \| "end"`                                             | `"start"`  |
+| `alignOffset` | `number`                                                                   | `0`        |
+
+The popup is at least as wide as its trigger and never narrower than `8rem`.
+Set a wider floor through `xstyle`.
+
+### DropdownMenuSubContent
+
+The same props, with `side="right"`, `sideOffset={0}` and `alignOffset={-3}`
+as defaults.
+
+### DropdownMenuItem
+
+| Prop       | Type                         | Default     |
+| ---------- | ---------------------------- | ----------- |
+| `variant`  | `"default" \| "destructive"` | `"default"` |
+| `inset`    | `boolean`                    | —           |
+| `disabled` | `boolean`                    | —           |
+
+`inset` pads the leading edge by the width of an indicator column, so a plain
+item lines up with checkbox and radio items beside it. `DropdownMenuLabel`,
+`DropdownMenuSubTrigger`, `DropdownMenuCheckboxItem` and `DropdownMenuRadioItem`
+take `inset` too.
+
+### DropdownMenuLinkItem
+
+An item that navigates. It wraps Base UI's `Menu.LinkItem` and renders an `<a>`,
+styled like `DropdownMenuItem`. Use it for links instead of giving an item
+`render={<a />}`.
+
+| Prop           | Type      | Default |
+| -------------- | --------- | ------- |
+| `href`         | `string`  | —       |
+| `closeOnClick` | `boolean` | `false` |
+| `inset`        | `boolean` | —       |
+
+The menu stays open on click, since a navigation usually unmounts it. Set
+`closeOnClick` on a link that opens a new tab or another app.
+
+### DropdownMenuCheckboxItem
+
+| Prop              | Type                         | Default |
+| ----------------- | ---------------------------- | ------- |
+| `checked`         | `boolean`                    | —       |
+| `defaultChecked`  | `boolean`                    | —       |
+| `onCheckedChange` | `(checked: boolean) => void` | —       |
+
+### DropdownMenuRadioGroup
+
+| Prop            | Type                      | Default |
+| --------------- | ------------------------- | ------- |
+| `value`         | `string`                  | —       |
+| `defaultValue`  | `string`                  | —       |
+| `onValueChange` | `(value: string) => void` | —       |
+
+### Data attributes
+
+| Attribute                                  | On        | Effect                                                     |
+| ------------------------------------------ | --------- | ---------------------------------------------------------- |
+| `data-slot="dropdown-menu-content"`        | the popup | Popup surface                                              |
+| `data-side`, `data-align`                  | the popup | Base UI writes them. `data-side` picks the slide direction |
+| `data-starting-style`, `data-ending-style` | the popup | Base UI writes them while the popup animates in or out     |
+| `data-slot="dropdown-menu-item"`           | an item   | Targets items from a parent                                |
+| `data-slot="dropdown-menu-link-item"`      | a link    | Targets link items from a parent                           |
+| `data-variant`                             | an item   | Reflects the `variant` prop                                |
+| `data-inset`                               | an item   | Present when `inset` is set                                |
+| `data-highlighted`, `data-disabled`        | an item   | Base UI writes them                                        |

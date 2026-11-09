@@ -1,0 +1,251 @@
+---
+title: Command
+description: A searchable list of actions, on the page or in a dialog.
+group: Components
+---
+
+<ComponentPreview name="command-demo" />
+
+## About
+
+`Command` is Base UI's `Autocomplete` rendered inline, not the `cmdk` package
+that shadcn's Command is built on. The list is always open, the input filters
+it, and an item runs its `onClick` when clicked or when Enter is pressed while
+it is highlighted. The trade-off is the data shape. Options go through `items`
+and render from a function child, the way a `Combobox` does.
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx lucide-react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` and `state-styles.ts`
+from the same page. `states.ts` holds the dimmed item style, and an item reads
+its highlight and disabled state through `state-styles.ts`. The list needs `interop.css`
+for its hidden scrollbar and for the icons it does not render.
+
+</Step>
+
+<Step>
+
+Add [Input](/docs/components/input), [Input Group](/docs/components/input-group)
+and [Dialog](/docs/components/dialog). The search field is an `InputGroup`, and
+`CommandDialog` is a `Dialog`.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="command" title="components/ui/command.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@ui/base/command"
+```
+
+```tsx
+const actions = [
+  { value: "calendar", label: "Calendar" },
+  { value: "emoji", label: "Search Emoji" },
+  { value: "calculator", label: "Calculator" },
+]
+
+export function Example() {
+  return (
+    <Command items={actions}>
+      <CommandInput placeholder="Type a command or search..." aria-label="Search commands" />
+      <CommandEmpty>No results found.</CommandEmpty>
+      <CommandList>
+        <CommandGroup heading="Suggestions" items={actions}>
+          {(item: (typeof actions)[number]) => (
+            <CommandItem key={item.value} value={item} onClick={() => run(item)}>
+              {item.label}
+            </CommandItem>
+          )}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  )
+}
+```
+
+Items shaped `{ value, label }` filter on `label`. For any other shape, pass
+`itemToStringValue` to `Command`.
+
+## Composition
+
+```text
+Command
+├── CommandInput
+├── CommandEmpty
+└── CommandList
+    ├── CommandGroup
+    │   └── CommandItem
+    ├── CommandSeparator
+    └── CommandGroup
+        └── CommandItem
+```
+
+`CommandEmpty` sits before `CommandList`, not inside it. The list is a
+listbox, and a status message is not one of its options.
+
+## Groups
+
+Pass groups shaped `{ value, items }` to `items`. `CommandList` takes a
+function child that receives each group; render a `CommandGroup` with the
+group's `items` and a function child that receives each item.
+
+<ComponentPreview name="command-groups" />
+
+Filtering drops a group with no match left, so put the `CommandSeparator`
+before every group but the first rather than between groups.
+
+## Basic
+
+Put the `Command` inside a `CommandDialog` and control it with `open` and
+`onOpenChange`. Close it from an item's `onClick`.
+
+<ComponentPreview name="command-basic" />
+
+## Dialog
+
+Toggle the dialog from a keyboard shortcut. Nothing in the component binds one.
+
+<ComponentPreview name="command-dialog" />
+
+## Shortcuts
+
+Use `CommandShortcut` to show a key combination at the trailing edge of an
+item. It displays the key only.
+
+<ComponentPreview name="command-shortcuts" />
+
+## Scrollable
+
+The list stops at `18rem` and scrolls. The highlighted item scrolls into view.
+
+<ComponentPreview name="command-scrollable" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `Autocomplete` part of the same name and accepts
+its props. See the [Base UI reference](https://base-ui.com/react/components/autocomplete)
+for the full list. Each styled part also takes `xstyle` and `className`.
+`CommandItem` also takes `style`, which is real inline CSS merged over the style
+its Base UI state resolves to.
+
+### Command
+
+| Prop                | Type                                  | Default    |
+| ------------------- | ------------------------------------- | ---------- |
+| `items`             | `readonly Item[] \| readonly Group[]` | —          |
+| `autoHighlight`     | `boolean \| "always"`                 | `"always"` |
+| `keepHighlight`     | `boolean`                             | `true`     |
+| `itemToStringValue` | `(item: Item) => string`              | —          |
+| `filter`            | `(item, query, toString) => boolean`  | —          |
+| `value`             | `string`                              | —          |
+| `onValueChange`     | `(value: string, details) => void`    | —          |
+
+`value` is the input's text. `inline` and `open` are set and cannot be
+changed.
+
+### CommandDialog
+
+| Prop              | Type                               | Default                            |
+| ----------------- | ---------------------------------- | ---------------------------------- |
+| `open`            | `boolean`                          | —                                  |
+| `onOpenChange`    | `(open: boolean, details) => void` | —                                  |
+| `title`           | `string`                           | `"Command Palette"`                |
+| `description`     | `string`                           | `"Search for a command to run..."` |
+| `showCloseButton` | `boolean`                          | `false`                            |
+
+`title` and `description` are read to screen readers and not shown. The popup
+sits a third of the way down the viewport and stays put as the list changes
+height.
+
+### CommandGroup
+
+| Prop       | Type                                                    | Default |
+| ---------- | ------------------------------------------------------- | ------- |
+| `heading`  | `ReactNode`                                             | —       |
+| `items`    | `readonly Item[]`                                       | —       |
+| `children` | `ReactNode \| (item: Item, index: number) => ReactNode` | —       |
+
+### CommandItem
+
+| Prop       | Type              | Default |
+| ---------- | ----------------- | ------- |
+| `value`    | `Item`            | —       |
+| `onClick`  | `(event) => void` | —       |
+| `disabled` | `boolean`         | `false` |
+
+### commandStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key               | What it is                          |
+| ----------------- | ----------------------------------- |
+| `root`            | The panel: surface, radius, padding |
+| `list`            | The scrolling list                  |
+| `empty`           | The empty message                   |
+| `group`           | A group's padding                   |
+| `heading`         | A group heading                     |
+| `separator`       | The hairline between groups         |
+| `item`            | An item's row and type              |
+| `itemHighlighted` | The highlight fill and inset ring   |
+| `itemDisabled`    | The dimmed, inert item              |
+| `shortcut`        | `CommandShortcut`                   |
+
+`itemDisabled` is `disabled` from `states` in `theme/states.ts`, the same dim
+every other control uses. `root` keeps its own fill. The panel is inline, so it
+takes no popup ring or shadow.
+
+### Data attributes
+
+| Attribute                           | On         | Effect                            |
+| ----------------------------------- | ---------- | --------------------------------- |
+| `data-slot="command"`               | the panel  | Targets the panel from a parent   |
+| `data-slot="input-group"`           | the field  | The frame `CommandInput` renders  |
+| `data-slot="command-list"`          | the list   | Targets the list from a parent    |
+| `data-slot="command-group"`         | a group    | Targets a group from a parent     |
+| `data-slot="command-group-heading"` | a heading  | Targets a heading from a parent   |
+| `data-slot="command-item"`          | an item    | Targets items from a parent       |
+| `data-highlighted`, `data-disabled` | an item    | Base UI writes them               |
+| `data-slot="dialog-content"`        | the dialog | Targets the animated dialog panel |

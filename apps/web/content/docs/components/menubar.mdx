@@ -1,0 +1,189 @@
+---
+title: Menubar
+description: Provides a persistent set of application commands.
+group: Components
+---
+
+<ComponentPreview name="menubar-demo" />
+
+## Installation
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+<Step>
+
+Set up the token layer and the StyleX compiler from [Installation](/docs/installation), including `states.ts`, `state-styles.ts`, and `interop.css` for icons. Install [Dropdown Menu](/docs/components/dropdown-menu) for the shared menu parts.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="menubar" title="components/ui/menubar.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@ui/base/menubar"
+```
+
+```tsx
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarGroup>
+        <MenubarItem>
+          New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+        </MenubarItem>
+        <MenubarItem>New Window</MenubarItem>
+      </MenubarGroup>
+      <MenubarSeparator />
+      <MenubarGroup>
+        <MenubarItem>Share</MenubarItem>
+        <MenubarItem>Print</MenubarItem>
+      </MenubarGroup>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+RTL support is not included.
+
+## Composition
+
+Use the following composition to build a `Menubar`:
+
+```text
+Menubar
+├── MenubarMenu
+│   ├── MenubarTrigger
+│   └── MenubarContent
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   ├── MenubarItem
+│       │   └── MenubarItem
+│       ├── MenubarSeparator
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   ├── MenubarCheckboxItem
+│       │   └── MenubarCheckboxItem
+│       ├── MenubarSeparator
+│       ├── MenubarGroup
+│       │   ├── MenubarLabel
+│       │   └── MenubarRadioGroup
+│       │       ├── MenubarRadioItem
+│       │       └── MenubarRadioItem
+│       └── MenubarSub
+│           ├── MenubarSubTrigger
+│           └── MenubarSubContent
+│               └── MenubarGroup
+│                   ├── MenubarLabel
+│                   ├── MenubarItem
+│                   └── MenubarItem
+└── MenubarMenu
+    ├── MenubarTrigger
+    └── MenubarContent
+        └── MenubarGroup
+            ├── MenubarLabel
+            ├── MenubarItem
+            └── MenubarItem
+```
+
+## Checkbox
+
+Use `MenubarCheckboxItem` for toggleable options.
+
+<ComponentPreview name="menubar-checkbox" />
+
+## Radio
+
+Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.
+
+<ComponentPreview name="menubar-radio" />
+
+## Submenu
+
+Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.
+
+<ComponentPreview name="menubar-submenu" />
+
+## With icons
+
+Add icons to `MenubarItem`.
+
+<ComponentPreview name="menubar-icons" />
+
+## API reference
+
+`Menubar` accepts [Base UI Menubar props](https://base-ui.com/react/components/menubar). Menu parts accept their [Dropdown Menu props](/docs/components/dropdown-menu), including `render`. Styled parts take `xstyle`, `className` and inline `style`.
+
+### MenubarContent
+
+| Prop          | Type                                                                       | Default    |
+| ------------- | -------------------------------------------------------------------------- | ---------- |
+| `side`        | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `sideOffset`  | `number`                                                                   | `8`        |
+| `align`       | `"start" \| "center" \| "end"`                                             | `"start"`  |
+| `alignOffset` | `number`                                                                   | `-4`       |
+
+### menubarStyles
+
+| Key         | What it is                                       |
+| ----------- | ------------------------------------------------ |
+| `root`      | The well and trigger spacing                     |
+| `vertical`  | Vertical arrangement                             |
+| `trigger`   | Trigger type, nested corner, row-highlight hover |
+| `open`      | The raised key while the menu is open            |
+| `content`   | Menu minimum width                               |
+| `focusRing` | Shared keyboard focus ring                       |
+
+### Data attributes
+
+| Attribute                                               | On            | Effect                         |
+| ------------------------------------------------------- | ------------- | ------------------------------ |
+| `data-slot="menubar"`                                   | root          | Bar anatomy                    |
+| `data-orientation`                                      | root          | Horizontal or vertical         |
+| `data-open`, `data-disabled`                            | trigger       | Base UI state                  |
+| `data-highlighted`, `data-disabled`, `data-checked`     | items         | Base UI state                  |
+| `data-inset`, `data-variant`                            | items         | Item appearance                |
+| `data-side`, `data-starting-style`, `data-ending-style` | popup         | Placement and transition state |
+| `data-slot="menubar-trigger"`                           | trigger       | Part anatomy                   |
+| `data-slot="menubar-content"`                           | content       | Part anatomy                   |
+| `data-slot="menubar-group"`                             | group         | Part anatomy                   |
+| `data-slot="menubar-item"`                              | item          | Part anatomy                   |
+| `data-slot="menubar-label"`                             | label         | Part anatomy                   |
+| `data-slot="menubar-separator"`                         | separator     | Part anatomy                   |
+| `data-slot="menubar-shortcut"`                          | shortcut      | Part anatomy                   |
+| `data-slot="menubar-checkbox-item"`                     | checkbox-item | Part anatomy                   |
+| `data-slot="menubar-radio-group"`                       | radio-group   | Part anatomy                   |
+| `data-slot="menubar-radio-item"`                        | radio-item    | Part anatomy                   |
+| `data-slot="menubar-sub-trigger"`                       | sub-trigger   | Part anatomy                   |
+| `data-slot="menubar-sub-content"`                       | sub-content   | Part anatomy                   |
+
+Checkbox and radio indicator spans retain their `dropdown-menu-*-item-indicator` slots. `MenubarMenu`, `MenubarSub` and `MenubarPortal` add no element.

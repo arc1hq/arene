@@ -1,0 +1,165 @@
+---
+title: Sheet
+description: Extends the Dialog component to display content that complements the main content of the screen.
+group: Components
+---
+
+<ComponentPreview name="sheet-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx lucide-react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and copy `state-styles.ts` from the same page.
+Copy `states.ts` for the shared popup surface and install the
+[Button](/docs/components/button) for the close control.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="sheet" title="components/ui/sheet.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@ui/base/sheet"
+```
+
+```tsx
+<Sheet>
+  <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Are you absolutely sure?</SheetTitle>
+      <SheetDescription>This action cannot be undone.</SheetDescription>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+## Composition
+
+```text
+Sheet
+├── SheetTrigger
+└── SheetContent          portal + overlay + popup
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetFooter
+        └── SheetClose
+```
+
+`SheetContent` renders the portal, the overlay and the popup in one part. Reach
+the overlay through `overlayProps`, or compose `SheetPortal` and `SheetOverlay`
+yourself.
+
+`SheetHeader` and `SheetFooter` carry their own padding, and the popup spaces
+its children with a gap. A body between them needs only inline padding, so give
+it a `VStack` with `paddingInline={4}`.
+
+## Side
+
+Use the `side` prop on `SheetContent` to set the edge of the screen where the
+sheet appears. Values are `top`, `right`, `bottom`, or `left`.
+
+<ComponentPreview name="sheet-side" />
+
+A side sheet is `75%` of the viewport width, or `24rem` from `48rem` up. A top
+or bottom sheet is the height of its content. Cap it with `maxHeight` through
+`xstyle`, and make the body a flex child with `grow` and `overflow-y: auto`.
+`VStack`'s `scrollable` sets both.
+
+## No close button
+
+Use `showCloseButton={false}` on `SheetContent` to hide the close button.
+
+<ComponentPreview name="sheet-no-close-button" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `Dialog` part of the same name and accepts its
+props. See the [Base UI reference](https://base-ui.com/react/components/dialog)
+for the full list. Each styled part also takes `xstyle` and `className`.
+
+### Sheet
+
+| Prop                      | Type                               | Default |
+| ------------------------- | ---------------------------------- | ------- |
+| `open`                    | `boolean`                          | —       |
+| `defaultOpen`             | `boolean`                          | `false` |
+| `onOpenChange`            | `(open: boolean, details) => void` | —       |
+| `modal`                   | `boolean \| "trap-focus"`          | `true`  |
+| `disablePointerDismissal` | `boolean`                          | `false` |
+
+### SheetContent
+
+| Prop              | Type                                     | Default   |
+| ----------------- | ---------------------------------------- | --------- |
+| `side`            | `"top" \| "right" \| "bottom" \| "left"` | `"right"` |
+| `showCloseButton` | `boolean`                                | `true`    |
+| `overlayProps`    | `SheetOverlayProps`                      | —         |
+| `initialFocus`    | `boolean \| RefObject \| (type) => …`    | —         |
+| `finalFocus`      | `boolean \| RefObject \| (type) => …`    | —         |
+
+### sheetStyles
+
+The style map behind `SheetContent`, exported so the same box can be put on
+another element.
+
+| Key       | Description                                                 |
+| --------- | ----------------------------------------------------------- |
+| `content` | The fixed panel: the shared surface, shadow and transition  |
+| `sides`   | One style per `side`, with the edge, size and closed offset |
+
+`content` is a pair: `states.popupSurface` from `theme/states.ts` and the
+panel's own box over it. The panel takes the surface's shadow a level deeper,
+as the dialog does. There is no border. The shadow's hairline ring draws the edge
+that faces the page, and the other three sides sit past the viewport.
+
+### Data attributes
+
+| Attribute                                  | On                | Effect                                       |
+| ------------------------------------------ | ----------------- | -------------------------------------------- |
+| `data-slot="sheet-content"`                | the popup         | Popup slot                                   |
+| `data-slot="sheet-overlay"`                | the scrim         | Backdrop surface                             |
+| `data-side`                                | the popup         | The `side` prop, `"right"` by default        |
+| `data-starting-style`, `data-ending-style` | popup and overlay | Base UI writes them while the sheet animates |
+| `data-open`, `data-closed`                 | popup and overlay | Base UI writes them                          |

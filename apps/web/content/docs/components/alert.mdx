@@ -1,0 +1,141 @@
+---
+title: Alert
+description: Displays a callout for user attention.
+group: Components
+---
+
+<ComponentPreview name="alert-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation). The alert also needs `interop.css`, which
+places the icon and sizes it.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="alert" title="components/ui/alert.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@ui/base/alert"
+```
+
+```tsx
+<Alert>
+  <InfoIcon />
+  <AlertTitle>Heads up!</AlertTitle>
+  <AlertDescription>You can add components to your app using the cli.</AlertDescription>
+  <AlertAction>
+    <Button variant="outline">Enable</Button>
+  </AlertAction>
+</Alert>
+```
+
+## Composition
+
+```text
+Alert
+├── Icon
+├── AlertTitle
+├── AlertDescription
+└── AlertAction
+```
+
+The icon is any `svg` passed as a direct child. The alert is a three-column
+grid, and `interop.css` places the icon in the first column and the action in
+the last. Both columns collapse to nothing when empty.
+
+## Basic
+
+A basic alert with an icon, title and description.
+
+<ComponentPreview name="alert-basic" />
+
+## Destructive
+
+Use `variant="destructive"` to create a destructive alert.
+
+<ComponentPreview name="alert-destructive" />
+
+## Action
+
+Use `AlertAction` to add a button or other action element to the alert.
+
+<ComponentPreview name="alert-action" />
+
+## Custom colors
+
+Pass `xstyle` to change the border, background and text colors. Set
+`--carbon-alert-description` in the same block to recolor the description,
+which otherwise reads the variant's muted color.
+
+<ComponentPreview name="alert-colors" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+### Alert
+
+Renders a `div` with `role="alert"`. Every part also takes `xstyle` and
+`className`.
+
+| Prop      | Type                         | Default     |
+| --------- | ---------------------------- | ----------- |
+| `variant` | `"default" \| "destructive"` | `"default"` |
+
+### alertStyles
+
+The style map behind the component, exported so you can apply the same styles
+to any element.
+
+| Key        | Description                                |
+| ---------- | ------------------------------------------ |
+| `base`     | The grid, padding, border and type         |
+| `variants` | One entry per `variant`, keyed by its name |
+
+### Data attributes
+
+| Attribute                       | On              | Effect                                        |
+| ------------------------------- | --------------- | --------------------------------------------- |
+| `data-slot="alert"`             | the root        | Where `interop.css` keys the icon's grid slot |
+| `data-variant`                  | the root        | Reflects the `variant` prop                   |
+| `data-slot="alert-title"`       | the title       | Links inside are underlined by `interop.css`  |
+| `data-slot="alert-description"` | the description | Links inside are underlined by `interop.css`  |
+| `data-slot="alert-action"`      | the action      | Targets the action from a parent              |
+
+### CSS variables
+
+| Variable                     | On       | Effect                                                        |
+| ---------------------------- | -------- | ------------------------------------------------------------- |
+| `--carbon-alert-description` | the root | The description's color. Set by the variant, read by the part |

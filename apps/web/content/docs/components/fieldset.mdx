@@ -1,0 +1,93 @@
+---
+title: Fieldset
+description: Groups related controls under a shared legend.
+group: Components
+---
+
+<ComponentPreview name="fieldset-demo" />
+
+## Installation
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+<Step>
+
+Set up the token layer and the StyleX compiler from [Installation](/docs/installation), including `state-styles.ts`.
+Install [Stack](/docs/components/stack) for fieldset layout.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="fieldset" title="components/ui/fieldset.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { Fieldset, FieldsetLegend } from "@ui/base/fieldset"
+import { Field, FieldLabel } from "@ui/base/field"
+
+import { Input } from "@ui/base/input"
+
+;<Fieldset>
+  <FieldsetLegend>Personal information</FieldsetLegend>
+  <Field>
+    <FieldLabel>First name</FieldLabel>
+    <Input />
+  </Field>
+</Fieldset>
+```
+
+## Anatomy
+
+`Fieldset` contains a `FieldsetLegend` followed by related `Field` controls.
+
+## API reference
+
+Accepts [Base UI Fieldset props](https://base-ui.com/react/components/fieldset), including `render`, plus `xstyle`, `className` and inline `style`.
+
+### Fieldset
+
+| Prop  | Type          | Default |
+| ----- | ------------- | ------- |
+| `gap` | `SpacingStep` | `4`     |
+
+### FieldsetLegend
+
+| Prop      | Type                  | Default    |
+| --------- | --------------------- | ---------- |
+| `variant` | `"legend" \| "label"` | `"legend"` |
+
+### fieldsetStyles
+
+| Key        | What it is                     |
+| ---------- | ------------------------------ |
+| `root`     | Shrinkable fieldset            |
+| `legend`   | Legend weight and bottom space |
+| `variants` | Legend and label type sizes    |
+
+### Data attributes
+
+| Attribute                     | On              | Effect                 |
+| ----------------------------- | --------------- | ---------------------- |
+| `data-slot="fieldset"`        | root            | Fieldset anatomy       |
+| `data-slot="fieldset-legend"` | legend          | Legend anatomy         |
+| `data-variant`                | legend          | Type size              |
+| `data-disabled`               | root and legend | Base UI disabled state |

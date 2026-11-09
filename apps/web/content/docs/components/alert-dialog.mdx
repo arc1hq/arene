@@ -1,0 +1,180 @@
+---
+title: Alert Dialog
+description: A modal dialog that interrupts the user with important content and expects a response.
+group: Components
+---
+
+<ComponentPreview name="alert-dialog-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and copy `state-styles.ts` from the same page.
+Copy `states.ts` for the shared popup surface and install the
+[Button](/docs/components/button) for the action and cancel controls. Include
+`interop.css` for media icon sizing.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="alert-dialog" title="components/ui/alert-dialog.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@ui/base/alert-dialog"
+```
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger render={<Button variant="outline" />}>Show dialog</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+An alert dialog is always modal and never closes on an outside press or on
+Escape. Every path out of it is a button you render.
+
+## Composition
+
+```text
+AlertDialog
+├── AlertDialogTrigger
+└── AlertDialogContent     portal + overlay + viewport + popup
+    ├── AlertDialogHeader
+    │   ├── AlertDialogMedia
+    │   ├── AlertDialogTitle
+    │   └── AlertDialogDescription
+    └── AlertDialogFooter
+        ├── AlertDialogCancel
+        └── AlertDialogAction
+```
+
+`AlertDialogFooter` is a tray, and the content above it is a panel raised out
+of it. Keep the footer the last child of `AlertDialogContent`. It bleeds to the
+popup's edges and draws the panel's bottom edge itself, so the panel needs no
+wrapper.
+
+## Size
+
+Use the `size` prop on `AlertDialogContent`. `sm` stays narrow at every width
+and splits its footer into two equal columns.
+
+<ComponentPreview name="alert-dialog-size" />
+
+## Media
+
+Use `AlertDialogMedia` for an icon above the title. At `default` size it moves
+beside the text from the `md` breakpoint up.
+
+<ComponentPreview name="alert-dialog-media" />
+
+## Destructive
+
+Pass `variant="destructive"` to `AlertDialogAction`, and tint the media through
+`xstyle` to match.
+
+<ComponentPreview name="alert-dialog-destructive" />
+
+:::note
+`AlertDialogAction` does not close the dialog. It is a plain `Button`, so close
+it from `onClick` or once the work it starts settles. That way a failed delete
+leaves the dialog open.
+:::
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `AlertDialog` part of the same name and accepts
+its props. See the
+[Base UI reference](https://base-ui.com/react/components/alert-dialog) for the
+full list. Each styled part also takes `xstyle` and `className`.
+
+### AlertDialogContent
+
+| Prop            | Type                       | Default     |
+| --------------- | -------------------------- | ----------- |
+| `size`          | `"default" \| "sm"`        | `"default"` |
+| `overlayProps`  | `AlertDialogOverlayProps`  | —           |
+| `viewportProps` | `AlertDialogViewportProps` | —           |
+
+`AlertDialogContent` passes `size` to the header, media and footer through
+context, so each of them changes layout without an ancestor selector.
+
+### AlertDialogAction
+
+Takes every `Button` prop. `variant` defaults to `"default"`.
+
+### AlertDialogCancel
+
+Renders `AlertDialog.Close` as a `Button` and closes the dialog on press.
+
+| Prop      | Type            | Default       |
+| --------- | --------------- | ------------- |
+| `variant` | `ButtonVariant` | `"secondary"` |
+| `size`    | `ButtonSize`    | —             |
+
+### alertDialogStyles
+
+| Key       | Contents                                             |
+| --------- | ---------------------------------------------------- |
+| `surface` | The shared popup surface: fill, foreground, hairline |
+| `base`    | The popup box: radius, padding, grid, shadow, motion |
+| `sizes`   | `default` and `sm`, each a `maxWidth`                |
+
+### Data attributes
+
+| Attribute                                  | On                | Effect                                         |
+| ------------------------------------------ | ----------------- | ---------------------------------------------- |
+| `data-slot="alert-dialog-content"`         | the popup         | Popup slot                                     |
+| `data-slot="alert-dialog-overlay"`         | the scrim         | Backdrop surface                               |
+| `data-size`                                | the popup         | The `size` prop, for selecting on from outside |
+| `data-starting-style`, `data-ending-style` | popup and overlay | Base UI writes them while the dialog animates  |
+| `data-open`, `data-closed`                 | popup and overlay | Base UI writes them                            |

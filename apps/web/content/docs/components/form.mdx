@@ -1,0 +1,86 @@
+---
+title: Form
+description: Validates fields and displays server errors.
+group: Components
+---
+
+<ComponentPreview name="form-demo" />
+
+## Installation
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+<Step>
+
+Set up the token layer and StyleX compiler from [Installation](/docs/installation), including `state-styles.ts`.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="form" title="components/ui/form.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { Form } from "@ui/base/form"
+import { Field, FieldError, FieldLabel } from "@ui/base/field"
+
+import { Input } from "@ui/base/input"
+import { Button } from "@ui/base/button"
+
+;<Form onFormSubmit={(values) => console.log(values)}>
+  <Field name="username">
+    <FieldLabel>Username</FieldLabel>
+    <Input required />
+    <FieldError />
+  </Field>
+  <Button type="submit">Save</Button>
+</Form>
+```
+
+## Anatomy
+
+`Form` contains named `Field` controls and a submit button.
+
+## Server errors
+
+Pass server messages through `errors`, keyed by field name. Edit the field to clear its error. Submit `admin` in the demo to receive a simulated server error.
+
+## API reference
+
+Accepts [Base UI Form props](https://base-ui.com/react/components/form), including `render`, plus `xstyle`, `className` and inline `style`.
+
+### Form
+
+| Prop             | Type                                   | Default      |
+| ---------------- | -------------------------------------- | ------------ |
+| `errors`         | `Record<string, string \| string[]>`   | —            |
+| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | `"onSubmit"` |
+| `onFormSubmit`   | `(values, eventDetails) => void`       | —            |
+| `actionsRef`     | `RefObject<Form.Actions \| null>`      | —            |
+
+`onFormSubmit` receives valid values and prevents native navigation. Name each `Field` to include it in the submitted values.
+
+### Data attributes
+
+| Attribute          | On   | Effect       |
+| ------------------ | ---- | ------------ |
+| `data-slot="form"` | form | Form anatomy |

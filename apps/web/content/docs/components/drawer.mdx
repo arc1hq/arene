@@ -1,0 +1,251 @@
+---
+title: Drawer
+description: A panel that enters from an edge of the screen and is dismissed by swiping it back.
+group: Components
+---
+
+<ComponentPreview name="drawer-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and copy `state-styles.ts` from the same page.
+Copy `states.ts` for the shared popup surface and the footer's tray, and
+`markers.stylex.ts` for the `drawerPopup` marker the content reads while you
+swipe. The drawer
+also needs `interop.css` for the backdrop's swipe timing and the release
+duration driven by swipe strength.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="drawer" title="components/ui/drawer.tsx" />
+
+</Step>
+
+<Step>
+
+Add this to the end of `styles/theme.css`. On iOS Safari the scrim is
+absolutely positioned, and it needs a positioned `body` to cover the viewport
+once the page has been scrolled.
+
+```css title="styles/theme.css"
+body {
+  position: relative;
+}
+```
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@ui/base/drawer"
+```
+
+```tsx
+<Drawer>
+  <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Move goal</DrawerTitle>
+      <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+    </DrawerHeader>
+    <VStack padding={4}>{/* Content */}</VStack>
+    <DrawerFooter>
+      <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+      <Button>Submit</Button>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## Composition
+
+```text
+Drawer
+├── DrawerTrigger
+└── DrawerContent          portal + overlay + viewport + popup + body
+    ├── DrawerSwipeHandle  when `showSwipeHandle` is set
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    └── DrawerFooter
+        └── DrawerClose
+```
+
+`DrawerContent` renders five parts: the portal, the scrim, the fixed viewport,
+the popup that moves, and the inner body that clips and scrolls. Reach the three
+it wraps through `overlayProps`, `viewportProps` and `bodyProps`, or compose
+`DrawerPortal`, `DrawerOverlay` and `DrawerViewport` yourself.
+
+`DrawerHeader` and `DrawerFooter` carry their own padding. Anything between them
+does not, so give the body a `VStack` with `padding={4}`.
+
+## Position
+
+Use `swipeDirection` on `Drawer` to pick the edge. The drawer enters from the
+edge it is dismissed toward, so `swipeDirection` sets both.
+
+<ComponentPreview name="drawer-sides" />
+
+A vertical drawer is the height of its content, capped at `calc(100dvh - 6rem)`.
+A horizontal one is `75%` of the viewport width, or `24rem` from `48rem` up.
+Override either through `xstyle` on `DrawerContent`.
+
+## Swipe handle
+
+Use `showSwipeHandle` on `Drawer` to render the grab bar. It turns with the
+drawer, and it sits on the edge that faces the page.
+
+<ComponentPreview name="drawer-swipe-handle" />
+
+:::note
+The handle marks the gesture rather than enabling it. A drawer without one is
+still swipeable, and the grab target is the whole 12px strip, not the 4px bar
+drawn inside it.
+:::
+
+## Scrollable body
+
+Make the scrolling region a flex child with `grow` and `overflow-y: auto`. A
+percentage height does not resolve inside a drawer that is sized by its content.
+
+<ComponentPreview name="drawer-scrollable" />
+
+## Nested
+
+Open a drawer from inside another one. The drawer underneath stays mounted,
+scales back and dims, and comes forward again as the one on top is swiped away.
+
+<ComponentPreview name="drawer-nested" />
+
+## Non modal
+
+Set `modal={false}` to keep the page behind the drawer interactive. There is no scrim and
+no focus trap, and the viewport passes clicks through. Add
+`disablePointerDismissal` so a press outside does not close it, or use
+`modal="trap-focus"` to keep focus inside while leaving scroll and pointer
+alone.
+
+<ComponentPreview name="drawer-non-modal" />
+
+## Snap points
+
+Use `snapPoints` to hold the drawer at set heights. A number between `0` and `1`
+is a fraction of the viewport, a number above `1` is pixels, and a string
+carries its own unit. Track the active one with `snapPoint` and
+`onSnapPointChange`.
+
+<ComponentPreview name="drawer-snap-points" />
+
+:::note
+Snap points apply to `up` and `down` only. A drawer with snap points is full
+height and moves the content within it, which a side drawer has no room to do.
+:::
+
+## Responsive
+
+No prop switches between a drawer and a dialog. Render a drawer on a narrow
+viewport and a dialog on a wide one with a media query. Both take the same parts
+in the same order.
+
+<ComponentPreview name="drawer-responsive" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `Drawer` part of the same name and accepts its
+props. See the [Base UI reference](https://base-ui.com/react/components/drawer)
+for the full list. Each styled part also takes `xstyle` and `className`.
+
+### Drawer
+
+| Prop                      | Type                                  | Default  |
+| ------------------------- | ------------------------------------- | -------- |
+| `swipeDirection`          | `"up" \| "right" \| "down" \| "left"` | `"down"` |
+| `showSwipeHandle`         | `boolean`                             | `false`  |
+| `snapPoints`              | `(number \| string)[]`                | —        |
+| `snapPoint`               | `number \| string \| null`            | —        |
+| `onSnapPointChange`       | `(snapPoint, details) => void`        | —        |
+| `snapToSequentialPoints`  | `boolean`                             | `false`  |
+| `modal`                   | `boolean \| "trap-focus"`             | `true`   |
+| `open`                    | `boolean`                             | —        |
+| `defaultOpen`             | `boolean`                             | `false`  |
+| `onOpenChange`            | `(open: boolean, details) => void`    | —        |
+| `disablePointerDismissal` | `boolean`                             | `false`  |
+
+`showSwipeHandle` is the only prop that is not Base UI's. Everything else is
+forwarded, and `swipeDirection`, `modal` and `snapPoints` are also read by the
+parts below.
+
+### DrawerContent
+
+| Prop            | Type                                  | Default |
+| --------------- | ------------------------------------- | ------- |
+| `overlayProps`  | `DrawerOverlayProps`                  | —       |
+| `viewportProps` | `DrawerViewportProps`                 | —       |
+| `bodyProps`     | `DrawerContentProps` (the inner body) | —       |
+| `initialFocus`  | `boolean \| RefObject \| (type) => …` | —       |
+| `finalFocus`    | `boolean \| RefObject \| (type) => …` | —       |
+
+### Custom properties
+
+Set these through `xstyle` on `DrawerContent`, or on `[data-slot="drawer-popup"]`
+in your own CSS.
+
+| Property                              | Default                 | Effect                                                    |
+| ------------------------------------- | ----------------------- | --------------------------------------------------------- |
+| `--carbon-drawer-inset`               | `0px`                   | Floats the drawer off the viewport edges                  |
+| `--carbon-drawer-bleed`               | the popover fill        | Fills the strip a swipe uncovers past the edge            |
+| `--carbon-drawer-overlay-min-opacity` | `0`, `0.5` when snapped | How far the scrim thins as the drawer is dragged away     |
+| `--carbon-drawer-peek`                | `1rem`                  | How far a covered drawer shows above the one on top of it |
+| `--carbon-drawer-stack-step`          | `0.05`                  | How much a covered drawer scales back per level           |
+
+### Data attributes
+
+| Attribute                                  | On                 | Effect                                         |
+| ------------------------------------------ | ------------------ | ---------------------------------------------- |
+| `data-slot="drawer-popup"`                 | the box that moves | Popup slot                                     |
+| `data-slot="drawer-content"`               | the inner body     | Clips and scrolls; fades out when covered      |
+| `data-slot="drawer-overlay"`               | the scrim          | Thins with the swipe                           |
+| `data-swipe-direction`, `data-swipe-axis`  | the popup          | `up`/`right`/`down`/`left`, and `x`/`y`        |
+| `data-swiping`                             | popup and scrim    | A swipe is in progress, so transitions are off |
+| `data-snap-points`, `data-expanded`        | popup and scrim    | Snap points are set; the drawer is at the top  |
+| `data-nested-drawer-open`                  | the popup          | Another drawer is open on top of this one      |
+| `data-starting-style`, `data-ending-style` | popup and scrim    | Base UI writes them while the drawer animates  |

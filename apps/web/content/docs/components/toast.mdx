@@ -1,0 +1,213 @@
+---
+title: Toast
+description: A succinct message that is displayed temporarily.
+group: Components
+---
+
+<ComponentPreview name="toast-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx lucide-react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` and `state-styles.ts`
+from the same page. `states.ts` holds the opaque popup surface a toast is built
+on, and `state-styles.ts` is how a toast and its content read the stack's state.
+The toast also needs the [Button](/docs/components/button), which it uses for
+the action and the close control, the [Spinner](/docs/components/spinner) for a
+`loading` toast's glyph, and the [Stack](/docs/components/stack) for its text
+column.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="toast" title="components/ui/toast.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+<Step>
+
+Render the `Toaster` once, before your app. A toast fired while the app
+mounts is dropped if the `Toaster` has not subscribed yet.
+
+```tsx title="main.tsx"
+import "./styles/theme.css"
+import "./styles/interop.css"
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { Toaster } from "@ui/base/toast"
+import App from "./App"
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <Toaster />
+    <App />
+  </StrictMode>,
+)
+```
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { toast } from "@ui/base/toast"
+```
+
+```tsx
+toast.add({
+  title: "Event created",
+  description: "Sunday, December 3 at 9:00 AM",
+})
+```
+
+`toast` is a manager created outside React, so it works from an event handler,
+a store or a fetch callback as well as from a component. `toast.add` returns
+the toast's `id`. Pass it to `toast.close` or `toast.update`.
+
+## Composition
+
+`Toaster` renders all of this for you. Compose the parts yourself only when the
+built-in layout is not the one you need.
+
+```text
+ToastProvider
+└── ToastPortal
+    └── ToastViewport            the fixed landmark the stack lives in
+        └── Toast                one per toast in `useToastManager().toasts`
+            └── ToastContent
+                ├── ToastIcon
+                ├── ToastTitle
+                ├── ToastDescription
+                ├── ToastAction
+                └── ToastClose
+```
+
+Toasts stack. New toasts appear in front and older ones show below them at a
+smaller scale. The stack fans out while the pointer is over it or focus is
+inside it. A toast can be swiped down or to the right to dismiss it.
+
+:::note
+`ToastTitle`, `ToastDescription` and `ToastAction` read from the toast object
+and render nothing when it has no `title`, `description` or `actionProps`, so
+the built-in list needs no conditionals. Past the provider's `limit`, Base UI
+keeps the oldest toast mounted and marks it `data-limited` instead of removing
+it, so it can fade out in place.
+:::
+
+## Types
+
+Set the `type` option to render a status icon. The built-in list recognises
+`success`, `info`, `warning`, `error` and `loading`.
+
+<ComponentPreview name="toast-types" />
+
+Pass `priority: "high"` for a message a screen reader should announce at once.
+A screen reader announces everything else politely, after it finishes what it
+is reading.
+
+## Action
+
+Pass button props with `actionProps` to render an action.
+
+```tsx
+const id = toast.add({
+  title: "Event created",
+  actionProps: {
+    children: "Undo",
+    onClick() {
+      toast.close(id)
+    },
+  },
+})
+```
+
+## Promise
+
+Use `toast.promise` to update one toast as an asynchronous task moves through
+its loading, success and error states.
+
+<ComponentPreview name="toast-promise" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `Toast` part of the same name and accepts its
+props. See the [Base UI reference](https://base-ui.com/react/components/toast)
+for the manager options, anchored toasts and the primitive API. Each styled part
+also takes `xstyle` and `className`. `Toast` and `ToastContent` take `style`
+too. It is real inline CSS, merged over whatever the stack's state resolves to.
+
+### Toaster
+
+`Toaster` takes the props of `ToastProvider`.
+
+| Prop           | Type           | Default |
+| -------------- | -------------- | ------- |
+| `timeout`      | `number`       | `5000`  |
+| `limit`        | `number`       | `3`     |
+| `toastManager` | `ToastManager` | `toast` |
+
+A `timeout` of `0` keeps a toast up until it is closed. The timer pauses while
+the stack is fanned out.
+
+### toast
+
+| Method    | Signature                                           |
+| --------- | --------------------------------------------------- |
+| `add`     | `(options) => id`                                   |
+| `close`   | `(id?) => void`                                     |
+| `update`  | `(id, options) => void`                             |
+| `promise` | `(promise, { loading, success, error }) => promise` |
+
+`options` takes `title`, `description`, `type`, `timeout`, `priority`,
+`actionProps`, `onClose`, `onRemove` and `data`. Adding a toast with an `id`
+that is already showing updates it in place and restarts its timer.
+
+### Toast
+
+| Prop             | Type                                                      | Default             |
+| ---------------- | --------------------------------------------------------- | ------------------- |
+| `toast`          | `ToastObject`                                             | —                   |
+| `swipeDirection` | `"up" \| "down" \| "left" \| "right"` or an array of them | `["down", "right"]` |
+| `style`          | `CSSProperties`                                           | —                   |
+
+### Data attributes
+
+| Attribute                                  | On                      | Effect                                                  |
+| ------------------------------------------ | ----------------------- | ------------------------------------------------------- |
+| `data-slot="toast-viewport"`               | the viewport            | The fixed landmark; `F6` moves focus into it            |
+| `data-slot="toast"`                        | the root                | The box that stacks, slides and swipes                  |
+| `data-slot="toast-content"`                | the content             | The padded row; fades while the toast is behind another |
+| `data-slot="toast-icon"`                   | the icon                | Present only for a recognised `type`                    |
+| `data-type`                                | the root                | The toast's `type`, as given                            |
+| `data-expanded`                            | root, viewport, content | Base UI writes it while the stack is fanned out         |
+| `data-limited`                             | the root                | Base UI writes it past the provider's `limit`           |
+| `data-swiping`, `data-swipe-direction`     | the root                | Base UI writes them during a swipe                      |
+| `data-behind`                              | the content             | Base UI writes it on every toast but the front one      |
+| `data-starting-style`, `data-ending-style` | the root                | Base UI writes them while the toast animates            |

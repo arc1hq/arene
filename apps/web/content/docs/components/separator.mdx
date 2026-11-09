@@ -1,0 +1,110 @@
+---
+title: Separator
+description: Visually or semantically separates content.
+group: Components
+---
+
+<ComponentPreview name="separator-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation).
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="separator" title="components/ui/separator.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Separator } from "@ui/base/separator"
+```
+
+```tsx
+<Separator />
+```
+
+## Vertical
+
+Use `orientation="vertical"` for a vertical separator. It stretches to the
+height of the flex row it sits in.
+
+<ComponentPreview name="separator-vertical" />
+
+:::note
+A vertical separator has no height of its own. Outside a flex container, or in
+a row aligned by anything other than `stretch`, give it one through `xstyle`.
+:::
+
+## Menu
+
+Use vertical separators between menu items with descriptions.
+
+<ComponentPreview name="separator-menu" />
+
+## List
+
+Use horizontal separators between list items.
+
+<ComponentPreview name="separator-list" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+`Separator` wraps the Base UI `Separator` and accepts its props. See the
+[Base UI reference](https://base-ui.com/react/components/separator). It renders
+a `<div role="separator">` with `aria-orientation` set from the prop.
+
+### Separator
+
+| Prop          | Type                         | Default        |
+| ------------- | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `xstyle`      | `StyleXStyles`               | —              |
+| `className`   | `string`                     | —              |
+
+### separatorStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key            | What it is                                                    |
+| -------------- | ------------------------------------------------------------- |
+| `base`         | The fill and `flex-shrink: 0`                                 |
+| `orientations` | `horizontal` and `vertical`: the 1px thickness and the length |
+
+### Data attributes
+
+| Attribute               | On            | Effect                               |
+| ----------------------- | ------------- | ------------------------------------ |
+| `data-slot="separator"` | the separator | Targets the rule from a parent       |
+| `data-orientation`      | the separator | Base UI writes it from `orientation` |

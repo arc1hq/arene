@@ -1,0 +1,110 @@
+---
+title: Meter
+description: Displays a numeric measurement within a range.
+group: Components
+---
+
+<ComponentPreview name="meter-demo" />
+
+## Installation
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+<Step>
+
+Set up the token layer and the StyleX compiler. See
+[Installation](/docs/installation) for `state-styles.ts`. Install
+[Progress](/docs/components/progress) for the shared bar styles.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="meter" title="components/ui/meter.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { Meter, MeterLabel, MeterValue } from "@ui/base/meter"
+
+;<Meter value={24}>
+  <MeterLabel>Storage Used</MeterLabel>
+  <MeterValue />
+</Meter>
+```
+
+Give the meter a `MeterLabel` or an `aria-label` to name the measurement.
+
+## Anatomy
+
+`Meter` renders `MeterTrack` and `MeterIndicator` after its children.
+
+```text
+Meter
+├── MeterLabel
+├── MeterValue
+└── MeterTrack
+    └── MeterIndicator
+```
+
+## API reference
+
+Each part accepts its [Base UI Meter props](https://base-ui.com/react/components/meter),
+including `render`, plus `xstyle`, `className` and real inline `style`.
+
+### Meter
+
+| Prop               | Type                                                | Default        |
+| ------------------ | --------------------------------------------------- | -------------- |
+| `value`            | `number`                                            | —              |
+| `min`              | `number`                                            | `0`            |
+| `max`              | `number`                                            | `100`          |
+| `format`           | `Intl.NumberFormatOptions`                          | —              |
+| `locale`           | `Intl.LocalesArgument`                              | runtime locale |
+| `getAriaValueText` | `(formattedValue: string, value: number) => string` | —              |
+
+Use `format` and `locale` to format the value. `value` must be a number;
+use [Progress](/docs/components/progress) for indeterminate tasks.
+
+### MeterValue
+
+| Prop       | Type                                                   | Default |
+| ---------- | ------------------------------------------------------ | ------- |
+| `children` | `(formattedValue: string, value: number) => ReactNode` | —       |
+
+### meterStyles
+
+| Key         | What it is                                           |
+| ----------- | ---------------------------------------------------- |
+| `root`      | Wrapping label and value row                         |
+| `track`     | Rounded groove                                       |
+| `indicator` | Filled bar and reduced-motion-aware width transition |
+| `label`     | Label type                                           |
+| `value`     | Muted, tabular number aligned to the end             |
+
+### Data attributes
+
+| Attribute                     | On        | Effect                  |
+| ----------------------------- | --------- | ----------------------- |
+| `data-slot="meter"`           | root      | Targets the measurement |
+| `data-slot="meter-track"`     | track     | Targets the groove      |
+| `data-slot="meter-indicator"` | indicator | Targets the fill        |
+| `data-slot="meter-label"`     | label     | Targets the label       |
+| `data-slot="meter-value"`     | value     | Targets the number      |

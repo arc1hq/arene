@@ -1,0 +1,346 @@
+---
+title: Field
+description: Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+group: Components
+---
+
+<ComponentPreview name="field-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page,
+which is where a choice card's focus ring comes from. The field builds on
+[Label](/docs/components/label), [Separator](/docs/components/separator) and
+[Stack](/docs/components/stack), so paste those first. It also needs `interop.css`, which styles a link inside a
+description.
+
+Paste `field-state.ts` and `state-styles.ts` from the same installation page.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="field" title="components/ui/field.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+Use [Fieldset](/docs/components/fieldset) to group related fields.
+
+## Usage
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+  FieldTitle,
+} from "@ui/base/field"
+import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
+```
+
+```tsx
+<Fieldset>
+  <FieldsetLegend>Profile</FieldsetLegend>
+  <FieldDescription>This appears on invoices and emails.</FieldDescription>
+  <FieldGroup>
+    <Field>
+      <FieldLabel>Full name</FieldLabel>
+      <Input id="name" autoComplete="off" placeholder="Evil Rabbit" />
+      <FieldDescription>This appears on invoices and emails.</FieldDescription>
+    </Field>
+    <Field invalid>
+      <FieldLabel>Username</FieldLabel>
+      <Input id="username" autoComplete="off" />
+      <FieldError>Choose another username.</FieldError>
+    </Field>
+    <Field orientation="horizontal">
+      <Checkbox id="newsletter" />
+      <FieldLabel>Subscribe to the newsletter</FieldLabel>
+    </Field>
+  </FieldGroup>
+</Fieldset>
+```
+
+Use carbon controls inside `Field` to inherit labels, descriptions, validation and disabled state.
+
+## Composition
+
+### Field
+
+A single control with a label, helper text and validation.
+
+```text
+Field
+├── FieldLabel
+├── Input / Checkbox
+├── FieldDescription
+└── FieldError
+```
+
+### FieldGroup
+
+Related fields in one group. Use `FieldSeparator` between sections when needed.
+
+```text
+FieldGroup
+├── Field
+├── FieldSeparator
+└── Field
+```
+
+### Fieldset
+
+Semantic grouping with a legend and description, usually containing a
+`FieldGroup`.
+
+```text
+Fieldset
+├── FieldsetLegend
+├── FieldDescription
+└── FieldGroup
+    ├── Field
+    └── Field
+```
+
+## Anatomy
+
+```tsx
+<Field>
+  <FieldLabel>Label</FieldLabel>
+  {/* Input, Checkbox, etc. */}
+  <FieldDescription>Optional helper text.</FieldDescription>
+  <FieldError>Validation message.</FieldError>
+</Field>
+```
+
+- `Field` is the wrapper for a single field. It publishes its `orientation`,
+  `invalid` and `disabled` state to the parts inside it.
+- `FieldContent` is a column that groups the label and description beside a
+  control. You do not need it if there is no description.
+- Wrap related fields with `FieldGroup`, and use `Fieldset` with `FieldsetLegend`
+  for semantic grouping.
+
+## Form
+
+See [React Hook Form](/docs/forms/react-hook-form) for building a form with
+`Field`, schema validation and per-field errors.
+
+## Input
+
+<ComponentPreview name="field-input" />
+
+## Fieldset
+
+Use `Fieldset` and `FieldsetLegend` to group fields under a heading. `FieldsetLegend`
+takes `variant="label"` to size the heading like a label, for a fieldset nested
+inside a form.
+
+<ComponentPreview name="field-fieldset" />
+
+## Checkbox
+
+Use `orientation="horizontal"` to put the control before the label. Wrap the
+label and a description in `FieldContent` when a row has both.
+
+<ComponentPreview name="field-checkbox" />
+
+## Choice card
+
+Wrap a `Field` inside a `FieldLabel` to make the whole card select the control.
+Pass `checked` to the label as well as the control.
+
+<ComponentPreview name="field-choice-card" />
+
+:::note
+The label draws the selected frame from its own `checked` prop, not from the
+control inside it. StyleX cannot select a parent by a child's state, and the
+`:has()` that would is off carbon's browser floor. The choice card is therefore
+a controlled pattern.
+:::
+
+## Field group
+
+Stack fields with `FieldGroup`. Use `FieldSeparator` to divide them, and `gap`
+to tighten a list of checkboxes.
+
+<ComponentPreview name="field-group" />
+
+## Responsive layout
+
+- **Vertical fields.** The default stacks the label, the control and the helper text.
+- **Horizontal fields.** Set `orientation="horizontal"` to put the label and
+  control side by side. Pair it with `FieldContent` to keep a description
+  aligned under the label.
+- **Responsive fields.** Set `orientation="responsive"` to stack on a narrow
+  `FieldGroup` and form a row once the group is `28rem` wide. Give a control
+  that stretches, such as `Input`, `xstyle={fieldStyles.control}` so its
+  width becomes `auto` when the row forms.
+
+<ComponentPreview name="field-responsive" />
+
+:::note
+A responsive field measures the nearest `FieldGroup`, not the viewport. Outside
+a group there is no container to query and the field stays vertical.
+:::
+
+## Validation and errors
+
+- Set `invalid` on `Field` to turn the label and error red.
+- Controls inherit validation and disabled state from `Field`.
+- Render `FieldError` after the control, or inside `FieldContent`, so the
+  message lines up with the field. Base UI shows it when the field is invalid.
+
+<ComponentPreview name="field-invalid" />
+
+```tsx
+<Field invalid>
+  <FieldLabel>Email</FieldLabel>
+  <Input id="email" type="email" />
+  <FieldError>Enter a valid email address.</FieldError>
+</Field>
+```
+
+`FieldError` also takes an `errors` array, the shape a form library produces.
+One message renders as text and several as a list, with duplicates removed.
+
+```tsx
+<FieldError errors={[fieldState.error]} />
+```
+
+## Inherited state
+
+Set `invalid` and `disabled` on `Field` to style and disable its control.
+
+<ComponentPreview name="field-states" />
+
+## Native validation
+
+Use `validate` or native attributes such as `required`, then render `FieldError`.
+
+<ComponentPreview name="field-validation" />
+
+## Accessibility
+
+- `Fieldset` and `FieldsetLegend` keep related controls grouped for keyboard and
+  assistive tech users.
+- `FieldLabel` and `FieldDescription` associate automatically with the control.
+- `FieldError` renders `role="alert"`, so a message that appears is announced.
+- Apply `FieldSeparator` sparingly. Each one is a section boundary a screen
+  reader stops at.
+
+## Grouped choices
+
+Wrap each checkbox or radio and its label in `FieldItem` to give it a separate label association within one field. See [Checkbox Group](/docs/components/checkbox-group).
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+`Field`, `FieldLabel`, `FieldDescription` and `FieldError` wrap the corresponding [Base UI Field parts](https://base-ui.com/react/components/field). Styled parts accept `xstyle`, `className`, inline `style` and `render`. Layout parts keep their native attributes.
+
+### Field
+
+| Prop          | Type                                         | Default      |
+| ------------- | -------------------------------------------- | ------------ |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` |
+| `invalid`     | `boolean`                                    | —            |
+| `disabled`    | `boolean`                                    | `false`      |
+
+`Field` passes `disabled` to the control and dims the label and title. It passes `invalid`, `name`, `validate`, `validationMode`, `dirty` and `touched` to Base UI.
+
+See [Fieldset](/docs/components/fieldset) for `Fieldset` and `FieldsetLegend`.
+
+### FieldGroup
+
+| Prop  | Type          | Default |
+| ----- | ------------- | ------- |
+| `gap` | `SpacingStep` | `5`     |
+
+### FieldLabel
+
+| Prop       | Type      | Default |
+| ---------- | --------- | ------- |
+| `checked`  | `boolean` | —       |
+| `disabled` | `boolean` | —       |
+
+`checked` draws the choice-card frame and only applies when the label wraps a
+`Field`. `disabled` falls back to the enclosing field's value.
+
+### FieldError
+
+| Prop     | Type                                       | Default |
+| -------- | ------------------------------------------ | ------- |
+| `errors` | `Array<{ message?: string } \| undefined>` | —       |
+| `match`  | `boolean \| keyof ValidityState`           | —       |
+
+Children take precedence over `errors`. With neither, Base UI displays the validation message. Pass `match` to select a validity condition. `FieldValidity` exposes Base UI validity through a render function.
+
+### fieldStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key            | What it is                                                 |
+| -------------- | ---------------------------------------------------------- |
+| `field`        | The row or column: flex, full width, the gap between parts |
+| `orientations` | `vertical`, `horizontal` and `responsive` direction maps   |
+| `invalid`      | The destructive text colour                                |
+| `control`      | Full width that becomes `auto` once a responsive row forms |
+| `card`         | The choice-card panel: raised surface, radius, inset       |
+| `description`  | Muted small text                                           |
+| `error`        | Destructive small text                                     |
+
+`card` is the panel alone. The component merges the selected edge and the focus
+ring over it. The ring is `states.ring` from `theme/states.ts`, with no
+pseudo-class on it. The card tracks focus itself, from a focus event that
+bubbles up from the control inside it.
+
+### FieldItem
+
+`FieldItem` accepts Base UI `Field.Item` props, including `disabled` and `render`, plus `xstyle`, `className`, and inline `style`. It adds no layout styles.
+
+### Data attributes
+
+| Attribute                                                                                                  | On                 | Effect                                      |
+| ---------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------- |
+| `data-slot="field-item"`                                                                                   | individual choice  | Label and description scope                 |
+| `data-slot="field"`                                                                                        | the field          | Targets the field from a parent             |
+| `data-orientation`                                                                                         | the field          | Mirrors `orientation`                       |
+| `data-valid`, `data-invalid`, `data-disabled`, `data-dirty`, `data-touched`, `data-filled`, `data-focused` | the field          | Base UI validity and disabled state         |
+| `data-slot="field-group"`                                                                                  | the group          | The container a responsive field queries    |
+| `data-slot="field-content"`                                                                                | the text column    |                                             |
+| `data-slot="field-label"`                                                                                  | the label          | `data-checked` present on a selected card   |
+| `data-slot="field-title"`                                                                                  | the title          |                                             |
+| `data-slot="field-description"`                                                                            | the description    | Where `interop.css` styles a link inside it |
+| `data-slot="field-separator"`                                                                              | the separator      | `data-content` present when it carries text |
+| `data-slot="field-separator-line"`                                                                         | the rule           | Renders `role="separator"`                  |
+| `data-slot="field-separator-content"`                                                                      | the text on a rule |                                             |
+| `data-slot="field-error"`                                                                                  | the error          | Renders `role="alert"`                      |

@@ -1,0 +1,195 @@
+---
+title: Button
+description: Displays a button or a component that looks like a button.
+group: Components
+---
+
+<ComponentPreview name="button-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page.
+The button's focus ring and invalid ring come from it. The button also needs
+`interop.css`, which sizes its icons and holds the background a trigger keeps
+while its menu is open.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="button" title="components/ui/button.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Button } from "@ui/base/button"
+```
+
+```tsx
+<Button variant="outline">Button</Button>
+```
+
+## Variants
+
+Use the `variant` prop to change the visual style.
+
+<ComponentPreview name="button-variants" />
+
+## Size
+
+Use the `size` prop to change the size of the button.
+
+<ComponentPreview name="button-size" />
+
+## Icon
+
+Use an `icon-*` size for a square button. Always give an icon-only button an
+`aria-label`. There is no text for a screen reader to announce.
+
+<ComponentPreview name="button-icon" />
+
+## With icon
+
+Set `iconPosition` to the side the icon is on, so the button tightens its
+padding there.
+
+<ComponentPreview name="button-with-icon" />
+
+:::note
+Without `iconPosition` the padding stays symmetric and the icon looks inset.
+StyleX has no `:has()`, so the button has to be told which side the icon is on.
+:::
+
+## Loading
+
+Render a [Spinner](/docs/components/spinner) with `iconPosition="start"` and
+set `disabled` while the action is in flight.
+
+<ComponentPreview name="button-loading" />
+
+## Rounded
+
+Pass an `xstyle` with `borderRadius: radius.full` for a pill.
+
+<ComponentPreview name="button-rounded" />
+
+## Pressed
+
+The raised variants, `default`, `secondary` and `destructive`, move down a pixel
+while pressed. `outline` and `ghost` are flat and do not move. The rule is inside
+`@media (hover: hover)`, so it does not apply on touch screens. A button inside a
+[ButtonGroup](/docs/components/button-group) does not move either.
+
+<ComponentPreview name="button-pressed" />
+
+## As link
+
+Spread the `buttonStyles` maps onto an anchor.
+
+:::warn
+Do not use `<Button render={<a />} />` for links. Base UI's `Button` always
+applies `role="button"`, which overrides the link role. Open-in-new-tab and
+middle click stop working, and a screen reader announces a button.
+:::
+
+<ComponentPreview name="button-as-link" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+### Button
+
+Wraps Base UI's `Button` and accepts every prop it does, `render` and
+`nativeButton` among them.
+
+| Prop           | Type                                                                                 | Default     |
+| -------------- | ------------------------------------------------------------------------------------ | ----------- |
+| `variant`      | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`        | `"default"` |
+| `size`         | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| `iconPosition` | `"start" \| "end" \| "both"`                                                         | —           |
+| `xstyle`       | `StyleXStyles`                                                                       | —           |
+| `style`        | `CSSProperties`                                                                      | —           |
+| `className`    | `string`                                                                             | —           |
+
+`xstyle` is merged last, so it beats the variant and the size. `className` is
+concatenated with no conflict resolution. Use it for plain-CSS hooks.
+
+### buttonStyles
+
+The style maps behind `Button`. Spread them onto any element:
+
+```tsx
+import * as stylex from "@stylexjs/stylex"
+import { buttonStyles } from "@ui/base/button"
+import { clsx } from "clsx"
+
+const sx = stylex.props(buttonStyles.base, buttonStyles.variants.outline, buttonStyles.sizes.sm)
+
+;<a href="/docs" data-variant="outline" {...sx} className={clsx("carbon-icons", sx.className)} />
+```
+
+Merge `className` from the `stylex.props()` result by hand. A second
+`className` attribute beside the spread replaces it.
+
+| Key         | What it is                                                            |
+| ----------- | --------------------------------------------------------------------- |
+| `base`      | Shape, type and disabled state, with the shared focus ring            |
+| `variants`  | One namespace per `variant`, including hover styles                   |
+| `sizes`     | One namespace per `size`                                              |
+| `iconStart` | Leading-icon padding, keyed by size                                   |
+| `iconEnd`   | Trailing-icon padding, keyed by size                                  |
+| `pressable` | The 1px press, applied by `Button` to a lone raised variant           |
+| `gloss`     | The sheen and reflection line, applied to `default` and `destructive` |
+| `group`     | Inner-edge radii and shared borders, keyed by group orientation       |
+
+`base` is two styles, the button's own and the shared `states.focusRing`. Set a
+border of your own through `--carbon-border-color` rather than `borderColor`. A
+flat `borderColor` replaces the property with all of its conditions, so the ring loses its focus colour. That is why the `outline` variant sets the variable.
+
+Keep the `carbon-icons` class and the `data-variant` attribute. `interop.css`
+sizes icons off the class and styles an open menu trigger off the attribute.
+
+### ButtonGroupContext
+
+The context a [ButtonGroup](/docs/components/button-group) provides and `Button`
+reads. It holds the group's `orientation`. It is exported so a component built
+from `buttonStyles` can join a group too.
+
+### Data attributes
+
+| Attribute            | On         | Effect                                                       |
+| -------------------- | ---------- | ------------------------------------------------------------ |
+| `data-slot="button"` | the button | Targets the button from a parent                             |
+| `data-variant`       | the button | Picks the background the button holds while its menu is open |
+| `data-size`          | the button | Reflects the size prop, for styling from a parent            |
+
+`interop.css` sizes icons only inside the `carbon-icons` class. Without it a child
+`<svg>` keeps its own size, which is 24px for a Lucide icon.

@@ -1,0 +1,117 @@
+---
+title: Toggle
+description: A two-state button that can be either on or off.
+group: Components
+---
+
+<ComponentPreview name="toggle-demo" />
+
+## Installation
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+<Step>
+
+Set up the token layer and the StyleX compiler. See [Installation](/docs/installation)
+for `states.ts`, `state-styles.ts` and `interop.css` for icon sizing.
+Install [Button](/docs/components/button) for `buttonStyles` and `ButtonGroupContext`.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="toggle" title="components/ui/toggle.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { Toggle } from "@ui/base/toggle"
+
+;<Toggle>Toggle</Toggle>
+```
+
+Use `defaultPressed` for an initial selection, or `pressed` and `onPressedChange`
+to control it. Give an icon-only toggle an `aria-label`.
+
+RTL support is not included.
+
+## Outline
+
+Use `variant="outline"` for an outline style.
+
+<ComponentPreview name="toggle-outline" />
+
+## With text
+
+Place text beside the icon to label the toggle.
+
+<ComponentPreview name="toggle-text" />
+
+## Size
+
+Use `size` to change the height and minimum width.
+
+<ComponentPreview name="toggle-sizes" />
+
+## Disabled
+
+Use `disabled` to prevent interaction.
+
+<ComponentPreview name="toggle-disabled" />
+
+## API reference
+
+`Toggle` accepts [Base UI Toggle props](https://base-ui.com/react/components/toggle),
+including `render`, plus `xstyle`, `className` and real inline `style`.
+
+### Toggle
+
+| Prop      | Type                        | Default     |
+| --------- | --------------------------- | ----------- |
+| `variant` | `"default" \| "outline"`    | `"default"` |
+| `size`    | `"sm" \| "default" \| "lg"` | `"default"` |
+
+A surrounding `ToggleGroup` supplies `variant` and `size` when set on the group.
+
+### toggleStyles
+
+| Key             | What it is                                          |
+| --------------- | --------------------------------------------------- |
+| `base`          | Button base paired with the shared focus ring       |
+| `variants`      | Default ghost and outline button styles             |
+| `sizes`         | Button heights and minimum widths                   |
+| `pressed`       | The flat fill and its text colour                   |
+| `pressedKey`    | The raised key a pressed toggle is in a well        |
+| `onWell`        | Row-highlight hover for a ghost toggle on a well    |
+| `pressedOnWell` | The flat pill face a pressed toggle takes in a well |
+| `segment`       | Corner nested in a segmented group's well           |
+| `disabled`      | Shared disabled opacity and pointer handling        |
+
+`ToggleGroupContext` carries group-level `variant` and `size` to the toggle, and
+tells it when it sits in a well: a [Toolbar](/docs/components/toolbar) or a
+segmented [Toggle Group](/docs/components/toggle-group).
+
+### Data attributes
+
+| Attribute                       | On     | Effect                               |
+| ------------------------------- | ------ | ------------------------------------ |
+| `data-slot="toggle"`            | button | Targets the toggle                   |
+| `data-variant`, `data-size`     | button | Mirror the resolved variant and size |
+| `data-pressed`, `data-disabled` | button | Base UI writes the current state     |

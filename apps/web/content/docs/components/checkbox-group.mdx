@@ -1,0 +1,132 @@
+---
+title: Checkbox Group
+description: Shares selection state across a set of checkboxes.
+group: Components
+---
+
+<ComponentPreview name="checkbox-group-demo" />
+
+## Installation
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+<Step>
+
+Set up [Installation](/docs/installation), including `state-styles.ts`. Install [Checkbox](/docs/components/checkbox) for the choices and [Field](/docs/components/field) for labels and validation.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="checkbox-group" title="components/ui/checkbox-group.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { CheckboxGroup } from "@ui/base/checkbox-group"
+import { Checkbox } from "@ui/base/checkbox"
+import { Field, FieldItem, FieldLabel } from "@ui/base/field"
+```
+
+```tsx
+<Field name="fruit">
+  <FieldLabel nativeLabel={false} render={<div />}>
+    Fruit
+  </FieldLabel>
+  <CheckboxGroup defaultValue={["apple"]}>
+    <FieldItem>
+      <FieldLabel>
+        <Checkbox value="apple" />
+        Apple
+      </FieldLabel>
+    </FieldItem>
+    <FieldItem>
+      <FieldLabel>
+        <Checkbox value="pear" />
+        Pear
+      </FieldLabel>
+    </FieldItem>
+  </CheckboxGroup>
+</Field>
+```
+
+Set each checkbox's `value` and pass selected values to the group. Put `name` on `Field` for form submission.
+
+## Labeling a checkbox group
+
+Use `FieldLabel` for the group caption and `FieldItem` to associate each option with its own label.
+
+<ComponentPreview name="checkbox-group" />
+
+## Rendering as a native button
+
+Use `nativeButton` and `render={<button />}` when placing the label beside its checkbox.
+
+<ComponentPreview name="checkbox-group-native-button" />
+
+## Form integration
+
+Validate the selected array with `Field` and display its message with `FieldError`.
+
+<ComponentPreview name="checkbox-group-form" />
+
+## Parent checkbox
+
+Use `parent` on a checkbox and pass `allValues`, `value`, and `onValueChange` to the group.
+
+<ComponentPreview name="checkbox-group-parent" />
+
+## Nested parent checkbox
+
+Keep the nested group's values in the outer selection to update both parents together.
+
+<ComponentPreview name="checkbox-group-nested" />
+
+## Controlled
+
+Use `value` and `onValueChange` for controlled selection; use `FieldItem disabled` for an unavailable option.
+
+<ComponentPreview name="checkbox-group-controlled" />
+
+## Disabled and invalid
+
+Set `disabled` or `invalid` on `Field` to style every checkbox in the group.
+
+<ComponentPreview name="checkbox-group-disabled" />
+
+## API reference
+
+`CheckboxGroup` accepts [Base UI Checkbox Group props](https://base-ui.com/react/components/checkbox-group), including `render`, plus `xstyle`, `className`, and inline `style`.
+
+### checkboxGroupStyles
+
+| Key    | What it is                                 |
+| ------ | ------------------------------------------ |
+| `root` | Vertical layout with space between choices |
+
+### Data attributes
+
+| Attribute                                                                                 | On   | Effect         |
+| ----------------------------------------------------------------------------------------- | ---- | -------------- |
+| `data-slot="checkbox-group"`                                                              | root | Group anatomy  |
+| `data-disabled`                                                                           | root | Disabled state |
+| `data-valid`, `data-invalid`, `data-touched`, `data-dirty`, `data-filled`, `data-focused` | root | Field state    |
+
+See [Checkbox](/docs/components/checkbox) for individual control attributes.

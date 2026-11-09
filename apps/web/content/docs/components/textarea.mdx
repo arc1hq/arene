@@ -1,0 +1,147 @@
+---
+title: Textarea
+description: Displays a form textarea for several lines of text.
+group: Components
+---
+
+<ComponentPreview name="textarea-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page.
+The textarea's field surface, its focus ring and its invalid ring come from
+it. The examples
+caption their textareas with a [Label](/docs/components/label) or a
+[Field](/docs/components/field).
+
+Paste `field-state.ts` from the same installation page.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="textarea" title="components/ui/textarea.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Textarea } from "@ui/base/textarea"
+```
+
+```tsx
+<Textarea placeholder="Type your message here." />
+```
+
+The control is a plain `<textarea>`, so `value`, `defaultValue`, `onChange`,
+`name`, `maxLength` and the rest of the element's attributes work as they
+always do. Pair it with a `Label` and match `htmlFor` to the textarea's `id`.
+
+The box sizes itself to its content from a two-line floor, so it grows as the
+text does instead of scrolling at a fixed height.
+
+:::note
+`rows` sets no height here. `field-sizing: content` measures the content
+instead, and the attribute is ignored. Pass a `minHeight` or a `maxHeight`
+through `xstyle` to change where the growing starts and stops.
+:::
+
+## Field
+
+Use a [Field](/docs/components/field) to add a label and a description around
+the control.
+
+<ComponentPreview name="textarea-field" />
+
+## Disabled
+
+Set `disabled` on `Field` to disable its control and dim its label, or on a bare control directly.
+
+<ComponentPreview name="textarea-disabled" />
+
+## Invalid
+
+Set `invalid` on `Field` to style its control, or `aria-invalid` on a bare control. The examples show both.
+
+<ComponentPreview name="textarea-invalid" />
+
+## Button
+
+Put the textarea and its submit button in a `VStack` for a comment form.
+
+<ComponentPreview name="textarea-button" />
+
+## Input group
+
+To draw one frame around the textarea and a toolbar, wrap it in an
+[InputGroup](/docs/components/input-group). There is no `InputGroupTextarea`.
+Give the control `data-slot="input-group-control"` so the group's focus ring
+finds it, and `textareaStyles.inGroup` so it drops its own frame.
+
+<ComponentPreview name="textarea-input-group" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+`Textarea` renders a `<textarea>` and accepts every attribute the element
+takes.
+
+### Textarea
+
+| Prop           | Type           | Default |
+| -------------- | -------------- | ------- |
+| `disabled`     | `boolean`      | `false` |
+| `aria-invalid` | `boolean`      | —       |
+| `placeholder`  | `string`       | —       |
+| `xstyle`       | `StyleXStyles` | —       |
+| `className`    | `string`       | —       |
+
+### textareaStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key       | What it is                                                  |
+| --------- | ----------------------------------------------------------- |
+| `base`    | The control: frame, fill, type scale, placeholder, disabled |
+| `invalid` | The destructive border and ring                             |
+| `inGroup` | The frameless form a textarea takes inside an `InputGroup`  |
+
+`base` is three styles, in merge order: the control's own, the shared
+`states.focusRing`, and `states.fieldSurface`, which is the hairline edge, the
+fill and the drop. `invalid` is `states.invalidRing` from `theme/states.ts`. Set
+a border of your own through `--carbon-border-color` rather than `borderColor`.
+A flat `borderColor` replaces the property with all of its conditions, so the ring loses its focus colour.
+
+### Data attributes
+
+| Attribute              | On          | Effect                                          |
+| ---------------------- | ----------- | ----------------------------------------------- |
+| `data-slot="textarea"` | the control | Targets the control from a parent               |
+| `aria-invalid`         | the control | Set from the prop, and dropped when it is false |

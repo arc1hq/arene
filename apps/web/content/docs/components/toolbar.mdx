@@ -1,0 +1,127 @@
+---
+title: Toolbar
+description: Groups related controls into a single keyboard navigation region.
+group: Components
+---
+
+<ComponentPreview name="toolbar-demo" />
+
+## Installation
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+<Step>
+
+Set up [Installation](/docs/installation), including `states.ts`, `state-styles.ts`, and `interop.css` for icons. Install [Button](/docs/components/button), [Input](/docs/components/input), [Separator](/docs/components/separator), and [Toggle](/docs/components/toggle) for shared styles and parts.
+
+</Step>
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="toolbar" title="components/ui/toolbar.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+## Usage
+
+```tsx
+import { Toolbar, ToolbarButton, ToolbarSeparator } from "@ui/base/toolbar"
+```
+
+```tsx
+<Toolbar aria-label="Document actions">
+  <ToolbarButton>Undo</ToolbarButton>
+  <ToolbarSeparator />
+  <ToolbarButton>Redo</ToolbarButton>
+</Toolbar>
+```
+
+Give the toolbar an `aria-label`. In a horizontal toolbar, place at most one `ToolbarInput` last so arrow navigation does not conflict with moving the caret.
+
+Use `ToolbarToggle` inside [Toggle Group](/docs/components/toggle-group) for mutually exclusive or multiple selections.
+
+## Using with Menu
+
+Pass `DropdownMenuTrigger` to the button's `render` prop.
+
+<ComponentPreview name="toolbar-menu" />
+
+## Using with Tooltip
+
+Pass `ToolbarButton` to `TooltipTrigger`'s `render` prop.
+
+<ComponentPreview name="toolbar-tooltip" />
+
+## Using with NumberField
+
+Use `NumberFieldToolbarInput` from [Number Field](/docs/components/number-field) as the last control.
+
+<ComponentPreview name="toolbar-number-field" />
+
+## Orientation
+
+Use `orientation` to switch between horizontal and vertical navigation.
+
+<ComponentPreview name="toolbar-orientation" />
+
+## Disabled
+
+Use `disabled` on the toolbar, a group, or an individual control; set `focusableWhenDisabled={false}` to skip a disabled control during navigation.
+
+<ComponentPreview name="toolbar-disabled" />
+
+## API reference
+
+Parts accept [Base UI Toolbar props](https://base-ui.com/react/components/toolbar), including `render`. Styled parts accept `xstyle`, `className`, and inline `style`. `ToolbarToggle` accepts [Toggle props](/docs/components/toggle) and `focusableWhenDisabled` (default `true`).
+
+### ToolbarButton and ToolbarLink
+
+| Prop      | Type                                                                                 | Default                             |
+| --------- | ------------------------------------------------------------------------------------ | ----------------------------------- |
+| `variant` | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`        | `"ghost"` (button), `"link"` (link) |
+| `size`    | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"`                         |
+
+### toolbarStyles
+
+| Key                 | What it is                                          |
+| ------------------- | --------------------------------------------------- |
+| `root`              | The well, inset and nested corner                   |
+| `vertical`          | Vertical arrangement                                |
+| `group`             | Group layout                                        |
+| `separator`         | Separator spacing                                   |
+| `ghostOnWell`       | Row-highlight hover and open fill for ghost buttons |
+| `button`            | Button base and focus ring                          |
+| `variants`, `sizes` | Button appearance maps                              |
+| `input`             | Input base and focus ring                           |
+
+### Data attributes
+
+| Attribute                       | On                    | Effect                             |
+| ------------------------------- | --------------------- | ---------------------------------- |
+| `data-slot="toolbar"`           | root                  | Toolbar anatomy                    |
+| `data-slot="toolbar-group"`     | group                 | Group anatomy                      |
+| `data-slot="toolbar-button"`    | button                | Action anatomy                     |
+| `data-slot="toolbar-toggle"`    | toggle                | Selection anatomy                  |
+| `data-slot="toolbar-link"`      | link                  | Link anatomy                       |
+| `data-slot="toolbar-input"`     | input                 | Input anatomy                      |
+| `data-slot="toolbar-separator"` | separator             | Separator anatomy                  |
+| `data-orientation`              | parts                 | Horizontal or vertical             |
+| `data-disabled`                 | root, group, controls | Disabled state                     |
+| `data-focusable`                | button, input         | Disabled control remains focusable |
+| `data-pressed`                  | toggle                | Selected state                     |
+| `data-variant`, `data-size`     | button, link, toggle  | Appearance                         |

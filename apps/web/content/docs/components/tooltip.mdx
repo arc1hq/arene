@@ -1,0 +1,194 @@
+---
+title: Tooltip
+description: A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+group: Components
+---
+
+<ComponentPreview name="tooltip-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` and `state-styles.ts`
+from the same page. `states.ts` provides the positioner's layer, and
+`state-styles.ts` is how the popup and its arrow read their Base UI state.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="tooltip" title="components/ui/tooltip.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+<Step>
+
+Wrap your app in the `TooltipProvider`.
+
+```tsx title="main.tsx"
+import "./styles/theme.css"
+import "./styles/interop.css"
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { TooltipProvider } from "@ui/base/tooltip"
+import App from "./App"
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <TooltipProvider>
+      <App />
+    </TooltipProvider>
+  </StrictMode>,
+)
+```
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/base/tooltip"
+```
+
+```tsx
+<Tooltip>
+  <TooltipTrigger>Hover</TooltipTrigger>
+  <TooltipContent>Add to library</TooltipContent>
+</Tooltip>
+```
+
+## Composition
+
+```text
+TooltipProvider           once, at the app root
+└── Tooltip
+    ├── TooltipTrigger
+    └── TooltipContent    portal + positioner + popup + arrow
+```
+
+`TooltipTrigger` renders a `<button>`. Pass `render` to use a different element
+as the trigger, such as a `Button` variant.
+
+Every tooltip inside the provider shares its `delay`. While one is open, moving
+to a neighbour opens the next one with no delay and no transition.
+
+:::warn
+A tooltip opens on hover and on keyboard focus, never on press. A touch screen
+has no hover, so the tooltip never opens there. Put nothing in it that a reader
+cannot also reach another way, and give an icon-only trigger an `aria-label` of
+its own rather than relying on the tooltip's text.
+:::
+
+## Side
+
+Use `side` on `TooltipContent` to pick the edge it opens from. Base UI flips the
+side when there is no room, and the arrow follows.
+
+<ComponentPreview name="tooltip-sides" />
+
+## Disabled button
+
+A disabled button fires no pointer events, so wrap it in a `<span>` and make
+the span the trigger.
+
+<ComponentPreview name="tooltip-disabled" />
+
+### Keyboard shortcut
+
+Put a [`Kbd`](/docs/components/kbd) in the content to show the shortcut beside
+the label.
+
+<ComponentPreview name="tooltip-kbd" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Every part wraps the Base UI `Tooltip` part of the same name and accepts its
+props. See the [Base UI reference](https://base-ui.com/react/components/tooltip)
+for the full list. `TooltipContent` also takes `xstyle` and `className`, and
+`style` for real inline CSS, merged over whatever its Base UI state resolves
+to.
+
+### TooltipProvider
+
+| Prop         | Type     | Default |
+| ------------ | -------- | ------- |
+| `delay`      | `number` | `0`     |
+| `closeDelay` | `number` | —       |
+| `timeout`    | `number` | `400`   |
+
+`timeout` is how long after one tooltip closes the next one still opens
+instantly.
+
+### Tooltip
+
+| Prop                    | Type                               | Default  |
+| ----------------------- | ---------------------------------- | -------- |
+| `open`                  | `boolean`                          | —        |
+| `defaultOpen`           | `boolean`                          | `false`  |
+| `onOpenChange`          | `(open: boolean, details) => void` | —        |
+| `disabled`              | `boolean`                          | `false`  |
+| `disableHoverablePopup` | `boolean`                          | `false`  |
+| `trackCursorAxis`       | `"none" \| "x" \| "y" \| "both"`   | `"none"` |
+| `handle`                | `TooltipHandle`                    | —        |
+
+### TooltipTrigger
+
+| Prop           | Type      | Default |
+| -------------- | --------- | ------- |
+| `delay`        | `number`  | `600`   |
+| `closeDelay`   | `number`  | `0`     |
+| `closeOnClick` | `boolean` | `true`  |
+| `disabled`     | `boolean` | `false` |
+| `payload`      | `Payload` | —       |
+
+A `delay` on the trigger is only read when the provider sets none.
+
+### TooltipContent
+
+| Prop          | Type                                     | Default    |
+| ------------- | ---------------------------------------- | ---------- |
+| `side`        | `"top" \| "bottom" \| "left" \| "right"` | `"top"`    |
+| `sideOffset`  | `number`                                 | `4`        |
+| `align`       | `"start" \| "center" \| "end"`           | `"center"` |
+| `alignOffset` | `number`                                 | `0`        |
+| `style`       | `CSSProperties`                          | —          |
+
+The popup is as wide as its text and wraps past `20rem`. Change the width
+through `xstyle`.
+
+### Data attributes
+
+| Attribute                                  | On          | Effect                                                       |
+| ------------------------------------------ | ----------- | ------------------------------------------------------------ |
+| `data-slot="tooltip-content"`              | the popup   | Popup surface                                                |
+| `data-slot="tooltip-arrow"`                | the arrow   | Positioned by Base UI on the cross axis, by the side on ours |
+| `data-side`, `data-align`                  | both        | Which way the popup slides in from, and where the arrow sits |
+| `data-instant`                             | the popup   | Base UI writes it when the transition is skipped             |
+| `data-starting-style`, `data-ending-style` | the popup   | Base UI writes them while the popup animates                 |
+| `data-popup-open`                          | the trigger | Base UI writes it while this trigger's tooltip is open       |

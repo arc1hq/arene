@@ -1,0 +1,157 @@
+---
+title: Button Group
+description: A container that groups related buttons with shared borders and outer corners only.
+group: Components
+---
+
+<ComponentPreview name="button-group-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation). `ButtonGroup` also needs the
+[Button](/docs/components/button), which it imports `ButtonGroupContext` and
+`buttonStyles` from.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="button-group" title="components/ui/button-group.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Button } from "@ui/base/button"
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@ui/base/button-group"
+```
+
+```tsx
+<ButtonGroup aria-label="Message actions">
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+  <Button variant="outline">Snooze</Button>
+</ButtonGroup>
+```
+
+Give every group an `aria-label` or `aria-labelledby`. Without one, a screen
+reader announces the group with no name.
+
+Use `ButtonGroup` for buttons that each perform an action. Buttons that toggle a
+shared state are a toggle group, which carbon does not ship yet.
+
+## Orientation
+
+Set `orientation="vertical"` to stack the members.
+
+<ComponentPreview name="button-group-orientation" />
+
+## Size
+
+The group takes no `size`. Set it on each button, and give every member the
+same one.
+
+<ComponentPreview name="button-group-size" />
+
+## Side by side
+
+Nesting a group inside another group does nothing. To place groups side by
+side, put them in an `HStack` and set the space between them with its `gap`.
+
+<ComponentPreview name="button-group-nested" />
+
+## Separator
+
+Use `ButtonGroupSeparator` between solid variants, which have no visible
+border of their own. It runs across the group's axis.
+
+<ComponentPreview name="button-group-separator" />
+
+:::note
+Outline buttons already share their border, so a separator between them draws a
+second line. Use it with `default` and `secondary`.
+:::
+
+## Split button
+
+Pair an action with a menu that offers the alternatives. The menu trigger
+renders a `Button`, so it joins the group like any other member.
+
+<ComponentPreview name="button-group-split" />
+
+## With text
+
+Use `ButtonGroupText` for an inert member, such as a label or a unit. Pass
+`render` to change the element.
+
+<ComponentPreview name="button-group-text" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+### ButtonGroup
+
+Renders a `div` with `role="group"`. A member is any child carrying a
+`data-slot`.
+
+| Prop          | Type                         | Default        |
+| ------------- | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `xstyle`      | `StyleXStyles`               | —              |
+| `className`   | `string`                     | —              |
+
+### ButtonGroupSeparator
+
+Wraps Base UI's `Separator`.
+
+| Prop          | Type                         | Default                 |
+| ------------- | ---------------------------- | ----------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | across the group's axis |
+| `xstyle`      | `StyleXStyles`               | —                       |
+| `className`   | `string`                     | —                       |
+
+### ButtonGroupText
+
+Renders a `div` through Base UI's `useRender`, so `render` swaps the element.
+
+| Prop        | Type           | Default |
+| ----------- | -------------- | ------- |
+| `render`    | `ReactElement` | —       |
+| `xstyle`    | `StyleXStyles` | —       |
+| `className` | `string`       | —       |
+
+### Data attributes
+
+| Attribute                            | On            | Effect                          |
+| ------------------------------------ | ------------- | ------------------------------- |
+| `data-slot="button-group"`           | the group     | Targets the group from a parent |
+| `data-orientation`                   | the group     | Reflects the orientation prop   |
+| `data-slot="button-group-separator"` | the separator | Targets the separator           |
+| `data-slot="button-group-text"`      | the text      | Targets the text member         |

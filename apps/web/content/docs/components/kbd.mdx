@@ -1,0 +1,118 @@
+---
+title: Kbd
+description: Displays a keyboard key or a combination of keys.
+group: Components
+---
+
+<ComponentPreview name="kbd-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page.
+The keycap's surface comes from it. `Kbd` also needs `interop.css`, which sizes
+an icon inside a key.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="kbd" title="components/ui/kbd.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@ui/base/kbd"
+```
+
+```tsx
+<KbdGroup>
+  <Kbd>⌘</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Group
+
+Wrap keys pressed together in `KbdGroup`. It renders a `kbd` of `kbd`s, which
+is how HTML marks up a combination, and sits inline in running text.
+
+<ComponentPreview name="kbd-group" />
+
+## Input group
+
+Put a shortcut at the end of a search field with an `InputGroupAddon`.
+
+<ComponentPreview name="kbd-input-group" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+Both parts render a `kbd` through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render), and take `xstyle`,
+`className` and inline `style` alongside every `kbd` attribute.
+
+### Kbd
+
+| Prop        | Type                                               | Default   |
+| ----------- | -------------------------------------------------- | --------- |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<kbd />` |
+| `xstyle`    | `StyleXStyles`                                     | —         |
+| `className` | `string`                                           | —         |
+
+A flat keycap, `1.25rem` tall and at least as wide, in the monospace face. It
+is not focusable.
+
+### KbdGroup
+
+An inline row of keys with a `0.25rem` gap. Text between keys, such as a `+`,
+sits in the same row.
+
+### kbdStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key     | What it is                             |
+| ------- | -------------------------------------- |
+| `base`  | The cap: fill, hairline, size and type |
+| `group` | The inline row                         |
+
+### Data attributes
+
+| Attribute               | On        | Effect                          |
+| ----------------------- | --------- | ------------------------------- |
+| `data-slot="kbd"`       | a key     | Targets a key from a parent     |
+| `data-slot="kbd-group"` | the group | Targets the group from a parent |
+
+### CSS variables
+
+| Variable             | On    | Effect                                                   |
+| -------------------- | ----- | -------------------------------------------------------- |
+| `--carbon-icon-size` | a key | The icon's size, read by `interop.css`. Defaults to 12px |

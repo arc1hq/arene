@@ -1,0 +1,165 @@
+---
+title: Badge
+description: Displays a badge or a component that looks like a badge.
+group: Components
+---
+
+<ComponentPreview name="badge-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page.
+The badge's focus ring and invalid ring come from it. The badge also needs
+`interop.css`, which sizes the icon.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="badge" title="components/ui/badge.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { Badge } from "@ui/base/badge"
+```
+
+```tsx
+<Badge variant="secondary">Badge</Badge>
+```
+
+## Variants
+
+Use the `variant` prop to change the visual style.
+
+<ComponentPreview name="badge-variants" />
+
+## With icon
+
+Set `iconPosition` to the side the icon is on, so the badge tightens its
+padding there.
+
+<ComponentPreview name="badge-icon" />
+
+:::note
+Without `iconPosition` the padding stays symmetric and the glyph looks inset
+against the round end. StyleX has no `:has()`, so the badge has to be told
+which side the icon is on.
+:::
+
+## Loading
+
+Render a [Spinner](/docs/components/spinner) and set `iconPosition` to its
+side.
+
+<ComponentPreview name="badge-loading" />
+
+## Link
+
+Pass `render` to change the element the badge renders.
+
+<ComponentPreview name="badge-link" />
+
+Badges have no built-in hover styles. Add a hover through `xstyle` when using
+`render` for a link or another interactive element.
+
+## Custom colors
+
+Pass `xstyle` to change the background, border and text colors.
+
+<ComponentPreview name="badge-colors" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+### Badge
+
+Renders a `span` through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render), so it accepts
+`render` alongside every `span` attribute.
+
+| Prop           | Type                                                                          | Default     |
+| -------------- | ----------------------------------------------------------------------------- | ----------- |
+| `variant`      | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` |
+| `iconPosition` | `"start" \| "end" \| "both"`                                                  | —           |
+| `render`       | `ReactElement \| ((props, state) => ReactElement)`                            | `<span />`  |
+| `xstyle`       | `StyleXStyles`                                                                | —           |
+| `className`    | `string`                                                                      | —           |
+
+`xstyle` is merged last, so it beats the variant. `className` is concatenated
+with no conflict resolution. Use it for plain-CSS hooks.
+
+Setting `aria-invalid` switches the border and ring to the destructive pair.
+
+### badgeStyles
+
+The style maps behind `Badge`. Spread them onto any element:
+
+```tsx
+import * as stylex from "@stylexjs/stylex"
+import { badgeStyles } from "@ui/base/badge"
+import { clsx } from "clsx"
+
+const sx = stylex.props(badgeStyles.base, badgeStyles.variants.outline)
+
+;<span data-variant="outline" {...sx} className={clsx("carbon-icons", sx.className)} />
+```
+
+Merge `className` from the `stylex.props()` result by hand. A second
+`className` attribute beside the spread replaces it.
+
+| Key         | What it is                                 |
+| ----------- | ------------------------------------------ |
+| `base`      | Shape and type, with the shared focus ring |
+| `variants`  | One namespace per `variant`                |
+| `iconStart` | Leading-icon padding                       |
+| `iconEnd`   | Trailing-icon padding                      |
+
+`base` is two styles, the badge's own and the shared `states.focusRing`. Set a
+border of your own through `--carbon-border-color` rather than `borderColor`. A
+flat `borderColor` replaces the property with all of its conditions, so the ring loses its focus colour.
+
+Keep the `carbon-icons` class. `interop.css` sizes icons off it, and without it
+a Lucide icon keeps its own 24px.
+
+### Data attributes
+
+| Attribute           | On        | Effect                                                 |
+| ------------------- | --------- | ------------------------------------------------------ |
+| `data-slot="badge"` | the badge | Targets the badge from a parent                        |
+| `data-variant`      | the badge | Reflects the `variant` prop, for styling from a parent |
+
+### CSS variables
+
+| Variable                | On        | Effect                                                            |
+| ----------------------- | --------- | ----------------------------------------------------------------- |
+| `--carbon-icon-size`    | the badge | The icon's size, read by `interop.css`. Defaults to 12px          |
+| `--carbon-border-color` | the badge | The resting border colour the focus ring reads. `outline` sets it |

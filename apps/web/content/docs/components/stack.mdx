@@ -1,0 +1,164 @@
+---
+title: Stack
+description: Flex layout as props, on a closed spacing scale.
+group: Components
+---
+
+<ComponentPreview name="stack-demo" />
+
+## Installation
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer, if you have not already. `Stack` reads the `space`
+scale. See [Installation](/docs/installation).
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="stack" title="components/ui/stack.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+## Usage
+
+```tsx
+import { HStack, Stack, VStack } from "@ui/base/stack"
+```
+
+```tsx
+<HStack align="center" gap={2}>
+  <Icon />
+  <span>Label</span>
+</HStack>
+```
+
+Use `Stack` when the styling is only the layout. Give an element with its own
+background, border or type a `stylex.create()` block, and put its layout there.
+
+## Direction
+
+`Stack` runs vertically. `HStack` and `VStack` fix `direction`. Pass
+`direction` yourself only when the value is computed.
+
+<ComponentPreview name="stack-direction" />
+
+## Alignment
+
+Use `justify` and `align` for `justify-content` and `align-items`, without the
+`flex-` prefixes.
+
+<ComponentPreview name="stack-alignment" />
+
+## Spacing
+
+Every spacing prop takes a step off the scale. Each step is `0.25rem` times its
+number, so `gap={3}` is `0.75rem`. An off-scale value is a type error.
+
+```
+0  0.5  1  1.5  2  3  4  5  6  8  10  12
+```
+
+Padding props resolve most-specific-first, per edge. An edge prop beats its axis
+prop, which beats `padding`.
+
+```tsx
+<VStack padding={4} paddingBlockEnd={8} />
+```
+
+## Sizing
+
+`width`, `height`, `maxWidth` and `minHeight` take a number, read as pixels, or
+a CSS length string. `Stack` writes them to the element's inline `style`.
+
+```tsx
+<VStack gap={4} maxWidth="28rem" />
+```
+
+## Scrolling
+
+Set `scrollable` on a flex child that has to scroll. It sets `overflow: auto`
+and the `min-height: 0` the child needs, or its automatic minimum size holds it
+at content height and the scrollbar never appears. Pair it with `grow`.
+
+```tsx
+<VStack height="100svh">
+  <Header />
+  <VStack grow scrollable>
+    <LongContent />
+  </VStack>
+</VStack>
+```
+
+## Composition
+
+Use `render` to choose a semantic element.
+
+<ComponentPreview name="stack-render" />
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+
+### Stack
+
+| Prop                 | Type                                                                | Default      |
+| -------------------- | ------------------------------------------------------------------- | ------------ |
+| `direction`          | `"horizontal" \| "vertical"`                                        | `"vertical"` |
+| `justify`            | `"start" \| "center" \| "end" \| "between" \| "around" \| "evenly"` | —            |
+| `align`              | `"start" \| "center" \| "end" \| "stretch" \| "baseline"`           | —            |
+| `gap`                | `SpacingStep`                                                       | —            |
+| `padding`            | `SpacingStep`                                                       | —            |
+| `paddingInline`      | `SpacingStep`                                                       | —            |
+| `paddingInlineStart` | `SpacingStep`                                                       | —            |
+| `paddingInlineEnd`   | `SpacingStep`                                                       | —            |
+| `paddingBlock`       | `SpacingStep`                                                       | —            |
+| `paddingBlockStart`  | `SpacingStep`                                                       | —            |
+| `paddingBlockEnd`    | `SpacingStep`                                                       | —            |
+| `wrap`               | `"nowrap" \| "wrap" \| "wrap-reverse"`                              | —            |
+| `grow`               | `boolean`                                                           | `false`      |
+| `scrollable`         | `boolean`                                                           | `false`      |
+| `width`              | `string \| number`                                                  | —            |
+| `height`             | `string \| number`                                                  | —            |
+| `maxWidth`           | `string \| number`                                                  | —            |
+| `minHeight`          | `string \| number`                                                  | —            |
+| `xstyle`             | `StyleXStyles`                                                      | —            |
+| `style`              | `CSSProperties`                                                     | —            |
+| `className`          | `string`                                                            | —            |
+
+Pass element-specific props on the render element, such as `render={<Link to="/" />}`.
+Use a type argument such as `VStack<"fieldset">` when passing a fieldset ref.
+
+### HStack, VStack
+
+`Stack` with `direction` fixed. They take every other `Stack` prop.
+
+### Data attributes
+
+| Attribute           | On   | Effect              |
+| ------------------- | ---- | ------------------- |
+| `data-slot="stack"` | root | Targets the layout  |
+| `data-orientation`  | root | Mirrors `direction` |
