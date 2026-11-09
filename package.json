@@ -1,0 +1,25 @@
+{
+  "name": "carbon",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "fmt": "turbo run fmt",
+    "fmt:check": "turbo run fmt:check",
+    "check-types": "turbo run check-types",
+    "knip": "knip",
+    "dev:web": "turbo run dev --filter=@carbon/web",
+    "clean": "turbo run clean && rm -rf node_modules/.cache"
+  },
+  "devDependencies": {
+    "@stylexjs/eslint-plugin": "0.19.0",
+    "@stylexjs/unplugin": "0.19.0",
+    "knip": "^6.27.0",
+    "oxfmt": "^0.59.0",
+    "oxlint": "^1.74.0",
+    "turbo": "^2.10.5",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@11.15.0"
+}

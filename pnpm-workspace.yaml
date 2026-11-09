@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+
+# Refuse to install any package version published less than 7 days ago.
+# Guards against freshly-published malicious releases (supply-chain attacks are
+# usually caught and unpublished within hours). Value is in minutes.
+minimumReleaseAge: 10080

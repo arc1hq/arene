@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "workspaces": {
+    ".": {
+      "entry": [],
+      "project": []
+    },
+    "apps/web": {
+      "entry": [
+        "src/routes/**/*.tsx",
+        "src/registry/demos/*.tsx",
+        "plugins/*.ts",
+        "tests/*.test.ts"
+      ],
+      "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts"],
+      "ignoreDependencies": ["@carbon/ui", "@carbon/icons"]
+    },
+    "packages/ui": {
+      "entry": ["src/base/*.tsx", "src/lib/*.ts", "src/theme/*.ts"],
+      "project": ["src/**/*.{ts,tsx}"],
+      "ignoreDependencies": ["@fontsource/geist-mono", "@fontsource/geist-sans"]
+    },
+    "packages/icons": {
+      "entry": ["src/icons/*.tsx"],
+      "project": ["src/**/*.{ts,tsx}"]
+    }
+  }
+}

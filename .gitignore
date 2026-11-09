@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# turbo
+.turbo/
+
+# build
+dist/
+.vite/
+.tanstack/
+
+# generated content collections
+.source/
+
+# env
+.env
+.env*.local
+
+# os
+.DS_Store
+Thumbs.db
+
+# debug
+npm-debug.log*
+pnpm-debug.log*

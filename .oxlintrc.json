@@ -1,0 +1,13 @@
+{
+  "plugins": ["react", "typescript", "jsx-a11y"],
+  "jsPlugins": [{ "name": "stylex", "specifier": "@stylexjs/eslint-plugin" }],
+  "categories": {
+    "correctness": "warn"
+  },
+  "rules": {
+    "stylex/valid-styles": "error",
+    "stylex/no-unused": "warn",
+    "stylex/valid-shorthands": "warn",
+    "stylex/enforce-extension": "error"
+  }
+}
