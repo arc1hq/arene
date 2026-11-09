@@ -1,13 +1,8 @@
 # Combobox
 
-Decisions behind `src/base/combobox.tsx` that the code does not state. Read this before editing that file; add to it when you make a choice a reader could not derive from the code.
-
-A list-filtering control on Base UI's `Combobox` family; `command.md` covers its sibling primitive rendered inline. Neither uses `cmdk`.
-
-- `ComboboxInput` renders Base UI's own `Combobox.InputGroup` part as our `InputGroup`. Base UI positions the popup against that part when it exists, so the popup is exactly the frame's width, addons included. shadcn anchors to the bare `<input>` and pads the popup by the trigger's width to compensate; its `alignOffset={-28}` in the input-group example is the same correction
-- `ComboboxContentContext` is `true` inside `ComboboxContent`. An input rendered there is the popup's search row and takes `frameInPopup`: inset by the popup padding, flush with the list, on the popup's fill. That replaces shadcn's `*:data-[slot=input-group]:m-1` child selector. A `ComboboxChips` still needs the `useComboboxAnchor` ref passed to both it and the content, because Base UI has no chips-aware anchor
-- `showClear` mounts the `X` only while there is a value. Hiding the chevron beside it is a sibling rule in `interop.css`, `[data-slot="combobox-clear"] ~ [data-slot="combobox-trigger"]`, so the clear renders **before** the trigger in the addon. The slot names are set on the `render` element as well as the primitive, because Base UI merges the two and the button would otherwise win with `input-group-button`
-- The chevron inside the frame is a `ghost` `InputGroupButton`, and Base UI gives it `aria-haspopup` + `aria-expanded`, which the open-menu rule in `interop.css` keys on. `styles.inputTrigger` sets both `--carbon-menu-open-*` variables to nothing, so the popup being open does not fill the chevron
-- `ComboboxEmpty` is a live region Base UI needs mounted, so it cannot be hidden. It renders no children when there is a match, and `:empty` folds the padding away. `ComboboxList` drops its own padding through the `state.empty` class callback, so an empty popup is only the message
-- The popup sets `--carbon-popup-radius`; items merge `states.popupItem` and `frameInPopup` takes the same radius less its `s1` margin, so the search field and the rows nest in the popup's corner alike. The search field keeps the fill `Command` uses, `input` at 30%,, a step below the popup, over the field surface's edge and drop
-- `ComboboxChips` is `focusWithinRing` + `fieldSurface` + `chipsDrop`. The surface hangs its halo off `:focus-visible`, which a frame never matches, so `chipsDrop` respells the shadow on `:focus-within` with the drop kept beside the halo
+- `ComboboxInput` renders Base UI's `Combobox.InputGroup` part as our `InputGroup`. Base UI anchors the popup to that part when it exists, so the popup matches the frame's width, addons included. shadcn anchors to the bare `<input>` and corrects with `alignOffset={-28}`.
+- `ComboboxChips` needs the `useComboboxAnchor` ref passed to both it and `ComboboxContent`, because Base UI has no chips-aware anchor.
+- `ComboboxClear` renders before the trigger in the addon. `interop.css` hides the chevron with the sibling rule `[data-slot="combobox-clear"] ~ [data-slot="combobox-trigger"]`.
+- Base UI gives the chevron `aria-haspopup` and `aria-expanded`, which the open-menu rule in `interop.css` matches. `styles.inputTrigger` blanks both `--carbon-menu-open-*` variables so the open popup doesn't fill the chevron.
+- `ComboboxEmpty` is a live region Base UI needs mounted, so it can't be hidden. It renders nothing when there is a match, and `:empty` removes its padding.
+- `states.fieldSurface` puts its halo on `:focus-visible`, which a chips frame never matches, so `chipsDrop` restates the border and shadow on `:focus-within`.

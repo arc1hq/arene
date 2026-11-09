@@ -5,9 +5,9 @@ description: How to write UI in carbon, an opinionated React design system built
 
 # Writing UI in carbon
 
-Architecture, styling mechanics and MDX plumbing are in `AGENTS.md`. The reasoning behind one component is in `packages/ui/notes/<name>.md`; read it before editing that component. This skill covers what carbon looks like and how a component is shaped.
+Architecture, styling mechanics and MDX plumbing are in `AGENTS.md`. What one component's code cannot say is in `packages/ui/notes/<name>.md` when it has one; read it before editing that component. This skill covers what carbon looks like and how a component is shaped.
 
-Invariants have a mechanical reason, and breaking one breaks something. Defaults are where to start: leave one when the design asks for it, and write the reason in the component note.
+Invariants have a mechanical reason, and breaking one breaks something. Defaults are where to start: leave one when the design asks for it, and write the reason in the component note unless the code already shows it.
 
 ## Invariants
 
@@ -120,6 +120,6 @@ Check every `create()` block and every element that spreads `stylex.props()` for
 1. The checklist passes.
 2. `pnpm lint`, `pnpm check-types`, `pnpm fmt` are clean.
 3. Both schemes checked by eye, plus keyboard focus and reduced motion when anything moves.
-4. Every off-default value has its reason in the component note.
+4. An off-default value whose reason the code can't show has that reason in the component note.
 5. The docs page exists or is updated, including the manual `npm install` fence when a dependency was added. The build fails while that fence disagrees with the source's imports.
 6. Client navigation still works from a statically served `dist/client` when a route changed.

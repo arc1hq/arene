@@ -1,8 +1,6 @@
 # Collapsible
 
-Decisions behind `src/base/collapsible.tsx` that the code does not state. Read this before editing that file; add to it when you make a choice a reader could not derive from the code.
-
-- `Collapsible` and `CollapsibleTrigger` are unstyled, like shadcn's. The trigger's only style is a custom property: `--carbon-collapsible-open`, `0` or `1`, set from the `open` state `stateStyles` hands the trigger. It is inherited, so anything inside the trigger can read it, and it survives `render={<Button />}` because Base UI merges the resolved class into the rendered element. `collapsibleStyles.chevron` and `chevronInline` are the two readers: `rotate(calc(180deg * var(--carbon-collapsible-open)))` and the 90° twin for a tree, each with its own `duration.move` transition. This replaces Tailwind's `group-data-panel-open:rotate-180`
-- `CollapsibleContent` is the accordion panel's mechanism with the collapsible's variable: `height: var(--collapsible-panel-height)`, a `duration.panel` `ease.spring` transition, and a `height: 0` end state selected from the panel's `transitionStatus` through `stateStyles`. The padding lives on an inner element for the same reason as the accordion: a `height: 0` box still draws its padding. `xstyle` and `className` land on that inner element. Space around the panel goes there as well: a parent's `gap` or the panel's own margin stays while the height runs to zero and drops when Base UI unmounts the panel, so the close finishes with a jump. The demos keep the panel out of gapped stacks for that reason
-
-- Match `transitionStatus` against `"starting"` and `"ending"` explicitly. Base UI also reports `"idle"` for an open panel, so a truthiness check would collapse its resting state
+- The trigger publishes open state as an inherited `--carbon-collapsible-open` (`0` or `1`) that the chevron styles multiply into a rotation. A variable reaches any descendant of the trigger, and it survives `render={<Button />}` because Base UI merges the class into the rendered element.
+- The padding goes on an inner element because a `height: 0` box still draws its padding.
+- Keep space around the panel inside it. A parent's `gap` or the panel's own margin stays while the height runs to zero, then drops when Base UI unmounts the panel, so the close ends with a jump.
+- Match `transitionStatus` against `"starting"` and `"ending"` explicitly. Collapsible enables Base UI's `"idle"` status for an open panel, so a truthiness check would collapse it at rest.
