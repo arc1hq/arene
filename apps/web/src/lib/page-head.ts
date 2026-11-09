@@ -13,7 +13,14 @@ const publisher = {
   "@id": ids.org,
   name: siteConfig.org.name,
   url: siteConfig.org.url,
+  description: `${siteConfig.org.name} builds and maintains ${siteConfig.name}, an open-source React design system.`,
   sameAs: [siteConfig.socials.github],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "technical support",
+    url: `${siteConfig.socials.github}/issues`,
+    availableLanguage: "en",
+  },
 }
 
 const website = {

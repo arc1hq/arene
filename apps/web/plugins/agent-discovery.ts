@@ -18,6 +18,27 @@ type Options = {
 const WEB_ROOT = path.resolve(import.meta.dirname, "..")
 const SKILLS_DIR = path.join(WEB_ROOT, "public/.well-known/agent-skills")
 const SKILLS_INDEX = "/.well-known/agent-skills/index.json"
+const API_CATALOG = "/.well-known/api-catalog"
+const LINKSET = 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"'
+
+function apiCatalog({ siteUrl, docsEntryPath, registryDir }: Options) {
+  const absolute = (pathname: string) => new URL(pathname, siteUrl).href
+  return `${JSON.stringify(
+    {
+      linkset: [
+        {
+          anchor: absolute(`${registryDir}/registry.json`),
+          "service-desc": [
+            { href: "https://ui.shadcn.com/schema/registry.json", type: "application/schema+json" },
+          ],
+          "service-doc": [{ href: absolute(docsEntryPath), type: "text/html" }],
+        },
+      ],
+    },
+    null,
+    2,
+  )}\n`
+}
 
 async function skillsIndex() {
   const names = (await readdir(SKILLS_DIR, { withFileTypes: true }))
@@ -76,8 +97,10 @@ async function headersFile(options: Options) {
         `<${docsEntryPath}>; rel="service-doc"; type="text/html"`,
         `<${SKILLS_INDEX}>; rel="describedby"; type="application/json"`,
         `</sitemap.xml>; rel="sitemap"; type="application/xml"`,
+        `<${API_CATALOG}>; rel="api-catalog"; type="application/linkset+json"`,
       ),
     ],
+    [API_CATALOG, `  Content-Type: ${LINKSET}`],
     [llmsTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [llmsFullTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [SKILLS_INDEX, "  Content-Type: application/json; charset=utf-8"],
@@ -147,7 +170,13 @@ export function agentDiscovery(options: Options): Plugin {
     name: "carbon:agent-discovery",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
-        if (request.url?.split("?")[0] !== SKILLS_INDEX) return next()
+        const pathname = request.url?.split("?")[0]
+        if (pathname === API_CATALOG) {
+          response.setHeader("Content-Type", LINKSET)
+          response.end(apiCatalog(options))
+          return
+        }
+        if (pathname !== SKILLS_INDEX) return next()
         try {
           response.setHeader("Content-Type", "application/json; charset=utf-8")
           response.end(await skillsIndex())
@@ -159,6 +188,7 @@ export function agentDiscovery(options: Options): Plugin {
     async generateBundle() {
       if (this.environment.name !== "client") return
       this.emitFile({ type: "asset", fileName: SKILLS_INDEX.slice(1), source: await skillsIndex() })
+      this.emitFile({ type: "asset", fileName: API_CATALOG.slice(1), source: apiCatalog(options) })
       this.emitFile({ type: "asset", fileName: "_headers", source: await headersFile(options) })
     },
   }

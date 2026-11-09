@@ -9,6 +9,6 @@
       "collections/*": ["./.source/*"]
     }
   },
-  "include": ["src", "plugins", "source.config.ts", "vite.config.ts", "www"],
+  "include": ["src", "plugins", "source.config.ts", "vite.config.ts", "www", "worker"],
   "exclude": ["node_modules"]
 }

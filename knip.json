@@ -13,7 +13,7 @@
         "tests/*.test.ts",
         "www/index.ts"
       ],
-      "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts", "www/*.ts"],
+      "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts", "www/*.ts", "worker/*.ts"],
       "ignoreDependencies": ["@carbon/ui", "@carbon/icons"]
     },
     "packages/ui": {
