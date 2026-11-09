@@ -27,6 +27,10 @@ function apiCatalog({ siteUrl, docsEntryPath, registryDir }: Options) {
     {
       linkset: [
         {
+          anchor: absolute(API_CATALOG),
+          item: [{ href: absolute(`${registryDir}/registry.json`), type: "application/json" }],
+        },
+        {
           anchor: absolute(`${registryDir}/registry.json`),
           "service-desc": [
             { href: "https://ui.shadcn.com/schema/registry.json", type: "application/schema+json" },

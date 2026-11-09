@@ -16,6 +16,7 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: siteConfig.name },
       { name: "description", content: siteConfig.description },
+      { name: "is-agentic-site-type", content: "content" },
       { name: "author", content: siteConfig.org.name },
       { name: "color-scheme", content: "light dark" },
       { property: "og:type", content: "website" },
