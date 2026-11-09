@@ -1,8 +1,8 @@
 # carbon
 
-The design system behind [arc1.io](https://arc1.io) — shared UI primitives, an icon library, and the docs site that documents them.
+An opinionated React design system built on [Base UI](https://base-ui.com) and [StyleX](https://stylexjs.com).
 
-Components are documented at [carbon.style](https://carbon.style), each with its dependencies and full source. Copy one into your project and you own it from there.
+Every component is documented at [carbon.style](https://carbon.style) with its dependencies and full source. Copy one into your project and you own it from there.
 
 ## Structure
 
@@ -12,7 +12,7 @@ apps/
 
 packages/
   ui          Design system — base components, layout primitives, theme tokens
-  icons       Custom SVG icon components
+  icons       The carbon logo, wordmark and brand marks the docs site uses
   typescript-config   Shared tsconfig presets
 ```
 
@@ -38,12 +38,11 @@ pnpm dev
 
 ## Usage
 
-Consumers import components through the `@ui/` and `@icons/` tsconfig path aliases:
+Inside the repo, apps import components and tokens through the `@ui/` tsconfig path alias:
 
 ```ts
 import { Button } from "@ui/base/button"
 import { color, space } from "@ui/theme/tokens.stylex"
-import GitHubIcon from "@icons/GitHubIcon"
 ```
 
 And the token layer through CSS:

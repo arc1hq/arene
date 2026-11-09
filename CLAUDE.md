@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Agent instructions for **carbon** — the design system behind arc1.io.
+Agent instructions for **carbon** — an opinionated React design system built on Base UI and StyleX.
 
 The product is named `carbon`; `arc1` is only the org it belongs to. It survives in the GitHub org (`arc1hq/carbon`) and nowhere else — the domain is `carbon.style`, and package scope, storage keys and display names are all `carbon`.
 

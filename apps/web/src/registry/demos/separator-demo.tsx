@@ -14,7 +14,7 @@ export default function SeparatorDemo() {
     <VStack gap={4} xstyle={styles.root}>
       <VStack gap={1.5}>
         <div {...stylex.props(styles.title)}>carbon</div>
-        <div {...stylex.props(styles.muted)}>The design system behind arc1.io</div>
+        <div {...stylex.props(styles.muted)}>An opinionated React design system</div>
       </VStack>
       <Separator />
       <div>Components on Base UI and StyleX, distributed by copy and paste.</div>

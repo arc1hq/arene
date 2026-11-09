@@ -1,6 +1,6 @@
 ---
 name: design
-description: How to write UI in carbon, the design system behind arc1.io. Use when building or changing a component in packages/ui, a page or shell part in apps/web, a demo, or a docs page, and when reviewing UI for fit with carbon's taste. Covers the visual values, component anatomy, motion, the no-comments rule, and the docs page shape.
+description: How to write UI in carbon, an opinionated React design system built on Base UI and StyleX. Use when building or changing a component in packages/ui, a page or shell part in apps/web, a demo, or a docs page, and when reviewing UI for fit with carbon's taste. Covers the visual values, component anatomy, motion, the no-comments rule, and the docs page shape.
 ---
 
 # Writing UI in carbon
