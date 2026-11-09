@@ -10,7 +10,16 @@ import remarkStringify from "remark-stringify"
 import { unified } from "unified"
 import { visit } from "unist-util-visit"
 import type { Plugin } from "vite"
-import { docsEntrySlug, docsUngroupedLabel, siteConfig } from "../src/config/site"
+import {
+  docsEntrySlug,
+  docsUngroupedLabel,
+  installMethods,
+  registryDir,
+  registryInitItem,
+  registryItemPath,
+  registryNamespace,
+  siteConfig,
+} from "../src/config/site"
 import { docSections } from "../src/lib/doc-order"
 import { remarkRegistrySource } from "./remark-registry-source"
 
@@ -65,6 +74,23 @@ function remarkPlainMarkdown({ siteUrl }: { siteUrl: string }) {
         return index
       }
 
+      if (node.type === "mdxJsxFlowElement" && node.name === "InstallTab") {
+        const value = node.attributes.find(
+          (attribute) => attribute.type === "mdxJsxAttribute" && attribute.name === "value",
+        )?.value
+        const label = installMethods.find((method) => method.value === value)?.label ?? value
+        parent.children.splice(
+          index,
+          1,
+          {
+            type: "paragraph",
+            children: [{ type: "strong", children: [{ type: "text", value: String(label) }] }],
+          },
+          ...node.children,
+        )
+        return index
+      }
+
       if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
         parent.children.splice(index, 1, ...node.children)
         return index
@@ -92,29 +118,38 @@ function remarkPlainMarkdown({ siteUrl }: { siteUrl: string }) {
   }
 }
 
-const quickSetup = (installationUrl: string) =>
+const quickSetup = (installationUrl: string, initUrl: string, registryUrl: string) =>
   [
     "## Quick setup",
     "",
-    "For a Vite + React + TypeScript project. Paths are relative to `src/`. The files for step 5",
-    `are on [Installation](${installationUrl}).`,
+    "For a Vite + React + TypeScript project. Paths are relative to `src/`. Each step is explained",
+    `on [Installation](${installationUrl}).`,
     "",
-    "1. `npm install @stylexjs/stylex @base-ui/react clsx @fontsource/geist-sans @fontsource/geist-mono`",
-    "   and `npm install -D @stylexjs/unplugin`.",
+    `1. Delete \`src/index.css\`. Run \`npx shadcn@latest add ${initUrl}\`. It writes \`components.json\``,
+    `   with the \`${registryNamespace}\` registry, \`styles/theme.css\`, \`styles/interop.css\` and \`theme/*\`, and installs`,
+    "   StyleX, the fonts and `@stylexjs/unplugin`. Do not run `shadcn init`: it requires Tailwind.",
+    "   If the project already has a `components.json`, run",
+    `   \`npx shadcn@latest registry add ${registryNamespace}=${registryUrl}\`,`,
+    `   \`npx shadcn@latest add ${registryNamespace}/theme\` and \`npm install -D @stylexjs/unplugin\` instead.`,
     "2. In `vite.config.ts`, put `stylex()` from `@stylexjs/unplugin/vite` first in `plugins`, with",
     '   `aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] }` and',
     '   `useCSSLayers: { before: ["carbon.base"] }`. Add `resolve: { tsconfigPaths: true }` and',
     '   `build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] }`.',
     '3. In `package.json`, set `"browserslist": ["chrome >= 123", "edge >= 123", "firefox >= 120", "safari >= 17.5"]`.',
-    '4. In `tsconfig.app.json`, set `"paths": { "@/*": ["./src/*"] }`. In `tsconfig.node.json`, set',
-    '   `"module": "esnext"` and `"moduleResolution": "bundler"`.',
-    "5. Copy `styles/theme.css`, `styles/interop.css`, `theme/tokens.stylex.ts`,",
-    "   `theme/breakpoints.stylex.ts`, `theme/markers.stylex.ts`, `theme/states.ts`,",
-    "   `lib/state-styles.ts` and `lib/field-state.ts`.",
-    '6. Delete `src/index.css`. Import `"./styles/theme.css"`, then `"./styles/interop.css"`, at the top',
-    "   of `main.tsx`.",
-    "7. For each component, fetch its page below, run its `npm install` line and paste its source",
-    "   into `components/ui/<name>.tsx`.",
+    '4. In both `tsconfig.json` and `tsconfig.app.json`, set `"paths": { "@/*": ["./src/*"] }`. The',
+    "   CLI reads the root file; without it, components land in a literal `@/` folder. In",
+    '   `tsconfig.node.json`, set `"module": "esnext"` and `"moduleResolution": "bundler"`.',
+    '5. Import `"./styles/theme.css"`, then `"./styles/interop.css"`, at the top of `main.tsx`.',
+    `6. Add each component with \`npx shadcn@latest add ${registryNamespace}/<name>\`. The CLI adds the`,
+    "   carbon components and helpers it imports and installs its npm dependencies.",
+    "",
+    "Without the CLI, step 1 becomes",
+    "`npm install @stylexjs/stylex @base-ui/react clsx @fontsource/geist-sans @fontsource/geist-mono`,",
+    "`npm install -D @stylexjs/unplugin`, and copies of `styles/theme.css`, `styles/interop.css`,",
+    "`theme/tokens.stylex.ts`, `theme/breakpoints.stylex.ts`, `theme/markers.stylex.ts`,",
+    "`theme/states.ts`, `lib/state-styles.ts` and `lib/field-state.ts` from Installation. Step 6",
+    "becomes: run the `npm install` line under **Manual** on the component's page and paste its",
+    "source into `components/ui/<name>.tsx`.",
     "",
     "Check the result by rendering a component: an unresolved token drops its CSS without failing",
     'the build. The first `vite` start can show an "Invalid empty selector" overlay; reload once.',
@@ -174,14 +209,19 @@ export function docsMarkdown(options: Options): Plugin {
         `# ${siteConfig.name}`,
         `> ${siteConfig.description}`,
         [
-          "carbon has no package to install. Each component page lists its dependencies and",
-          "carries the component's full source. The imports already point at `@/components/ui/*`,",
-          "`@/theme/*` and `@/lib/*`, so they resolve in a typical project. Do the quick setup below",
+          "carbon has no package. Its components are source files that the shadcn CLI writes into",
+          `the project from carbon's registry, as \`${registryNamespace}/<name>\`. Each component page also`,
+          "lists its dependencies and carries its full source, for copying by hand. Either way the",
+          "imports point at `@/components/ui/*`, `@/theme/*` and `@/lib/*`. Do the quick setup below",
           "first. It sets up the StyleX compiler and the token layer every component reads. Skip it",
-          "and a pasted component renders unstyled, with no error or warning.",
+          "and a component renders unstyled, with no error or warning.",
         ].join("\n"),
         "Every link below is Markdown. The same page as HTML is at the URL without `.md`.",
-        quickSetup(absolute(markdownPath(docsEntrySlug))),
+        quickSetup(
+          absolute(markdownPath(docsEntrySlug)),
+          absolute(registryItemPath(registryInitItem)),
+          `${absolute(registryDir)}/{name}.json`,
+        ),
         ...sections,
         [
           "## Optional",

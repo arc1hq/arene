@@ -2,7 +2,7 @@
 
 An opinionated React design system built on [Base UI](https://base-ui.com) and [StyleX](https://stylexjs.com).
 
-Every component is documented at [carbon.style](https://carbon.style) with its dependencies and full source. Copy one into your project and you own it from there.
+Every component is documented at [carbon.style](https://carbon.style) with its dependencies and full source. After the one-time [setup](https://carbon.style/docs/installation), add one with `npx shadcn@latest add @carbon/<name>` or copy it by hand. Either way the source lives in your project and you own it from there.
 
 ## Structure
 

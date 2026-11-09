@@ -1,13 +1,15 @@
 ---
 title: Installation
-description: Get StyleX compiling, then paste the token layer every component reads.
+description: Set up the StyleX compiler and the token layer every component reads.
 order: 0
 group: Guides
 ---
 
-You install carbon by copying component source into your project. Two things
-have to exist there before any component works: the StyleX compiler and the
-token layer the components read.
+carbon has no package. A component is a source file in your project, and once
+it is there you own it. The shadcn CLI can write those files from carbon's
+registry, or you can copy them from these pages. Either way, two things have to
+exist before any component works: the StyleX compiler and the token layer the
+components read.
 
 Both fail quietly. A missing compiler leaves `stylex.props()` returning class
 names with no stylesheet behind them. A misconfigured one resolves a token to
@@ -19,6 +21,137 @@ These steps assume a Vite + React + TypeScript project. Every file path below
 is relative to `src/`. Delete the starter's `src/index.css` first: it sets
 `--border` and `color-scheme` on `:root` outside any layer, and that beats
 carbon's values.
+
+<InstallTabs>
+
+<InstallTab value="command">
+
+<Steps>
+
+<Step>
+
+Run the setup item. It writes `components.json` with the `@carbon` registry,
+`theme.css`, `interop.css`, the token modules and `states.ts`, and installs the
+StyleX runtime, the fonts and the compiler.
+
+```bash
+npx shadcn@latest add https://carbon.style/r/init.json
+```
+
+:::note
+Do not run `shadcn init`. It requires Tailwind, and carbon does not use it. The
+setup item writes the `components.json` that `init` would.
+:::
+
+The CLI cannot edit files that already exist, so the next four steps are yours.
+The command prints the same list when it finishes.
+
+</Step>
+
+<Step>
+
+Add the plugin to your Vite config, first in the array, before the React
+plugin. Every option is required, and the manual steps say why.
+
+```ts title="vite.config.ts"
+import path from "node:path"
+import { defineConfig } from "vite"
+import react from "@vitejs/plugin-react"
+import stylex from "@stylexjs/unplugin/vite"
+
+export default defineConfig({
+  plugins: [
+    stylex({
+      aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] },
+      useCSSLayers: { before: ["carbon.base"] },
+    }),
+    react(),
+  ],
+  resolve: { tsconfigPaths: true },
+  build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] },
+})
+```
+
+</Step>
+
+<Step>
+
+Declare your browser floor. Lower targets downlevel `light-dark()` into a
+polyfill that only works in production bundles.
+
+```json title="package.json"
+{
+  "browserslist": ["chrome >= 123", "edge >= 123", "firefox >= 120", "safari >= 17.5"]
+}
+```
+
+</Step>
+
+<Step>
+
+Point `@/*` at `src/` in both `tsconfig.json` and `tsconfig.app.json`. The CLI
+reads the root `tsconfig.json` to decide where a component goes, and without the
+alias there it writes into a literal `@/` folder. Vite and TypeScript read
+`tsconfig.app.json`.
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
+```
+
+```json title="tsconfig.app.json"
+{
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
+```
+
+In `tsconfig.node.json`, set `"module": "esnext"` and
+`"moduleResolution": "bundler"`, or `tsc -b` fails with "This expression is not
+callable" on the StyleX plugin.
+
+</Step>
+
+<Step>
+
+Import both stylesheets at the top of your entry file, `theme.css` first.
+
+```tsx title="main.tsx"
+import "./styles/theme.css"
+import "./styles/interop.css"
+```
+
+</Step>
+
+<Step>
+
+Add your first component. The CLI also adds the carbon components and helpers
+it imports, and installs its npm dependencies.
+
+```bash
+npx shadcn@latest add @carbon/button
+```
+
+Render it to check the setup. A failed token resolution drops the declaration
+without failing the build, so a successful build proves nothing.
+
+:::note
+The first `vite` start after installing can show an "Invalid empty selector"
+overlay from the StyleX plugin. Reload the page once. The production build is
+not affected.
+:::
+
+</Step>
+
+</Steps>
+
+</InstallTab>
+
+<InstallTab value="manual">
 
 <Steps>
 
@@ -206,6 +339,45 @@ not affected.
 </Step>
 
 </Steps>
+
+</InstallTab>
+
+</InstallTabs>
+
+## Existing components.json
+
+If the project already has a `components.json`, from shadcn/ui for example, do
+not run the setup item over it. The CLI would ask to overwrite the file. Add the
+registry to the file you have, then add the theme:
+
+```bash
+npx shadcn@latest registry add @carbon=https://carbon.style/r/{name}.json
+```
+
+```bash
+npx shadcn@latest add @carbon/theme
+```
+
+The theme does not bring the compiler. In a Vite project, install it and make
+the four edits from the Command tab.
+
+```bash
+npm install -D @stylexjs/unplugin
+```
+
+Leave `tailwind.cssVariables` at its default, `true`. On Next.js, keep
+`rsc: true`. With `rsc: false` the CLI strips `"use client"` from every
+component it writes.
+
+## Updating
+
+A component you add is your copy, and nothing updates it for you. To see what
+changed upstream since you added it, run `add` with `--diff`. `--overwrite`
+replaces your copy.
+
+```bash
+npx shadcn@latest add @carbon/button --diff
+```
 
 ## Dark mode
 

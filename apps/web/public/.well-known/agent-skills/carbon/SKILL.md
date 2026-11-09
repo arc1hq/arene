@@ -1,6 +1,6 @@
 ---
 name: carbon
-description: Add carbon components to a React project. carbon is a copy-and-paste design system built on Base UI and StyleX, documented at carbon.style. Use when the user asks to install, add, use or restyle a carbon component, or to set up carbon's theme tokens.
+description: Add carbon components to a React project. carbon is a design system built on Base UI and StyleX whose components are source files, added with the shadcn CLI from the @carbon registry or copied from carbon.style. Use when the user asks to install, add, use or restyle a carbon component, or to set up carbon's theme tokens.
 license: MIT
 metadata:
   homepage: https://carbon.style
@@ -9,9 +9,11 @@ metadata:
 
 # carbon
 
-carbon has no package. You install a component by copying its source into the
-project. Every docs page lists the dependencies to install and carries the
-component's full source, with imports already written for a consumer project.
+carbon has no package. A component is a source file in the project, and the
+project owns it. Add components with the shadcn CLI from the `@carbon` registry
+at `https://carbon.style/r/{name}.json`. Every docs page also lists the
+dependencies and carries the full source, for copying by hand when the CLI is
+not an option.
 
 ## Read the docs as Markdown
 
@@ -27,12 +29,19 @@ blocks with no markup around them.
 ## First component in a project
 
 The theme layer must exist before any component renders correctly. Check for
-`tokens.stylex.ts` and `theme.css` in the project. If they are missing, follow
-`https://carbon.style/docs/installation.md` in order. For a Vite + React +
-TypeScript project, with paths relative to `src/`:
+`theme/tokens.stylex.ts` and `styles/theme.css` in the project. If they are
+missing, follow `https://carbon.style/docs/installation.md`. For a Vite +
+React + TypeScript project, with paths relative to `src/`:
 
-1. `npm install @stylexjs/stylex @base-ui/react clsx @fontsource/geist-sans @fontsource/geist-mono`
-   and `npm install -D @stylexjs/unplugin`.
+1. Delete the template's `src/index.css`, then run
+   `npx shadcn@latest add https://carbon.style/r/init.json`. It writes
+   `components.json`, `styles/theme.css`, `styles/interop.css` and `theme/*`,
+   and installs StyleX, the fonts and `@stylexjs/unplugin`. Never run
+   `shadcn init`, which requires Tailwind. If `components.json` already
+   exists, run
+   `npx shadcn@latest registry add @carbon=https://carbon.style/r/{name}.json`,
+   `npx shadcn@latest add @carbon/theme` and
+   `npm install -D @stylexjs/unplugin` instead.
 2. In `vite.config.ts`, put `stylex()` from `@stylexjs/unplugin/vite` first in
    `plugins`, with `aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] }`
    and `useCSSLayers: { before: ["carbon.base"] }`. Add
@@ -41,14 +50,16 @@ TypeScript project, with paths relative to `src/`:
 3. Set `browserslist` in `package.json` to `chrome >= 123`, `edge >= 123`,
    `firefox >= 120`, `safari >= 17.5`. Lower targets break every `light-dark()`
    token in development.
-4. In `tsconfig.app.json`, map `"@/*"` to `["./src/*"]`. In
-   `tsconfig.node.json`, set `"module": "esnext"` and
+4. In both `tsconfig.json` and `tsconfig.app.json`, map `"@/*"` to
+   `["./src/*"]`. The CLI reads the root file; without it, components land in
+   a literal `@/` folder. In `tsconfig.node.json`, set `"module": "esnext"` and
    `"moduleResolution": "bundler"`, or `tsc -b` rejects the StyleX plugin.
-5. Paste `styles/theme.css`, `styles/interop.css`, `theme/tokens.stylex.ts`,
-   `theme/breakpoints.stylex.ts`, `theme/markers.stylex.ts`, `theme/states.ts`,
-   `lib/state-styles.ts` and `lib/field-state.ts` from that page.
-6. Delete the template's `src/index.css`, then import `./styles/theme.css` and
-   `./styles/interop.css`, in that order, at the top of `main.tsx`.
+5. Import `./styles/theme.css` and `./styles/interop.css`, in that order, at
+   the top of `main.tsx`.
+
+The CLI cannot make edits 2 to 5, so make them yourself. Without the CLI, step
+1 becomes the installs and file copies under **Manual** on the installation
+page.
 
 These failures are silent. When the compiler cannot resolve a token, it drops
 the declaration and the build still passes. Check the setup by rendering a
@@ -57,9 +68,17 @@ selector" overlay from the StyleX plugin; reload once.
 
 ## Adding a component
 
+Run `npx shadcn@latest add @carbon/<name>` with the project's package manager.
+The CLI also adds the carbon components and helpers it imports, installs npm
+dependencies and rewrites imports to the aliases in `components.json`.
+`--diff` shows what changed upstream since; `--overwrite` replaces the local
+copy. Once `@carbon` is in `components.json`, `npx shadcn@latest mcp` can
+search and add carbon components too.
+
+Without the CLI:
+
 1. Fetch `https://carbon.style/docs/components/<name>.md`.
-2. Run the `npm install` command from its Installation section with the
-   project's package manager.
+2. Run the `npm install` command under **Manual** in its Installation section.
 3. Paste the source block into `components/ui/<name>.tsx`.
 4. Pages that name other files (`mdx.css`, another component) need those too.
    Install a component's carbon dependencies before the component itself.

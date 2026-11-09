@@ -12,6 +12,7 @@ type Options = {
   llmsTxtPath: string
   llmsFullTxtPath: string
   docsEntryPath: string
+  registryDir: string
 }
 
 const WEB_ROOT = path.resolve(import.meta.dirname, "..")
@@ -56,7 +57,8 @@ function placeholderSlugs(slugs: string[]) {
 }
 
 async function headersFile(options: Options) {
-  const { siteUrl, markdownPath, llmsTxtPath, llmsFullTxtPath, docsEntryPath } = options
+  const { siteUrl, markdownPath, llmsTxtPath, llmsFullTxtPath, docsEntryPath, registryDir } =
+    options
   const pages = await readPages()
   const llms = `<${llmsTxtPath}>; rel="describedby"; type="text/markdown"`
 
@@ -79,6 +81,12 @@ async function headersFile(options: Options) {
     [llmsTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [llmsFullTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [SKILLS_INDEX, "  Content-Type: application/json; charset=utf-8"],
+    [
+      `${registryDir}/*`,
+      "  Content-Type: application/json; charset=utf-8",
+      "  Access-Control-Allow-Origin: *",
+      "  Cache-Control: public, max-age=0, must-revalidate",
+    ],
     ...placeholderSlugs(pages.map(({ slug }) => slug)).flatMap((slug) => {
       const page = `/docs/${slug}`
       const markdown = markdownPath(slug)

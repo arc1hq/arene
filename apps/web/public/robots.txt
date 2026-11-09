@@ -1,4 +1,4 @@
-# carbon is MIT-licensed and you install it by copying its source, so any
+# carbon is MIT-licensed and installs as source in your project, so any
 # crawler or agent may read everything here. Content signals (contentsignals.org):
 # search: build a search index and show links and snippets
 # ai-input: use pages as input to an answer (retrieval, grounding)

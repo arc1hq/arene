@@ -48,3 +48,15 @@ export function activeNavItem(pathname: string) {
   }
   return best
 }
+
+export const registryNamespace = "@carbon"
+export const registryDir = "/r"
+export const registryItemPath = (name: string) => `${registryDir}/${name}.json`
+export const registryInitItem = "init"
+
+export const installMethods = [
+  { value: "command", label: "Command" },
+  { value: "manual", label: "Manual" },
+] as const
+
+export type InstallMethod = (typeof installMethods)[number]["value"]
