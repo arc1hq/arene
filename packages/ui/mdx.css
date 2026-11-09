@@ -58,6 +58,23 @@
   overflow-wrap: anywhere;
 }
 
+.highlights[data-slot="code-block"][data-wrap="true"] [data-slot="code-block-prefixed"] code,
+.highlights[data-slot="code-block"][data-wrap="true"] [data-slot="code-block-prefixed"] .line {
+  display: block;
+}
+
+.highlights[data-slot="code-block"][data-wrap="true"]
+  [data-slot="code-block-prefixed"]
+  .line
+  > span {
+  white-space: pre;
+}
+
+.highlights[data-slot="code-block"][data-wrap="true"] [data-slot="code-block-prefixed"] .line {
+  padding-inline-start: 0.25rem;
+  text-indent: -0.25rem;
+}
+
 .highlights .line:empty {
   height: 1.6em;
   height: 1lh;

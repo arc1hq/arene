@@ -144,6 +144,12 @@ const styles = stylex.create({
     backgroundImage: `linear-gradient(to right, transparent, ${color.card} ${space.s4})`,
     color: color.mutedForeground,
   },
+  inlineActionsWrap: {
+    alignItems: "flex-start",
+    paddingBlockStart: space.s2,
+    paddingInlineStart: space.s2,
+    backgroundImage: "none",
+  },
 
   viewport: {
     maxHeight: "40rem",
@@ -156,15 +162,19 @@ const styles = stylex.create({
     },
   },
 
-  prefixed: { display: "flex", alignItems: "center", width: "max-content", minWidth: "100%" },
-  prefixedWrap: { alignItems: "flex-start", width: "100%" },
-  prefix: {
+  prefixed: {
     display: "flex",
-    flexShrink: 0,
     alignItems: "center",
     gap: space.s1,
+    width: "max-content",
+    minWidth: "100%",
     paddingInlineStart: "var(--code-pad-x)",
   },
+  prefixedWrap: { alignItems: "flex-start", width: "100%" },
+  prefixedBody: { display: "flex", flexGrow: 1, alignItems: "center" },
+  prefixedBodyWrap: { display: "block", minWidth: 0 },
+  prefixWord: { display: "flex", flexShrink: 0 },
+  prefixWordWrap: { float: "inline-start" },
   prefixBadge: {
     display: "flex",
     flexShrink: 0,
@@ -176,6 +186,7 @@ const styles = stylex.create({
     backgroundColor: color.foreground,
     color: color.background,
   },
+  prefixBadgeWrap: { marginBlockStart: `calc((1.625em - ${space.s4}) / 2)` },
   prefixGlyph: { width: "0.6875rem", height: "0.6875rem", strokeWidth: 2.5 },
   prefixTrigger: {
     height: "auto",
@@ -194,11 +205,21 @@ const styles = stylex.create({
     color: codeCommand,
     "--carbon-icon-size": space.s3,
   },
+  prefixTriggerWrap: {
+    paddingBlock: 0,
+    marginBlock: "-1px",
+    marginInlineEnd: 0,
+    lineHeight: 1.625,
+  },
   prefixItem: { fontFamily: font.mono, fontSize: text.code, lineHeight: leading.code },
 
   viewportFlush: { maxHeight: "none" },
 
   viewportCompact: { paddingBlock: space.s2 },
+
+  viewportWrapReserve: {
+    "--code-pad-end": `calc(2 * ${space.s6} + ${space.s0_5} + ${space.s2_5} + ${space.s2})`,
+  },
 
   pre: {
     width: "max-content",
@@ -370,7 +391,7 @@ function CodeBlockActions({ floating = false }: { floating?: boolean }) {
         !floating
           ? styles.headerActions
           : frame === "panel"
-            ? styles.inlineActions
+            ? [styles.inlineActions, wrap && styles.inlineActionsWrap]
             : styles.floatingActions,
       )}
     >
@@ -421,10 +442,12 @@ function CodeBlockViewport({
 }: CodeBlockViewportProps) {
   const { frame, viewportRef, numbered, lineNumbersStart, wrap } = useCodeBlock("CodeBlockViewport")
   const prefix = use(CodeBlockPrefixContext)
+  const reserveWrapped = reserveActions && wrap && frame === "panel"
   const sx = stylex.props(
     styles.viewport,
     prefix != null && styles.viewportCompact,
     frame === "flush" && styles.viewportFlush,
+    reserveWrapped && styles.viewportWrapReserve,
   )
   return useRender({
     defaultTagName: "section",
@@ -441,20 +464,22 @@ function CodeBlockViewport({
           data-slot="code-block-prefixed"
           {...stylex.props(styles.prefixed, wrap && styles.prefixedWrap)}
         >
-          <span {...stylex.props(styles.prefix)}>
-            <span aria-hidden {...stylex.props(styles.prefixBadge)}>
-              <Terminal {...stylex.props(styles.prefixGlyph)} />
-            </span>
-            {prefix}
+          <span aria-hidden {...stylex.props(styles.prefixBadge, wrap && styles.prefixBadgeWrap)}>
+            <Terminal {...stylex.props(styles.prefixGlyph)} />
           </span>
-          {children}
+          <div {...stylex.props(styles.prefixedBody, wrap && styles.prefixedBodyWrap)}>
+            <span {...stylex.props(styles.prefixWord, wrap && styles.prefixWordWrap)}>
+              {prefix}
+            </span>
+            {children}
+          </div>
         </div>
       ) : (
         children
       ),
       style: {
         ...sx.style,
-        "--code-pad-end": reserveActions ? "2.75rem" : undefined,
+        "--code-pad-end": reserveActions && !reserveWrapped ? "2.75rem" : undefined,
         "--code-pad-start": prefix ? "0px" : undefined,
         counterSet: numbered ? `line ${Number(lineNumbersStart ?? 1) - 1}` : undefined,
         ...style,
@@ -691,6 +716,7 @@ function CodeBlockTabs({
 
 function CodeBlockTabsSelect({ "aria-label": label }: { "aria-label": string }) {
   const { value, options, onValueChange } = useCodeBlockTabs("CodeBlockTabsSelect")
+  const { wrap } = useCodeBlock("CodeBlockTabsSelect")
 
   return (
     <Select
@@ -700,7 +726,12 @@ function CodeBlockTabsSelect({ "aria-label": label }: { "aria-label": string }) 
         if (next != null) onValueChange(next)
       }}
     >
-      <SelectTrigger size="sm" icon={null} aria-label={label} xstyle={styles.prefixTrigger}>
+      <SelectTrigger
+        size="sm"
+        icon={null}
+        aria-label={label}
+        xstyle={[styles.prefixTrigger, wrap && styles.prefixTriggerWrap]}
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

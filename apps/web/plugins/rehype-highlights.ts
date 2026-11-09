@@ -68,21 +68,67 @@ function mergeWhitespace(tokens: Tokens): Tokens {
   })
 }
 
+function sameStyle(a: Tokens[number][number], b: Tokens[number][number]) {
+  return a.fontStyle === b.fontStyle && JSON.stringify(a.htmlStyle) === JSON.stringify(b.htmlStyle)
+}
+
+function mergeWords(tokens: Tokens): Tokens {
+  return tokens.map((line) =>
+    line.reduce<Tokens[number]>((merged, token) => {
+      const previous = merged.at(-1)
+      if (
+        previous &&
+        sameStyle(previous, token) &&
+        !/\s$/.test(previous.content) &&
+        !/^\s/.test(token.content)
+      ) {
+        merged[merged.length - 1] = { ...previous, content: previous.content + token.content }
+      } else {
+        merged.push(token)
+      }
+      return merged
+    }, []),
+  )
+}
+
+const SHELL_LANGS = ["bash", "sh", "shell", "shellscript", "zsh"]
+
+function whitespaceBoundaries(source: string) {
+  return [...source.matchAll(/\s+/g)].flatMap((match) => [
+    match.index,
+    match.index + match[0].length,
+  ])
+}
+
+function unwrapWhitespace(root: Root) {
+  visit(root, "element", (node: Element) => {
+    if (!(node.properties.class ?? "").toString().split(" ").includes("line")) return
+    node.children = node.children.map((child) =>
+      child.type === "element" &&
+      child.children.length === 1 &&
+      child.children[0]?.type === "text" &&
+      /^\s+$/.test(child.children[0].value)
+        ? child.children[0]
+        : child,
+    )
+    return "skip"
+  })
+}
+
 function tokenize(source: string, language: string) {
   const lang = isSupportedLanguage(language) ? language : "plaintext"
   const result = codeToTokens(source, { lang, themes, defaultColor: false })
   result.tokens = replaceColors(mergeWhitespace(result.tokens))
   result.themeName = "github-light github-dark"
-  if (["bash", "sh", "shell", "shellscript", "zsh"].includes(language)) {
-    const word = /^\S+/.exec(source)?.[0]
-    if (word) result.tokens = splitTokens(result.tokens, [word.length])
+  if (SHELL_LANGS.includes(language)) {
+    result.tokens = splitTokens(mergeWords(result.tokens), whitespaceBoundaries(source))
   }
   return result
 }
 
 function render(source: string, options: CodeToHastOptions): Root {
   const result = tokenize(source, options.lang ?? "plaintext")
-  return tokensToHast(
+  const root = tokensToHast(
     result.tokens,
     { ...options, ...result },
     {
@@ -93,6 +139,8 @@ function render(source: string, options: CodeToHastOptions): Root {
       codeToTokens: (code, opts) => tokenize(code, opts.lang ?? "plaintext"),
     },
   )
+  if (SHELL_LANGS.includes(options.lang ?? "")) unwrapWhitespace(root)
+  return root
 }
 
 function codeAttributes(code: Element): MdxJsxAttribute[] {

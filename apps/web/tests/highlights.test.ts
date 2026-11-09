@@ -124,6 +124,22 @@ test("all package managers retain the full copy command and isolate only the pre
   assert.doesNotMatch(script.html, /<section>/)
 })
 
+test("a command keeps each argument in one token so a wrapped line breaks only between them", async () => {
+  const { elements } = await compile(
+    fence("bash", "npm install @base-ui/react @stylexjs/stylex clsx"),
+    true,
+  )
+  const line = elements.find((node) => hasClass(node, "line"))!
+  assert.deepEqual(
+    line.children.map((child) => (child.type === "text" ? child.value : text(child as Element))),
+    ["pnpm", " ", "add", " ", "@base-ui/react", " ", "@stylexjs/stylex", " ", "clsx"],
+  )
+  assert.deepEqual(
+    line.children.map((child) => child.type),
+    ["element", "text", "element", "text", "element", "text", "element", "text", "element"],
+  )
+})
+
 test("JSX, CSS and HTML comment notations preserve the existing transformer contract", async () => {
   for (const [lang, code] of [
     ["tsx", "<div>\n{/* [!code highlight] */}\nHello\n</div>"],
