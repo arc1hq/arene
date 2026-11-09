@@ -10,9 +10,10 @@
         "src/routes/**/*.tsx",
         "src/registry/demos/*.tsx",
         "plugins/*.ts",
-        "tests/*.test.ts"
+        "tests/*.test.ts",
+        "www/index.ts"
       ],
-      "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts"],
+      "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts", "www/*.ts"],
       "ignoreDependencies": ["@carbon/ui", "@carbon/icons"]
     },
     "packages/ui": {

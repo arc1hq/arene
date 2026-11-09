@@ -1,0 +1,8 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "carbon-www",
+  "main": "./index.ts",
+  "compatibility_date": "2026-11-08",
+  "routes": [{ "pattern": "www.carbon.style", "custom_domain": true }],
+  "workers_dev": false,
+}

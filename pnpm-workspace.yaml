@@ -4,6 +4,7 @@ packages:
 
 allowBuilds:
   esbuild: true
+  workerd: true
 
 # Refuse to install any package version published less than 7 days ago.
 # Guards against freshly-published malicious releases (supply-chain attacks are
