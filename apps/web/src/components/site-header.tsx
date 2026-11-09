@@ -32,7 +32,7 @@ const styles = stylex.create({
     height: "100%",
     flexShrink: 0,
     overflow: "hidden",
-    paddingInlineStart: { default: space.s4, [breakpoints.md]: space.s6 },
+    paddingInlineStart: space.s6,
     paddingInlineEnd: space.s4,
   },
   brandRailed: {

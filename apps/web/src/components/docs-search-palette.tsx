@@ -13,7 +13,10 @@ import {
   CommandList,
   CommandSeparator,
 } from "@ui/base/command"
+import { DialogClose } from "@ui/base/dialog"
+import { InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
 import { toast } from "@ui/base/toast"
+import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, leading, space, text } from "@ui/theme/tokens.stylex"
 import GitHubIcon from "@icons/GitHubIcon"
 import { useTheme } from "@/components/theme-provider"
@@ -24,7 +27,15 @@ import { searchIndexPath, type SearchIndex } from "@/lib/search-index"
 import { recentSlugs } from "@/lib/search-recent"
 
 const styles = stylex.create({
-  dialog: { maxWidth: "32rem" },
+  dialog: { maxWidth: { default: "none", [breakpoints.md]: "32rem" } },
+  cancel: { display: { default: "flex", [breakpoints.md]: "none" } },
+  text: {
+    display: "flex",
+    flexDirection: { default: "column", [breakpoints.md]: "row" },
+    alignItems: { default: "stretch", [breakpoints.md]: "baseline" },
+    columnGap: space.s2,
+    minWidth: 0,
+  },
   title: { flexShrink: 0 },
   detail: {
     minWidth: 0,
@@ -57,7 +68,7 @@ type Entry = {
 type Group = { value: string; items: Entry[] }
 
 let indexRequest: Promise<SearchIndex> | undefined
-function loadIndex() {
+export function loadIndex() {
   indexRequest ??= fetch(searchIndexPath)
     .then((response) => {
       if (!response.ok) throw new Error(`${response.status} ${searchIndexPath}`)
@@ -260,7 +271,11 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
         onValueChange={setInput}
         itemToStringValue={(entry: Entry) => entry.label}
       >
-        <CommandInput placeholder="Search docs…" aria-label="Search docs" />
+        <CommandInput placeholder="Search docs…" aria-label="Search docs">
+          <InputGroupAddon align="inline-end" xstyle={styles.cancel}>
+            <DialogClose render={<InputGroupButton size="sm" />}>Cancel</DialogClose>
+          </InputGroupAddon>
+        </CommandInput>
         <CommandEmpty>No results for “{input.trim()}”.</CommandEmpty>
         <CommandList>
           {(group: Group, groupIndex: number) => (
@@ -283,10 +298,16 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
                         <ChevronRight aria-hidden {...stylex.props(styles.crumbIcon)} />
                       </>
                     )}
-                    <span {...stylex.props(entry.crumb ? styles.heading : styles.title)}>
-                      {entry.label}
-                    </span>
-                    {entry.detail && <span {...stylex.props(styles.detail)}>{entry.detail}</span>}
+                    {entry.detail ? (
+                      <span {...stylex.props(styles.text)}>
+                        <span {...stylex.props(styles.title)}>{entry.label}</span>
+                        <span {...stylex.props(styles.detail)}>{entry.detail}</span>
+                      </span>
+                    ) : (
+                      <span {...stylex.props(entry.crumb ? styles.heading : styles.title)}>
+                        {entry.label}
+                      </span>
+                    )}
                   </CommandItem>
                 )}
               </CommandGroup>

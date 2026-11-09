@@ -73,9 +73,18 @@ pager is two flat hairline cards that walk the same order.
 outside editable elements. The modifier key shows ⌘ until mount, then switches
 to Ctrl off Apple platforms, so the prerendered HTML and hydration agree.
 
-The trigger is all the header ships. `docs-search-palette.tsx` is a lazy chunk
-requested on first open, or on hover or focus just before it, so a reader who
-never searches downloads none of the Command parts or the ranking. Page titles,
+The trigger is all the header ships. `docs-search-palette.tsx` and
+`/docs/search.json` are fetched when the browser is idle after load (about 40 KB
+gzipped), or sooner on hover, focus or a click. Waiting for the first open made
+a phone tap feel slow: touch has no hover to start the download early, so the
+chunk and the index both loaded after the tap. The palette is not `lazy()`.
+It is kept in state and mounted once it has loaded. `lazy()` suspends on its
+first render even when the chunk is cached, and React 19 holds a Suspense
+reveal for about 300 ms, so the first open always waited that long.
+
+Below `md` the palette is full screen (see `packages/ui/notes/command.md`),
+with a Cancel button at the end of the field. On a phone, each result shows its
+description under the title instead of beside it. Page titles,
 descriptions and groups come from the frontmatter glob through `docGroups()` in
 `lib/docs.ts`, which groups them with `docSections()` from `lib/doc-order.ts`, the
 one place that names a group. Headings come from

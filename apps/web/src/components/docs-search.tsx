@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { useEffect, useState, type ComponentType, type Dispatch, type SetStateAction } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { clsx } from "clsx"
@@ -10,8 +10,29 @@ import { states } from "@ui/theme/states"
 import { color, duration, ease, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 import { rememberVisit } from "@/lib/search-recent"
 
-const loadPalette = () => import("./docs-search-palette")
-const SearchPalette = lazy(loadPalette)
+type Palette = ComponentType<{ open: boolean; onOpenChange: (open: boolean) => void }>
+
+let paletteRequest: Promise<Palette> | undefined
+function loadPalette() {
+  paletteRequest ??= import("./docs-search-palette").then(
+    (palette) => {
+      palette.loadIndex().catch(() => {})
+      return palette.default
+    },
+    (error: unknown) => {
+      paletteRequest = undefined
+      throw error
+    },
+  )
+  return paletteRequest
+}
+
+function requestPalette(setPalette: Dispatch<SetStateAction<Palette | undefined>>) {
+  loadPalette().then(
+    (palette) => setPalette(() => palette),
+    () => {},
+  )
+}
 
 const styles = stylex.create({
   field: {
@@ -57,12 +78,22 @@ function isEditable(target: EventTarget | null) {
 
 export function DocsSearch() {
   const [open, setOpen] = useState(false)
-  const [requested, setRequested] = useState(false)
+  const [Palette, setPalette] = useState<Palette>()
   const [modifier, setModifier] = useState("⌘")
   const pathname = useRouterState({ select: (state) => state.location.pathname })
 
   useEffect(() => {
     if (!isApple()) setModifier("Ctrl")
+  }, [])
+
+  useEffect(() => {
+    const preload = () => requestPalette(setPalette)
+    if (typeof requestIdleCallback === "undefined") {
+      const timer = setTimeout(preload, 2000)
+      return () => clearTimeout(timer)
+    }
+    const handle = requestIdleCallback(preload, { timeout: 4000 })
+    return () => cancelIdleCallback(handle)
   }, [])
 
   useEffect(() => {
@@ -75,7 +106,7 @@ export function DocsSearch() {
       const chord = (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey
       if (chord && event.key.toLowerCase() === "k") {
         event.preventDefault()
-        setRequested(true)
+        requestPalette(setPalette)
         setOpen((value) => !value)
       } else if (
         event.key === "/" &&
@@ -85,7 +116,7 @@ export function DocsSearch() {
         !isEditable(event.target)
       ) {
         event.preventDefault()
-        setRequested(true)
+        requestPalette(setPalette)
         setOpen(true)
       }
     }
@@ -93,11 +124,11 @@ export function DocsSearch() {
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [])
 
+  const preload = () => requestPalette(setPalette)
   const show = () => {
-    setRequested(true)
+    preload()
     setOpen(true)
   }
-  const preload = () => void loadPalette()
 
   const fieldSx = stylex.props(styles.field, states.focusRing, states.fieldSurface)
 
@@ -131,11 +162,7 @@ export function DocsSearch() {
       >
         <Search />
       </Button>
-      {requested && (
-        <Suspense fallback={null}>
-          <SearchPalette open={open} onOpenChange={setOpen} />
-        </Suspense>
-      )}
+      {Palette && <Palette open={open} onOpenChange={setOpen} />}
     </>
   )
 }

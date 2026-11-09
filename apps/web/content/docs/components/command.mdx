@@ -196,9 +196,28 @@ changed.
 | `description`     | `string`                           | `"Search for a command to run..."` |
 | `showCloseButton` | `boolean`                          | `false`                            |
 
-`title` and `description` are read to screen readers and not shown. The popup
-sits a third of the way down the viewport and stays put as the list changes
-height.
+`title` and `description` are read to screen readers and not shown. From `md`
+up, the popup sits a third of the way down the viewport and stays put as the
+list changes height. Below `md` it fills the screen and the list takes the
+height above the on-screen keyboard. A full-screen panel has no outside to tap,
+so give it a way out, such as a Cancel button in `CommandInput`.
+
+### CommandInput
+
+| Prop       | Type        | Default |
+| ---------- | ----------- | ------- |
+| `children` | `ReactNode` | —       |
+
+`children` render inside the field after the search icon. Pass an
+`InputGroupAddon` with `align="inline-end"` to put a button at the field's end:
+
+```tsx
+<CommandInput placeholder="Search…">
+  <InputGroupAddon align="inline-end">
+    <DialogClose render={<InputGroupButton size="sm" />}>Cancel</DialogClose>
+  </InputGroupAddon>
+</CommandInput>
+```
 
 ### CommandGroup
 

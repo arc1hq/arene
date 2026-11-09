@@ -1,6 +1,7 @@
 "use client"
 
 import { useRender } from "@base-ui/react/use-render"
+import { useEffect, useState } from "react"
 import type { ComponentProps, CSSProperties, ReactNode } from "react"
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete"
 import * as stylex from "@stylexjs/stylex"
@@ -12,8 +13,9 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@ui/base/
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon } from "@ui/base/input-group"
 import { stateStyles } from "@ui/lib/state-styles"
+import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
-import { color, leading, radius, space, text, tracking } from "@ui/theme/tokens.stylex"
+import { color, leading, radius, shadow, space, text, tracking } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: {
@@ -43,7 +45,9 @@ const styles = stylex.create({
     boxShadow: "none",
   },
   list: {
-    maxHeight: "18rem",
+    flexGrow: 1,
+    minHeight: 0,
+    maxHeight: "var(--carbon-command-list-height, 18rem)",
     overflowX: "hidden",
     overflowY: "auto",
     overscrollBehavior: "contain",
@@ -95,9 +99,22 @@ const styles = stylex.create({
   },
   dialogContent: {
     overflow: "hidden",
+    maxWidth: { default: "none", [breakpoints.md]: "24rem" },
+    height: { default: null, [breakpoints.maxMd]: "var(--carbon-visual-viewport-height, 100dvh)" },
+    insetBlockStart: {
+      default: null,
+      [breakpoints.maxMd]: "var(--carbon-visual-viewport-top, 0px)",
+    },
     padding: 0,
+    borderRadius: { default: 0, [breakpoints.md]: radius.xl },
+    boxShadow: { default: "none", [breakpoints.md]: shadow.popupLifted },
+    "--carbon-command-list-height": { default: null, [breakpoints.maxMd]: "none" },
   },
-  dialogViewport: { alignItems: "start", paddingBlockStart: "33vh" },
+  dialogViewport: {
+    alignItems: "start",
+    padding: { default: 0, [breakpoints.md]: space.s4 },
+    paddingBlockStart: { default: 0, [breakpoints.md]: "33vh" },
+  },
 })
 
 const commandStyles = {
@@ -176,6 +193,28 @@ type CommandDialogProps = Omit<ComponentProps<typeof Dialog>, "children"> &
     children: ReactNode
   }
 
+type VisualViewportBox = { height: number; top: number }
+
+function useVisualViewport(active: boolean) {
+  const [box, setBox] = useState<VisualViewportBox>()
+
+  useEffect(() => {
+    const viewport = window.visualViewport
+    if (!active || !viewport) return
+    const update = () => setBox({ height: viewport.height, top: viewport.offsetTop })
+    update()
+    viewport.addEventListener("resize", update)
+    viewport.addEventListener("scroll", update)
+    return () => {
+      viewport.removeEventListener("resize", update)
+      viewport.removeEventListener("scroll", update)
+      setBox(undefined)
+    }
+  }, [active])
+
+  return box
+}
+
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
@@ -183,13 +222,34 @@ function CommandDialog({
   xstyle,
   className,
   showCloseButton = false,
+  open,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: CommandDialogProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
+  const box = useVisualViewport(open ?? uncontrolledOpen)
+
   return (
-    <Dialog {...props}>
+    <Dialog
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={(next, details) => {
+        setUncontrolledOpen(next)
+        onOpenChange?.(next, details)
+      }}
+      {...props}
+    >
       <DialogContent
         xstyle={[styles.dialogContent, xstyle]}
         className={className}
+        style={
+          box &&
+          ({
+            "--carbon-visual-viewport-height": `${box.height}px`,
+            "--carbon-visual-viewport-top": `${box.top}px`,
+          } as CSSProperties)
+        }
         showCloseButton={showCloseButton}
         viewportProps={{ xstyle: styles.dialogViewport }}
       >
@@ -201,9 +261,10 @@ function CommandDialog({
   )
 }
 
-type CommandInputProps = Omit<AutocompletePrimitive.Input.Props, "className"> & Overrides
+type CommandInputProps = Omit<AutocompletePrimitive.Input.Props, "className" | "children"> &
+  Overrides & { children?: ReactNode }
 
-function CommandInput({ xstyle, className, ...props }: CommandInputProps) {
+function CommandInput({ xstyle, className, children, ...props }: CommandInputProps) {
   return (
     <div data-slot="command-input-wrapper" {...stylex.props(styles.inputWrapper)}>
       <InputGroup xstyle={[styles.inputFrame, xstyle]} className={className}>
@@ -211,6 +272,7 @@ function CommandInput({ xstyle, className, ...props }: CommandInputProps) {
         <InputGroupAddon>
           <Search />
         </InputGroupAddon>
+        {children}
       </InputGroup>
     </div>
   )
