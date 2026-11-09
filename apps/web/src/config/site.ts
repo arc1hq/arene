@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "carbon",
   title: "carbon — a React design system on Base UI and StyleX",
   description:
-    "An opinionated React design system built on Base UI and StyleX. Every component ships as source you copy into your project and own.",
+    "An opinionated React design system built on Base UI and StyleX. Every component is a source file you add to your project and own.",
   url: "https://carbon.style",
   ogImage: {
     path: "/og.png",
@@ -26,6 +26,8 @@ export const docsUngroupedLabel = "Get started"
 export const docsEntrySlug = "installation"
 export const docsEntryPath = `/docs/${docsEntrySlug}`
 
+export const installationPath = "/docs/installation"
+
 export const docMarkdownPath = (slug: string) => `/docs/${slug}.md`
 
 export const llmsTxtPath = "/llms.txt"
@@ -48,3 +50,15 @@ export function activeNavItem(pathname: string) {
   }
   return best
 }
+
+export const registryNamespace = "@carbon"
+export const registryDir = "/r"
+export const registryItemPath = (name: string) => `${registryDir}/${name}.json`
+export const registryInitItem = "init"
+
+export const installMethods = [
+  { value: "command", label: "Command" },
+  { value: "manual", label: "Manual" },
+] as const
+
+export type InstallMethod = (typeof installMethods)[number]["value"]

@@ -8,6 +8,7 @@ import { ImageZoom } from "@ui/base/image-zoom"
 import { Step, Steps } from "@ui/base/steps"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/base/tabs"
 import { ComponentPreview } from "@/components/component-preview"
+import { InstallTab, InstallTabs } from "@/components/install-tabs"
 
 type MDXPreProps = ComponentProps<"pre"> & {
   icon?: ReactNode
@@ -70,6 +71,8 @@ export const mdxComponents: MDXComponents = {
   Files,
   Folder,
   ImageZoom,
+  InstallTab,
+  InstallTabs,
   Step,
   Steps,
   Tabs,

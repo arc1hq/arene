@@ -121,5 +121,5 @@ Check every `create()` block and every element that spreads `stylex.props()` for
 2. `pnpm lint`, `pnpm check-types`, `pnpm fmt` are clean.
 3. Both schemes checked by eye, plus keyboard focus and reduced motion when anything moves.
 4. Every off-default value has its reason in the component note.
-5. The docs page exists or is updated, including the `npm install` fence when a dependency was added.
+5. The docs page exists or is updated, including the manual `npm install` fence when a dependency was added. The build fails while that fence disagrees with the source's imports.
 6. Client navigation still works from a statically served `dist/client` when a route changed.

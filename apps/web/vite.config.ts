@@ -9,11 +9,13 @@ import { docsIndexRedirect } from "./plugins/docs-index-redirect"
 import { docsMarkdown } from "./plugins/docs-markdown"
 import { docsSearchIndex } from "./plugins/docs-search-index"
 import { docsSourceHmr } from "./plugins/docs-source-hmr"
+import { carbonRegistry } from "./plugins/registry"
 import {
   docMarkdownPath,
   docsEntryPath,
   llmsFullTxtPath,
   llmsTxtPath,
+  registryDir,
   siteConfig,
 } from "./src/config/site"
 import { searchIndexPath } from "./src/lib/search-index"
@@ -53,8 +55,10 @@ export default defineConfig({
       llmsTxtPath,
       llmsFullTxtPath,
       docsEntryPath,
+      registryDir,
     }),
     docsSearchIndex({ path: searchIndexPath }),
+    carbonRegistry({ siteUrl: siteConfig.url }),
     tanstackStart({
       prerender: {
         enabled: true,
