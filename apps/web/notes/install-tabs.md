@@ -14,7 +14,10 @@ Manual panel. `installation.mdx` writes `<InstallTabs>` by hand.
   offset is derived from typeset rather than tuned: the element after an `h2`
   gets a `1em` top margin and the `h2` line box is `1.25 × 1.4 = 1.75em`, so
   `bottom: calc(100% + 1em + (1.75em - s8) / 2)` centres the `s8` list on the
-  heading. Change typeset's heading size or flow and this moves. Below `sm`,
+  heading. The root sets its own top margin to the same `1em`: in the
+  production stylesheet StyleX's margin wins over typeset's `h2 + *` rule and
+  in dev it loses, so both have to say `1em` for the offset to hold. Change
+  typeset's heading size or flow and this moves. Below `sm`,
   and on the installation page where no heading precedes the tabs, the list
   stays in flow above the panels.
 - The choice persists through `useTabGroup` under the `install-method` group,

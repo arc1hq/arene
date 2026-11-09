@@ -7,7 +7,7 @@ import { space } from "@ui/theme/tokens.stylex"
 import { installMethods, type InstallMethod } from "@/config/site"
 
 const styles = stylex.create({
-  root: { position: "relative", gap: 0, marginBlock: space.s6 },
+  root: { position: "relative", gap: 0, marginBlockStart: "1em", marginBlockEnd: space.s6 },
   list: { height: space.s8 },
   inline: {
     position: { default: null, [breakpoints.sm]: "absolute" },
