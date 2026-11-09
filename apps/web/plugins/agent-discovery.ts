@@ -48,6 +48,13 @@ async function skillsIndex() {
 
 const link = (...targets: string[]) => `  Link: ${targets.join(", ")}`
 
+function placeholderSlugs(slugs: string[]) {
+  const depths = new Set(slugs.map((slug) => slug.split("/").length))
+  return [...depths]
+    .sort((a, b) => a - b)
+    .map((depth) => Array.from({ length: depth }, (_, index) => `:p${index + 1}`).join("/"))
+}
+
 async function headersFile(options: Options) {
   const { siteUrl, markdownPath, llmsTxtPath, llmsFullTxtPath, docsEntryPath } = options
   const pages = await readPages()
@@ -72,13 +79,14 @@ async function headersFile(options: Options) {
     [llmsTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [llmsFullTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [SKILLS_INDEX, "  Content-Type: application/json; charset=utf-8"],
-    ...pages.flatMap(({ slug }) => {
+    ...placeholderSlugs(pages.map(({ slug }) => slug)).flatMap((slug) => {
       const page = `/docs/${slug}`
       const markdown = markdownPath(slug)
       return [
         [page, link(`<${markdown}>; rel="alternate"; type="text/markdown"`, llms)],
         [
           markdown,
+          "  ! Link",
           "  Content-Type: text/markdown; charset=utf-8",
           link(`<${new URL(page, siteUrl).href}>; rel="canonical"`),
         ],
