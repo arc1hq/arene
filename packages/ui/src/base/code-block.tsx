@@ -105,12 +105,14 @@ const styles = stylex.create({
   headerActions: { marginInlineEnd: `calc(-1 * ${space.s1_5})`, color: color.mutedForeground },
   actions: { display: "flex", alignItems: "center", gap: space.s0_5 },
 
-  panel: { position: "relative", overflow: "hidden" },
+  panel: { position: "relative", overflow: "clip" },
   panelRaised: {
     borderRadius: radius.lg,
     backgroundColor: color.card,
     boxShadow: shadow.raised,
   },
+
+  floatingAnchor: { position: "sticky", top: 0, zIndex: layer.overlay, height: 0 },
 
   floatingActions: {
     position: "absolute",
@@ -385,7 +387,7 @@ function CodeBlockActions({ floating = false }: { floating?: boolean }) {
   const wrappable = wrap || overflows
   if (!wrappable && !copyable) return null
 
-  return (
+  const actions = (
     <div
       {...stylex.props(
         !floating
@@ -401,6 +403,9 @@ function CodeBlockActions({ floating = false }: { floating?: boolean }) {
       </div>
     </div>
   )
+
+  if (!floating || frame !== "flush") return actions
+  return <div {...stylex.props(styles.floatingAnchor)}>{actions}</div>
 }
 
 function CodeBlockPanel({
