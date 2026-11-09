@@ -1,0 +1,11 @@
+# Table
+
+Decisions behind `src/base/table.tsx` that the code does not state. Read this before editing that file; add to it when you make a choice a reader could not derive from the code.
+
+- The header and footer sit on the tray; only the body is raised. Column labels describe the panel rather than belong to it, and a header inside the panel would put a second grey band inside the white one: two fills where the tray already supplies the second. It also lets the panel's top edge replace the header's bottom seam
+- The panel is `tbody::before`, absolutely positioned behind the rows (`zIndex: -1`, held in the table by `isolation`). Nothing may wrap a table section, a section's own `border-radius` and `box-shadow` are not painted by every engine, and moving the panel onto a wrapper would take the header with it. It relies on `position: relative` on a `tbody`, which the browser floor supports; Safari was not checked by eye
+- `border-collapse: separate` with zero spacing, and the seam is each body cell's bottom border. A collapsed cell ignores `border-radius`, and the first and last rows have to round their hover fill into the panel's corners or the fill pokes past them
+- A row can't round its own background, so a body row publishes its fill, seam width and corner radii as variables (`--carbon-table-row-bg`, `--carbon-table-seam`, `--carbon-table-corner-*`) from its own `:hover`, `:first-child` and `:last-child`, and the cells paint them. That keeps every selector on the element it styles, with no marker and no ancestor condition
+- Only body rows are raised, seamed and highlighted. A row learns its section from `TableSectionContext`, which the three section parts publish, because StyleX has no ancestor selector. A `TableHead` in a body row reads the same context and becomes a row heading with `scope="row"`
+- The tray is also the horizontal scroller. Its `s1` padding is the room the panel's shadow needs, so the overflow clip falls outside it; the panel's radius is the tray's less that inset, both derived from `--carbon-table-radius`
+- `TableHead` and `TableCell` omit the legacy HTML `align` attribute from their props: intersected with carbon's union, its type narrows to the one value they share

@@ -1,0 +1,9 @@
+# Radio Group
+
+Decisions behind `src/base/radio-group.tsx` that the code does not state. Read this before editing that file; add to it when you make a choice a reader could not derive from the code.
+
+- A `RadioGroupItem`'s dot is the `Radio.Indicator` itself. shadcn nests an absolutely positioned span inside the indicator and centres it with a translate pair; the item is already a centring flex box, so the dot only needs a size and `currentColor`, which `checked` inverts. The fill and the colour run the same `duration.color` curve, so the dot never shows against the wrong background
+- The item is the checkbox's key, one definition in `states`: `key`, then `keyChoice` (the input's edge and fill at rest, since the key's own 6% edge doesn't hold a 1rem circle), then `focusRing`, then `keySurface`, and `keyChecked` when selected. Unchecked it carries the secondary button's top light and short drop, checked the primary's edge, light, drop and a static sheen, without the hover. `keyChecked` switches `--carbon-key-surface` rather than writing `boxShadow`, because it merges after the invalid ring and a `boxShadow` there would take the destructive halo away
+- The invalid style from field validity or `aria-invalid` is merged **before** `keyChecked`, exactly as in the checkbox: a selected invalid button keeps the primary fill and shows only the destructive ring. Merge order is the whole mechanism
+- The dot's hidden end state reads the indicator's `transitionStatus` through `stateStyles`, like the checkbox. Both fade to zero opacity and scale to `0.6` while Base UI keeps them mounted through the exit
+- shadcn drops the item's own ring inside a choice card with `group-has-[:focus-visible]/field-label:ring-0`. That is `:has()`, which is off the browser floor, and `FieldLabel` already paints its ring from React state, so a keyboard-focused card in carbon shows both. The checkbox choice card has done the same since it landed
