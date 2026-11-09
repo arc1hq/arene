@@ -178,7 +178,7 @@ function assertManualDependencies(name: string, dependencies: string[], manual: 
   )
 }
 
-function expandInstall(node: Node, registry: Registry, file: File) {
+function expandInstall(node: Node, parent: Node | undefined, registry: Registry, file: File) {
   const name = attr(node, "name")
   if (!name) throw new Error("<ComponentInstall> needs a `name` attribute")
 
@@ -209,7 +209,10 @@ function expandInstall(node: Node, registry: Registry, file: File) {
   }
 
   node.name = "InstallTabs"
-  node.attributes = []
+  const siblings = parent?.children ?? []
+  const previous = siblings[siblings.indexOf(node) - 1]
+  node.attributes =
+    previous?.type === "heading" ? [{ type: "mdxJsxAttribute", name: "inline", value: null }] : []
   node.children = [
     tab("command", [
       { type: "code", lang: "bash", value: `npx shadcn@latest add ${registryNamespace}/${name}` },
@@ -229,13 +232,13 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
     const file = vfile as File
     const jobs: Promise<void>[] = []
     const demoImports = new Map<string, string>()
-    const installs: Node[] = []
+    const installs: { node: Node; parent?: Node }[] = []
 
     walk(tree, (node, parent) => {
       if (node.type !== "mdxJsxFlowElement" && node.type !== "mdxJsxTextElement") return
 
       if (node.name === "ComponentInstall") {
-        installs.push(node)
+        installs.push({ node, parent })
         return
       }
 
@@ -284,7 +287,7 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
 
     if (installs.length > 0) {
       const registry = await buildRegistry()
-      for (const node of installs) expandInstall(node, registry, file)
+      for (const { node, parent } of installs) expandInstall(node, parent, registry, file)
     }
 
     if (demoImports.size > 0) {

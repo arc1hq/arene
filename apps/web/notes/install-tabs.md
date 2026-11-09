@@ -6,6 +6,17 @@ is expanded into it by `remarkRegistrySource`, which writes the command and
 its "Also adds" line from the registry and keeps the hand-written steps as the
 Manual panel. `installation.mdx` writes `<InstallTabs>` by hand.
 
+- The switch is the segmented `TabsList` (a well with a raised key), not the
+  line variant. When the tabs sit directly under a heading, which is every
+  component page's `## Installation`, `remarkRegistrySource` passes `inline`
+  and from `sm` up the list is lifted into the heading's row, aligned right.
+  The heading stays in the MDX so the TOC and its anchor are untouched. The
+  offset is derived from typeset rather than tuned: the element after an `h2`
+  gets a `1em` top margin and the `h2` line box is `1.25 × 1.4 = 1.75em`, so
+  `bottom: calc(100% + 1em + (1.75em - s8) / 2)` centres the `s8` list on the
+  heading. Change typeset's heading size or flow and this moves. Below `sm`,
+  and on the installation page where no heading precedes the tabs, the list
+  stays in flow above the panels.
 - The choice persists through `useTabGroup` under the `install-method` group,
   so picking Manual on one page holds on the next and survives a reload. The
   stored value is read after mount, so prerendered HTML always shows Command.
