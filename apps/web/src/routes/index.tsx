@@ -4,7 +4,6 @@ import { HStack, VStack } from "@ui/base/stack"
 import { color, duration, ease, space } from "@ui/theme/tokens.stylex"
 import { CarbonFace } from "@/components/carbon-face"
 import { docsEntrySlug, siteConfig } from "@/config/site"
-import { docGroups } from "@/lib/docs"
 import { absoluteUrl, homeStructuredData } from "@/lib/page-head"
 import { a11y } from "@/styles/a11y"
 
@@ -28,7 +27,6 @@ const styles = stylex.create({
   block: { marginInline: "auto", width: "100%", maxWidth: "28rem", paddingBlock: space.s12 },
   mark: { width: "10rem", height: "10rem" },
   lede: { color: color.mutedForeground, marginBlockStart: space.s8, textWrap: "pretty" },
-  detail: { color: color.mutedForeground, marginBlockStart: space.s4, textWrap: "pretty" },
   name: { color: color.foreground, fontWeight: 600 },
   link: {
     color: color.foreground,
@@ -44,8 +42,6 @@ const styles = stylex.create({
   },
   nav: { marginBlockStart: space.s10 },
 })
-
-const componentCount = docGroups().find((group) => group.group === "Components")?.items.length ?? 0
 
 function Home() {
   return (
@@ -76,14 +72,6 @@ function Home() {
           >
             stylex
           </a>
-        </p>
-
-        <p {...stylex.props(styles.detail)}>
-          Every component is a TypeScript file you own. Add one with the shadcn CLI or copy it from
-          its page: {componentCount} components for forms, menus, dialogs, navigation and layout.
-          Styles compile to atomic CSS at build time, every token is a light and dark pair, and each
-          docs page is also served as Markdown, so an agent can read and install a component the
-          same way you do. Light and dark follow the system setting, with nothing to wire up.
         </p>
 
         <HStack render={<nav />} align="center" gap={5} xstyle={styles.nav}>
