@@ -1,0 +1,82 @@
+@import "@carbon/ui/theme.css";
+@import "@carbon/ui/interop.css";
+@import "@carbon/ui/mdx.css";
+@import "./typeset.css";
+
+:root {
+  --header-height: 3.5rem;
+
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+
+  --theme-icon-sun: scale(0) rotate(-90deg);
+  --theme-icon-moon: scale(0) rotate(90deg);
+  --theme-icon-system: scale(1) rotate(0deg);
+}
+
+.light {
+  --theme-icon-sun: scale(1) rotate(0deg);
+  --theme-icon-system: scale(0) rotate(90deg);
+}
+
+.dark {
+  --theme-icon-moon: scale(1) rotate(0deg);
+  --theme-icon-system: scale(0) rotate(90deg);
+}
+
+@media (width >= 48rem) {
+  [data-sidebar-restore="collapsed"] [data-slot="sidebar-gap"] {
+    width: 0 !important;
+    transition: none !important;
+  }
+  [data-sidebar-restore="collapsed"] [data-slot="sidebar-container"] {
+    left: calc(-1 * var(--carbon-sidebar-width)) !important;
+    transition: none !important;
+  }
+  [data-sidebar-restore="collapsed"] [data-slot="brand-cell"] {
+    width: auto !important;
+    padding-inline-end: 0 !important;
+    border-inline-end-width: 0 !important;
+  }
+  [data-sidebar-restore="collapsed"] [data-slot="brand-cell"] > svg {
+    display: none !important;
+  }
+  [data-sidebar-restore="collapsed"] [data-slot="brand-cell"] [data-slot="sidebar-trigger"] {
+    margin-inline-start: 0 !important;
+  }
+  [data-sidebar-restore="collapsed"] [data-slot="header-bar"] {
+    padding-inline-start: 0.5rem !important;
+  }
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+[data-slot="toc-item"][data-active="true"] {
+  color: var(--primary);
+}
+
+.typeset-docs {
+  --typeset-font-body: var(--font-sans);
+  --typeset-font-heading: var(--font-sans);
+  --typeset-font-mono: var(--font-mono);
+  --typeset-size: 15px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.25em;
+
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --radius: 0.5rem;
+}
+
+.no-transitions,
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+  transition: none !important;
+}

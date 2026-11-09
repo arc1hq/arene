@@ -1,0 +1,50 @@
+export const siteConfig = {
+  name: "carbon",
+  title: "carbon — a React design system on Base UI and StyleX",
+  description:
+    "An opinionated React design system built on Base UI and StyleX. Every component ships as source you copy into your project and own.",
+  url: "https://carbon.style",
+  ogImage: {
+    path: "/og.png",
+    width: 1200,
+    height: 630,
+    alt: "carbon — an opinionated design system built on Base UI and StyleX.",
+  },
+  org: { name: "arc1", url: "https://arc1.io" },
+  xHandle: "@rds_agi",
+  license: "https://github.com/arc1hq/carbon/blob/main/LICENSE",
+  socials: {
+    github: "https://github.com/arc1hq/carbon",
+    x: "https://x.com/rds_agi",
+  },
+}
+
+export const docsGroupOrder = ["", "Guides", "Components"]
+
+export const docsUngroupedLabel = "Get started"
+
+export const docsEntrySlug = "installation"
+export const docsEntryPath = `/docs/${docsEntrySlug}`
+
+export const docMarkdownPath = (slug: string) => `/docs/${slug}.md`
+
+export const llmsTxtPath = "/llms.txt"
+export const llmsFullTxtPath = "/llms-full.txt"
+
+export type NavItem = {
+  label: string
+  to?: "/docs"
+  splat?: string
+  activePrefix: string
+}
+
+export const navItems: NavItem[] = [{ label: "Docs", to: "/docs", activePrefix: "/docs" }]
+
+export function activeNavItem(pathname: string) {
+  let best: NavItem | undefined
+  for (const item of navItems) {
+    if (!pathname.startsWith(item.activePrefix)) continue
+    if (!best || item.activePrefix.length > best.activePrefix.length) best = item
+  }
+  return best
+}

@@ -1,0 +1,244 @@
+import { readdir, readFile } from "node:fs/promises"
+import path from "node:path"
+import type { Root } from "mdast"
+import { frontmatter } from "fumadocs-core/content/md/frontmatter"
+import remarkDirective from "remark-directive"
+import remarkGfm from "remark-gfm"
+import remarkMdx from "remark-mdx"
+import remarkParse from "remark-parse"
+import remarkStringify from "remark-stringify"
+import { unified } from "unified"
+import { visit } from "unist-util-visit"
+import type { Plugin } from "vite"
+import { docsEntrySlug, docsUngroupedLabel, siteConfig } from "../src/config/site"
+import { docSections } from "../src/lib/doc-order"
+import { remarkRegistrySource } from "./remark-registry-source"
+
+type Options = {
+  siteUrl: string
+  markdownPath: (slug: string) => string
+  llmsTxtPath: string
+  llmsFullTxtPath: string
+}
+
+type Page = {
+  slug: string
+  file: string
+  title: string
+  description: string
+  order: number
+  group?: string
+  content: string
+}
+
+const WEB_ROOT = path.resolve(import.meta.dirname, "..")
+const CONTENT_DIR = path.join(WEB_ROOT, "content/docs")
+
+const CALLOUT_LABELS: Record<string, string> = {
+  note: "Note",
+  info: "Info",
+  tip: "Tip",
+  warn: "Warning",
+  warning: "Warning",
+  caution: "Warning",
+  danger: "Danger",
+  error: "Danger",
+  success: "Success",
+}
+
+function remarkPlainMarkdown({ siteUrl }: { siteUrl: string }) {
+  return (tree: Root) => {
+    visit(tree, (node, index, parent) => {
+      if (!parent || index === undefined) return
+
+      if (node.type === "mdxJsxFlowElement" && node.name === "Steps") {
+        parent.children[index] = {
+          type: "list",
+          ordered: true,
+          spread: true,
+          children: node.children.map((step) => ({
+            type: "listItem",
+            spread: true,
+            children: step.type === "mdxJsxFlowElement" ? step.children : [step],
+          })),
+        }
+        return index
+      }
+
+      if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
+        parent.children.splice(index, 1, ...node.children)
+        return index
+      }
+
+      if (node.type === "containerDirective") {
+        const label = CALLOUT_LABELS[node.name] ?? node.name
+        parent.children[index] = {
+          type: "blockquote",
+          children: [
+            {
+              type: "paragraph",
+              children: [{ type: "strong", children: [{ type: "text", value: label }] }],
+            },
+            ...node.children,
+          ],
+        }
+        return index
+      }
+
+      if (node.type === "link" && node.url.startsWith("/")) {
+        node.url = new URL(node.url, siteUrl).href
+      }
+    })
+  }
+}
+
+const quickSetup = (installationUrl: string) =>
+  [
+    "## Quick setup",
+    "",
+    "For a Vite + React + TypeScript project. Paths are relative to `src/`. The files for step 5",
+    `are on [Installation](${installationUrl}).`,
+    "",
+    "1. `npm install @stylexjs/stylex @base-ui/react clsx @fontsource/geist-sans @fontsource/geist-mono`",
+    "   and `npm install -D @stylexjs/unplugin`.",
+    "2. In `vite.config.ts`, put `stylex()` from `@stylexjs/unplugin/vite` first in `plugins`, with",
+    '   `aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] }` and',
+    '   `useCSSLayers: { before: ["carbon.base"] }`. Add `resolve: { tsconfigPaths: true }` and',
+    '   `build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] }`.',
+    '3. In `package.json`, set `"browserslist": ["chrome >= 123", "edge >= 123", "firefox >= 120", "safari >= 17.5"]`.',
+    '4. In `tsconfig.app.json`, set `"paths": { "@/*": ["./src/*"] }`. In `tsconfig.node.json`, set',
+    '   `"module": "esnext"` and `"moduleResolution": "bundler"`.',
+    "5. Copy `styles/theme.css`, `styles/interop.css`, `theme/tokens.stylex.ts`,",
+    "   `theme/breakpoints.stylex.ts`, `theme/markers.stylex.ts`, `theme/states.ts`,",
+    "   `lib/state-styles.ts` and `lib/field-state.ts`.",
+    '6. Delete `src/index.css`. Import `"./styles/theme.css"`, then `"./styles/interop.css"`, at the top',
+    "   of `main.tsx`.",
+    "7. For each component, fetch its page below, run its `npm install` line and paste its source",
+    "   into `components/ui/<name>.tsx`.",
+    "",
+    "Check the result by rendering a component: an unresolved token drops its CSS without failing",
+    'the build. The first `vite` start can show an "Invalid empty selector" overlay; reload once.',
+  ].join("\n")
+
+export async function readPages(): Promise<Page[]> {
+  const entries = await readdir(CONTENT_DIR, { recursive: true })
+
+  return Promise.all(
+    entries
+      .filter((entry) => entry.endsWith(".mdx"))
+      .map(async (entry) => {
+        const file = path.join(CONTENT_DIR, entry)
+        const { content, data } = frontmatter(await readFile(file, "utf8"))
+        const meta = data as { title: string; description: string; order?: number; group?: string }
+        return {
+          slug: entry.slice(0, -".mdx".length).split(path.sep).join("/"),
+          file,
+          title: meta.title,
+          description: meta.description,
+          order: meta.order ?? 0,
+          group: meta.group,
+          content,
+        }
+      }),
+  )
+}
+
+export function docsMarkdown(options: Options): Plugin {
+  const { siteUrl, markdownPath, llmsTxtPath, llmsFullTxtPath } = options
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkMdx)
+    .use(remarkGfm)
+    .use(remarkDirective)
+    .use(remarkRegistrySource, { importDemos: false })
+    .use(remarkPlainMarkdown, { siteUrl })
+    .use(remarkStringify, { bullet: "-", rule: "-" })
+
+  const absolute = (pathname: string) => new URL(pathname, siteUrl).href
+
+  const render = async (page: Page) => {
+    const body = await processor.process({ value: page.content, path: page.file, cwd: WEB_ROOT })
+    return `# ${page.title}\n\n${page.description}\n\n${body}`
+  }
+
+  const llmsTxt = (pages: Page[]) => {
+    const sections = docSections(pages).map(([group, items]) => {
+      const links = items.map(
+        (page) => `- [${page.title}](${absolute(markdownPath(page.slug))}): ${page.description}`,
+      )
+      return `## ${group || docsUngroupedLabel}\n\n${links.join("\n")}`
+    })
+
+    return (
+      [
+        `# ${siteConfig.name}`,
+        `> ${siteConfig.description}`,
+        [
+          "carbon has no package to install. Each component page lists its dependencies and",
+          "carries the component's full source. The imports already point at `@/components/ui/*`,",
+          "`@/theme/*` and `@/lib/*`, so they resolve in a typical project. Do the quick setup below",
+          "first. It sets up the StyleX compiler and the token layer every component reads. Skip it",
+          "and a pasted component renders unstyled, with no error or warning.",
+        ].join("\n"),
+        "Every link below is Markdown. The same page as HTML is at the URL without `.md`.",
+        quickSetup(absolute(markdownPath(docsEntrySlug))),
+        ...sections,
+        [
+          "## Optional",
+          "",
+          `- [All pages](${absolute(llmsFullTxtPath)}): Every page above in one file, in this order`,
+          `- [Source](${siteConfig.socials.github}): The repository, MIT-licensed`,
+        ].join("\n"),
+      ].join("\n\n") + "\n"
+    )
+  }
+
+  const llmsFullTxt = async (pages: Page[]) => {
+    const ordered = docSections(pages).flatMap(([, items]) => items)
+    const rendered = await Promise.all(
+      ordered.map(async (page) => {
+        const markdown = await render(page)
+        const source = `Source: ${absolute(`/docs/${page.slug}`)}`
+        return markdown.replace(/^(# .*\n)/, `$1\n${source}\n`)
+      }),
+    )
+    return `# ${siteConfig.name}\n\n> ${siteConfig.description}\n\n${rendered.join("\n---\n\n")}`
+  }
+
+  const files = async (): Promise<Map<string, () => Promise<string>>> => {
+    const pages = await readPages()
+    return new Map([
+      ...pages.map((page) => [markdownPath(page.slug), () => render(page)] as const),
+      [llmsTxtPath, async () => llmsTxt(pages)],
+      [llmsFullTxtPath, () => llmsFullTxt(pages)],
+    ])
+  }
+
+  return {
+    name: "carbon:docs-markdown",
+    configureServer(server) {
+      server.middlewares.use(async (request, response, next) => {
+        try {
+          const pathname = request.url?.split("?")[0] ?? ""
+          if (!pathname.endsWith(".md") && !pathname.endsWith(".txt")) return next()
+          const file = (await files()).get(pathname)
+          if (!file) return next()
+
+          response.setHeader("Content-Type", "text/markdown; charset=utf-8")
+          response.end(await file())
+        } catch (error) {
+          next(error)
+        }
+      })
+    },
+    async generateBundle() {
+      if (this.environment.name !== "client") return
+
+      await Promise.all(
+        [...(await files())].map(async ([url, file]) => {
+          this.emitFile({ type: "asset", fileName: url.slice(1), source: await file() })
+        }),
+      )
+    },
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "@carbon/typescript-config/react-library.json",
+  "compilerOptions": {
+    "verbatimModuleSyntax": false,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@ui/*": ["../../packages/ui/src/*"],
+      "@icons/*": ["../../packages/icons/src/icons/*"],
+      "collections/*": ["./.source/*"]
+    }
+  },
+  "include": ["src", "plugins", "source.config.ts", "vite.config.ts"],
+  "exclude": ["node_modules"]
+}
