@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "none",
-    "run_worker_first": ["/", "/docs", "/docs/*", "!/docs/*.md", "!/docs/search.json"],
+    "run_worker_first": ["/", "/index.md", "/docs", "/docs/*", "!/docs/*.md", "!/docs/search.json"],
   },
   "routes": [{ "pattern": "carbon.style", "custom_domain": true }],
   "workers_dev": false,

@@ -13,7 +13,6 @@ import type { Plugin } from "vite"
 import {
   docsEntrySlug,
   docsUngroupedLabel,
-  homeMarkdownPath,
   installMethods,
   registryDir,
   registryInitItem,
@@ -256,7 +255,6 @@ export function docsMarkdown(options: Options): Plugin {
     return new Map([
       ...pages.map((page) => [markdownPath(page.slug), () => render(page)] as const),
       [llmsTxtPath, async () => llmsTxt(pages)],
-      [homeMarkdownPath, async () => llmsTxt(pages)],
       [llmsFullTxtPath, () => llmsFullTxt(pages)],
     ])
   }

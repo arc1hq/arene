@@ -29,7 +29,7 @@ export function prefersMarkdown(accept: string | null) {
 
 export function markdownPath(pathname: string) {
   const path = pathname.replace(/\/+$/, "") || "/"
-  if (path === "/") return homeMarkdownPath
+  if (path === "/" || path === homeMarkdownPath) return llmsTxtPath
   if (path === "/docs") return docMarkdownPath(docsEntrySlug)
   if (path.startsWith("/docs/") && !path.endsWith(".md")) return docMarkdownPath(path.slice(6))
   return undefined
@@ -58,7 +58,8 @@ const asset = (env: Env, request: Request, pathname: string) =>
 async function markdown(env: Env, request: Request, url: URL) {
   const path = markdownPath(url.pathname)
   const response = path ? await asset(env, request, path) : undefined
-  const canonical = `<${new URL(url.pathname, siteConfig.url).href}>; rel="canonical"`
+  const page = url.pathname === homeMarkdownPath ? "/" : url.pathname
+  const canonical = `<${new URL(page, siteConfig.url).href}>; rel="canonical"`
 
   if (response?.ok) {
     const headers = new Headers(response.headers)
@@ -78,7 +79,9 @@ export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url)
 
-    if (prefersMarkdown(request.headers.get("Accept"))) return markdown(env, request, url)
+    if (url.pathname === homeMarkdownPath || prefersMarkdown(request.headers.get("Accept"))) {
+      return markdown(env, request, url)
+    }
 
     const response = await env.ASSETS.fetch(request)
     if (response.status !== 404) return withVary(response)
