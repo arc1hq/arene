@@ -57,6 +57,14 @@
   color: var(--primary);
 }
 
+[data-slot="install-tabs"][data-heading] {
+  margin-block-start: calc(var(--typeset-flow) * 1.75);
+}
+
+[data-slot="install-tabs-header"] > h2 {
+  margin-block: 0;
+}
+
 .typeset-docs {
   --typeset-font-body: var(--font-sans);
   --typeset-font-heading: var(--font-sans);

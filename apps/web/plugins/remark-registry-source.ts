@@ -179,13 +179,15 @@ function assertManualDependencies(name: string, dependencies: string[], manual: 
   )
 }
 
-function placeInline(node: Node, parent: Node | undefined) {
+function adoptHeading(node: Node, parent: Node | undefined) {
   const siblings = parent?.children ?? []
-  const previous = siblings[siblings.indexOf(node) - 1]
-  if (previous?.type !== "heading" || previous.depth !== 2) return
-  node.attributes = [
-    ...(node.attributes ?? []).filter((attribute) => attribute.name !== "inline"),
-    { type: "mdxJsxAttribute", name: "inline", value: null },
+  const index = siblings.indexOf(node)
+  const previous = siblings[index - 1]
+  if (!parent || previous?.type !== "heading" || previous.depth !== 2) return
+  siblings.splice(index - 1, 1)
+  node.children = [
+    { type: "mdxJsxFlowElement", name: "InstallHeading", attributes: [], children: [previous] },
+    ...(node.children ?? []),
   ]
 }
 
@@ -298,7 +300,7 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
       const registry = await buildRegistry()
       for (const { node } of expansions) expandInstall(node, registry, file)
     }
-    for (const { node, parent } of installs) placeInline(node, parent)
+    for (const { node, parent } of installs) adoptHeading(node, parent)
 
     if (demoImports.size > 0) {
       const demos = path.resolve(file.cwd, ROOTS.demo.dir)
