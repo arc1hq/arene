@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
-import { registryNamespace, siteConfig } from "../src/config/site"
+import { installationPath, registryNamespace, type InstallMethod } from "../src/config/site"
 import { toConsumerSource } from "./consumer-source"
 import { recordEmbed } from "./embedded-sources"
-import { buildRegistry, componentsAddedBy, type Registry } from "./registry"
+import { buildRegistry, componentSourcePath, componentsAddedBy, type Registry } from "./registry"
 
 const REWRITTEN_LANGS = new Set(["ts", "tsx", "js", "jsx"])
 
@@ -41,6 +41,7 @@ type Node = {
   lang?: string
   meta?: string
   value?: string
+  url?: string
 }
 
 type CodeNode = Node & { type: "code"; lang: string; value: string }
@@ -129,12 +130,7 @@ function clear(node: Node) {
 
 const text = (value: string): Node => ({ type: "text", value })
 
-const link = (url: string, label: string): Node =>
-  ({
-    type: "link",
-    url,
-    children: [text(label)],
-  }) as Node
+const link = (url: string, label: string): Node => ({ type: "link", url, children: [text(label)] })
 
 function listed(nodes: Node[]) {
   return nodes.flatMap((node, index) => {
@@ -143,16 +139,16 @@ function listed(nodes: Node[]) {
   })
 }
 
-const tab = (value: string, children: Node[]): Node => ({
+const tab = (value: InstallMethod, children: Node[]): Node => ({
   type: "mdxJsxFlowElement",
   name: "InstallTab",
   attributes: [{ type: "mdxJsxAttribute", name: "value", value }],
   children,
 })
 
-const packageOf = (dependency: string) => dependency.replace(/(?<=.)@[^@]*$/, "")
+const unpinned = (dependency: string) => dependency.replace(/(?<=.)@[^@]*$/, "")
 
-function manualPackages(nodes: Node[]): string[] | undefined {
+function manualPackages(nodes: Node[]): string[] {
   for (const node of nodes) {
     if (node.type === "code" && node.value?.startsWith("npm install ")) {
       return node.value
@@ -161,12 +157,28 @@ function manualPackages(nodes: Node[]): string[] | undefined {
         .filter((word) => word && !word.startsWith("-"))
     }
     const nested = manualPackages(node.children ?? [])
-    if (nested) return nested
+    if (nested.length > 0) return nested
   }
-  return undefined
+  return []
 }
 
-function expandInstall(node: Node, registry: Registry) {
+function assertManualDependencies(name: string, dependencies: string[], manual: Node[]) {
+  const expected = new Set(dependencies.map(unpinned))
+  const listedPackages = new Set(manualPackages(manual))
+  const missing = [...expected].filter((pkg) => !listedPackages.has(pkg))
+  const extra = [...listedPackages].filter((pkg) => !expected.has(pkg))
+  if (missing.length === 0 && extra.length === 0) return
+
+  const problems = [
+    missing.length > 0 && `missing ${missing.join(", ")}`,
+    extra.length > 0 && `extra ${extra.join(", ")}`,
+  ].filter(Boolean)
+  throw new Error(
+    `<ComponentInstall name="${name}">: the manual npm install fence disagrees with ${name}.tsx's imports (${problems.join("; ")})`,
+  )
+}
+
+function expandInstall(node: Node, registry: Registry, file: File) {
   const name = attr(node, "name")
   if (!name) throw new Error("<ComponentInstall> needs a `name` attribute")
 
@@ -176,26 +188,23 @@ function expandInstall(node: Node, registry: Registry) {
   }
 
   const manual = node.children ?? []
-  const expected = (item.dependencies ?? []).map(packageOf).sort()
-  const listedPackages = manualPackages(manual)?.sort()
-  if (listedPackages?.join(" ") !== expected.join(" ")) {
-    throw new Error(
-      `<ComponentInstall name="${name}">: the manual steps install "${listedPackages?.join(" ") ?? "nothing"}", ` +
-        `but ${name}.tsx imports "${expected.join(" ")}". Update the npm install fence.`,
-    )
+  assertManualDependencies(name, item.dependencies ?? [], manual)
+
+  const added = componentsAddedBy(registry, name)
+  for (const component of [name, ...added.map((dependency) => dependency.name)]) {
+    const source = componentSourcePath(component)
+    file.data._compiler?.addDependency(source)
+    if (file.path) recordEmbed(path.resolve(file.cwd, file.path), source)
   }
 
-  const added = componentsAddedBy(registry, name).map((component) =>
-    link(`/docs/${component.slug}`, component.title),
-  )
-
+  const links = added.map((component) => link(`/docs/${component.slug}`, component.title))
   const note: Node = {
     type: "paragraph",
     children: [
       text("Needs the "),
-      link("/docs/installation", "carbon setup"),
+      link(installationPath, "carbon setup"),
       text(" first."),
-      ...(added.length > 0 ? [text(" Also adds "), ...listed(added), text(".")] : []),
+      ...(links.length > 0 ? [text(" Also adds "), ...listed(links), text(".")] : []),
     ],
   }
 
@@ -203,11 +212,7 @@ function expandInstall(node: Node, registry: Registry) {
   node.attributes = []
   node.children = [
     tab("command", [
-      {
-        type: "code",
-        lang: "bash",
-        value: `npx shadcn@latest add ${registryNamespace}/${name}`,
-      },
+      { type: "code", lang: "bash", value: `npx shadcn@latest add ${registryNamespace}/${name}` },
       note,
     ]),
     tab("manual", manual),
@@ -278,8 +283,8 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
     await Promise.all(jobs)
 
     if (installs.length > 0) {
-      const registry = await buildRegistry(siteConfig.url)
-      for (const node of installs) expandInstall(node, registry)
+      const registry = await buildRegistry()
+      for (const node of installs) expandInstall(node, registry, file)
     }
 
     if (demoImports.size > 0) {

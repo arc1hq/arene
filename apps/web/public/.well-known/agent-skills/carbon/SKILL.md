@@ -33,15 +33,16 @@ The theme layer must exist before any component renders correctly. Check for
 missing, follow `https://carbon.style/docs/installation.md`. For a Vite +
 React + TypeScript project, with paths relative to `src/`:
 
-1. Delete the template's `src/index.css`, then run
-   `npx shadcn@latest add https://carbon.style/r/init.json`. It writes
+1. Run `npx shadcn@latest add https://carbon.style/r/init.json`. It writes
    `components.json`, `styles/theme.css`, `styles/interop.css` and `theme/*`,
    and installs StyleX, the fonts and `@stylexjs/unplugin`. Never run
-   `shadcn init`, which requires Tailwind. If `components.json` already
-   exists, run
+   `shadcn init`, which requires Tailwind. Adding a component never writes the
+   theme; this step does. If `components.json` already exists, run
    `npx shadcn@latest registry add @carbon=https://carbon.style/r/{name}.json`,
    `npx shadcn@latest add @carbon/theme` and
-   `npm install -D @stylexjs/unplugin` instead.
+   `npm install -D @stylexjs/unplugin` instead, and set `"rsc": true` in it.
+   Never add carbon to a project with shadcn/ui components: the file names and
+   `:root` variables are the same, and carbon's overwrite theirs.
 2. In `vite.config.ts`, put `stylex()` from `@stylexjs/unplugin/vite` first in
    `plugins`, with `aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] }`
    and `useCSSLayers: { before: ["carbon.base"] }`. Add
@@ -54,8 +55,8 @@ React + TypeScript project, with paths relative to `src/`:
    `["./src/*"]`. The CLI reads the root file; without it, components land in
    a literal `@/` folder. In `tsconfig.node.json`, set `"module": "esnext"` and
    `"moduleResolution": "bundler"`, or `tsc -b` rejects the StyleX plugin.
-5. Import `./styles/theme.css` and `./styles/interop.css`, in that order, at
-   the top of `main.tsx`.
+5. Delete `src/index.css` and its import, then import `./styles/theme.css` and
+   `./styles/interop.css`, in that order, at the top of `main.tsx`.
 
 The CLI cannot make edits 2 to 5, so make them yourself. Without the CLI, step
 1 becomes the installs and file copies under **Manual** on the installation
@@ -71,8 +72,12 @@ selector" overlay from the StyleX plugin; reload once.
 Run `npx shadcn@latest add @carbon/<name>` with the project's package manager.
 The CLI also adds the carbon components and helpers it imports, installs npm
 dependencies and rewrites imports to the aliases in `components.json`.
-`--diff` shows what changed upstream since; `--overwrite` replaces the local
-copy. Once `@carbon` is in `components.json`, `npx shadcn@latest mcp` can
+`--diff <path>` (e.g. `--diff src/components/ui/button.tsx`) shows what changed
+upstream since; without a path it shows only the first five files.
+`--overwrite` replaces the component and the carbon components and helpers it
+pulls in, never the theme files, so local token edits survive. Theme updates
+come from `npx shadcn@latest add @carbon/theme --overwrite`, which replaces
+those edits. Once `@carbon` is in `components.json`, `npx shadcn@latest mcp` can
 search and add carbon components too.
 
 Without the CLI:

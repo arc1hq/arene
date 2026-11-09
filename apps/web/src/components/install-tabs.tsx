@@ -11,7 +11,10 @@ const styles = stylex.create({
 })
 
 export function InstallTabs({ children }: { children?: ReactNode }) {
-  const [value, setValue] = useTabGroup(installMethods[0].value, "install-method", true)
+  const [stored, setValue] = useTabGroup(installMethods[0].value, "install-method", true)
+  const value = installMethods.some((method) => method.value === stored)
+    ? stored
+    : installMethods[0].value
 
   return (
     <Tabs

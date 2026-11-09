@@ -3,6 +3,7 @@ import path from "node:path"
 import { frontmatter } from "fumadocs-core/content/md/frontmatter"
 import type { Plugin } from "vite"
 import {
+  installationPath,
   registryDir,
   registryInitItem,
   registryItemPath,
@@ -15,7 +16,7 @@ type FileType = "registry:ui" | "registry:lib" | "registry:file"
 
 type RegistryFile = { path: string; type: FileType; target: string; content: string }
 
-export type RegistryItem = {
+type RegistryItem = {
   $schema: string
   name: string
   type: "registry:ui" | "registry:lib" | "registry:item"
@@ -28,9 +29,12 @@ export type RegistryItem = {
   docs?: string
 }
 
+type Component = { title: string; description: string; slug: string }
+
 export type Registry = {
   items: Map<string, RegistryItem>
-  components: Map<string, { title: string; description: string; slug: string }>
+  components: Map<string, Component>
+  compiler: string
 }
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../../..")
@@ -53,6 +57,8 @@ const CSS_IMPORT = /@import\s+["']([^"']+)["']/g
 
 const at = (name: string) => `${registryNamespace}/${name}`
 
+const unqualified = (dependency: string) => dependency.slice(registryNamespace.length + 1)
+
 const packageName = (specifier: string) => {
   const parts = specifier.split("/")
   return specifier.startsWith("@") ? parts.slice(0, 2).join("/") : (parts[0] ?? specifier)
@@ -65,19 +71,12 @@ const sorted = (values: Iterable<string>) => [...new Set(values)].sort()
 
 const withNewline = (content: string) => `${content.trimEnd()}\n`
 
+const relative = (file: string) => path.relative(REPO_ROOT, file)
+
 async function readJson(file: string) {
   return JSON.parse(await readFile(file, "utf8")) as {
     dependencies?: Record<string, string>
     devDependencies?: Record<string, string>
-  }
-}
-
-async function versions() {
-  const ui = await readJson(path.join(UI_ROOT, "package.json"))
-  const root = await readJson(path.join(REPO_ROOT, "package.json"))
-  return {
-    dependencies: ui.dependencies ?? {},
-    devDependencies: root.devDependencies ?? {},
   }
 }
 
@@ -89,7 +88,7 @@ async function names(dir: string, suffix: string) {
 }
 
 async function documentedComponents() {
-  const components = new Map<string, { title: string; description: string; slug: string }>()
+  const components = new Map<string, Component>()
   const base = new Set(await names(BASE_DIR, ".tsx"))
 
   for (const name of await names(COMPONENT_DOCS, ".mdx")) {
@@ -106,95 +105,160 @@ async function documentedComponents() {
   return components
 }
 
-type Resolve = {
-  pinned: (pkg: string, from: string) => string
-  component: (name: string, from: string) => string
-  lib: (name: string, from: string) => string
+type Versions = Record<string, string>
+
+function pinned(versions: Versions, pkg: string, from: string) {
+  const range = versions[pkg]
+  if (!range) throw new Error(`${from} imports "${pkg}", which has no version in package.json`)
+  return `${pkg}@${range}`
 }
 
-function dependenciesOf(source: string, from: string, resolve: Resolve, base: string[] = []) {
+type Published = { components: Map<string, Component>; libs: Set<string> }
+
+function dependenciesOf(source: string, from: string, versions: Versions, published: Published) {
   const npm: string[] = []
-  const registry = [...base]
+  const registry: string[] = []
 
   for (const specifier of specifiers(source, SPECIFIER)) {
     if (specifier.startsWith(".")) {
       throw new Error(`${from} imports "${specifier}" relatively; registry files cannot`)
     }
-    if (specifier.startsWith("@ui/base/")) {
-      registry.push(resolve.component(specifier.slice("@ui/base/".length), from))
-    } else if (specifier.startsWith("@ui/lib/")) {
-      registry.push(resolve.lib(specifier.slice("@ui/lib/".length), from))
-    } else if (specifier.startsWith("@ui/theme/")) {
-      continue
+    if (specifier.startsWith("@ui/theme/")) continue
+
+    const [, kind, name] = /^@ui\/(base|lib)\/(.+)$/.exec(specifier) ?? []
+    if (kind && name) {
+      const known = kind === "base" ? published.components.has(name) : published.libs.has(name)
+      if (!known) throw new Error(`${from} imports "${specifier}", which is not published`)
+      registry.push(at(name))
     } else if (specifier.startsWith("@ui/") || specifier.startsWith("@icons/")) {
       throw new Error(`${from} imports "${specifier}", which the registry does not publish`)
     } else if (!PEER_DEPENDENCIES.has(packageName(specifier))) {
-      npm.push(resolve.pinned(packageName(specifier), from))
+      npm.push(pinned(versions, packageName(specifier), from))
     }
   }
 
   return { dependencies: sorted(npm), registryDependencies: sorted(registry) }
 }
 
-async function themeFiles() {
-  const modules = await names(THEME_DIR, ".ts")
-  const files = [
-    ...THEME_STYLESHEETS.map((file) => ({
-      source: path.join(UI_ROOT, file),
-      target: `styles/${file}`,
-    })),
-    ...modules.map((name) => ({
-      source: path.join(THEME_DIR, `${name}.ts`),
-      target: `theme/${name}.ts`,
-    })),
+async function themeFiles(versions: Versions) {
+  const sources = [
+    ...THEME_STYLESHEETS.map((file) => [path.join(UI_ROOT, file), `styles/${file}`] as const),
+    ...(await names(THEME_DIR, ".ts")).map(
+      (name) => [path.join(THEME_DIR, `${name}.ts`), `theme/${name}.ts`] as const,
+    ),
   ]
+  const targets = new Set<string>(sources.map(([, target]) => target))
 
-  return Promise.all(
-    files.map(async ({ source, target }) => {
-      const content = await readFile(source, "utf8")
-      return { target, content: withNewline(content), from: path.relative(REPO_ROOT, source) }
+  const read = await Promise.all(
+    sources.map(async ([source, target]) => {
+      const raw = await readFile(source, "utf8")
+      const css = target.endsWith(".css")
+      const from = relative(source)
+      const npm = specifiers(raw, css ? CSS_IMPORT : SPECIFIER).flatMap((specifier) => {
+        if (!specifier.startsWith("./")) return [pinned(versions, packageName(specifier), from)]
+        const sibling = `${path.posix.join(path.posix.dirname(target), specifier)}.ts`
+        if (targets.has(sibling)) return []
+        throw new Error(`${from} imports "${specifier}", which the theme item does not ship`)
+      })
+      const file: RegistryFile = {
+        path: `registry/carbon/${target}`,
+        type: "registry:file",
+        target,
+        content: withNewline(css ? raw : toConsumerSource(raw)),
+      }
+      return { file, npm }
     }),
   )
-}
 
-function themeDependencies(
-  files: Awaited<ReturnType<typeof themeFiles>>,
-  pinned: Resolve["pinned"],
-) {
-  const npm: string[] = []
-  for (const file of files) {
-    const css = file.target.endsWith(".css")
-    for (const specifier of specifiers(file.content, css ? CSS_IMPORT : SPECIFIER)) {
-      if (specifier.startsWith("./")) {
-        const sibling = `${path.posix.join(path.posix.dirname(file.target), specifier)}.ts`
-        if (files.some((candidate) => candidate.target === sibling)) continue
-        throw new Error(`${file.from} imports "${specifier}", which the theme item does not ship`)
-      }
-      npm.push(pinned(packageName(specifier), file.from))
-    }
+  return {
+    files: read.map(({ file }) => file),
+    dependencies: sorted(read.flatMap(({ npm }) => npm)),
   }
-  return sorted(npm)
 }
 
-const nextSteps = (installation: string) =>
-  [
-    "carbon is installed. Four edits are left, and Installation has each one to copy:",
-    "  1. vite.config.ts: put stylex() from @stylexjs/unplugin/vite first in plugins,",
-    '     with the "@/*" alias and useCSSLayers: { before: ["carbon.base"] }',
-    "  2. package.json: set browserslist to the Baseline 2024 floor",
-    '  3. tsconfig.json and tsconfig.app.json: map "@/*" to "./src/*". The CLI reads',
-    '     tsconfig.json; without it, components land in a literal "@/" folder',
-    '  4. main.tsx: import "./styles/theme.css", then "./styles/interop.css",',
-    "     and delete src/index.css",
-    `See ${installation}`,
-  ].join("\n")
+export async function buildRegistry(): Promise<Registry> {
+  const ui = await readJson(path.join(UI_ROOT, "package.json"))
+  const root = await readJson(path.join(REPO_ROOT, "package.json"))
+  const versions = ui.dependencies ?? {}
+  const published = {
+    components: await documentedComponents(),
+    libs: new Set(await names(LIB_DIR, ".ts")),
+  }
+  const items = new Map<string, RegistryItem>()
+
+  const add = (item: Omit<RegistryItem, "$schema">) => {
+    if (items.has(item.name)) throw new Error(`registry item "${item.name}" is defined twice`)
+    items.set(item.name, { $schema: ITEM_SCHEMA, ...item })
+  }
+
+  const theme = await themeFiles(versions)
+  add({
+    name: THEME_ITEM,
+    type: "registry:item",
+    title: "Theme",
+    description:
+      "The token layer every carbon component reads: theme.css, interop.css, the StyleX token modules and the shared state styles.",
+    dependencies: theme.dependencies,
+    files: theme.files,
+  })
+
+  const sourceItem = async (
+    name: string,
+    file: string,
+    meta: Pick<RegistryItem, "type" | "title" | "description">,
+    target: string,
+  ) => {
+    const source = await readFile(file, "utf8")
+    add({
+      name,
+      ...meta,
+      ...dependenciesOf(source, relative(file), versions, published),
+      files: [
+        {
+          path: `registry/carbon/${target.slice(1)}`,
+          type: meta.type === "registry:lib" ? "registry:lib" : "registry:ui",
+          target,
+          content: withNewline(toConsumerSource(source)),
+        },
+      ],
+    })
+  }
+
+  for (const name of published.libs) {
+    await sourceItem(
+      name,
+      path.join(LIB_DIR, `${name}.ts`),
+      {
+        type: "registry:lib",
+        title: name,
+        description: `The ${name}.ts helper that carbon components import from @/lib.`,
+      },
+      `@lib/${name}.ts`,
+    )
+  }
+
+  for (const [name, { title, description }] of published.components) {
+    await sourceItem(
+      name,
+      path.join(BASE_DIR, `${name}.tsx`),
+      { type: "registry:ui", title, description },
+      `@ui/${name}.tsx`,
+    )
+  }
+
+  return {
+    items,
+    components: published.components,
+    compiler: pinned(root.devDependencies ?? {}, "@stylexjs/unplugin", "package.json"),
+  }
+}
 
 const componentsJson = (registryUrl: string) =>
   `${JSON.stringify(
     {
       $schema: CONFIG_SCHEMA,
       style: "carbon",
-      rsc: false,
+      rsc: true,
       tsx: true,
       tailwind: { config: "", css: "", baseColor: "", cssVariables: true },
       aliases: {
@@ -210,126 +274,39 @@ const componentsJson = (registryUrl: string) =>
     2,
   )}\n`
 
-export async function buildRegistry(siteUrl: string): Promise<Registry> {
-  const { dependencies, devDependencies } = await versions()
-  const components = await documentedComponents()
-  const libs = new Set(await names(LIB_DIR, ".ts"))
-  const items = new Map<string, RegistryItem>()
+export function setupItem({ items, compiler }: Registry, siteUrl: string): RegistryItem {
+  const theme = items.get(THEME_ITEM)
+  if (!theme) throw new Error(`the registry has no "${THEME_ITEM}" item`)
+  const origin = new URL(siteUrl).origin
 
-  const pin = (table: Record<string, string>) => (pkg: string, from: string) => {
-    const range = table[pkg]
-    if (!range) throw new Error(`${from} imports "${pkg}", which has no version in package.json`)
-    return `${pkg}@${range}`
-  }
-
-  const resolve: Resolve = {
-    pinned: pin(dependencies),
-    component: (name, from) => {
-      if (!components.has(name)) {
-        throw new Error(`${from} imports "@ui/base/${name}", which has no docs page to publish`)
-      }
-      return at(name)
-    },
-    lib: (name, from) => {
-      if (!libs.has(name)) throw new Error(`${from} imports "@ui/lib/${name}", which is missing`)
-      return at(name)
-    },
-  }
-
-  const add = (item: Omit<RegistryItem, "$schema">) => {
-    if (items.has(item.name)) throw new Error(`registry item "${item.name}" is defined twice`)
-    items.set(item.name, { $schema: ITEM_SCHEMA, ...item })
-  }
-
-  const theme = await themeFiles()
-  const themeItemFiles: RegistryFile[] = theme.map(({ target, content }) => ({
-    path: `registry/carbon/${target}`,
-    type: "registry:file",
-    target,
-    content,
-  }))
-  const themeNpm = themeDependencies(theme, resolve.pinned)
-  const installation = new URL("/docs/installation", siteUrl).href
-
-  add({
-    name: THEME_ITEM,
-    type: "registry:item",
-    title: "Theme",
-    description:
-      "The token layer every carbon component reads: theme.css, interop.css, the StyleX token modules and the shared state styles.",
-    dependencies: themeNpm,
-    files: themeItemFiles,
-  })
-
-  add({
+  return {
+    $schema: ITEM_SCHEMA,
     name: registryInitItem,
     type: "registry:item",
     title: "Setup",
     description:
       "Sets up carbon in a Vite + React project: writes components.json with the @carbon registry, installs the StyleX runtime and compiler, and adds the theme.",
-    dependencies: themeNpm,
-    devDependencies: [pin(devDependencies)("@stylexjs/unplugin", "the setup item")],
+    dependencies: theme.dependencies,
+    devDependencies: [compiler],
     files: [
       {
         path: "registry/carbon/components.json",
         type: "registry:file",
         target: "~/components.json",
-        content: componentsJson(`${new URL(registryDir, siteUrl).href}/{name}.json`),
+        content: componentsJson(`${origin}${registryDir}/{name}.json`),
       },
-      ...themeItemFiles,
+      ...theme.files,
     ],
-    docs: nextSteps(installation),
-  })
-
-  for (const name of libs) {
-    const from = `packages/ui/src/lib/${name}.ts`
-    const source = await readFile(path.join(UI_ROOT, "src/lib", `${name}.ts`), "utf8")
-    add({
-      name,
-      type: "registry:lib",
-      title: name,
-      description: `The ${name}.ts helper that carbon components import from @/lib.`,
-      ...dependenciesOf(source, from, resolve),
-      files: [
-        {
-          path: `registry/carbon/lib/${name}.ts`,
-          type: "registry:lib",
-          target: `@lib/${name}.ts`,
-          content: withNewline(toConsumerSource(source)),
-        },
-      ],
-    })
+    docs: `carbon is set up. Finish with the edits under Installation: ${origin}${installationPath}`,
   }
-
-  for (const [name, meta] of components) {
-    const from = `packages/ui/src/base/${name}.tsx`
-    const source = await readFile(path.join(BASE_DIR, `${name}.tsx`), "utf8")
-    add({
-      name,
-      type: "registry:ui",
-      title: meta.title,
-      description: meta.description,
-      ...dependenciesOf(source, from, resolve, [at(THEME_ITEM)]),
-      files: [
-        {
-          path: `registry/carbon/ui/${name}.tsx`,
-          type: "registry:ui",
-          target: `@ui/${name}.tsx`,
-          content: withNewline(toConsumerSource(source)),
-        },
-      ],
-    })
-  }
-
-  return { items, components }
 }
 
-export function registryCatalog({ items }: Registry, siteUrl: string) {
+export function registryCatalog(items: RegistryItem[], siteUrl: string) {
   return {
     $schema: REGISTRY_SCHEMA,
     name: siteConfig.name,
-    homepage: siteUrl,
-    items: [...items.values()].map(({ $schema: _schema, files, ...item }) => ({
+    homepage: new URL(siteUrl).origin,
+    items: items.map(({ $schema: _schema, files, ...item }) => ({
       ...item,
       files: files.map(({ content: _content, ...file }) => file),
     })),
@@ -340,7 +317,7 @@ export function componentsAddedBy({ items, components }: Registry, name: string)
   const seen = new Set<string>()
   const visit = (current: string) => {
     for (const dependency of items.get(current)?.registryDependencies ?? []) {
-      const next = dependency.slice(registryNamespace.length + 1)
+      const next = unqualified(dependency)
       if (seen.has(next)) continue
       seen.add(next)
       visit(next)
@@ -350,18 +327,21 @@ export function componentsAddedBy({ items, components }: Registry, name: string)
   return [...seen]
     .flatMap((dependency) => {
       const component = components.get(dependency)
-      return component ? [{ name: dependency, title: component.title, slug: component.slug }] : []
+      return component ? [{ name: dependency, ...component }] : []
     })
     .sort((a, b) => a.title.localeCompare(b.title))
 }
 
+export const componentSourcePath = (name: string) => path.join(BASE_DIR, `${name}.tsx`)
+
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
 
 async function registryFiles(siteUrl: string) {
-  const registry = await buildRegistry(siteUrl)
+  const registry = await buildRegistry()
+  const items = [setupItem(registry, siteUrl), ...registry.items.values()]
   return new Map([
-    [`${registryDir}/registry.json`, json(registryCatalog(registry, siteUrl))],
-    ...[...registry.items].map(([name, item]) => [registryItemPath(name), json(item)] as const),
+    [`${registryDir}/registry.json`, json(registryCatalog(items, siteUrl))],
+    ...items.map((item) => [registryItemPath(item.name), json(item)] as const),
   ])
 }
 

@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "carbon",
   title: "carbon — a React design system on Base UI and StyleX",
   description:
-    "An opinionated React design system built on Base UI and StyleX. Every component ships as source you copy into your project and own.",
+    "An opinionated React design system built on Base UI and StyleX. Every component is a source file you add to your project and own.",
   url: "https://carbon.style",
   ogImage: {
     path: "/og.png",
@@ -25,6 +25,8 @@ export const docsUngroupedLabel = "Get started"
 
 export const docsEntrySlug = "installation"
 export const docsEntryPath = `/docs/${docsEntrySlug}`
+
+export const installationPath = "/docs/installation"
 
 export const docMarkdownPath = (slug: string) => `/docs/${slug}.md`
 
