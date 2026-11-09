@@ -31,6 +31,7 @@ export const installationPath = "/docs/installation"
 export const docMarkdownPath = (slug: string) => `/docs/${slug}.md`
 
 export const llmsTxtPath = "/llms.txt"
+export const homeMarkdownPath = "/index.md"
 export const llmsFullTxtPath = "/llms-full.txt"
 
 export type NavItem = {

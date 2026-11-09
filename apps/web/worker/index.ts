@@ -1,4 +1,10 @@
-import { docMarkdownPath, docsEntrySlug, llmsTxtPath, siteConfig } from "../src/config/site"
+import {
+  docMarkdownPath,
+  docsEntrySlug,
+  homeMarkdownPath,
+  llmsTxtPath,
+  siteConfig,
+} from "../src/config/site"
 
 type Env = { ASSETS: { fetch: (request: Request) => Promise<Response> } }
 
@@ -23,7 +29,7 @@ export function prefersMarkdown(accept: string | null) {
 
 export function markdownPath(pathname: string) {
   const path = pathname.replace(/\/+$/, "") || "/"
-  if (path === "/") return llmsTxtPath
+  if (path === "/") return homeMarkdownPath
   if (path === "/docs") return docMarkdownPath(docsEntrySlug)
   if (path.startsWith("/docs/") && !path.endsWith(".md")) return docMarkdownPath(path.slice(6))
   return undefined

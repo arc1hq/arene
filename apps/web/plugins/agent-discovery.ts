@@ -3,6 +3,7 @@ import { createHash } from "node:crypto"
 import { readdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import type { Plugin } from "vite"
+import { homeMarkdownPath } from "../src/config/site"
 import { readPages } from "./docs-markdown"
 import { sourcesEmbeddedBy } from "./embedded-sources"
 
@@ -102,6 +103,11 @@ async function headersFile(options: Options) {
     ],
     [API_CATALOG, `  Content-Type: ${LINKSET}`],
     [llmsTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
+    [
+      homeMarkdownPath,
+      "  Content-Type: text/markdown; charset=utf-8",
+      link(`<${new URL("/", siteUrl).href}>; rel="canonical"`),
+    ],
     [llmsFullTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [SKILLS_INDEX, "  Content-Type: application/json; charset=utf-8"],
     [

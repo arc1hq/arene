@@ -83,7 +83,7 @@ function Home() {
           its page: {componentCount} components for forms, menus, dialogs, navigation and layout.
           Styles compile to atomic CSS at build time, every token is a light and dark pair, and each
           docs page is also served as Markdown, so an agent can read and install a component the
-          same way you do.
+          same way you do. Light and dark follow the system setting, with nothing to wire up.
         </p>
 
         <HStack render={<nav />} align="center" gap={5} xstyle={styles.nav}>

@@ -14,7 +14,7 @@ test("markdown is chosen only when asked for at least as strongly as HTML", () =
 })
 
 test("each page maps to its Markdown twin", () => {
-  assert.equal(markdownPath("/"), "/llms.txt")
+  assert.equal(markdownPath("/"), "/index.md")
   assert.equal(markdownPath("/docs"), "/docs/installation.md")
   assert.equal(markdownPath("/docs/"), "/docs/installation.md")
   assert.equal(markdownPath("/docs/components/button"), "/docs/components/button.md")
