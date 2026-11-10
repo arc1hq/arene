@@ -3,10 +3,10 @@ import { createFileRoute, Outlet } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { Container } from "@ui/base/container"
 import { SidebarInset, SidebarProvider } from "@ui/base/sidebar"
-import { space } from "@ui/theme/tokens.stylex"
+import { space, width } from "@ui/theme/tokens.stylex"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { SiteHeader } from "@/components/site-header"
-import { shell } from "@/styles/tokens.stylex"
+import { shell, shellQuery } from "@/styles/tokens.stylex"
 
 const railWidth: CSSProperties & { "--carbon-sidebar-width": string } = {
   "--carbon-sidebar-width": "15rem",
@@ -21,6 +21,7 @@ const styles = stylex.create({
   },
   content: {
     position: "relative",
+    maxWidth: { default: width.xl3, [shellQuery.toc]: "64rem" },
     paddingBlockStart: space.s10,
     paddingBlockEnd: space.s24,
   },

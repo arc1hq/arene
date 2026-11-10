@@ -9,7 +9,6 @@ import {
 } from "fumadocs-core/toc"
 import * as stylex from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, duration, ease, leading, space, text } from "@ui/theme/tokens.stylex"
 import { shell } from "@/styles/tokens.stylex"
 
@@ -32,7 +31,6 @@ const styles = stylex.create({
     width: "13rem",
     height: "100%",
     flexShrink: 0,
-    display: { default: "none", [breakpoints.xl]: "block" },
   },
   sticky: {
     position: "sticky",

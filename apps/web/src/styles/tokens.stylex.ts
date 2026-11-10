@@ -10,7 +10,7 @@ export const shellLayer = stylex.defineConsts({
 })
 
 export const shellQuery = stylex.defineConsts({
-  gutters: "@container (min-width: 78rem)",
+  toc: "@container (min-width: 64rem)",
 })
 
 export const themeIcon = stylex.defineConsts({

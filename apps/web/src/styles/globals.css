@@ -102,3 +102,14 @@
     }
   }
 }
+
+.typeset-docs > :where(p, ul, ol, blockquote, h2, h3, h4, dl, hr, [data-slot="alert"]),
+.typeset-docs :where(.mdx-steps) :where(p) {
+  max-inline-size: 66ch;
+}
+
+@container (width < 64rem) {
+  .typeset-docs :where(h2, h3, h4)[id] {
+    scroll-margin-top: 3rem;
+  }
+}

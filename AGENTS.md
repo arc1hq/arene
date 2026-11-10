@@ -194,7 +194,7 @@ Four things StyleX cannot express, and where each lives:
 | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | Pierre Highlights spans, `.mdx-steps` counters, file-tree keyframes, alert description margins                  | `packages/ui/mdx.css`             |
 | `@property`, scroll-driven masks, drawer gestures, icon sizing                                                    | `packages/ui/interop.css`         |
-| `.no-transitions`, `::selection`, `.typeset-docs`, `[data-active]` on TOC items, the pre-hydration collapsed rail, the install-tabs heading row margins | `apps/web/src/styles/globals.css` |
+| `.no-transitions`, `::selection`, `.typeset-docs`, the prose measure and heading scroll margin, `[data-active]` on TOC items, the pre-hydration collapsed rail, the install-tabs heading row margins | `apps/web/src/styles/globals.css` |
 | Everything else                                                                                                   | `stylex.create()`                 |
 
 Choose the styling mechanism based on who owns the state:

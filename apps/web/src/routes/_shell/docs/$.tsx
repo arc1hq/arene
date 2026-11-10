@@ -6,12 +6,14 @@ import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, leading, space, text } from "@ui/theme/tokens.stylex"
 import { DocsPager } from "@/components/docs-pager"
 import { ArticleLayout } from "@/components/article-layout"
+import { DocsPageBar } from "@/components/docs-page-bar"
 import { mdxComponents } from "@/components/mdx"
 import { PageActions } from "@/components/page-actions"
 import { useDocContent } from "@/lib/doc-content"
 import { adjacentDocs, findDoc } from "@/lib/docs"
 import { docMarkdownPath } from "@/config/site"
 import { pageHead } from "@/lib/page-head"
+import { shellQuery } from "@/styles/tokens.stylex"
 
 const styles = stylex.create({
   article: { minWidth: 0, flexGrow: 1 },
@@ -38,6 +40,14 @@ const styles = stylex.create({
     gridRowEnd: "title",
     gridColumnStart: "title",
     gridColumnEnd: "title",
+  },
+  eyebrow: {
+    display: { default: "none", [shellQuery.toc]: "block" },
+    color: color.mutedForeground,
+    marginBlockEnd: space.s2,
+    fontSize: text.sm,
+    lineHeight: leading.sm,
+    fontWeight: 500,
   },
   description: {
     gridRowStart: "description",
@@ -82,13 +92,15 @@ function DocPage() {
 }
 
 function DocArticle({ slug }: { slug: string }) {
-  const { title, description } = findDoc(slug)
+  const { title, description, group } = findDoc(slug)
   const { toc, Content } = useDocContent(slug)
   const { prev, next } = adjacentDocs(slug)
 
   return (
     <ArticleLayout toc={toc}>
       <article {...stylex.props(styles.article)}>
+        <DocsPageBar group={group} title={title} toc={toc} />
+        {group && <p {...stylex.props(styles.eyebrow)}>{group}</p>}
         <header {...stylex.props(styles.header)}>
           <Heading level={1} xstyle={styles.title}>
             {title}

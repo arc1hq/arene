@@ -6,14 +6,12 @@ import { DocsToc } from "@/components/docs-toc"
 import { shellQuery } from "@/styles/tokens.stylex"
 
 const styles = stylex.create({
-  body: { position: "relative", minWidth: 0 },
-  toc: {
-    display: { default: "none", [shellQuery.gutters]: "block" },
-    position: "absolute",
-    insetInlineStart: `calc(100% + ${space.s12})`,
-    top: 0,
-    bottom: 0,
+  body: {
+    display: "grid",
+    gridTemplateColumns: { default: "minmax(0, 1fr)", [shellQuery.toc]: "minmax(0, 1fr) 13rem" },
+    columnGap: space.s12,
   },
+  toc: { display: { default: "none", [shellQuery.toc]: "block" } },
 })
 
 export function ArticleLayout({ children, toc }: { children: ReactNode; toc: TOCItemType[] }) {
