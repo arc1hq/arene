@@ -136,7 +136,6 @@ export function DocsSearch() {
     <>
       <button
         type="button"
-        aria-label="Search docs"
         aria-keyshortcuts="Meta+K Control+K /"
         onClick={show}
         onPointerEnter={preload}
