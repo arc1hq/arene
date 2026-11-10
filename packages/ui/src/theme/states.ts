@@ -108,7 +108,7 @@ export const states = stylex.create({
   },
 
   wellKey: {
-    "--carbon-border-color": color.transparent,
+    "--carbon-border-color": color.wellKeyEdge,
     backgroundColor: color.wellKey,
     backgroundImage: "none",
     "--carbon-key-surface": shadow.wellKey,

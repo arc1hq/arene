@@ -60,6 +60,7 @@ export const color = stylex.defineVars({
     `light-dark(${color.background}, color-mix(in oklab, ${color.input} 30%, transparent))`,
   well: "light-dark(oklch(0.965 0 0), oklch(0.205 0 0))",
   wellKey: "light-dark(oklch(1 0 0), oklch(0.3 0 0))",
+  wellKeyEdge: "light-dark(transparent, oklch(0 0 0 / 60%))",
 
   calloutInfoBorder:
     "light-dark(color-mix(in oklab, oklch(68.5% 0.169 237.323) 25%, transparent), color-mix(in oklab, oklch(74.6% 0.16 232.661) 25%, transparent))",
@@ -136,7 +137,7 @@ export const shadow = stylex.defineConsts({
   groove: `inset 0 1px 1px ${color.grooveShadow}`,
   well: "inset 0 1px 1.5px light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 25%))",
   wellKey:
-    "inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 8%)), 0 0 0 0.5px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 60%)), 0 1px 2px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 45%)), 0 2px 4px -1px light-dark(oklch(0 0 0 / 5%), transparent)",
+    "inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 8%)), 0 0 0 0.5px light-dark(oklch(0 0 0 / 10%), transparent), 0 1px 2px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 45%)), 0 2px 4px -1px light-dark(oklch(0 0 0 / 5%), transparent)",
 })
 
 export const ease = stylex.defineConsts({
