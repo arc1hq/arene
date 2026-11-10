@@ -66,7 +66,7 @@ type Entry = {
   run: () => void
 }
 
-type Group = { value: string; items: Entry[] }
+type Group = { value: string; score: number; items: Entry[] }
 
 let indexRequest: Promise<SearchIndex> | undefined
 export function loadIndex() {
@@ -105,7 +105,9 @@ function containsAll(value: string, { terms }: Query) {
   return terms.every((term) => haystack.includes(term))
 }
 
-function best<T>(items: T[], score: (item: T) => number | undefined, limit: number) {
+type Ranked<T> = { item: T; score: number }
+
+function best<T>(items: T[], score: (item: T) => number | undefined, limit: number): Ranked<T>[] {
   return items
     .map((item, index) => ({ item, index, score: score(item) }))
     .filter(
@@ -113,7 +115,18 @@ function best<T>(items: T[], score: (item: T) => number | undefined, limit: numb
     )
     .sort((a, b) => a.score - b.score || a.index - b.index)
     .slice(0, limit)
-    .map((entry) => entry.item)
+}
+
+function unranked<T>(items: T[]): Ranked<T>[] {
+  return items.map((item) => ({ item, score: 0 }))
+}
+
+function rankedGroup<T>(value: string, ranked: Ranked<T>[], entry: (item: T) => Entry): Group {
+  return {
+    value,
+    score: ranked[0]?.score ?? Number.POSITIVE_INFINITY,
+    items: ranked.map(({ item }) => entry(item)),
+  }
 }
 
 type Heading = { doc: DocMeta; id: string; title: string; depth: number }
@@ -169,12 +182,13 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
       rank(doc.title, query) ??
       (containsAll(`${doc.title} ${doc.description}`, query) ? 5 : undefined)
 
-    const pageGroups: Group[] = groups.map((group) => ({
-      value: group.label,
-      items: (searching ? best(group.items, pageScore, LIMIT.pages) : group.items).map((doc) =>
-        pageEntry(doc),
+    const pageGroups = groups.map((group) =>
+      rankedGroup(
+        group.label,
+        searching ? best(group.items, pageScore, LIMIT.pages) : unranked(group.items),
+        (doc) => pageEntry(doc),
       ),
-    }))
+    )
 
     const headingScore = (heading: Heading) => {
       const own = rank(heading.title, query)
@@ -185,28 +199,30 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
       const page = rank(heading.doc.title, parseQuery(rest.join(" ")))
       return page === undefined ? undefined : 10 + page
     }
-    const headingGroup: Group = {
-      value: "Headings",
-      items: searching
-        ? best(headings, headingScore, LIMIT.headings).map((heading) => ({
-            value: `heading:${heading.doc.slug}#${heading.id}`,
-            crumb: heading.doc.title,
-            label: heading.title,
-            run: () =>
-              navigate({ to: "/docs/$", params: { _splat: heading.doc.slug }, hash: heading.id }),
-          }))
-        : [],
-    }
+    const headingGroup = rankedGroup(
+      "Headings",
+      searching ? best(headings, headingScore, LIMIT.headings) : [],
+      (heading) => ({
+        value: `heading:${heading.doc.slug}#${heading.id}`,
+        crumb: heading.doc.title,
+        label: heading.title,
+        run: () =>
+          navigate({ to: "/docs/$", params: { _splat: heading.doc.slug }, hash: heading.id }),
+      }),
+    )
 
-    const recentGroup: Group = {
-      value: "Recent",
-      items: searching
+    const recentGroup = rankedGroup(
+      "Recent",
+      searching
         ? []
-        : recent.flatMap((slug) => {
-            const doc = docsBySlug.get(slug)
-            return doc && doc !== currentDoc ? [pageEntry(doc, "recent")] : []
-          }),
-    }
+        : unranked(
+            recent.flatMap((slug) => {
+              const doc = docsBySlug.get(slug)
+              return doc && doc !== currentDoc ? [doc] : []
+            }),
+          ),
+      (doc) => pageEntry(doc, "recent"),
+    )
 
     const actions: (Entry & { keywords: string })[] = [
       {
@@ -240,16 +256,17 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
         run: () => window.open(siteConfig.socials.github, "_blank", "noopener,noreferrer"),
       },
     ]
-    const actionGroup: Group = {
-      value: "Actions",
-      items: searching
+    const actionGroup = rankedGroup<Entry & { keywords: string }>(
+      "Actions",
+      searching
         ? best(actions, (action) => rank(`${action.label} ${action.keywords}`, query), 99)
-        : actions,
-    }
-
-    return [recentGroup, ...pageGroups, headingGroup, actionGroup].filter(
-      (group) => group.items.length > 0,
+        : unranked(actions),
+      (action) => action,
     )
+
+    return [recentGroup, ...pageGroups, headingGroup, actionGroup]
+      .filter((group) => group.items.length > 0)
+      .sort((a, b) => a.score - b.score)
   }, [input, headings, recent, currentDoc, dark, navigate, setTheme])
 
   const onOpenChangeWithReset = (next: boolean) => {
