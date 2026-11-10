@@ -32,7 +32,7 @@ const styles = stylex.create({
     position: "relative",
     alignSelf: "stretch",
     flexShrink: 0,
-    backgroundColor: color.buttonSecondaryEdge,
+    backgroundColor: color.keyEdge,
   },
   separatorVertical: { width: 1, marginInlineStart: -1 },
   separatorHorizontal: { height: 1, marginBlockStart: -1 },

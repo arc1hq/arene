@@ -57,11 +57,11 @@ export const states = stylex.create({
   },
 
   key: {
-    "--carbon-border-color": color.buttonSecondaryEdge,
-    backgroundColor: color.buttonSecondaryBg,
-    backgroundImage: `linear-gradient(to bottom, ${color.buttonSecondaryTop}, transparent)`,
+    "--carbon-border-color": color.keyEdge,
+    backgroundColor: color.keyBg,
+    backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, transparent)`,
     backgroundOrigin: "border-box",
-    "--carbon-key-surface": shadow.buttonSecondary,
+    "--carbon-key-surface": shadow.key,
   },
 
   keyChoice: {

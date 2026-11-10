@@ -29,11 +29,11 @@ export const color = stylex.defineVars({
   buttonPrimarySheen: "light-dark(oklch(1 0 0 / 14%), oklch(1 0 0 / 40%))",
   buttonDestructiveHighlight: "oklch(1 0 0 / 16%)",
   buttonDrop: "light-dark(oklch(0 0 0 / 20%), oklch(0 0 0 / 50%))",
-  buttonSecondaryBg: "light-dark(oklch(0.98 0 0), oklch(0.21 0 0))",
-  buttonSecondaryTop: "light-dark(oklch(1 0 0), oklch(1 0 0 / 5%))",
-  buttonSecondaryEdge: "light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 36%))",
-  buttonSecondaryHighlight: "light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 7%))",
-  buttonSecondaryDrop: "light-dark(oklch(0 0 0 / 4%), oklch(0 0 0 / 30%))",
+  keyBg: "light-dark(oklch(0.98 0 0), oklch(0.21 0 0))",
+  keyTop: "light-dark(oklch(1 0 0), oklch(1 0 0 / 5%))",
+  keyEdge: "light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 36%))",
+  keyHighlight: "light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 7%))",
+  keyDrop: "light-dark(oklch(0 0 0 / 4%), oklch(0 0 0 / 30%))",
 
   tray: "light-dark(oklch(0.985 0 0), oklch(0.17 0 0))",
   raisedHighlight: "light-dark(transparent, oklch(1 0 0 / 4%))",
@@ -119,12 +119,12 @@ export const shadow = stylex.defineConsts({
 
   buttonPrimary: `inset 0 1px 0 ${color.buttonPrimaryHighlight}, 0 1px 2px ${color.buttonDrop}`,
   buttonDestructive: `inset 0 1px 0 ${color.buttonDestructiveHighlight}, 0 1px 2px ${color.buttonDrop}`,
-  buttonSecondary: `inset 0 1px 0 ${color.buttonSecondaryHighlight}, 0 1px 1px ${color.buttonSecondaryDrop}`,
+  key: `inset 0 1px 0 ${color.keyHighlight}, 0 1px 1px ${color.keyDrop}`,
 
   popup: `inset 0 0 1px 1px ${color.raisedHighlight}, 0 0 0 1px ${color.popupRing}, 0 1px 2px ${color.popupShadowNear}, 0 4px 12px -2px ${color.popupShadowFar}`,
   popupLifted: `inset 0 0 1px 1px ${color.raisedHighlight}, 0 0 0 1px ${color.popupRing}, 0 2px 4px ${color.popupShadowNear}, 0 16px 40px -8px ${color.popupShadowFar}`,
 
-  thumb: `0 0 0 0.5px ${color.thumbRing}, 0 1px 1px ${color.buttonSecondaryDrop}`,
+  thumb: `0 0 0 0.5px ${color.thumbRing}, 0 1px 1px ${color.keyDrop}`,
 
   peekLeft: `4px 0 8px -4px ${color.popupShadowNear}, 12px 0 24px -12px ${color.popupShadowFar}`,
   peekRight: `-4px 0 8px -4px ${color.popupShadowNear}, -12px 0 24px -12px ${color.popupShadowFar}`,

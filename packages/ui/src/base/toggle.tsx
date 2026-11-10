@@ -22,8 +22,8 @@ const styles = stylex.create({
   pressedKey: {
     color: color.secondaryForeground,
     backgroundClip: "border-box",
-    "--carbon-button-highlight": color.buttonSecondaryHighlight,
-    "--carbon-button-drop": color.buttonSecondaryDrop,
+    "--carbon-button-highlight": color.keyHighlight,
+    "--carbon-button-drop": color.keyDrop,
   },
   onWell: { backgroundColor: { default: null, ":hover": color.itemHighlightBg } },
   segment: {

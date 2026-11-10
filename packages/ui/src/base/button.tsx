@@ -28,7 +28,7 @@ const buttonDestructiveForeground = "oklch(0.985 0 0)"
 const buttonDestructiveEdge = "oklch(0 0 0 / 20%)"
 const buttonDestructiveSheen = "oklch(1 0 0 / 20%)"
 const buttonReflection = "oklch(1 0 0 / 10%)"
-const buttonSecondaryHoverBg = "light-dark(oklch(0.96 0 0), oklch(0.245 0 0))"
+const keyHoverBg = "light-dark(oklch(0.96 0 0), oklch(0.245 0 0))"
 
 type ButtonGroupOrientation = "horizontal" | "vertical"
 
@@ -114,16 +114,16 @@ const variants = stylex.create({
     "--carbon-menu-open-fg": color.foreground,
   },
   secondary: {
-    backgroundColor: { default: color.buttonSecondaryBg, ":hover": buttonSecondaryHoverBg },
-    backgroundImage: `linear-gradient(to bottom, ${color.buttonSecondaryTop}, transparent)`,
+    backgroundColor: { default: color.keyBg, ":hover": keyHoverBg },
+    backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, transparent)`,
     backgroundOrigin: "border-box",
-    "--carbon-border-color": color.buttonSecondaryEdge,
-    "--carbon-button-highlight": color.buttonSecondaryHighlight,
-    "--carbon-button-drop": color.buttonSecondaryDrop,
+    "--carbon-border-color": color.keyEdge,
+    "--carbon-button-highlight": color.keyHighlight,
+    "--carbon-button-drop": color.keyDrop,
     color: color.secondaryForeground,
     boxShadow: {
-      default: shadow.buttonSecondary,
-      ":focus-visible": `${shadow.buttonSecondary}, ${shadow.ring}`,
+      default: shadow.key,
+      ":focus-visible": `${shadow.key}, ${shadow.ring}`,
     },
     "--carbon-menu-open-bg": color.secondary,
     "--carbon-menu-open-fg": color.secondaryForeground,

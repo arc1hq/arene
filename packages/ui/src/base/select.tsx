@@ -12,7 +12,7 @@ import { FieldStateContext } from "@ui/lib/field-state"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, layer, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
-const fieldHoverBg = `light-dark(${color.buttonSecondaryBg}, color-mix(in oklab, ${color.input} 50%, transparent))`
+const fieldHoverBg = `light-dark(${color.keyBg}, color-mix(in oklab, ${color.input} 50%, transparent))`
 
 const styles = stylex.create({
   hidden: { opacity: 0 },
