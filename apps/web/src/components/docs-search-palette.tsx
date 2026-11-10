@@ -1,7 +1,6 @@
-import { Fragment, useEffect, useMemo, useState, type ComponentType } from "react"
+import { useEffect, useMemo, useState, type ComponentType } from "react"
 import { useNavigate, useRouterState } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
-import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
 import { SunHorizonIcon } from "@phosphor-icons/react/dist/csr/SunHorizon"
 import type { IconProps } from "@phosphor-icons/react"
@@ -9,17 +8,19 @@ import {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandFooter,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
 } from "@ui/base/command"
 import { DialogClose } from "@ui/base/dialog"
 import { InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
+import { Kbd, KbdGroup } from "@ui/base/kbd"
+import { HStack } from "@ui/base/stack"
 import { toast } from "@ui/base/toast"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
-import { color, leading, space, text, width } from "@ui/theme/tokens.stylex"
+import { color, leading, text, width } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 import GitHubIcon from "@icons/GitHubIcon"
 import { useTheme } from "@/components/theme-provider"
@@ -30,27 +31,21 @@ import { searchIndexPath, type SearchIndex } from "@/lib/search-index"
 import { recentSlugs } from "@/lib/search-recent"
 
 const styles = stylex.create({
-  dialog: { maxWidth: { default: "none", [breakpoints.md]: width.lg } },
-  text: {
-    display: "flex",
-    flexDirection: { default: "column", [breakpoints.md]: "row" },
-    alignItems: { default: "stretch", [breakpoints.md]: "baseline" },
-    columnGap: space.s2,
-    minWidth: 0,
+  dialog: {
+    maxWidth: { default: "none", [breakpoints.md]: width.lg },
+    "--carbon-command-list-height": { default: "24rem", [breakpoints.maxMd]: "none" },
   },
-  fixed: { flexShrink: 0 },
+  text: { display: "flex", flexDirection: "column", minWidth: 0 },
+  truncate: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   detail: {
-    minWidth: 0,
-    fontSize: text.xs,
-    lineHeight: leading.xs,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
+    fontSize: text.xs,
+    lineHeight: leading.xs,
     color: color.mutedForeground,
   },
-  mutedFixed: { flexShrink: 0, color: color.mutedForeground },
-  crumbIcon: { flexShrink: 0, width: space.s3, height: space.s3, color: color.mutedForeground },
-  heading: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  icon: { flexShrink: 0, color: color.mutedForeground },
 })
 
 const LIMIT = { pages: 6, headings: 8 }
@@ -62,7 +57,6 @@ type Entry = {
   icon?: Icon
   label: string
   detail?: string
-  crumb?: string
   run: () => void
 }
 
@@ -204,8 +198,8 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
       searching ? best(headings, headingScore, LIMIT.headings) : [],
       (heading) => ({
         value: `heading:${heading.doc.slug}#${heading.id}`,
-        crumb: heading.doc.title,
         label: heading.title,
+        detail: heading.doc.title,
         run: () =>
           navigate({ to: "/docs/$", params: { _splat: heading.doc.slug }, hash: heading.id }),
       }),
@@ -296,42 +290,44 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
         </CommandInput>
         <CommandEmpty>No results for “{input.trim()}”.</CommandEmpty>
         <CommandList>
-          {(group: Group, groupIndex: number) => (
-            <Fragment key={group.value}>
-              {groupIndex > 0 && <CommandSeparator />}
-              <CommandGroup heading={group.value} items={group.items}>
-                {(entry: Entry) => (
-                  <CommandItem
-                    key={entry.value}
-                    value={entry}
-                    onClick={() => {
-                      onOpenChangeWithReset(false)
-                      entry.run()
-                    }}
-                  >
-                    {entry.icon && <entry.icon {...stylex.props(styles.mutedFixed)} />}
-                    {entry.crumb && (
-                      <>
-                        <span {...stylex.props(styles.mutedFixed)}>{entry.crumb}</span>
-                        <CaretRightIcon aria-hidden {...stylex.props(styles.crumbIcon)} />
-                      </>
-                    )}
-                    {entry.detail ? (
-                      <span {...stylex.props(styles.text)}>
-                        <span {...stylex.props(styles.fixed)}>{entry.label}</span>
-                        <span {...stylex.props(styles.detail)}>{entry.detail}</span>
-                      </span>
-                    ) : (
-                      <span {...stylex.props(entry.crumb ? styles.heading : styles.fixed)}>
-                        {entry.label}
-                      </span>
-                    )}
-                  </CommandItem>
-                )}
-              </CommandGroup>
-            </Fragment>
+          {(group: Group) => (
+            <CommandGroup key={group.value} heading={group.value} items={group.items}>
+              {(entry: Entry) => (
+                <CommandItem
+                  key={entry.value}
+                  value={entry}
+                  onClick={() => {
+                    onOpenChangeWithReset(false)
+                    entry.run()
+                  }}
+                >
+                  {entry.icon && <entry.icon {...stylex.props(styles.icon)} />}
+                  <span {...stylex.props(styles.text)}>
+                    <span {...stylex.props(styles.truncate)}>{entry.label}</span>
+                    {entry.detail && <span {...stylex.props(styles.detail)}>{entry.detail}</span>}
+                  </span>
+                </CommandItem>
+              )}
+            </CommandGroup>
           )}
         </CommandList>
+        <CommandFooter xstyle={visibility.flexFromMd}>
+          <HStack align="center" gap={1.5}>
+            <KbdGroup>
+              <Kbd>↑</Kbd>
+              <Kbd>↓</Kbd>
+            </KbdGroup>
+            Navigate
+          </HStack>
+          <HStack align="center" gap={1.5}>
+            <Kbd>↵</Kbd>
+            Open
+          </HStack>
+          <HStack align="center" gap={1.5}>
+            <Kbd>esc</Kbd>
+            Close
+          </HStack>
+        </CommandFooter>
       </Command>
     </CommandDialog>
   )

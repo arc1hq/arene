@@ -26,6 +26,8 @@ import {
   width,
 } from "@ui/theme/tokens.stylex"
 
+const panelRadius = `calc(var(--carbon-command-radius, ${radius.xl}) - ${space.s1})`
+
 const styles = stylex.create({
   root: {
     display: "flex",
@@ -36,16 +38,11 @@ const styles = stylex.create({
     "--carbon-command-radius": radius.xl,
     borderRadius: "var(--carbon-command-radius)",
     padding: space.s1,
-    backgroundColor: color.popover,
+    backgroundColor: color.tray,
     color: color.popoverForeground,
   },
   inputWrapper: {
-    marginInline: `calc(-1 * ${space.s1})`,
-    marginBlockStart: `calc(-1 * ${space.s1})`,
     paddingInline: space.s1,
-    borderBlockEndWidth: 1,
-    borderBlockEndStyle: "solid",
-    borderBlockEndColor: color.border,
   },
   inputFrame: {
     minHeight: space.s10,
@@ -60,27 +57,31 @@ const styles = stylex.create({
     overflowX: "hidden",
     overflowY: "auto",
     overscrollBehavior: "contain",
+    borderRadius: panelRadius,
+    backgroundColor: { default: color.popover, ":empty": color.transparent },
+    boxShadow: { default: shadow.raised, ":empty": "none" },
     scrollPaddingTop: space.s1,
     scrollPaddingBottom: space.s1,
     outlineStyle: "none",
   },
   empty: {
-    paddingBlock: { default: space.s6, ":empty": 0 },
+    paddingBlock: { default: space.s8, ":empty": 0 },
     textAlign: "center",
     fontSize: text.sm,
     lineHeight: leading.sm,
+    color: color.mutedForeground,
   },
   group: { overflow: "hidden", padding: space.s1, color: color.foreground },
   heading: {
     paddingInline: space.s2,
-    paddingBlock: space.s1_5,
+    paddingBlockStart: space.s2,
+    paddingBlockEnd: space.s1,
     fontSize: text.xs,
     lineHeight: leading.xs,
     fontWeight: 500,
     color: color.mutedForeground,
   },
   separator: {
-    marginInline: `calc(-1 * ${space.s1})`,
     height: 1,
     backgroundColor: color.border,
   },
@@ -104,6 +105,17 @@ const styles = stylex.create({
     fontSize: text.xs,
     lineHeight: leading.xs,
     letterSpacing: tracking.widest,
+    color: color.mutedForeground,
+  },
+  footer: {
+    display: "flex",
+    alignItems: "center",
+    gap: space.s4,
+    paddingInline: space.s2,
+    paddingBlockStart: space.s2,
+    paddingBlockEnd: space.s1,
+    fontSize: text.xs,
+    lineHeight: leading.xs,
     color: color.mutedForeground,
   },
   dialogContent: {
@@ -137,6 +149,7 @@ const commandStyles = {
   itemHighlighted: states.itemHighlight,
   itemDisabled: states.disabled,
   shortcut: styles.shortcut,
+  footer: styles.footer,
 }
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
@@ -424,10 +437,34 @@ function CommandShortcut({
   })
 }
 
+function CommandFooter({
+  render,
+  ref,
+  style,
+  xstyle,
+  className,
+  ...props
+}: useRender.ComponentProps<"div"> & Overrides) {
+  const sx = stylex.props(styles.footer, xstyle)
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    props: {
+      "data-slot": "command-footer",
+      ...sx,
+      ...props,
+      className: clsx(sx.className, className),
+      style: { ...sx.style, ...style },
+    },
+  })
+}
+
 export {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandFooter,
   CommandGroup,
   CommandInput,
   CommandItem,

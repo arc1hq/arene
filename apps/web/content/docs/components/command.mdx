@@ -73,6 +73,7 @@ import {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandFooter,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -123,10 +124,15 @@ Command
     ├── CommandSeparator
     └── CommandGroup
         └── CommandItem
+└── CommandFooter
 ```
 
 `CommandEmpty` sits before `CommandList`, not inside it. The list is a
 listbox, and a status message is not one of its options.
+
+`Command` is a tray, and `CommandList` is the raised panel inside it. The
+input and `CommandFooter` sit on the tray. When nothing matches, the list
+drops its panel and the empty message shows on the tray.
 
 ## Groups
 
@@ -245,8 +251,8 @@ The style maps behind the component. Spread them onto any element.
 
 | Key               | What it is                          |
 | ----------------- | ----------------------------------- |
-| `root`            | The panel: surface, radius, padding |
-| `list`            | The scrolling list                  |
+| `root`            | The tray: surface, radius, padding  |
+| `list`            | The raised, scrolling results panel |
 | `empty`           | The empty message                   |
 | `group`           | A group's padding                   |
 | `heading`         | A group heading                     |
@@ -255,9 +261,10 @@ The style maps behind the component. Spread them onto any element.
 | `itemHighlighted` | The highlight fill and inset ring   |
 | `itemDisabled`    | The dimmed, inert item              |
 | `shortcut`        | `CommandShortcut`                   |
+| `footer`          | `CommandFooter`, a row on the tray  |
 
 `itemDisabled` is `disabled` from `states` in `theme/states.ts`, the same dim
-every other control uses. `root` keeps its own fill. The panel is inline, so it
+every other control uses. `root` keeps its own fill. The tray is inline, so it
 takes no popup ring or shadow.
 
 ### Data attributes
@@ -270,5 +277,6 @@ takes no popup ring or shadow.
 | `data-slot="command-group"`         | a group    | Targets a group from a parent     |
 | `data-slot="command-group-heading"` | a heading  | Targets a heading from a parent   |
 | `data-slot="command-item"`          | an item    | Targets items from a parent       |
+| `data-slot="command-footer"`        | the footer | Targets the footer from a parent  |
 | `data-highlighted`, `data-disabled` | an item    | Base UI writes them               |
 | `data-slot="dialog-content"`        | the dialog | Targets the animated dialog panel |
