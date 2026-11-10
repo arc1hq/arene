@@ -6,6 +6,7 @@ import { SidebarTrigger, useSidebar } from "@ui/base/sidebar"
 import { HStack } from "@ui/base/stack"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, space } from "@ui/theme/tokens.stylex"
+import { visibility } from "@ui/theme/visibility"
 import GitHubIcon from "@icons/GitHubIcon"
 import { CarbonFace } from "@/components/carbon-face"
 import { DocsSearch } from "@/components/docs-search"
@@ -48,7 +49,6 @@ const styles = stylex.create({
   mark: { width: space.s6, height: space.s6 },
   githubIcon: { width: space.s4, height: space.s4 },
   bar: { height: "100%", minWidth: 0, flexGrow: 1, paddingInline: space.s4 },
-  desktopNav: { display: { default: "none", [breakpoints.md]: "flex" } },
   trailing: { marginInlineStart: "auto" },
 })
 
@@ -91,7 +91,7 @@ export function SiteHeader() {
           align="center"
           xstyle={[styles.bar, !railed && styles.barCollapsed]}
         >
-          <HStack render={<nav />} align="center" gap={1} xstyle={styles.desktopNav}>
+          <HStack render={<nav />} align="center" gap={1} xstyle={visibility.flexFromMd}>
             <NavItems />
           </HStack>
 

@@ -10,8 +10,8 @@ import {
 } from "@ui/base/dropdown-menu"
 import { HStack, VStack } from "@ui/base/stack"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ui/base/table"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
 import { DotsThreeIcon } from "@phosphor-icons/react/dist/csr/DotsThree"
+import { Text } from "@ui/base/text"
 
 const members = [
   { name: "Olivia Martin", email: "olivia@example.com", initials: "OM", role: "Owner" },
@@ -20,8 +20,6 @@ const members = [
 ]
 
 const styles = stylex.create({
-  name: { fontWeight: 500 },
-  email: { color: color.mutedForeground, fontSize: text.xs, lineHeight: leading.xs },
   actions: { width: "1%" },
 })
 
@@ -44,8 +42,10 @@ export default function TableActions() {
                   <AvatarFallback>{member.initials}</AvatarFallback>
                 </Avatar>
                 <VStack>
-                  <span {...stylex.props(styles.name)}>{member.name}</span>
-                  <span {...stylex.props(styles.email)}>{member.email}</span>
+                  <Text weight="medium">{member.name}</Text>
+                  <Text size="xs" tone="muted">
+                    {member.email}
+                  </Text>
                 </VStack>
               </HStack>
             </TableCell>

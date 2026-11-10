@@ -11,7 +11,8 @@ import {
   DrawerTrigger,
 } from "@ui/base/drawer"
 import { VStack } from "@ui/base/stack"
-import { color, radius, space } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
+import { radius, space } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   body: { overflowY: "auto" },
@@ -22,7 +23,6 @@ const styles = stylex.create({
     paddingInline: space.s3,
     paddingBlock: space.s2,
   },
-  meta: { color: color.mutedForeground },
 })
 
 const releases = [
@@ -53,7 +53,9 @@ export default function DrawerScrollable() {
               <p>
                 {release.version} &middot; {release.note}
               </p>
-              <p {...stylex.props(styles.meta)}>{release.date}</p>
+              <Text render={<p />} tone="muted">
+                {release.date}
+              </Text>
             </div>
           ))}
         </VStack>

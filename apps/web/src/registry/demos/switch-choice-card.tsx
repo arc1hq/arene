@@ -11,9 +11,10 @@ import {
   FieldTitle,
 } from "@ui/base/field"
 import { Switch } from "@ui/base/switch"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  group: { maxWidth: "24rem" },
+  group: { maxWidth: width.sm },
 })
 
 const settings = [

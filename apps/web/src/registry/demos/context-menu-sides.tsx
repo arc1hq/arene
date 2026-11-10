@@ -5,13 +5,13 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from "@ui/base/context-menu"
-import { leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { leading, radius, space, text, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   grid: {
     display: "grid",
     width: "100%",
-    maxWidth: "24rem",
+    maxWidth: width.sm,
     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     gap: space.s4,
   },

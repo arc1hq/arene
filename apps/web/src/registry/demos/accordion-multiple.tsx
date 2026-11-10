@@ -1,8 +1,9 @@
 import * as stylex from "@stylexjs/stylex"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ui/base/accordion"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  accordion: { maxWidth: "32rem" },
+  accordion: { maxWidth: width.lg },
 })
 
 const items = [

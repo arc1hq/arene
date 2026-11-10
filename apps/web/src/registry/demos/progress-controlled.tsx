@@ -6,9 +6,9 @@ import { Button } from "@ui/base/button"
 import { ButtonGroup } from "@ui/base/button-group"
 import { Progress, ProgressLabel, ProgressValue } from "@ui/base/progress"
 import { VStack } from "@ui/base/stack"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  panel: { width: "100%", maxWidth: "24rem" },
   progress: { width: "100%" },
 })
 
@@ -18,7 +18,7 @@ export default function ProgressControlled() {
   const [value, setValue] = useState(40)
 
   return (
-    <VStack gap={4} align="start" xstyle={styles.panel}>
+    <VStack gap={4} align="start" xstyle={widths.sm}>
       <Progress value={value} xstyle={styles.progress}>
         <ProgressLabel>Transfer</ProgressLabel>
         <ProgressValue />

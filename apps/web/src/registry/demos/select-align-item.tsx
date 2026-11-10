@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import * as stylex from "@stylexjs/stylex"
 import { Checkbox } from "@ui/base/checkbox"
 import { Label } from "@ui/base/label"
 import {
@@ -13,10 +12,7 @@ import {
   SelectValue,
 } from "@ui/base/select"
 import { HStack, VStack } from "@ui/base/stack"
-
-const styles = stylex.create({
-  trigger: { width: "100%", maxWidth: "12rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 const items = [
   { label: "Select a fruit", value: null },
@@ -41,7 +37,7 @@ export default function SelectAlignItem() {
         <Label htmlFor="select-align-item">Align item with trigger</Label>
       </HStack>
       <Select items={items} defaultValue="banana">
-        <SelectTrigger xstyle={styles.trigger} aria-label="Fruit">
+        <SelectTrigger xstyle={widths.narrow} aria-label="Fruit">
           <SelectValue />
         </SelectTrigger>
         <SelectContent alignItemWithTrigger={alignItemWithTrigger}>

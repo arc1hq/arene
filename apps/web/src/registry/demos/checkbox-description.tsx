@@ -2,11 +2,10 @@ import * as stylex from "@stylexjs/stylex"
 import { Checkbox } from "@ui/base/checkbox"
 import { Label } from "@ui/base/label"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
 
 const styles = stylex.create({
   field: { width: "100%", maxWidth: "18rem" },
-  description: { color: color.mutedForeground, fontSize: text.sm, lineHeight: leading.sm },
 })
 
 export default function CheckboxDescription() {
@@ -15,9 +14,9 @@ export default function CheckboxDescription() {
       <Checkbox id="terms-checkbox-desc" name="terms-checkbox-desc" defaultChecked />
       <VStack gap={1}>
         <Label htmlFor="terms-checkbox-desc">Accept terms and conditions</Label>
-        <span {...stylex.props(styles.description)}>
+        <Text size="sm" tone="muted">
           By clicking this checkbox, you agree to the terms and conditions.
-        </span>
+        </Text>
       </VStack>
     </HStack>
   )

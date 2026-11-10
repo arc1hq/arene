@@ -1,14 +1,8 @@
-import * as stylex from "@stylexjs/stylex"
 import { Avatar, AvatarFallback, AvatarImage } from "@ui/base/avatar"
 import { Button } from "@ui/base/button"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui/base/hover-card"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
-
-const styles = stylex.create({
-  name: { fontWeight: 600 },
-  meta: { fontSize: text.xs, lineHeight: leading.xs, color: color.mutedForeground },
-})
+import { Text } from "@ui/base/text"
 
 export default function HoverCardDemo() {
   return (
@@ -23,9 +17,11 @@ export default function HoverCardDemo() {
             <AvatarFallback>NX</AvatarFallback>
           </Avatar>
           <VStack gap={0.5}>
-            <span {...stylex.props(styles.name)}>@nextjs</span>
+            <Text weight="semibold">@nextjs</Text>
             <span>The React framework, created and maintained by @vercel.</span>
-            <span {...stylex.props(styles.meta)}>Joined December 2021</span>
+            <Text size="xs" tone="muted">
+              Joined December 2021
+            </Text>
           </VStack>
         </HStack>
       </HoverCardContent>

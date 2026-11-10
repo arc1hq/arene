@@ -1,9 +1,10 @@
 import * as stylex from "@stylexjs/stylex"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@ui/base/field"
 import { Input } from "@ui/base/input"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  field: { maxWidth: "20rem" },
+  field: { maxWidth: width.xs },
 })
 
 export default function FieldInvalid() {

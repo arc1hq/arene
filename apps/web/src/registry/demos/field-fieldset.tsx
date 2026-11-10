@@ -3,15 +3,15 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from "@ui/base/field"
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 import { Input } from "@ui/base/input"
 import { space } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  fieldset: { width: "100%", maxWidth: "24rem" },
   columns: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: space.s4 },
 })
 
 export default function FieldFieldset() {
   return (
-    <Fieldset xstyle={styles.fieldset}>
+    <Fieldset xstyle={widths.sm}>
       <FieldsetLegend>Address Information</FieldsetLegend>
       <FieldDescription>We need your address to deliver your order.</FieldDescription>
       <FieldGroup>

@@ -1,8 +1,8 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import { createContext, use } from "react"
 import type { ComponentProps, CSSProperties } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -22,11 +22,10 @@ import {
   shadow,
   space,
   text,
+  width,
 } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  overlayHidden: { opacity: 0 },
-  hidden: { opacity: 0, transform: "scale(0.95)" },
   overlay: {
     position: "fixed",
     inset: 0,
@@ -103,8 +102,8 @@ const styles = stylex.create({
 })
 
 const sizes = stylex.create({
-  default: { maxWidth: { default: "20rem", [breakpoints.md]: "24rem" } },
-  sm: { maxWidth: "20rem" },
+  default: { maxWidth: { default: width.xs, [breakpoints.md]: width.sm } },
+  sm: { maxWidth: width.xs },
 })
 
 const alertDialogStyles = { surface: states.popupSurface, base: styles.content, sizes }
@@ -140,7 +139,7 @@ function AlertDialogOverlay({ xstyle, className, style, ...props }: AlertDialogO
         (state) => [
           styles.overlay,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-            styles.overlayHidden,
+            states.transparent,
           xstyle,
         ],
         { className, style },
@@ -194,7 +193,7 @@ function AlertDialogContent({
               styles.content,
               sizes[size],
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                styles.hidden,
+                states.popupTransparent,
               xstyle,
             ],
             { className, style },
@@ -339,7 +338,9 @@ function AlertDialogCancel({
   return (
     <AlertDialogPrimitive.Close
       data-slot="alert-dialog-cancel"
-      render={<Button variant={variant} size={size} xstyle={xstyle} />}
+      render={
+        <Button data-slot="alert-dialog-cancel" variant={variant} size={size} xstyle={xstyle} />
+      }
       {...props}
     />
   )

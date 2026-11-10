@@ -1,13 +1,13 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import type { CSSProperties, ReactNode } from "react"
 import { Children, createContext, isValidElement, use, useState } from "react"
+import { useRender } from "@base-ui/react/use-render"
+import { Field as FieldPrimitive } from "@base-ui/react/field"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
-import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { FieldStateContext } from "@ui/lib/field-state"
 import { stateStyles } from "@ui/lib/state-styles"
 import { labelStyles } from "@ui/base/label"
@@ -25,7 +25,7 @@ import {
   text,
 } from "@ui/theme/tokens.stylex"
 
-type FieldOrientation = "vertical" | "horizontal" | "responsive"
+type FieldOrientation = keyof typeof orientations
 
 type FieldState = {
   orientation: FieldOrientation

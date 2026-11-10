@@ -1,4 +1,3 @@
-import * as stylex from "@stylexjs/stylex"
 import { Button } from "@ui/base/button"
 import {
   defineDialog,
@@ -9,7 +8,7 @@ import {
   DialogTitle,
 } from "@ui/base/dialog"
 import { VStack } from "@ui/base/stack"
-import { color } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
 
 type Release = { version: string; date: string; summary: string }
 
@@ -46,17 +45,13 @@ const releases: Release[] = [
   },
 ]
 
-const styles = stylex.create({
-  meta: { color: color.mutedForeground },
-})
-
 export default function DialogImperativeDemo() {
   return (
     <VStack gap={2} align="start">
       {releases.map((release) => (
         <Button key={release.version} variant="outline" onClick={() => releaseDialog.open(release)}>
           {release.version}
-          <span {...stylex.props(styles.meta)}>{release.date}</span>
+          <Text tone="muted">{release.date}</Text>
         </Button>
       ))}
       <releaseDialog.Root />

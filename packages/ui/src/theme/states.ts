@@ -7,6 +7,14 @@ const inputBg = `light-dark(transparent, color-mix(in oklab, ${color.input} 30%,
 const fieldEdge = "light-dark(oklch(0 0 0 / 10%), oklch(1 0 0 / 8%))"
 
 export const states = stylex.create({
+  transparent: { opacity: 0 },
+  popupTransparent: { opacity: 0, transform: "scale(0.95)" },
+  popupSlideTop: { transform: `scale(0.95) translateY(${space.s2})` },
+  popupSlideBottom: { transform: `scale(0.95) translateY(calc(-1 * ${space.s2}))` },
+  popupSlideLeft: { transform: `scale(0.95) translateX(${space.s2})` },
+  popupSlideRight: { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
+  instant: { transitionDuration: "0s" },
+
   focusRing: {
     borderColor: {
       default: `var(--carbon-border-color, ${color.transparent})`,
@@ -160,3 +168,12 @@ export const states = stylex.create({
 
   positioner: { isolation: "isolate", zIndex: layer.popup, outlineStyle: "none" },
 })
+
+export const popupSlide = {
+  top: states.popupSlideTop,
+  bottom: states.popupSlideBottom,
+  left: states.popupSlideLeft,
+  right: states.popupSlideRight,
+  "inline-start": states.popupSlideLeft,
+  "inline-end": states.popupSlideRight,
+}

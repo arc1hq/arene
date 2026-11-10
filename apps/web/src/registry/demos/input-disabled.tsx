@@ -1,16 +1,12 @@
 import { Field, FieldLabel } from "@ui/base/field"
-import * as stylex from "@stylexjs/stylex"
 import { Input } from "@ui/base/input"
 import { Label } from "@ui/base/label"
 import { VStack } from "@ui/base/stack"
-
-const styles = stylex.create({
-  field: { width: "100%", maxWidth: "20rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 function BareDisabled() {
   return (
-    <VStack gap={2} xstyle={styles.field}>
+    <VStack gap={2} xstyle={widths.xs}>
       <Label htmlFor="input-disabled-email" disabled>
         Email
       </Label>

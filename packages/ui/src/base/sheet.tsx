@@ -1,7 +1,7 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import type { CSSProperties } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -15,7 +15,6 @@ import { states } from "@ui/theme/states"
 import { color, duration, ease, layer, leading, shadow, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  overlayHidden: { opacity: 0 },
   hidden: { transform: "var(--carbon-sheet-closed-transform)" },
   ending: {
     transitionDuration: {
@@ -127,7 +126,7 @@ function SheetOverlay({ xstyle, className, style, ...props }: SheetOverlayProps)
         (state) => [
           styles.overlay,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-            styles.overlayHidden,
+            states.transparent,
           state.transitionStatus === "ending" && styles.ending,
           xstyle,
         ],

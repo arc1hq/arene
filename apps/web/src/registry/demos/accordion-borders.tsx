@@ -1,10 +1,10 @@
 import * as stylex from "@stylexjs/stylex"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ui/base/accordion"
-import { radius, space } from "@ui/theme/tokens.stylex"
+import { radius, space, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   accordion: {
-    maxWidth: "32rem",
+    maxWidth: width.lg,
     borderWidth: 1,
     borderStyle: "solid",
     borderRadius: radius.xl,

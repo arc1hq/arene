@@ -2,9 +2,10 @@ import { VStack } from "@ui/base/stack"
 import { Field, FieldLabel } from "@ui/base/field"
 import * as stylex from "@stylexjs/stylex"
 import { Slider } from "@ui/base/slider"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  slider: { maxWidth: "20rem" },
+  slider: { maxWidth: width.xs },
 })
 
 function BareDisabled() {

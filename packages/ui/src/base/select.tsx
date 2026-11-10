@@ -11,13 +11,12 @@ import { CaretUpIcon } from "@phosphor-icons/react/dist/csr/CaretUp"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { FieldStateContext } from "@ui/lib/field-state"
-import { states } from "@ui/theme/states"
+import { popupSlide, states } from "@ui/theme/states"
 import { color, duration, ease, layer, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
 const fieldHoverBg = `light-dark(${color.keyBg}, color-mix(in oklab, ${color.input} 50%, transparent))`
 
 const styles = stylex.create({
-  hidden: { opacity: 0 },
   trigger: {
     display: "flex",
     width: "fit-content",
@@ -158,15 +157,9 @@ const selectStyles = {
 
 type SelectSize = keyof typeof sizes
 
-const slide = stylex.create({
-  top: { transform: `scale(0.95) translateY(${space.s2})` },
-  bottom: { transform: `scale(0.95) translateY(calc(-1 * ${space.s2}))` },
-  left: { transform: `scale(0.95) translateX(${space.s2})` },
-  right: { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
-  "inline-start": { transform: `scale(0.95) translateX(${space.s2})` },
-  "inline-end": { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
-  none: { transform: "none" },
-})
+const slideStyles = stylex.create({ none: { transform: "none" } })
+
+const slide = { ...popupSlide, none: slideStyles.none }
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
@@ -292,7 +285,7 @@ function SelectContent({
               states.popupSurface,
               styles.content,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                styles.hidden,
+                states.transparent,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 slide[state.side],
               xstyle,

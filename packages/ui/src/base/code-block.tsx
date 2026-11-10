@@ -1,8 +1,5 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
-// oxlint-disable jsx-a11y/no-noninteractive-tabindex
-
 import {
   Children,
   createContext,
@@ -17,6 +14,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
@@ -457,6 +455,17 @@ function CodeBlockViewport({
     frame === "flush" && styles.viewportFlush,
     reserveWrapped && styles.viewportWrapReserve,
   )
+  const viewportStyle: CSSProperties & {
+    "--code-pad-end": string | undefined
+    "--code-pad-start": string | undefined
+  } = {
+    ...sx.style,
+    "--code-pad-end": reserveActions && !reserveWrapped ? "2.75rem" : undefined,
+    "--code-pad-start": prefix ? "0px" : undefined,
+    counterSet: numbered ? `line ${Number(lineNumbersStart ?? 1) - 1}` : undefined,
+    ...style,
+  }
+
   return useRender({
     defaultTagName: "section",
     render,
@@ -485,13 +494,7 @@ function CodeBlockViewport({
       ) : (
         children
       ),
-      style: {
-        ...sx.style,
-        "--code-pad-end": reserveActions && !reserveWrapped ? "2.75rem" : undefined,
-        "--code-pad-start": prefix ? "0px" : undefined,
-        counterSet: numbered ? `line ${Number(lineNumbersStart ?? 1) - 1}` : undefined,
-        ...style,
-      } as CSSProperties,
+      style: viewportStyle,
     },
   })
 }
@@ -627,7 +630,8 @@ function CodeBlockCopyButton({ xstyle, ...props }: ButtonProps) {
     const pre = viewportRef.current?.querySelector("pre")
     if (!pre) return
 
-    const clone = pre.cloneNode(true) as HTMLElement
+    const clone = pre.cloneNode(true)
+    if (!(clone instanceof HTMLElement)) return
     for (const line of clone.querySelectorAll(".line.diff.remove")) {
       const newline = line.nextSibling
       if (newline?.nodeType === Node.TEXT_NODE && newline.textContent === "\n") newline.remove()

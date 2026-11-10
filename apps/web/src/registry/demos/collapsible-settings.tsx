@@ -10,9 +10,9 @@ import { HStack, VStack } from "@ui/base/stack"
 import { space } from "@ui/theme/tokens.stylex"
 import { ArrowsOutIcon } from "@phosphor-icons/react/dist/csr/ArrowsOut"
 import { ArrowsInIcon } from "@phosphor-icons/react/dist/csr/ArrowsIn"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "20rem" },
   content: { paddingBlockStart: space.s2 },
 })
 
@@ -20,7 +20,7 @@ export default function CollapsibleSettings() {
   const [open, setOpen] = useState(false)
 
   return (
-    <Card size="sm" xstyle={styles.card}>
+    <Card size="sm" xstyle={widths.xs}>
       <CardHeader>
         <CardTitle>Radius</CardTitle>
         <CardDescription>Set the corner radius of the element.</CardDescription>

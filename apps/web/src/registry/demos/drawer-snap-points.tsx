@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ComponentProps } from "react"
 import * as stylex from "@stylexjs/stylex"
 import { Button } from "@ui/base/button"
 import {
@@ -10,7 +10,8 @@ import {
   DrawerTrigger,
 } from "@ui/base/drawer"
 import { VStack } from "@ui/base/stack"
-import { color, radius, space } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
+import { radius, space } from "@ui/theme/tokens.stylex"
 
 const snapPoints = [0.3, 0.6, 1]
 
@@ -23,7 +24,6 @@ const styles = stylex.create({
     paddingInline: space.s3,
     paddingBlock: space.s2,
   },
-  meta: { color: color.mutedForeground },
 })
 
 const commits = [
@@ -38,7 +38,7 @@ const commits = [
 ]
 
 export default function DrawerSnapPoints() {
-  const [snapPoint, setSnapPoint] = useState<number | string | null>(0.3)
+  const [snapPoint, setSnapPoint] = useState<ComponentProps<typeof Drawer>["snapPoint"]>(0.3)
 
   return (
     <Drawer
@@ -59,9 +59,9 @@ export default function DrawerSnapPoints() {
           {commits.map((commit) => (
             <div key={commit.sha} {...stylex.props(styles.row)}>
               <p>{commit.message}</p>
-              <p {...stylex.props(styles.meta)}>
+              <Text render={<p />} tone="muted">
                 {commit.author} &middot; {commit.sha}
-              </p>
+              </Text>
             </div>
           ))}
         </VStack>

@@ -110,7 +110,6 @@ const styles = stylex.create({
     },
     transitionTimingFunction: `${ease.standard}, ${ease.decelerate}`,
   },
-  hidden: { opacity: 0 },
   positioner: {
     width: "var(--positioner-width)",
     height: "var(--positioner-height)",
@@ -123,7 +122,6 @@ const styles = stylex.create({
     transitionTimingFunction: ease.decelerate,
     "::before": { content: "''", position: "absolute" },
   },
-  positionerInstant: { transitionDuration: "0s" },
   popup: {
     position: "relative",
     width: "var(--popup-width)",
@@ -138,7 +136,6 @@ const styles = stylex.create({
     },
     transitionTimingFunction: ease.decelerate,
   },
-  popupHidden: { opacity: 0, transform: "scale(0.95)" },
   popupEnding: {
     transitionDuration: { default: "150ms", "@media (prefers-reduced-motion: reduce)": "0s" },
     transitionTimingFunction: ease.standard,
@@ -219,7 +216,7 @@ function NavigationMenuPositioner({
             states.positioner,
             styles.positioner,
             bridge[state.side],
-            state.instant && styles.positionerInstant,
+            state.instant && states.instant,
           ],
           { style },
         )}
@@ -232,7 +229,7 @@ function NavigationMenuPositioner({
               states.popupSurface,
               styles.popup,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                styles.popupHidden,
+                states.popupTransparent,
               state.transitionStatus === "ending" && styles.popupEnding,
               xstyle,
             ],
@@ -384,7 +381,7 @@ function NavigationMenuContent({ xstyle, style, className, ...props }: Navigatio
 
             return [
               styles.content,
-              (entering || leaving) && styles.hidden,
+              (entering || leaving) && states.transparent,
               direction && entering && slide[direction],
               direction && leaving && slide[opposite[direction]],
               xstyle,

@@ -1,8 +1,8 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import { useEffect, useState } from "react"
 import type { ComponentProps, CSSProperties, ReactNode } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -15,7 +15,16 @@ import { InputGroup, InputGroupAddon } from "@ui/base/input-group"
 import { stateStyles } from "@ui/lib/state-styles"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
-import { color, leading, radius, shadow, space, text, tracking } from "@ui/theme/tokens.stylex"
+import {
+  color,
+  leading,
+  radius,
+  shadow,
+  space,
+  text,
+  tracking,
+  width,
+} from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: {
@@ -99,7 +108,7 @@ const styles = stylex.create({
   },
   dialogContent: {
     overflow: "hidden",
-    maxWidth: { default: "none", [breakpoints.md]: "24rem" },
+    maxWidth: { default: "none", [breakpoints.md]: width.sm },
     height: { default: null, [breakpoints.maxMd]: "var(--carbon-visual-viewport-height, 100dvh)" },
     insetBlockStart: {
       default: null,
@@ -230,6 +239,18 @@ function CommandDialog({
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const box = useVisualViewport(open ?? uncontrolledOpen)
 
+  const viewportStyle:
+    | (CSSProperties & {
+        "--carbon-visual-viewport-height": string
+        "--carbon-visual-viewport-top": string
+      })
+    | undefined = box
+    ? {
+        "--carbon-visual-viewport-height": `${box.height}px`,
+        "--carbon-visual-viewport-top": `${box.top}px`,
+      }
+    : undefined
+
   return (
     <Dialog
       open={open}
@@ -243,13 +264,7 @@ function CommandDialog({
       <DialogContent
         xstyle={[styles.dialogContent, xstyle]}
         className={className}
-        style={
-          box &&
-          ({
-            "--carbon-visual-viewport-height": `${box.height}px`,
-            "--carbon-visual-viewport-top": `${box.top}px`,
-          } as CSSProperties)
-        }
+        style={viewportStyle}
         showCloseButton={showCloseButton}
         viewportProps={{ xstyle: styles.dialogViewport }}
       >

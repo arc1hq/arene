@@ -1,8 +1,8 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import { useState } from "react"
 import type { CSSProperties, ReactNode } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -23,11 +23,10 @@ import {
   shadow,
   space,
   text,
+  width,
 } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  overlayHidden: { opacity: 0 },
-  hidden: { opacity: 0, transform: "scale(0.95)" },
   overlay: {
     position: "fixed",
     inset: 0,
@@ -56,7 +55,7 @@ const styles = stylex.create({
     display: "grid",
     gap: space.s4,
     width: "100%",
-    maxWidth: "24rem",
+    maxWidth: width.sm,
     borderRadius: radius.xl,
     padding: space.s5,
     boxShadow: shadow.popupLifted,
@@ -117,7 +116,7 @@ function DialogOverlay({ xstyle, className, style, ...props }: DialogOverlayProp
         (state) => [
           styles.overlay,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-            styles.overlayHidden,
+            states.transparent,
           xstyle,
         ],
         { className, style },
@@ -169,7 +168,7 @@ function DialogContent({
               states.popupSurface,
               styles.content,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                styles.hidden,
+                states.popupTransparent,
               xstyle,
             ],
             { className, style },

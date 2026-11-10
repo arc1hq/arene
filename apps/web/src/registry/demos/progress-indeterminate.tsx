@@ -1,13 +1,9 @@
-import * as stylex from "@stylexjs/stylex"
 import { Progress, ProgressLabel } from "@ui/base/progress"
-
-const styles = stylex.create({
-  progress: { width: "100%", maxWidth: "24rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 export default function ProgressIndeterminate() {
   return (
-    <Progress value={null} xstyle={styles.progress}>
+    <Progress value={null} xstyle={widths.sm}>
       <ProgressLabel>Preparing export</ProgressLabel>
     </Progress>
   )

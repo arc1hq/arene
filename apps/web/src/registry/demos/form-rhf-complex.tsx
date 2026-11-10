@@ -28,6 +28,7 @@ import {
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 import { Input } from "@ui/base/input"
 import { color, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const addons = [
   { id: "analytics", title: "Analytics", description: "Advanced analytics and reporting" },
@@ -47,7 +48,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "24rem" },
   output: {
     marginBlockStart: space.s4,
     overflowX: "auto",
@@ -68,7 +68,7 @@ export default function FormRhfComplex() {
   })
 
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.sm}>
       <CardHeader>
         <CardTitle>You&apos;re almost there!</CardTitle>
         <CardDescription>Choose your add-ons and billing details.</CardDescription>

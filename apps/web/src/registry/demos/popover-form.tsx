@@ -15,7 +15,6 @@ import { HStack } from "@ui/base/stack"
 
 const styles = stylex.create({
   label: { flexGrow: 0, flexShrink: 0, flexBasis: "4rem" },
-  actions: { justifyContent: "flex-end" },
 })
 
 export default function PopoverForm() {
@@ -36,7 +35,7 @@ export default function PopoverForm() {
             <FieldLabel xstyle={styles.label}>Height</FieldLabel>
             <Input id="popover-form-height" defaultValue="25px" />
           </Field>
-          <HStack gap={2} xstyle={styles.actions}>
+          <HStack gap={2} justify="end">
             <PopoverClose render={<Button variant="ghost" size="sm" />}>Cancel</PopoverClose>
             <PopoverClose render={<Button size="sm" />}>Save</PopoverClose>
           </HStack>

@@ -10,16 +10,16 @@ import {
 import { VStack } from "@ui/base/stack"
 import { space } from "@ui/theme/tokens.stylex"
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "24rem" },
   trigger: { width: "100%", justifyContent: "space-between" },
   content: { paddingInline: space.s2_5, paddingBlockEnd: space.s2_5 },
 })
 
 export default function CollapsibleBasic() {
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.sm}>
       <CardContent>
         <Collapsible>
           <CollapsibleTrigger render={<Button variant="ghost" xstyle={styles.trigger} />}>

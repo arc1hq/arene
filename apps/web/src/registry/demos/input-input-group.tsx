@@ -2,9 +2,10 @@ import * as stylex from "@stylexjs/stylex"
 import { InputGroup, InputGroupAddon, InputGroupText } from "@ui/base/input-group"
 import { Input } from "@ui/base/input"
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  group: { maxWidth: "20rem" },
+  group: { maxWidth: width.xs },
 })
 
 export default function InputInputGroup() {

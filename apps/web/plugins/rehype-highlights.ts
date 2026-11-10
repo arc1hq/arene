@@ -6,24 +6,15 @@ import {
   rehypeCodeDefaultOptions,
   transformerIcon,
 } from "fumadocs-core/mdx-plugins/rehype-code.core"
-import type { Element, ElementContent, Root } from "hast"
+import type { Element, ElementContentMap, Root } from "hast"
 import { toHtml } from "hast-util-to-html"
 import { visit } from "unist-util-visit"
 
-type MdxJsxAttribute = {
-  type: "mdxJsxAttribute"
-  name: string
-  value:
-    | string
-    | { type: "mdxJsxAttributeValueExpression"; value: string; data: { estree: unknown } }
-}
+type MdxJsxFlowElement = ElementContentMap["mdxJsxFlowElement"]
+type MdxJsxAttribute = Extract<MdxJsxFlowElement["attributes"][number], { type: "mdxJsxAttribute" }>
 
-type MdxJsxFlowElement = {
-  type: "mdxJsxFlowElement"
-  name: string
-  attributes: MdxJsxAttribute[]
-  children: []
-}
+type AttributeExpression = Exclude<MdxJsxAttribute["value"], string | null | undefined>
+type Program = NonNullable<NonNullable<AttributeExpression["data"]>["estree"]>
 
 const defaults = rehypeCodeDefaultOptions()
 const themes = { light: githubLight, dark: githubDark }
@@ -158,19 +149,22 @@ function codeAttributes(code: Element): MdxJsxAttribute[] {
 
 function asHtml(code: Element): MdxJsxFlowElement {
   const html = toHtml(code.children, { characterReferences: { useNamedReferences: true } })
-  const expression = {
-    type: "ObjectExpression",
-    properties: [
-      {
-        type: "Property",
-        key: { type: "Identifier", name: "__html" },
-        value: { type: "Literal", value: html },
-        kind: "init",
-        method: false,
-        shorthand: false,
-        computed: false,
-      },
-    ],
+  const expressionStatement: Program["body"][number] = {
+    type: "ExpressionStatement",
+    expression: {
+      type: "ObjectExpression",
+      properties: [
+        {
+          type: "Property",
+          key: { type: "Identifier", name: "__html" },
+          value: { type: "Literal", value: html },
+          kind: "init",
+          method: false,
+          shorthand: false,
+          computed: false,
+        },
+      ],
+    },
   }
   return {
     type: "mdxJsxFlowElement",
@@ -187,7 +181,7 @@ function asHtml(code: Element): MdxJsxFlowElement {
             estree: {
               type: "Program",
               sourceType: "module",
-              body: [{ type: "ExpressionStatement", expression }],
+              body: [expressionStatement],
             },
           },
         },
@@ -239,12 +233,14 @@ export function rehypeHighlights({ html = true }: { html?: boolean } = {}) {
       for (const pre of fragment.children) {
         if (!html || pre.type !== "element") continue
         pre.children = pre.children.map((child) =>
-          child.type === "element" && child.tagName === "code"
-            ? (asHtml(child) as unknown as ElementContent)
-            : child,
+          child.type === "element" && child.tagName === "code" ? asHtml(child) : child,
         )
       }
-      parent.children.splice(index, 1, ...(fragment.children as Element[]))
+      parent.children.splice(
+        index,
+        1,
+        ...fragment.children.filter((child) => child.type !== "doctype"),
+      )
       return "skip"
     })
   }

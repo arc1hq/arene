@@ -1,11 +1,9 @@
-import * as stylex from "@stylexjs/stylex"
 import { Meter, MeterLabel, MeterValue } from "@ui/base/meter"
-
-const styles = stylex.create({ root: { width: "100%", maxWidth: "20rem" } })
+import { widths } from "@ui/theme/widths"
 
 export default function MeterDemo() {
   return (
-    <Meter value={24} xstyle={styles.root}>
+    <Meter value={24} xstyle={widths.xs}>
       <MeterLabel>Storage Used</MeterLabel>
       <MeterValue />
     </Meter>

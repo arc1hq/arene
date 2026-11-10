@@ -16,6 +16,7 @@ import {
 } from "@ui/base/sidebar"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, leading, space, text } from "@ui/theme/tokens.stylex"
+import { visibility } from "@ui/theme/visibility"
 import { activeNavItem, navItems, siteConfig } from "@/config/site"
 import { CarbonFace } from "@/components/carbon-face"
 import { GrapheneLattice } from "@/components/graphene-lattice"
@@ -29,7 +30,6 @@ const pageTheme = stylex.createTheme(color, { sidebar: color.background })
 const styles = stylex.create({
   scope: { display: "contents" },
   panel: { top: { default: 0, [breakpoints.md]: shell.headerHeight } },
-  sheetOnly: { display: { default: "flex", [breakpoints.md]: "none" } },
   sheetHeader: {
     position: "relative",
     overflow: "hidden",
@@ -74,7 +74,7 @@ export function DocsSidebar() {
   return (
     <div {...stylex.props(pageTheme, styles.scope)}>
       <Sidebar xstyle={styles.panel}>
-        <SidebarHeader xstyle={[styles.sheetOnly, styles.sheetHeader]}>
+        <SidebarHeader xstyle={[visibility.flexBelowMd, styles.sheetHeader]}>
           <GrapheneLattice xstyle={styles.sheetLattice} />
           <Link to="/" aria-label={`${siteConfig.name} home`} {...stylex.props(styles.sheetMark)}>
             <CarbonFace xstyle={styles.sheetMarkGlyph} />
@@ -82,7 +82,7 @@ export function DocsSidebar() {
         </SidebarHeader>
 
         <SidebarContent xstyle={styles.content} className="scroll-fade-y">
-          <SidebarGroup xstyle={styles.sheetOnly}>
+          <SidebarGroup xstyle={visibility.flexBelowMd}>
             <SidebarGroupContent>
               <SidebarMenu xstyle={styles.menu}>
                 {navItems.map((item) => {

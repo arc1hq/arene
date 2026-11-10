@@ -5,12 +5,13 @@ import * as stylex from "@stylexjs/stylex"
 import { Button } from "@ui/base/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/base/collapsible"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
+import { leading, radius, space, text } from "@ui/theme/tokens.stylex"
 import { CaretUpDownIcon } from "@phosphor-icons/react/dist/csr/CaretUpDown"
 
 const styles = stylex.create({
-  root: { width: "100%", maxWidth: "22rem" },
   title: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 600 },
+  root: { width: "100%", maxWidth: "22rem" },
   row: {
     borderRadius: radius.md,
     borderWidth: 1,
@@ -20,8 +21,6 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
   },
-  muted: { color: color.mutedForeground },
-  medium: { fontWeight: 500 },
   content: { paddingBlockStart: space.s2 },
 })
 
@@ -40,19 +39,27 @@ export default function CollapsibleDemo() {
           </CollapsibleTrigger>
         </HStack>
         <HStack align="center" justify="between" xstyle={styles.row}>
-          <span {...stylex.props(styles.muted)}>Status</span>
-          <span {...stylex.props(styles.medium)}>Shipped</span>
+          <Text tone="muted">Status</Text>
+          <Text weight="medium">Shipped</Text>
         </HStack>
       </VStack>
       <CollapsibleContent xstyle={styles.content}>
         <VStack gap={2}>
           <VStack xstyle={styles.row}>
-            <p {...stylex.props(styles.medium)}>Shipping address</p>
-            <p {...stylex.props(styles.muted)}>100 Market St, San Francisco</p>
+            <Text render={<p />} weight="medium">
+              Shipping address
+            </Text>
+            <Text render={<p />} tone="muted">
+              100 Market St, San Francisco
+            </Text>
           </VStack>
           <VStack xstyle={styles.row}>
-            <p {...stylex.props(styles.medium)}>Items</p>
-            <p {...stylex.props(styles.muted)}>2x Studio Headphones</p>
+            <Text render={<p />} weight="medium">
+              Items
+            </Text>
+            <Text render={<p />} tone="muted">
+              2x Studio Headphones
+            </Text>
           </VStack>
         </VStack>
       </CollapsibleContent>

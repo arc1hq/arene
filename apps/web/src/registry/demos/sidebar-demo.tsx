@@ -1,6 +1,7 @@
 /* oxlint-disable jsx-a11y/anchor-has-content, jsx-a11y/control-has-associated-label */
 "use client"
 
+import { visibility } from "@ui/theme/visibility"
 import type { ElementType } from "react"
 import { useState } from "react"
 import * as stylex from "@stylexjs/stylex"
@@ -52,8 +53,9 @@ import {
   useSidebar,
 } from "@ui/base/sidebar"
 import { HStack, VStack } from "@ui/base/stack"
+import { Text } from "@ui/base/text"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
-import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { color, radius, space } from "@ui/theme/tokens.stylex"
 import { WaveformIcon } from "@phosphor-icons/react/dist/csr/Waveform"
 import { SealCheckIcon } from "@phosphor-icons/react/dist/csr/SealCheck"
 import { BellIcon } from "@phosphor-icons/react/dist/csr/Bell"
@@ -94,8 +96,6 @@ const styles = stylex.create({
     color: sidebarPrimaryForeground,
   },
   lines: { display: "grid", flexGrow: 1, minWidth: 0, textAlign: "left" },
-  title: { fontWeight: 500 },
-  detail: { fontSize: text.xs, lineHeight: leading.xs },
   trailing: { marginInlineStart: "auto" },
   menu: { minWidth: "14rem" },
   teamLogo: {
@@ -113,7 +113,6 @@ const styles = stylex.create({
   muted: { color: color.mutedForeground },
   header: { height: space.s16, flexShrink: 0 },
   headerRule: { height: space.s4 },
-  wideOnly: { display: { default: "none", [breakpoints.md]: "inline-flex" } },
   grid: {
     display: "grid",
     gap: space.s4,
@@ -205,10 +204,12 @@ function TeamSwitcher({ teams }: { teams: { name: string; logo: ElementType; pla
               <activeTeam.logo />
             </div>
             <div {...stylex.props(styles.lines)}>
-              <span {...stylex.props(sidebarStyles.truncate, styles.title)}>{activeTeam.name}</span>
-              <span {...stylex.props(sidebarStyles.truncate, styles.detail)}>
+              <Text weight="medium" xstyle={sidebarStyles.truncate}>
+                {activeTeam.name}
+              </Text>
+              <Text size="xs" xstyle={sidebarStyles.truncate}>
                 {activeTeam.plan}
-              </span>
+              </Text>
             </div>
             <CaretUpDownIcon aria-hidden="true" {...stylex.props(styles.trailing)} />
           </DropdownMenuTrigger>
@@ -236,7 +237,9 @@ function TeamSwitcher({ teams }: { teams: { name: string; logo: ElementType; pla
                 <div {...stylex.props(styles.teamLogo)}>
                   <PlusIcon aria-hidden="true" />
                 </div>
-                <span {...stylex.props(styles.title, styles.muted)}>Add team</span>
+                <Text weight="medium" tone="muted">
+                  Add team
+                </Text>
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
@@ -360,8 +363,12 @@ function NavUser({ user }: { user: { name: string; email: string; avatar: string
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
             <div {...stylex.props(styles.lines)}>
-              <span {...stylex.props(sidebarStyles.truncate, styles.title)}>{user.name}</span>
-              <span {...stylex.props(sidebarStyles.truncate, styles.detail)}>{user.email}</span>
+              <Text weight="medium" xstyle={sidebarStyles.truncate}>
+                {user.name}
+              </Text>
+              <Text size="xs" xstyle={sidebarStyles.truncate}>
+                {user.email}
+              </Text>
             </div>
             <CaretUpDownIcon aria-hidden="true" {...stylex.props(styles.trailing)} />
           </DropdownMenuTrigger>
@@ -379,10 +386,12 @@ function NavUser({ user }: { user: { name: string; email: string; avatar: string
                     <AvatarFallback>CN</AvatarFallback>
                   </Avatar>
                   <div {...stylex.props(styles.lines)}>
-                    <span {...stylex.props(sidebarStyles.truncate, styles.title)}>{user.name}</span>
-                    <span {...stylex.props(sidebarStyles.truncate, styles.detail)}>
+                    <Text weight="medium" xstyle={sidebarStyles.truncate}>
+                      {user.name}
+                    </Text>
+                    <Text size="xs" xstyle={sidebarStyles.truncate}>
                       {user.email}
-                    </span>
+                    </Text>
                   </div>
                 </HStack>
               </DropdownMenuLabel>
@@ -445,10 +454,10 @@ export default function SidebarDemo() {
           <Separator orientation="vertical" xstyle={styles.headerRule} />
           <Breadcrumb>
             <BreadcrumbList>
-              <BreadcrumbItem xstyle={styles.wideOnly}>
+              <BreadcrumbItem xstyle={visibility.inlineFlexFromMd}>
                 <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
               </BreadcrumbItem>
-              <BreadcrumbSeparator xstyle={styles.wideOnly} />
+              <BreadcrumbSeparator xstyle={visibility.inlineFlexFromMd} />
               <BreadcrumbItem>
                 <BreadcrumbPage>Data Fetching</BreadcrumbPage>
               </BreadcrumbItem>

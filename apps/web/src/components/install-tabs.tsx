@@ -25,15 +25,14 @@ export function InstallHeading({ children }: { children?: ReactNode }) {
 
 export function InstallTabs({ children }: { children?: ReactNode }) {
   const [stored, setValue] = useTabGroup(installMethods[0].value, "install-method", true)
-  const value = installMethods.some((method) => method.value === stored)
-    ? stored
-    : installMethods[0].value
+  const value = (installMethods.find((method) => method.value === stored) ?? installMethods[0])
+    .value
 
   const items = Children.toArray(children)
   const heading = items.find((child) => isValidElement(child) && child.type === InstallHeading)
   const panels = items.filter((child) => child !== heading)
 
-  const list = <InstallMethodSwitch value={value as InstallMethod} />
+  const list = <InstallMethodSwitch value={value} />
 
   return (
     <Tabs

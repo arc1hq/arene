@@ -3,9 +3,9 @@ import { Button } from "@ui/base/button"
 import { ButtonGroup } from "@ui/base/button-group"
 import { Input } from "@ui/base/input"
 import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  group: { width: "100%", maxWidth: "20rem" },
   input: {
     flexGrow: 1,
     minWidth: 0,
@@ -17,7 +17,7 @@ const styles = stylex.create({
 
 export default function InputButtonGroup() {
   return (
-    <ButtonGroup xstyle={styles.group} aria-label="Invite link">
+    <ButtonGroup xstyle={widths.xs} aria-label="Invite link">
       <Input
         readOnly
         defaultValue="https://carbon.style/invite/8fa2"

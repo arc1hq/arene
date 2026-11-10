@@ -1,11 +1,11 @@
 import * as stylex from "@stylexjs/stylex"
 import { Separator } from "@ui/base/separator"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
+import { leading, text, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  root: { width: "100%", maxWidth: "24rem", fontSize: text.sm, lineHeight: leading.sm },
-  value: { color: color.mutedForeground },
+  root: { width: "100%", maxWidth: width.sm, fontSize: text.sm, lineHeight: leading.sm },
 })
 
 export default function SeparatorList() {
@@ -13,17 +13,23 @@ export default function SeparatorList() {
     <VStack gap={2} xstyle={styles.root}>
       <HStack render={<dl />} justify="between" align="center">
         <dt>Item 1</dt>
-        <dd {...stylex.props(styles.value)}>Value 1</dd>
+        <Text render={<dd />} tone="muted">
+          Value 1
+        </Text>
       </HStack>
       <Separator />
       <HStack render={<dl />} justify="between" align="center">
         <dt>Item 2</dt>
-        <dd {...stylex.props(styles.value)}>Value 2</dd>
+        <Text render={<dd />} tone="muted">
+          Value 2
+        </Text>
       </HStack>
       <Separator />
       <HStack render={<dl />} justify="between" align="center">
         <dt>Item 3</dt>
-        <dd {...stylex.props(styles.value)}>Value 3</dd>
+        <Text render={<dd />} tone="muted">
+          Value 3
+        </Text>
       </HStack>
     </VStack>
   )

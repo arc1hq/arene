@@ -10,7 +10,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@ui/base/command"
-import { radius } from "@ui/theme/tokens.stylex"
+import { radius, width } from "@ui/theme/tokens.stylex"
 import { CalculatorIcon } from "@phosphor-icons/react/dist/csr/Calculator"
 import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank"
 import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
@@ -48,7 +48,7 @@ const groups: Group[] = [
 ]
 
 const styles = stylex.create({
-  command: { maxWidth: "24rem", borderRadius: radius.lg, borderWidth: 1, borderStyle: "solid" },
+  command: { maxWidth: width.sm, borderRadius: radius.lg, borderWidth: 1, borderStyle: "solid" },
 })
 
 export default function CommandDemo() {

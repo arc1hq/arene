@@ -5,15 +5,15 @@ import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from 
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 import { Input } from "@ui/base/input"
 import { space } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  form: { width: "100%", maxWidth: "28rem" },
   columns: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: space.s4 },
 })
 
 export default function FieldDemo() {
   return (
-    <form {...stylex.props(styles.form)} onSubmit={(event) => event.preventDefault()}>
+    <form {...stylex.props(widths.md)} onSubmit={(event) => event.preventDefault()}>
       <FieldGroup>
         <Fieldset>
           <FieldsetLegend>Payment Method</FieldsetLegend>

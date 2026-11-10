@@ -1,4 +1,3 @@
-import * as stylex from "@stylexjs/stylex"
 import {
   Select,
   SelectContent,
@@ -8,10 +7,7 @@ import {
   SelectValue,
 } from "@ui/base/select"
 import { HStack } from "@ui/base/stack"
-
-const styles = stylex.create({
-  trigger: { width: "100%", maxWidth: "12rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 const items = [
   { label: "Select a fruit", value: null },
@@ -24,7 +20,7 @@ export default function SelectSize() {
   return (
     <HStack gap={4} align="center" wrap="wrap">
       <Select items={items}>
-        <SelectTrigger size="sm" xstyle={styles.trigger} aria-label="Fruit">
+        <SelectTrigger size="sm" xstyle={widths.narrow} aria-label="Fruit">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -38,7 +34,7 @@ export default function SelectSize() {
         </SelectContent>
       </Select>
       <Select items={items}>
-        <SelectTrigger size="default" xstyle={styles.trigger} aria-label="Fruit">
+        <SelectTrigger size="default" xstyle={widths.narrow} aria-label="Fruit">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

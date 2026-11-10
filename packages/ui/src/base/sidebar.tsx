@@ -112,7 +112,6 @@ const styles = stylex.create({
     transitionTimingFunction: ease.spring,
   },
   gapOffcanvas: { width: 0 },
-  instant: { transitionDuration: "0s" },
   gapIcon: { width: "var(--carbon-sidebar-width-icon)" },
   gapIconPadded: { width: `calc(var(--carbon-sidebar-width-icon) + ${space.s4})` },
   container: {
@@ -723,7 +722,7 @@ function Sidebar({
       !peek &&
       (side === "left" ? styles.containerLeftOffcanvas : styles.containerRightOffcanvas),
     peek && (side === "left" ? styles.containerPeekLeft : styles.containerPeekRight),
-    instant && styles.instant,
+    instant && states.instant,
     padded && styles.containerPadded,
     icon && (padded ? styles.containerIconPadded : styles.containerIcon),
     !padded && (side === "left" ? styles.containerBorderRight : styles.containerBorderLeft),
@@ -747,7 +746,7 @@ function Sidebar({
             styles.gap,
             offcanvas && styles.gapOffcanvas,
             icon && (padded ? styles.gapIconPadded : styles.gapIcon),
-            instant && styles.instant,
+            instant && states.instant,
           )}
         />
         <SidebarPanel
@@ -1042,7 +1041,7 @@ function SidebarGroupContent({
 function SidebarMenu({ xstyle, className, ...props }: useRender.ComponentProps<"ul"> & Overrides) {
   return (
     <VStack<"ul">
-      render={<ul />}
+      render={<ul data-slot="sidebar-menu" />}
       data-slot="sidebar-menu"
       gap={1}
       xstyle={[styles.menu, xstyle]}

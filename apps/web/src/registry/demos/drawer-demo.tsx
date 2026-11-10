@@ -14,10 +14,11 @@ import {
   DrawerTrigger,
 } from "@ui/base/drawer"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, font, leading, radius, space, text, tracking } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
+import { color, font, leading, radius, space, text, tracking, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  body: { maxWidth: "24rem", marginInline: "auto", width: "100%" },
+  body: { maxWidth: width.sm, marginInline: "auto", width: "100%" },
   round: { borderRadius: radius.full },
   goal: {
     fontFamily: font.mono,
@@ -27,7 +28,6 @@ const styles = stylex.create({
     letterSpacing: tracking.tight,
     fontVariantNumeric: "tabular-nums",
   },
-  unit: { fontSize: text.xs, lineHeight: leading.xs, color: color.mutedForeground },
   chart: { display: "flex", alignItems: "flex-end", gap: space.s1, height: space.s16 },
   bar: { flexGrow: 1, borderRadius: radius.xs, backgroundColor: color.muted },
 })
@@ -58,7 +58,9 @@ export default function DrawerDemo() {
             </Button>
             <VStack align="center" gap={0.5}>
               <span {...stylex.props(styles.goal)}>{goal}</span>
-              <span {...stylex.props(styles.unit)}>calories / day</span>
+              <Text size="xs" tone="muted">
+                calories / day
+              </Text>
             </VStack>
             <Button
               variant="outline"

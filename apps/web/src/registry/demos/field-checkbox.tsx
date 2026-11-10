@@ -9,9 +9,10 @@ import {
   FieldSeparator,
 } from "@ui/base/field"
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  group: { maxWidth: "20rem" },
+  group: { maxWidth: width.xs },
 })
 
 const items = [

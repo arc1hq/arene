@@ -1,12 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import * as stylex from "@stylexjs/stylex"
 import { Progress } from "@ui/base/progress"
-
-const styles = stylex.create({
-  progress: { width: "100%", maxWidth: "24rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 export default function ProgressDemo() {
   const [value, setValue] = useState(13)
@@ -16,5 +12,5 @@ export default function ProgressDemo() {
     return () => clearTimeout(timer)
   }, [])
 
-  return <Progress value={value} xstyle={styles.progress} />
+  return <Progress value={value} xstyle={widths.sm} />
 }

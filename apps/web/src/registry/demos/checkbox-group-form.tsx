@@ -4,10 +4,18 @@ import { CheckboxGroup } from "@ui/base/checkbox-group"
 import { Field, FieldDescription, FieldError, FieldItem, FieldLabel } from "@ui/base/field"
 import { Form } from "@ui/base/form"
 import { Button } from "@ui/base/button"
+
 export default function CheckboxGroupForm() {
   const [submitted, setSubmitted] = useState<string[] | null>(null)
   return (
-    <Form onFormSubmit={(values) => setSubmitted(values.protocols as string[])}>
+    <Form
+      onFormSubmit={(values) => {
+        const protocols = values.protocols
+        if (Array.isArray(protocols)) {
+          setSubmitted(protocols.filter((value) => typeof value === "string"))
+        }
+      }}
+    >
       <Field
         name="protocols"
         validate={(value) =>

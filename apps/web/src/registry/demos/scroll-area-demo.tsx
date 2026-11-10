@@ -4,6 +4,7 @@ import { VStack } from "@ui/base/stack"
 import { leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
+  heading: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 500 },
   area: {
     height: "18rem",
     width: "12rem",
@@ -11,7 +12,6 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
   },
-  heading: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 500 },
   tag: {
     paddingBlockEnd: space.s2,
     borderBlockEndWidth: 1,

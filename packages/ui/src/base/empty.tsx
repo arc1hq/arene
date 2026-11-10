@@ -7,7 +7,7 @@ import { clsx } from "clsx"
 
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
-import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { color, leading, radius, space, text, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: {
@@ -30,7 +30,7 @@ const styles = stylex.create({
     flexDirection: "column",
     alignItems: "center",
     rowGap: space.s1,
-    maxWidth: "24rem",
+    maxWidth: width.sm,
   },
   media: {
     display: "flex",
@@ -55,7 +55,7 @@ const styles = stylex.create({
     alignItems: "center",
     rowGap: space.s4,
     width: "100%",
-    maxWidth: "24rem",
+    maxWidth: width.sm,
     minWidth: 0,
     fontSize: text.sm,
     lineHeight: leading.sm,

@@ -13,9 +13,9 @@ import {
 import { HStack, VStack } from "@ui/base/stack"
 import { color, space } from "@ui/theme/tokens.stylex"
 import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "24rem" },
   footer: { flexDirection: "column", rowGap: space.s2, alignItems: "stretch" },
   chevron: {
     width: space.s4,
@@ -28,7 +28,7 @@ const styles = stylex.create({
 
 export default function CardDemo() {
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.sm}>
       <CardHeader>
         <CardTitle>Scheduled reports</CardTitle>
         <CardDescription>Weekly snapshots. No more manual exports.</CardDescription>

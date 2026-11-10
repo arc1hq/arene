@@ -19,7 +19,8 @@ import { DialogClose } from "@ui/base/dialog"
 import { InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
 import { toast } from "@ui/base/toast"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
-import { color, leading, space, text } from "@ui/theme/tokens.stylex"
+import { color, leading, space, text, width } from "@ui/theme/tokens.stylex"
+import { visibility } from "@ui/theme/visibility"
 import GitHubIcon from "@icons/GitHubIcon"
 import { useTheme } from "@/components/theme-provider"
 import { docMarkdownPath, siteConfig } from "@/config/site"
@@ -29,8 +30,7 @@ import { searchIndexPath, type SearchIndex } from "@/lib/search-index"
 import { recentSlugs } from "@/lib/search-recent"
 
 const styles = stylex.create({
-  dialog: { maxWidth: { default: "none", [breakpoints.md]: "32rem" } },
-  cancel: { display: { default: "flex", [breakpoints.md]: "none" } },
+  dialog: { maxWidth: { default: "none", [breakpoints.md]: width.lg } },
   text: {
     display: "flex",
     flexDirection: { default: "column", [breakpoints.md]: "row" },
@@ -38,7 +38,7 @@ const styles = stylex.create({
     columnGap: space.s2,
     minWidth: 0,
   },
-  title: { flexShrink: 0 },
+  fixed: { flexShrink: 0 },
   detail: {
     minWidth: 0,
     fontSize: text.xs,
@@ -48,10 +48,9 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     color: color.mutedForeground,
   },
-  crumb: { flexShrink: 0, color: color.mutedForeground },
+  mutedFixed: { flexShrink: 0, color: color.mutedForeground },
   crumbIcon: { flexShrink: 0, width: space.s3, height: space.s3, color: color.mutedForeground },
   heading: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-  glyph: { flexShrink: 0, color: color.mutedForeground },
 })
 
 const LIMIT = { pages: 6, headings: 8 }
@@ -274,7 +273,7 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
         itemToStringValue={(entry: Entry) => entry.label}
       >
         <CommandInput placeholder="Search docs…" aria-label="Search docs">
-          <InputGroupAddon align="inline-end" xstyle={styles.cancel}>
+          <InputGroupAddon align="inline-end" xstyle={visibility.flexBelowMd}>
             <DialogClose render={<InputGroupButton size="sm" />}>Cancel</DialogClose>
           </InputGroupAddon>
         </CommandInput>
@@ -293,20 +292,20 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
                       entry.run()
                     }}
                   >
-                    {entry.icon && <entry.icon {...stylex.props(styles.glyph)} />}
+                    {entry.icon && <entry.icon {...stylex.props(styles.mutedFixed)} />}
                     {entry.crumb && (
                       <>
-                        <span {...stylex.props(styles.crumb)}>{entry.crumb}</span>
+                        <span {...stylex.props(styles.mutedFixed)}>{entry.crumb}</span>
                         <CaretRightIcon aria-hidden {...stylex.props(styles.crumbIcon)} />
                       </>
                     )}
                     {entry.detail ? (
                       <span {...stylex.props(styles.text)}>
-                        <span {...stylex.props(styles.title)}>{entry.label}</span>
+                        <span {...stylex.props(styles.fixed)}>{entry.label}</span>
                         <span {...stylex.props(styles.detail)}>{entry.detail}</span>
                       </span>
                     ) : (
-                      <span {...stylex.props(entry.crumb ? styles.heading : styles.title)}>
+                      <span {...stylex.props(entry.crumb ? styles.heading : styles.fixed)}>
                         {entry.label}
                       </span>
                     )}

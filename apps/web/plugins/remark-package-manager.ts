@@ -1,3 +1,5 @@
+import { clear, walk, type Node } from "./mdx-tree"
+
 const SHELL_LANGS = new Set(["bash", "sh", "shell", "zsh"])
 
 const DEFAULT_MANAGER = "pnpm"
@@ -55,16 +57,6 @@ function convert(command: string): Commands | null {
   return null
 }
 
-type Node = {
-  type: string
-  name?: string
-  attributes?: { type: string; name?: string; value?: unknown }[]
-  children?: Node[]
-  lang?: string
-  meta?: string
-  value?: string
-}
-
 function jsx(name: string, attributes: Record<string, string | null>, children: Node[]): Node {
   return {
     type: "mdxJsxFlowElement",
@@ -78,21 +70,11 @@ function jsx(name: string, attributes: Record<string, string | null>, children: 
   }
 }
 
-function clear(node: Node) {
-  for (const key of Object.keys(node)) delete (node as Record<string, unknown>)[key]
-  return node
-}
-
-function walk(node: Node, visit: (node: Node) => void) {
-  visit(node)
-  for (const child of [...(node.children ?? [])]) walk(child, visit)
-}
-
 export function remarkPackageManager() {
-  return (mdast: unknown) => {
+  return (mdast: Node) => {
     const matches: [Node, Commands][] = []
 
-    walk(mdast as Node, (node) => {
+    walk(mdast, (node) => {
       if (node.type !== "code" || !SHELL_LANGS.has(node.lang ?? "")) return
 
       const command = node.value?.trim()

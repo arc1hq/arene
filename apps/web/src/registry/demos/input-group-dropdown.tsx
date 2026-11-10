@@ -8,9 +8,10 @@ import {
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  group: { maxWidth: "20rem" },
+  group: { maxWidth: width.xs },
 })
 
 export default function InputGroupDropdown() {

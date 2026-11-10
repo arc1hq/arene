@@ -1,11 +1,11 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import { useState, type ReactNode } from "react"
+import { useRender } from "@base-ui/react/use-render"
+import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 import { FileIcon } from "@phosphor-icons/react/dist/csr/File"
 import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
@@ -168,7 +168,10 @@ function Folder({
       {...props}
       className={clsx(sx.className, className)}
     >
-      <CollapsiblePrimitive.Trigger className={clsx("carbon-icons", triggerSx.className)}>
+      <CollapsiblePrimitive.Trigger
+        {...triggerSx}
+        className={clsx("carbon-icons", triggerSx.className)}
+      >
         <CaretRightIcon
           aria-hidden="true"
           {...stylex.props(styles.chevron, open && styles.chevronOpen)}

@@ -1,22 +1,12 @@
-import * as stylex from "@stylexjs/stylex"
 import { Checkbox } from "@ui/base/checkbox"
 import { Label } from "@ui/base/label"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
-
-const styles = stylex.create({
-  group: { width: "100%", maxWidth: "24rem" },
-  description: {
-    color: color.mutedForeground,
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    fontWeight: 400,
-  },
-})
+import { Text } from "@ui/base/text"
+import { widths } from "@ui/theme/widths"
 
 export default function CheckboxDemo() {
   return (
-    <VStack gap={6} xstyle={styles.group}>
+    <VStack gap={6} xstyle={widths.sm}>
       <HStack gap={2} align="center">
         <Checkbox id="terms-checkbox" name="terms-checkbox" />
         <Label htmlFor="terms-checkbox">Accept terms and conditions</Label>
@@ -25,9 +15,9 @@ export default function CheckboxDemo() {
         <Checkbox id="terms-checkbox-2" name="terms-checkbox-2" defaultChecked />
         <VStack gap={1}>
           <Label htmlFor="terms-checkbox-2">Accept terms and conditions</Label>
-          <span {...stylex.props(styles.description)}>
+          <Text size="sm" tone="muted" weight="normal">
             By clicking this checkbox, you agree to the terms.
-          </span>
+          </Text>
         </VStack>
       </HStack>
       <HStack gap={2} align="center">
@@ -40,9 +30,9 @@ export default function CheckboxDemo() {
         <Checkbox name="toggle-checkbox-2" />
         <VStack gap={1}>
           <span>Enable notifications</span>
-          <span {...stylex.props(styles.description)}>
+          <Text size="sm" tone="muted" weight="normal">
             You can enable or disable notifications at any time.
-          </span>
+          </Text>
         </VStack>
       </Label>
     </VStack>

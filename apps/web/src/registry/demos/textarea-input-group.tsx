@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from "@ui/base/input-group"
 import { Textarea, textareaStyles } from "@ui/base/textarea"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  group: { width: "100%", maxWidth: "24rem" },
   toolbar: { justifyContent: "space-between" },
 })
 
 export default function TextareaInputGroup() {
   return (
-    <InputGroup xstyle={styles.group}>
+    <InputGroup xstyle={widths.sm}>
       <Textarea
         placeholder="Leave a comment"
         aria-label="Comment"

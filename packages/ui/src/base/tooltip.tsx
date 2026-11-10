@@ -6,7 +6,7 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 
 import { stateStyles } from "@ui/lib/state-styles"
-import { states } from "@ui/theme/states"
+import { popupSlide, states } from "@ui/theme/states"
 import {
   color,
   duration,
@@ -17,17 +17,17 @@ import {
   shadow,
   space,
   text,
+  width,
 } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  hidden: { opacity: 0 },
   content: {
     zIndex: layer.popup,
     display: "inline-flex",
     alignItems: "center",
     gap: space.s1_5,
     width: "fit-content",
-    maxWidth: "20rem",
+    maxWidth: width.xs,
     borderRadius: radius.md,
     paddingInline: space.s3,
     paddingBlock: space.s1_5,
@@ -44,7 +44,6 @@ const styles = stylex.create({
     },
     transitionTimingFunction: ease.standard,
   },
-  instant: { transitionDuration: "0s" },
   arrow: {
     zIndex: layer.popup,
     width: space.s2_5,
@@ -64,15 +63,6 @@ const arrowSides = stylex.create({
   right: { left: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
   "inline-start": { right: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
   "inline-end": { left: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
-})
-
-const slide = stylex.create({
-  top: { transform: `scale(0.95) translateY(${space.s2})` },
-  bottom: { transform: `scale(0.95) translateY(calc(-1 * ${space.s2}))` },
-  left: { transform: `scale(0.95) translateX(${space.s2})` },
-  right: { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
-  "inline-start": { transform: `scale(0.95) translateX(${space.s2})` },
-  "inline-end": { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
 })
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
@@ -122,10 +112,10 @@ function TooltipContent({
             (state) => [
               styles.content,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                styles.hidden,
+                states.transparent,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                slide[state.side],
-              state.instant && styles.instant,
+                popupSlide[state.side],
+              state.instant && states.instant,
               xstyle,
             ],
             {

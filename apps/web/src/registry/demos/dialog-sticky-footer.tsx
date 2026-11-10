@@ -10,7 +10,8 @@ import {
   DialogTrigger,
 } from "@ui/base/dialog"
 import { VStack } from "@ui/base/stack"
-import { color, radius, space } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
+import { radius, space } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   content: { maxHeight: "min(80vh, 28rem)", gridTemplateRows: "auto 1fr auto" },
@@ -26,7 +27,6 @@ const styles = stylex.create({
     paddingInline: space.s3,
     paddingBlock: space.s2,
   },
-  meta: { color: color.mutedForeground },
 })
 
 const items = [
@@ -53,9 +53,9 @@ export default function DialogStickyFooterDemo() {
           {items.map((item) => (
             <div key={item.title} {...stylex.props(styles.row)}>
               <p>{item.title}</p>
-              <p {...stylex.props(styles.meta)}>
+              <Text render={<p />} tone="muted">
                 {item.owner} &middot; due {item.due}
-              </p>
+              </Text>
             </div>
           ))}
         </VStack>

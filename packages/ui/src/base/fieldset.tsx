@@ -4,6 +4,7 @@ import type { CSSProperties } from "react"
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
+
 import { VStack, type SpacingStep } from "@ui/base/stack"
 import { stateStyles } from "@ui/lib/state-styles"
 import { leading, space, text } from "@ui/theme/tokens.stylex"

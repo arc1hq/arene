@@ -6,7 +6,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from "@ui/base/context-menu"
-import { leading, radius, text } from "@ui/theme/tokens.stylex"
+import { leading, radius, text, width } from "@ui/theme/tokens.stylex"
 import { ClipboardTextIcon } from "@phosphor-icons/react/dist/csr/ClipboardText"
 import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
 import { ScissorsIcon } from "@phosphor-icons/react/dist/csr/Scissors"
@@ -17,7 +17,7 @@ const styles = stylex.create({
     display: "flex",
     aspectRatio: "16 / 9",
     width: "100%",
-    maxWidth: "20rem",
+    maxWidth: width.xs,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: radius.xl,

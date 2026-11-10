@@ -1,5 +1,4 @@
 import { Field, FieldLabel } from "@ui/base/field"
-import * as stylex from "@stylexjs/stylex"
 import {
   Select,
   SelectContent,
@@ -9,10 +8,7 @@ import {
   SelectValue,
 } from "@ui/base/select"
 import { HStack } from "@ui/base/stack"
-
-const styles = stylex.create({
-  trigger: { width: "100%", maxWidth: "12rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 const items = [
   { label: "Select a fruit", value: null },
@@ -29,7 +25,7 @@ export default function SelectDisabled() {
       <Field disabled>
         <FieldLabel>Fruit</FieldLabel>
         <Select items={items}>
-          <SelectTrigger xstyle={styles.trigger} aria-label="Fruit">
+          <SelectTrigger xstyle={widths.narrow} aria-label="Fruit">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -44,7 +40,7 @@ export default function SelectDisabled() {
         </Select>
       </Field>
       <Select items={items}>
-        <SelectTrigger xstyle={styles.trigger} aria-label="Fruit">
+        <SelectTrigger xstyle={widths.narrow} aria-label="Fruit">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

@@ -15,7 +15,7 @@ const MOODS = {
   asleep: { sx: 1.06, sy: 0.12, tilt: 5, asym: 0 },
 } as const
 
-const MOOD_CYCLE: (keyof typeof MOODS)[] = [
+const MOOD_CYCLE: [keyof typeof MOODS, ...(keyof typeof MOODS)[]] = [
   "neutral",
   "curious",
   "excited",
@@ -162,15 +162,15 @@ export function CarbonFace({
     }
     window.addEventListener("pointermove", onPointerMove, { passive: true })
 
-    const listeners: [EventTarget, string, EventListener][] = []
-    const on = <E extends Event>(
-      target: EventTarget,
-      type: string,
-      fn: (e: E) => void,
+    const listeners: (() => void)[] = []
+    const on = <K extends keyof GlobalEventHandlersEventMap>(
+      target: Pick<SVGSVGElement, "addEventListener" | "removeEventListener">,
+      type: K,
+      fn: (e: GlobalEventHandlersEventMap[K]) => void,
       passive = true,
     ) => {
-      target.addEventListener(type, fn as EventListener, { passive })
-      listeners.push([target, type, fn as EventListener])
+      target.addEventListener(type, fn, { passive })
+      listeners.push(() => target.removeEventListener(type, fn))
     }
     if (interactive) {
       on(svg, "pointerenter", () => {
@@ -258,7 +258,7 @@ export function CarbonFace({
       } else if (phase === 2 && !sleeping) {
         if (now > gazeAt) wander()
         if (now > moodAt) {
-          setMood(MOOD_CYCLE[Math.floor(Math.random() * MOOD_CYCLE.length)]!)
+          setMood(MOOD_CYCLE[Math.floor(Math.random() * MOOD_CYCLE.length)] ?? MOOD_CYCLE[0])
           moodAt = now + rnd(2600, 6500)
         }
         if (now > blinkAt) blink(Math.random() < 0.28)
@@ -325,7 +325,7 @@ export function CarbonFace({
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener("pointermove", onPointerMove)
-      for (const [target, type, fn] of listeners) target.removeEventListener(type, fn)
+      for (const remove of listeners) remove()
       for (const id of timeouts) clearTimeout(id)
     }
   }, [delay, interactive])

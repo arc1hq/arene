@@ -1,7 +1,7 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import { createContext, use } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -9,7 +9,7 @@ import { clsx } from "clsx"
 
 import { color, layer, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
-type AvatarSize = "sm" | "default" | "lg"
+type AvatarSize = keyof typeof sizes
 
 const AvatarContext = createContext<{ size: AvatarSize } | null>(null)
 

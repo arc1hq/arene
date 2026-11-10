@@ -5,14 +5,14 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from "@ui/base/context-menu"
-import { leading, radius, text } from "@ui/theme/tokens.stylex"
+import { leading, radius, text, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   dropzone: {
     display: "flex",
     aspectRatio: "16 / 9",
     width: "100%",
-    maxWidth: "20rem",
+    maxWidth: width.xs,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: radius.xl,

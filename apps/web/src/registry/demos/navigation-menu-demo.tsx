@@ -1,3 +1,4 @@
+import { visibility } from "@ui/theme/visibility"
 import type { ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
 import { WarningCircleIcon } from "@phosphor-icons/react/dist/csr/WarningCircle"
@@ -25,7 +26,6 @@ const styles = stylex.create({
     gridTemplateColumns: { default: "1fr", [breakpoints.md]: "repeat(2, 1fr)" },
   },
   narrow: { width: "12.5rem" },
-  wideOnly: { display: { default: "none", [breakpoints.md]: "flex" } },
   title: { fontWeight: 500, lineHeight: 1 },
   description: {
     display: "-webkit-box",
@@ -93,7 +93,7 @@ export default function NavigationMenuDemo() {
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
-        <NavigationMenuItem xstyle={styles.wideOnly}>
+        <NavigationMenuItem xstyle={visibility.flexFromMd}>
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul {...stylex.props(styles.grid)}>

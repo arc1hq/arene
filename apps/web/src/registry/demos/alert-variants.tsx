@@ -1,4 +1,3 @@
-import * as stylex from "@stylexjs/stylex"
 import { Alert, AlertDescription, AlertTitle } from "@ui/base/alert"
 import { VStack } from "@ui/base/stack"
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle"
@@ -6,14 +5,11 @@ import { InfoIcon } from "@phosphor-icons/react/dist/csr/Info"
 import { NotePencilIcon } from "@phosphor-icons/react/dist/csr/NotePencil"
 import { WarningCircleIcon } from "@phosphor-icons/react/dist/csr/WarningCircle"
 import { WarningIcon } from "@phosphor-icons/react/dist/csr/Warning"
-
-const styles = stylex.create({
-  stack: { width: "100%", maxWidth: "28rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 export default function AlertVariants() {
   return (
-    <VStack gap={3} xstyle={styles.stack}>
+    <VStack gap={3} xstyle={widths.md}>
       <Alert>
         <NotePencilIcon aria-hidden="true" />
         <AlertTitle>Drafts save automatically</AlertTitle>

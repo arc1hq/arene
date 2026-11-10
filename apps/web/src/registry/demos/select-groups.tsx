@@ -1,4 +1,3 @@
-import * as stylex from "@stylexjs/stylex"
 import {
   Select,
   SelectContent,
@@ -9,10 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ui/base/select"
-
-const styles = stylex.create({
-  trigger: { width: "100%", maxWidth: "12rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 const fruits = [
   { label: "Apple", value: "apple" },
@@ -31,7 +27,7 @@ const items = [{ label: "Select a fruit", value: null }, ...fruits, ...vegetable
 export default function SelectGroups() {
   return (
     <Select items={items}>
-      <SelectTrigger xstyle={styles.trigger} aria-label="Produce">
+      <SelectTrigger xstyle={widths.narrow} aria-label="Produce">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

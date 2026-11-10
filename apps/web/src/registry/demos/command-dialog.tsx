@@ -1,7 +1,6 @@
 "use client"
 
 import { Fragment, useEffect, useState } from "react"
-import * as stylex from "@stylexjs/stylex"
 import {
   Command,
   CommandDialog,
@@ -14,7 +13,6 @@ import {
   CommandShortcut,
 } from "@ui/base/command"
 import { Kbd, KbdGroup } from "@ui/base/kbd"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
 import { CalculatorIcon } from "@phosphor-icons/react/dist/csr/Calculator"
 import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank"
 import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
@@ -22,6 +20,7 @@ import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
 import { SmileyIcon } from "@phosphor-icons/react/dist/csr/Smiley"
 import { UserIcon } from "@phosphor-icons/react/dist/csr/User"
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+import { Text } from "@ui/base/text"
 
 type Action = { value: string; label: string; icon: PhosphorIcon; shortcut?: string }
 type Group = { value: string; items: Action[] }
@@ -45,10 +44,6 @@ const groups: Group[] = [
   },
 ]
 
-const styles = stylex.create({
-  hint: { color: color.mutedForeground, fontSize: text.sm, lineHeight: leading.sm },
-})
-
 export default function CommandDialogDemo() {
   const [open, setOpen] = useState(false)
 
@@ -66,13 +61,13 @@ export default function CommandDialogDemo() {
 
   return (
     <>
-      <p {...stylex.props(styles.hint)}>
+      <Text render={<p />} size="sm" tone="muted">
         Press{" "}
         <KbdGroup>
           <Kbd>⌘</Kbd>
           <Kbd>J</Kbd>
         </KbdGroup>
-      </p>
+      </Text>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command items={groups}>
           <CommandInput placeholder="Type a command or search..." aria-label="Search commands" />

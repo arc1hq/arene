@@ -2,10 +2,11 @@ import * as stylex from "@stylexjs/stylex"
 import { Field, FieldDescription, FieldLabel } from "@ui/base/field"
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 import { RadioGroup, RadioGroupItem } from "@ui/base/radio-group"
+import { textStyles } from "@ui/base/text"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  fieldset: { maxWidth: "20rem" },
-  label: { fontWeight: 400 },
+  fieldset: { maxWidth: width.xs },
 })
 
 const plans = [
@@ -23,7 +24,7 @@ export default function RadioGroupFieldset() {
         {plans.map((plan) => (
           <Field key={plan.id} orientation="horizontal">
             <RadioGroupItem value={plan.id} id={`billing-${plan.id}`} />
-            <FieldLabel xstyle={styles.label}>{plan.label}</FieldLabel>
+            <FieldLabel xstyle={textStyles.weights.normal}>{plan.label}</FieldLabel>
           </Field>
         ))}
       </RadioGroup>

@@ -1,8 +1,9 @@
 import { Suspense } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
+import { Heading } from "@ui/base/heading"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
-import { color, leading, space, text, tracking } from "@ui/theme/tokens.stylex"
+import { color, leading, space, text } from "@ui/theme/tokens.stylex"
 import { DocsPager } from "@/components/docs-pager"
 import { ArticleLayout } from "@/components/article-layout"
 import { mdxComponents } from "@/components/mdx"
@@ -37,10 +38,6 @@ const styles = stylex.create({
     gridRowEnd: "title",
     gridColumnStart: "title",
     gridColumnEnd: "title",
-    fontSize: text.xl2,
-    lineHeight: leading.xl2,
-    fontWeight: 600,
-    letterSpacing: tracking.tight,
   },
   description: {
     gridRowStart: "description",
@@ -93,7 +90,9 @@ function DocArticle({ slug }: { slug: string }) {
     <ArticleLayout toc={toc}>
       <article {...stylex.props(styles.article)}>
         <header {...stylex.props(styles.header)}>
-          <h1 {...stylex.props(styles.title)}>{title}</h1>
+          <Heading level={1} xstyle={styles.title}>
+            {title}
+          </Heading>
           <div {...stylex.props(styles.actions)}>
             <PageActions slug={slug} prev={prev} next={next} />
           </div>

@@ -10,9 +10,9 @@ import {
   SelectValue,
 } from "@ui/base/select"
 import { VStack } from "@ui/base/stack"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  field: { width: "100%", maxWidth: "12rem" },
   trigger: { width: "100%" },
 })
 
@@ -25,7 +25,7 @@ const items = [
 
 function BareControl({ bare = false }: { bare?: boolean }) {
   return (
-    <VStack gap={2} xstyle={styles.field}>
+    <VStack gap={2} xstyle={widths.narrow}>
       {bare && <Label htmlFor={bare ? "select-invalid" : undefined}>Fruit</Label>}
       <Select items={items}>
         <SelectTrigger

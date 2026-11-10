@@ -8,7 +8,7 @@ import {
   ComboboxList,
 } from "@ui/base/combobox"
 import { VStack } from "@ui/base/stack"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
+import { Text } from "@ui/base/text"
 
 type Country = { code: string; label: string; continent: string }
 
@@ -32,7 +32,6 @@ const countries: Country[] = [
 
 const styles = stylex.create({
   title: { whiteSpace: "nowrap", fontWeight: 500 },
-  description: { color: color.mutedForeground, fontSize: text.xs, lineHeight: leading.xs },
 })
 
 export default function ComboboxCustom() {
@@ -46,9 +45,9 @@ export default function ComboboxCustom() {
             <ComboboxItem key={country.code} value={country}>
               <VStack gap={0.5}>
                 <span {...stylex.props(styles.title)}>{country.label}</span>
-                <span {...stylex.props(styles.description)}>
+                <Text size="xs" tone="muted">
                   {country.continent} ({country.code})
-                </span>
+                </Text>
               </VStack>
             </ComboboxItem>
           )}

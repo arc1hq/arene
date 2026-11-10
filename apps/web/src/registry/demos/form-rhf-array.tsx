@@ -20,6 +20,7 @@ import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
 import { color, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const formSchema = z.object({
   emails: z
@@ -31,7 +32,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "28rem" },
   output: {
     marginBlockStart: space.s4,
     overflowX: "auto",
@@ -53,7 +53,7 @@ export default function FormRhfArray() {
   const { fields, append, remove } = useFieldArray({ control: form.control, name: "emails" })
 
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.md}>
       <CardHeader>
         <CardTitle>Contact Emails</CardTitle>
         <CardDescription>Manage your contact email addresses.</CardDescription>

@@ -18,7 +18,7 @@ const TabsIndicatorContext = createContext(false)
 const TabsOrientationContext = createContext<"horizontal" | "vertical">("horizontal")
 const TabsVariantContext = createContext<TabsVariant>("default")
 
-type TabsVariant = "default" | "line"
+type TabsVariant = keyof typeof listVariants
 
 const pillRadius = `var(--tabs-indicator-radius, calc(${radius.lg} - 3px))`
 
@@ -113,7 +113,7 @@ const styles = stylex.create({
     pointerEvents: "none",
     position: "absolute",
     backgroundColor: `var(--tabs-indicator-color, ${color.foreground})`,
-    transitionProperty: "all",
+    transitionProperty: "left, top, width, height",
     transitionDuration: {
       default: duration.slide,
       "@media (prefers-reduced-motion: reduce)": "0s",

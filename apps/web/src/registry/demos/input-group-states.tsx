@@ -1,17 +1,13 @@
 import { Field, FieldLabel } from "@ui/base/field"
-import * as stylex from "@stylexjs/stylex"
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon } from "@ui/base/input-group"
 import { VStack } from "@ui/base/stack"
 import { EnvelopeIcon } from "@phosphor-icons/react/dist/csr/Envelope"
-
-const styles = stylex.create({
-  stack: { width: "100%", maxWidth: "20rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 export default function InputGroupStates() {
   return (
-    <VStack gap={4} xstyle={styles.stack}>
+    <VStack gap={4} xstyle={widths.xs}>
       <InputGroup disabled>
         <Input defaultValue="me@example.com" aria-label="Email" />
         <InputGroupAddon>

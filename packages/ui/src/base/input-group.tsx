@@ -1,19 +1,19 @@
 "use client"
 
-import { FieldStateContext } from "@ui/lib/field-state"
-import { useRender } from "@base-ui/react/use-render"
 import type { ComponentProps, FocusEvent, MouseEvent } from "react"
 import { createContext, use, useState } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
+import { FieldStateContext } from "@ui/lib/field-state"
 import { Button, type ButtonSize, type ButtonVariant } from "@ui/base/button"
 import { InputGroupContext } from "@ui/base/input"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
-type InputGroupAlign = "inline-start" | "inline-end" | "block-start" | "block-end"
+type InputGroupAlign = keyof typeof aligns
 
 const InputGroupAddonContext = createContext<{ align: InputGroupAlign } | null>(null)
 
@@ -150,7 +150,6 @@ function InputGroup({
 
   return (
     <InputGroupContext value={{ disabled, invalid }}>
-      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role, jsx-a11y/no-noninteractive-element-interactions */}
       {useRender({
         defaultTagName: "div",
         render,
@@ -190,11 +189,10 @@ function InputGroupAddon({
   onClick,
   ...props
 }: InputGroupAddonProps) {
-  const sx = stylex.props(styles.addon, aligns[align] ?? aligns["inline-start"], xstyle)
+  const sx = stylex.props(styles.addon, aligns[align], xstyle)
 
   return (
     <InputGroupAddonContext value={{ align }}>
-      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       {useRender({
         defaultTagName: "div",
         render,
@@ -205,7 +203,7 @@ function InputGroupAddon({
           ...sx,
           ...props,
           onClick: (event: MouseEvent<HTMLDivElement>) => {
-            if (!(event.target as HTMLElement).closest("button")) {
+            if (event.target instanceof Element && !event.target.closest("button")) {
               event.currentTarget.parentElement
                 ?.querySelector<HTMLElement>('[data-slot="input-group-control"]')
                 ?.focus()

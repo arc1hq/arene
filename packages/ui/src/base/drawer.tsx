@@ -1,8 +1,8 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import { createContext, use } from "react"
 import type { CSSProperties } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -28,10 +28,8 @@ type SwipeDirection = NonNullable<DrawerPrimitive.Root.Props["swipeDirection"]>
 type SwipeAxis = "x" | "y"
 
 const styles = stylex.create({
-  overlayHidden: { opacity: 0 },
   hidden: { transform: "var(--carbon-drawer-closed-transform)" },
   overlayEnding: { pointerEvents: "none" },
-  swiping: { transitionDuration: "0s" },
   nested: { overflow: "hidden", filter: "brightness(0.95)" },
   nestedY: { height: "var(--carbon-drawer-stack-height)" },
   overlay: {
@@ -351,7 +349,7 @@ function DrawerOverlay({ xstyle, className, style, ...props }: DrawerOverlayProp
           styles.overlay,
           hasSnapPoints && styles.overlaySnapPoints,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-            styles.overlayHidden,
+            states.transparent,
           state.transitionStatus === "ending" && styles.overlayEnding,
           xstyle,
         ],
@@ -449,11 +447,11 @@ function DrawerContent({
               popupDirections[swipeDirection],
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 styles.hidden,
-              (state.swiping || state.nestedDrawerSwiping) && styles.swiping,
+              (state.swiping || state.nestedDrawerSwiping) && states.instant,
               state.nestedDrawerOpen && styles.nested,
               state.nestedDrawerOpen && swipeAxis === "y" && styles.nestedY,
-              xstyle,
               drawerPopup,
+              xstyle,
             ],
             { className, style },
           )}

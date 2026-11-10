@@ -5,15 +5,15 @@ import { Spinner } from "@ui/base/spinner"
 import { VStack } from "@ui/base/stack"
 import { Textarea, textareaStyles } from "@ui/base/textarea"
 import { ArrowUpIcon } from "@phosphor-icons/react/dist/csr/ArrowUp"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  stack: { width: "100%", maxWidth: "24rem" },
   send: { marginInlineStart: "auto" },
 })
 
 export default function SpinnerInputGroup() {
   return (
-    <VStack gap={4} xstyle={styles.stack}>
+    <VStack gap={4} xstyle={widths.sm}>
       <InputGroup disabled>
         <Input placeholder="Send a message" aria-label="Message" />
         <InputGroupAddon align="inline-end">

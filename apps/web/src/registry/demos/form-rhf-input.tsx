@@ -17,6 +17,7 @@ import {
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@ui/base/field"
 import { Input } from "@ui/base/input"
 import { color, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const formSchema = z.object({
   username: z
@@ -29,7 +30,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "28rem" },
   output: {
     marginBlockStart: space.s4,
     overflowX: "auto",
@@ -50,7 +50,7 @@ export default function FormRhfInput() {
   })
 
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.md}>
       <CardHeader>
         <CardTitle>Profile Settings</CardTitle>
         <CardDescription>Update your profile information below.</CardDescription>

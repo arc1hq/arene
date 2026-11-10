@@ -1,12 +1,12 @@
 import * as stylex from "@stylexjs/stylex"
 import { Spinner } from "@ui/base/spinner"
 import { HStack } from "@ui/base/stack"
-import { color, leading, radius, text } from "@ui/theme/tokens.stylex"
+import { color, leading, radius, text, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   row: {
     width: "100%",
-    maxWidth: "20rem",
+    maxWidth: width.xs,
     borderRadius: radius.xl,
     backgroundColor: color.muted,
     fontSize: text.sm,

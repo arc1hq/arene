@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, duration, ease, space } from "@ui/theme/tokens.stylex"
+import { color, duration, ease, space, width } from "@ui/theme/tokens.stylex"
 import { CarbonFace } from "@/components/carbon-face"
 import { docsEntrySlug, siteConfig } from "@/config/site"
 import { absoluteUrl, homeStructuredData } from "@/lib/page-head"
@@ -24,7 +24,7 @@ const styles = stylex.create({
   page: { minHeight: "100svh", paddingInline: space.s6 },
   above: { flexGrow: 2 },
   below: { flexGrow: 3 },
-  block: { marginInline: "auto", width: "100%", maxWidth: "28rem", paddingBlock: space.s12 },
+  block: { marginInline: "auto", width: "100%", maxWidth: width.md, paddingBlock: space.s12 },
   mark: { width: "10rem", height: "10rem" },
   lede: { color: color.mutedForeground, marginBlockStart: space.s8, textWrap: "pretty" },
   name: { color: color.foreground, fontWeight: 600 },

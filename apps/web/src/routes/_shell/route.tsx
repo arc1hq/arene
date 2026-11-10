@@ -1,13 +1,16 @@
 import { useLayoutEffect, type CSSProperties } from "react"
 import { createFileRoute, Outlet } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
+import { Container } from "@ui/base/container"
 import { SidebarInset, SidebarProvider } from "@ui/base/sidebar"
 import { space } from "@ui/theme/tokens.stylex"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { SiteHeader } from "@/components/site-header"
 import { shell } from "@/styles/tokens.stylex"
 
-const railWidth = { "--carbon-sidebar-width": "15rem" } as CSSProperties
+const railWidth: CSSProperties & { "--carbon-sidebar-width": string } = {
+  "--carbon-sidebar-width": "15rem",
+}
 
 const styles = stylex.create({
   inset: {
@@ -18,11 +21,6 @@ const styles = stylex.create({
   },
   content: {
     position: "relative",
-    width: "100%",
-    minWidth: 0,
-    maxWidth: "48rem",
-    marginInline: "auto",
-    paddingInline: space.s6,
     paddingBlockStart: space.s10,
     paddingBlockEnd: space.s24,
   },
@@ -40,9 +38,9 @@ function SiteShell() {
       <SiteHeader />
       <DocsSidebar />
       <SidebarInset xstyle={styles.inset}>
-        <div {...stylex.props(styles.content)}>
+        <Container xstyle={styles.content}>
           <Outlet />
-        </div>
+        </Container>
       </SidebarInset>
     </SidebarProvider>
   )

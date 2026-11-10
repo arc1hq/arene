@@ -2,9 +2,10 @@ import * as stylex from "@stylexjs/stylex"
 import { Checkbox } from "@ui/base/checkbox"
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@ui/base/field"
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  group: { maxWidth: "20rem" },
+  group: { maxWidth: width.xs },
 })
 
 export default function FieldGroupDemo() {

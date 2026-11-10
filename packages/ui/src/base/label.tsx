@@ -32,22 +32,19 @@ type LabelProps = useRender.ComponentProps<"label", { disabled: boolean | undefi
 function Label({ render, ref, style, disabled, xstyle, className, ...props }: LabelProps) {
   const sx = stylex.props(styles.base, disabled && states.disabled, xstyle)
 
-  return (
-    // oxlint-disable-next-line jsx-a11y/label-has-associated-control
-    useRender({
-      defaultTagName: "label",
-      render,
-      ref,
-      state: { disabled },
-      props: {
-        "data-slot": "label",
-        ...sx,
-        ...props,
-        className: clsx("carbon-icons", sx.className, className),
-        style: { ...sx.style, ...style },
-      },
-    })
-  )
+  return useRender({
+    defaultTagName: "label",
+    render,
+    ref,
+    state: { disabled },
+    props: {
+      "data-slot": "label",
+      ...sx,
+      ...props,
+      className: clsx("carbon-icons", sx.className, className),
+      style: { ...sx.style, ...style },
+    },
+  })
 }
 
 export { Label, labelStyles }

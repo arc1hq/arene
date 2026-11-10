@@ -25,6 +25,7 @@ import {
 } from "@ui/base/field"
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 import { color, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const tasks = [
   { id: "push", label: "Push notifications" },
@@ -39,7 +40,6 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "28rem" },
   output: {
     marginBlockStart: space.s4,
     overflowX: "auto",
@@ -60,7 +60,7 @@ export default function FormRhfCheckbox() {
   })
 
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.md}>
       <CardHeader>
         <CardTitle>Notifications</CardTitle>
         <CardDescription>Manage your notification preferences.</CardDescription>

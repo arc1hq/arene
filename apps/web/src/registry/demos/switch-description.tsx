@@ -1,9 +1,10 @@
 import * as stylex from "@stylexjs/stylex"
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@ui/base/field"
 import { Switch } from "@ui/base/switch"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  field: { maxWidth: "24rem" },
+  field: { maxWidth: width.sm },
 })
 
 export default function SwitchDescription() {

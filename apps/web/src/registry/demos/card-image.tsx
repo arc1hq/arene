@@ -3,16 +3,16 @@ import { Badge } from "@ui/base/badge"
 import { Button } from "@ui/base/button"
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/base/card"
 import { space } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "24rem" },
   cover: { width: "100%", aspectRatio: "16 / 9", objectFit: "cover" },
   footer: { columnGap: space.s2 },
 })
 
 export default function CardImage() {
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.sm}>
       <img
         src="https://avatar.vercel.sh/carbon"
         alt="Event cover"

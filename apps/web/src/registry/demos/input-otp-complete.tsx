@@ -1,14 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import * as stylex from "@stylexjs/stylex"
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@ui/base/input-otp"
 import { VStack } from "@ui/base/stack"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
-
-const styles = stylex.create({
-  status: { color: color.mutedForeground, fontSize: text.sm, lineHeight: leading.sm },
-})
+import { Text } from "@ui/base/text"
 
 export default function InputOTPComplete() {
   const [status, setStatus] = useState("Waiting for 4 digits")
@@ -27,9 +22,9 @@ export default function InputOTPComplete() {
           <InputOTPSlot />
         </InputOTPGroup>
       </InputOTP>
-      <span aria-live="polite" {...stylex.props(styles.status)}>
+      <Text aria-live="polite" size="sm" tone="muted">
         {status}
-      </span>
+      </Text>
     </VStack>
   )
 }

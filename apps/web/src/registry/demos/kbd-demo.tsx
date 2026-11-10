@@ -1,11 +1,6 @@
-import * as stylex from "@stylexjs/stylex"
 import { Kbd, KbdGroup } from "@ui/base/kbd"
 import { VStack } from "@ui/base/stack"
-import { color, leading, text } from "@ui/theme/tokens.stylex"
-
-const styles = stylex.create({
-  plus: { color: color.mutedForeground, fontSize: text.xs, lineHeight: leading.xs },
-})
+import { Text } from "@ui/base/text"
 
 export default function KbdDemo() {
   return (
@@ -18,7 +13,9 @@ export default function KbdDemo() {
       </KbdGroup>
       <KbdGroup>
         <Kbd>Ctrl</Kbd>
-        <span {...stylex.props(styles.plus)}>+</span>
+        <Text size="xs" tone="muted">
+          +
+        </Text>
         <Kbd>B</Kbd>
       </KbdGroup>
     </VStack>

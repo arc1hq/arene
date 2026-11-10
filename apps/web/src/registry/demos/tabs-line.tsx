@@ -1,10 +1,9 @@
 import * as stylex from "@stylexjs/stylex"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/base/tabs"
-import { color } from "@ui/theme/tokens.stylex"
+import { textStyles } from "@ui/base/text"
 
 const styles = stylex.create({
   tabs: { width: "100%", maxWidth: "26rem" },
-  body: { color: color.mutedForeground },
 })
 
 export default function TabsLine() {
@@ -15,13 +14,13 @@ export default function TabsLine() {
         <TabsTrigger value="analytics">Analytics</TabsTrigger>
         <TabsTrigger value="reports">Reports</TabsTrigger>
       </TabsList>
-      <TabsContent value="overview" xstyle={styles.body}>
+      <TabsContent value="overview" xstyle={textStyles.tones.muted}>
         12 active projects and 3 pending tasks.
       </TabsContent>
-      <TabsContent value="analytics" xstyle={styles.body}>
+      <TabsContent value="analytics" xstyle={textStyles.tones.muted}>
         Page views are up 25% compared to last month.
       </TabsContent>
-      <TabsContent value="reports" xstyle={styles.body}>
+      <TabsContent value="reports" xstyle={textStyles.tones.muted}>
         5 reports ready to export.
       </TabsContent>
     </Tabs>

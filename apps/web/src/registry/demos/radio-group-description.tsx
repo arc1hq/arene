@@ -1,9 +1,10 @@
 import * as stylex from "@stylexjs/stylex"
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@ui/base/field"
 import { RadioGroup, RadioGroupItem } from "@ui/base/radio-group"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  group: { maxWidth: "24rem" },
+  group: { maxWidth: width.sm },
 })
 
 const densities = [

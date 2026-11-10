@@ -1,18 +1,17 @@
 "use client"
 
-import { useRender } from "@base-ui/react/use-render"
 import type { CSSProperties } from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { stateStyles } from "@ui/lib/state-styles"
-import { states } from "@ui/theme/states"
+import { popupSlide, states } from "@ui/theme/states"
 import { color, duration, ease, layer, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  hidden: { opacity: 0 },
   content: {
     zIndex: layer.popup,
     display: "flex",
@@ -35,15 +34,6 @@ const styles = stylex.create({
   header: { display: "grid", rowGap: space.s0_5 },
   title: { fontWeight: 500 },
   description: { color: color.mutedForeground },
-})
-
-const slide = stylex.create({
-  top: { transform: `scale(0.95) translateY(${space.s2})` },
-  bottom: { transform: `scale(0.95) translateY(calc(-1 * ${space.s2}))` },
-  left: { transform: `scale(0.95) translateX(${space.s2})` },
-  right: { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
-  "inline-start": { transform: `scale(0.95) translateX(${space.s2})` },
-  "inline-end": { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
 })
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
@@ -92,9 +82,9 @@ function PopoverContent({
               states.popupSurface,
               styles.content,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                styles.hidden,
+                states.transparent,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                slide[state.side],
+                popupSlide[state.side],
               xstyle,
             ],
             { className, style },

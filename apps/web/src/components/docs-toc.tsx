@@ -190,21 +190,15 @@ function ActiveTrack({ track }: { track: Track }) {
   })
 
   const initial = clip(toc.get())
+  const trackStyle: CSSProperties & { "--track-top": string; "--track-bottom": string } = {
+    width: track.width,
+    height: track.height,
+    "--track-top": `${initial?.top ?? 0}px`,
+    "--track-bottom": `${initial?.bottom ?? 0}px`,
+  }
 
   return (
-    <div
-      ref={ref}
-      aria-hidden
-      {...stylex.props(styles.track)}
-      style={
-        {
-          width: track.width,
-          height: track.height,
-          "--track-top": `${initial?.top ?? 0}px`,
-          "--track-bottom": `${initial?.bottom ?? 0}px`,
-        } as CSSProperties
-      }
-    >
+    <div ref={ref} aria-hidden {...stylex.props(styles.track)} style={trackStyle}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox={`0 0 ${track.width} ${track.height}`}
@@ -229,8 +223,10 @@ function TocLink({ items, item, index }: TocLinkProps) {
   const isLast = index === items.length - 1
 
   const line = lineOffset(item.depth)
-  const above = isFirst ? line : lineOffset(items[index - 1]!.depth)
-  const below = isLast ? line : lineOffset(items[index + 1]!.depth)
+  const previous = items[index - 1]
+  const next = items[index + 1]
+  const above = previous ? lineOffset(previous.depth) : line
+  const below = next ? lineOffset(next.depth) : line
 
   const sx = stylex.props(styles.item, isFirst && styles.itemFirst, isLast && styles.itemLast)
   const guideSx = stylex.props(styles.guideSvg, line !== below && styles.guideSvgShort)

@@ -1,9 +1,10 @@
 import * as stylex from "@stylexjs/stylex"
 import { Alert, AlertDescription, AlertTitle } from "@ui/base/alert"
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle"
+import { width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  alert: { maxWidth: "28rem" },
+  alert: { maxWidth: width.md },
 })
 
 export default function AlertBasic() {

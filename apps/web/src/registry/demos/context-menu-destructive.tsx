@@ -6,7 +6,7 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from "@ui/base/context-menu"
-import { leading, radius, text } from "@ui/theme/tokens.stylex"
+import { leading, radius, text, width } from "@ui/theme/tokens.stylex"
 import { ArchiveIcon } from "@phosphor-icons/react/dist/csr/Archive"
 import { PencilSimpleIcon } from "@phosphor-icons/react/dist/csr/PencilSimple"
 import { ShareNetworkIcon } from "@phosphor-icons/react/dist/csr/ShareNetwork"
@@ -17,7 +17,7 @@ const styles = stylex.create({
     display: "flex",
     aspectRatio: "16 / 9",
     width: "100%",
-    maxWidth: "20rem",
+    maxWidth: width.xs,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: radius.xl,

@@ -9,6 +9,7 @@ import { Kbd } from "@ui/base/kbd"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { visibility } from "@ui/theme/visibility"
 import { rememberVisit } from "@/lib/search-recent"
 
 type Palette = ComponentType<{ open: boolean; onOpenChange: (open: boolean) => void }>
@@ -64,8 +65,6 @@ const styles = stylex.create({
     borderColor: color.transparent,
     fontFamily: font.sans,
   },
-
-  compact: { display: { default: "inline-flex", [breakpoints.md]: "none" } },
 })
 
 function isApple() {
@@ -159,7 +158,7 @@ export function DocsSearch() {
         onClick={show}
         onPointerEnter={preload}
         onFocus={preload}
-        xstyle={styles.compact}
+        xstyle={visibility.inlineFlexBelowMd}
       >
         <MagnifyingGlassIcon aria-hidden="true" />
       </Button>

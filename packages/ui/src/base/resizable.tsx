@@ -1,10 +1,10 @@
 "use client"
 
 import { createContext, use } from "react"
-import * as ResizablePrimitive from "react-resizable-panels"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
+import * as ResizablePrimitive from "react-resizable-panels"
 
 import { color, duration, ease, radius, space } from "@ui/theme/tokens.stylex"
 

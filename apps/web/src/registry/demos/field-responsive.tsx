@@ -10,14 +10,11 @@ import {
 } from "@ui/base/field"
 import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 import { Input } from "@ui/base/input"
-
-const styles = stylex.create({
-  form: { width: "100%", maxWidth: "32rem" },
-})
+import { widths } from "@ui/theme/widths"
 
 export default function FieldResponsive() {
   return (
-    <form {...stylex.props(styles.form)} onSubmit={(event) => event.preventDefault()}>
+    <form {...stylex.props(widths.lg)} onSubmit={(event) => event.preventDefault()}>
       <Fieldset>
         <FieldsetLegend>Profile</FieldsetLegend>
         <FieldDescription>Fill in your profile information.</FieldDescription>

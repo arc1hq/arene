@@ -27,6 +27,7 @@ import {
   shadow,
   space,
   text,
+  width,
 } from "@ui/theme/tokens.stylex"
 
 const toast = ToastPrimitive.createToastManager()
@@ -40,7 +41,7 @@ const styles = stylex.create({
     left: { default: space.s4, [breakpoints.sm]: "auto" },
     width: { default: "auto", [breakpoints.sm]: "100%" },
     marginInline: { default: "auto", [breakpoints.sm]: 0 },
-    maxWidth: "24rem",
+    maxWidth: width.sm,
     pointerEvents: "none",
     outlineStyle: "none",
   },
@@ -91,7 +92,6 @@ const styles = stylex.create({
     height: "var(--toast-height)",
     transform: "translateX(var(--toast-swipe-movement-x)) translateY(var(--carbon-toast-offset-y))",
   },
-  limited: { opacity: 0 },
   starting: { transform: "translateY(150%)" },
   content: {
     display: "flex",
@@ -107,7 +107,6 @@ const styles = stylex.create({
     },
     transitionTimingFunction: ease.decelerate,
   },
-  behind: { opacity: 0 },
   text: { minWidth: 0 },
   title: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 500 },
   description: { fontSize: text.sm, lineHeight: leading.sm, color: color.mutedForeground },
@@ -177,7 +176,7 @@ function Toast({ xstyle, style, className, ...props }: ToastProps) {
           state.transitionStatus === "ending" &&
             !state.limited &&
             exits[state.swipeDirection ?? "none"],
-          state.limited && styles.limited,
+          state.limited && states.transparent,
           xstyle,
         ],
         { className, style },
@@ -194,7 +193,7 @@ function ToastContent({ xstyle, style, className, ...props }: ToastContentProps)
       data-slot="toast-content"
       {...props}
       {...stateStyles(
-        (state) => [styles.content, state.behind && !state.expanded && styles.behind, xstyle],
+        (state) => [styles.content, state.behind && !state.expanded && states.transparent, xstyle],
         { className, style },
       )}
     />

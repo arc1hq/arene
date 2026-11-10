@@ -14,7 +14,7 @@ import { Button } from "@ui/base/button"
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
 import { stateStyles } from "@ui/lib/state-styles"
-import { states } from "@ui/theme/states"
+import { popupSlide, states } from "@ui/theme/states"
 import {
   color,
   duration,
@@ -30,7 +30,6 @@ import {
 const ComboboxContentContext = createContext(false)
 
 const styles = stylex.create({
-  hidden: { opacity: 0 },
   content: {
     zIndex: layer.popup,
     width: "var(--anchor-width)",
@@ -194,15 +193,6 @@ const comboboxStyles = {
   chipsInput: styles.chipsInput,
 }
 
-const slide = stylex.create({
-  top: { transform: `scale(0.95) translateY(${space.s2})` },
-  bottom: { transform: `scale(0.95) translateY(calc(-1 * ${space.s2}))` },
-  left: { transform: `scale(0.95) translateX(${space.s2})` },
-  right: { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
-  "inline-start": { transform: `scale(0.95) translateX(${space.s2})` },
-  "inline-end": { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
-})
-
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
 type StateOverrides = Overrides & { style?: CSSProperties }
@@ -347,9 +337,9 @@ function ComboboxContent({
                 states.popupSurface,
                 styles.content,
                 (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                  styles.hidden,
+                  states.transparent,
                 (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
-                  slide[state.side],
+                  popupSlide[state.side],
                 xstyle,
               ],
               { className, style },
@@ -504,7 +494,14 @@ function ComboboxChip({
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
           data-slot="combobox-chip-remove"
-          render={<Button variant="ghost" size="icon-xs" xstyle={styles.chipRemove} />}
+          render={
+            <Button
+              data-slot="combobox-chip-remove"
+              variant="ghost"
+              size="icon-xs"
+              xstyle={styles.chipRemove}
+            />
+          }
           aria-label="Remove"
         >
           <XIcon aria-hidden="true" />

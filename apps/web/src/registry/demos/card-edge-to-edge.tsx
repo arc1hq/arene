@@ -10,9 +10,9 @@ import {
 } from "@ui/base/card"
 import { VStack } from "@ui/base/stack"
 import { leading, radius, space } from "@ui/theme/tokens.stylex"
+import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  card: { width: "100%", maxWidth: "24rem" },
   content: { marginBlockEnd: `calc(${radius.xl} - var(--carbon-card-spacing))` },
   panel: {
     marginInline: "calc(-1 * var(--carbon-card-spacing))",
@@ -29,7 +29,7 @@ const styles = stylex.create({
 
 export default function CardEdgeToEdge() {
   return (
-    <Card xstyle={styles.card}>
+    <Card xstyle={widths.sm}>
       <CardHeader>
         <CardTitle>Terms of Service</CardTitle>
         <CardDescription>Review the terms before accepting the agreement.</CardDescription>
