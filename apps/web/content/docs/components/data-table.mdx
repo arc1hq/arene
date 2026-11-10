@@ -1,0 +1,200 @@
+---
+title: Data Table
+description: A table with sorting, filtering, pagination, row selection and column visibility, built on TanStack Table.
+group: Components
+---
+
+<ComponentPreview name="data-table-demo" />
+
+## Installation
+
+<ComponentInstall name="data-table">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @tanstack/react-table @stylexjs/stylex @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation). Data Table renders through the
+[Table](/docs/components/table), and its parts use the
+[Button](/docs/components/button), [Checkbox](/docs/components/checkbox),
+[Dropdown Menu](/docs/components/dropdown-menu),
+[Select](/docs/components/select), [Stack](/docs/components/stack) and
+[Text](/docs/components/text). It also needs `interop.css`, which sizes the
+icons.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="data-table" title="components/ui/data-table.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { DataTable, createDataTableColumnHelper, useDataTable } from "@ui/base/data-table"
+```
+
+```tsx
+type Invoice = { id: string; customer: string; total: number }
+
+const helper = createDataTableColumnHelper<Invoice>()
+
+const columns = helper.columns([
+  helper.accessor("id", { header: "Invoice" }),
+  helper.accessor("customer", { header: "Customer" }),
+  helper.accessor("total", { header: "Total", meta: { align: "end" } }),
+])
+
+function Invoices({ data }: { data: Invoice[] }) {
+  const table = useDataTable({ data, columns, getRowId: (invoice) => invoice.id })
+  return <DataTable table={table} />
+}
+```
+
+Data Table is a [TanStack Table](https://tanstack.com/table) v9 preset plus the
+parts that render it. `useDataTable` is TanStack's `useTable` with sorting,
+column and global filtering, pagination, row selection and column visibility
+already registered, so the state and methods for all of them are on `table`.
+You keep the table instance, and the parts only render it.
+
+:::note
+Keep `columns` and `data` stable: define them at module scope, in state, or in
+a `useMemo`. A new array on every render makes TanStack rebuild its row models
+each time.
+:::
+
+## Basic
+
+`DataTable` renders headers and cells through the [Table](/docs/components/table),
+and shows a full-width empty row when nothing matches.
+
+<ComponentPreview name="data-table-basic" />
+
+## Sorting
+
+Render `DataTableColumnHeader` as a column's header to sort by it. Clicking
+cycles ascending, descending and off, and the heading carries `aria-sort`.
+`sortFn` picks the comparison; the preset registers `alphanumeric`, `text`,
+`datetime` and `basic`.
+
+<ComponentPreview name="data-table-sorting" />
+
+## Search
+
+`globalFilterFn` turns on one search across every column. `empty` replaces the
+"No results." text.
+
+<ComponentPreview name="data-table-search" />
+
+## Column meta
+
+The preset types `meta` on every column.
+
+| Key     | Type                           | Effect                                             |
+| ------- | ------------------------------ | -------------------------------------------------- |
+| `label` | `string`                       | The column's name in the view menu and sort header |
+| `align` | `"start" \| "center" \| "end"` | Aligns the header and every cell in the column     |
+
+## API reference
+
+### useDataTable
+
+Takes every TanStack `useTable` option except `features`, which is
+`dataTableFeatures`. See the
+[TanStack Table reference](https://tanstack.com/table/latest/docs/framework/react/react-table).
+It subscribes to all table state, so the component that calls it re-renders on
+every change, and the parts read the instance it returns.
+
+### createDataTableColumnHelper
+
+`createDataTableColumnHelper<TData>()` is TanStack's column helper bound to the
+preset, so `meta`, `sortFn` and `filterFn` are typed against what is registered.
+
+### DataTable
+
+Takes the `table` and every [Table](/docs/components/table) prop.
+
+| Prop    | Type                       | Default         |
+| ------- | -------------------------- | --------------- |
+| `table` | `DataTableInstance<TData>` | —               |
+| `empty` | `ReactNode`                | `"No results."` |
+
+A selected row renders with `TableRow`'s `selected` fill.
+
+### DataTableColumnHeader
+
+| Prop       | Type           | Default                |
+| ---------- | -------------- | ---------------------- |
+| `column`   | `Column`       | —                      |
+| `children` | `ReactNode`    | `meta.label` or the id |
+| `xstyle`   | `StyleXStyles` | —                      |
+
+A column that can't sort renders its label as plain text.
+
+### DataTablePagination
+
+| Prop        | Type                    | Default                |
+| ----------- | ----------------------- | ---------------------- |
+| `table`     | `DataTableInstance`     | —                      |
+| `pageSizes` | `ReadonlyArray<number>` | `[10, 20, 30, 40, 50]` |
+| `xstyle`    | `StyleXStyles`          | —                      |
+
+It shows the row count, or how many rows are selected, then the page size, the
+page number and the first, previous, next and last buttons. Set the first page
+size with `initialState.pagination` on `useDataTable`.
+
+### DataTableViewOptions
+
+A **View** button that opens a menu with a checkbox for each column that can be
+hidden. Columns with `enableHiding: false` are left out.
+
+| Prop       | Type                | Default  |
+| ---------- | ------------------- | -------- |
+| `table`    | `DataTableInstance` | —        |
+| `children` | `ReactNode`         | `"View"` |
+
+### dataTableSelectColumn
+
+`dataTableSelectColumn<TData>()` returns a display column with a checkbox in
+each row and a select-all checkbox for the page in the header. It can't be
+sorted or hidden.
+
+### dataTableStyles
+
+The style maps the parts use: `empty` for the empty row and `sort` for the
+header button's offsets.
+
+### Data attributes
+
+| Attribute                              | On             | Effect                |
+| -------------------------------------- | -------------- | --------------------- |
+| `data-slot="data-table"`               | the table      | Data table            |
+| `data-slot="data-table-column-header"` | a sort button  | Sortable header       |
+| `data-slot="data-table-pagination"`    | the pagination | Pagination bar        |
+| `data-slot="data-table-view-options"`  | the trigger    | View menu trigger     |
+| `data-selected`                        | a row          | Present when selected |

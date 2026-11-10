@@ -1,0 +1,7 @@
+# Data Table
+
+- TanStack Table v9 types a table by its registered features, and every option, state slice and method exists only when its feature is registered. The parts need sorting, filtering, pagination, selection and visibility to all be there, so the file fixes one feature set, `dataTableFeatures`, and types the parts against it. Writing the parts generic over any feature set would mean constraining on TanStack's internal feature types. A consumer who needs another feature adds it to the preset in their copy.
+- `useDataTable` takes no selector. With TanStack's default selector, the component that calls it re-renders on every state change, and the parts read the instance during that render. A narrower selector would leave the pagination and view menu showing stale state.
+- `columnMeta` is TanStack's type-only slot on the feature set. It types `meta.label` and `meta.align` without augmenting TanStack's global `ColumnMeta` interface, which would change `meta` for every other table in the consumer's app.
+- The select column calls `toggleSelected(checked)` instead of `getToggleSelectedHandler()`. The handler reads `event.target.checked` from a native checkbox input, and Base UI's checkbox fires `onCheckedChange` from its own element, so there is no shift-click range selection.
+- The sort button's negative inline margin cancels the extra-small button's padding, so the label lines up with the cells under it. The block margin keeps the header row at the height of a plain label.

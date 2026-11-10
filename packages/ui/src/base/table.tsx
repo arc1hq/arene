@@ -58,6 +58,7 @@ const styles = stylex.create({
     },
   },
   footer: { fontWeight: 500 },
+  selectedRow: { "--carbon-table-row-bg": color.muted },
   bodyRow: {
     "--carbon-table-row-bg": { default: color.transparent, ":hover": color.itemHighlightBg },
     "--carbon-table-seam": { default: "1px", ":last-child": "0px" },
@@ -121,6 +122,7 @@ const tableStyles = {
   body: styles.body,
   footer: styles.footer,
   bodyRow: styles.bodyRow,
+  selectedRow: styles.selectedRow,
   cell: styles.cell,
   bodyCell: styles.bodyCell,
   head: styles.head,
@@ -224,22 +226,22 @@ function TableFooter({ render, ref, style, xstyle, className, ...props }: Sectio
   return <TableSectionContext value="footer">{element}</TableSectionContext>
 }
 
-function TableRow({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"tr"> & Overrides) {
+type TableRowProps = useRender.ComponentProps<"tr"> & Overrides & { selected?: boolean }
+
+function TableRow({ selected, render, ref, style, xstyle, className, ...props }: TableRowProps) {
   const section = use(TableSectionContext)
-  const sx = stylex.props(section === "body" && styles.bodyRow, xstyle)
+  const sx = stylex.props(
+    section === "body" && styles.bodyRow,
+    section === "body" && selected && styles.selectedRow,
+    xstyle,
+  )
   return useRender({
     defaultTagName: "tr",
     render,
     ref,
     props: {
       "data-slot": "table-row",
+      "data-selected": selected || undefined,
       ...sx,
       ...props,
       className: clsx(sx.className, className),

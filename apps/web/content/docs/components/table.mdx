@@ -146,6 +146,13 @@ the panel behind itself. The footer's text is weight 500.
 Renders a `tr`. In the body it highlights on hover and draws a hairline below
 itself. The last row has no hairline, because the panel's edge is below it.
 
+| Prop       | Type      | Default |
+| ---------- | --------- | ------- |
+| `selected` | `boolean` | `false` |
+
+`selected` fills a body row with the muted colour and writes `data-selected`.
+[Data Table](/docs/components/data-table) sets it from row selection.
+
 ### TableHead
 
 Renders a `th`. In the header it is a column label in small muted type with
@@ -172,18 +179,19 @@ Renders a `caption` under the table, on the tray.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key         | What it is                                                  |
-| ----------- | ----------------------------------------------------------- |
-| `container` | The tray and horizontal scroller                            |
-| `table`     | The table: separate borders, type, tabular figures          |
-| `body`      | The raised panel behind the body                            |
-| `footer`    | The footer's weight                                         |
-| `bodyRow`   | The variables a body row sets for its cells                 |
-| `cell`      | A cell's padding and alignment                              |
-| `bodyCell`  | A body cell's fill, hairline and corners, read from the row |
-| `head`      | A column label's type                                       |
-| `caption`   | The caption                                                 |
-| `aligns`    | `start`, `center` and `end`                                 |
+| Key           | What it is                                                  |
+| ------------- | ----------------------------------------------------------- |
+| `container`   | The tray and horizontal scroller                            |
+| `table`       | The table: separate borders, type, tabular figures          |
+| `body`        | The raised panel behind the body                            |
+| `footer`      | The footer's weight                                         |
+| `bodyRow`     | The variables a body row sets for its cells                 |
+| `selectedRow` | The fill a selected body row hands its cells                |
+| `cell`        | A cell's padding and alignment                              |
+| `bodyCell`    | A body cell's fill, hairline and corners, read from the row |
+| `head`        | A column label's type                                       |
+| `caption`     | The caption                                                 |
+| `aligns`      | `start`, `center` and `end`                                 |
 
 ### Data attributes
 
@@ -195,6 +203,7 @@ The style maps behind the component. Spread them onto any element.
 | `data-slot="table-body"`      | the body    | Targets the body from a parent    |
 | `data-slot="table-footer"`    | the footer  | Targets the footer from a parent  |
 | `data-slot="table-row"`       | a row       | Targets a row from a parent       |
+| `data-selected`               | a row       | Present on a selected row         |
 | `data-slot="table-head"`      | a heading   | Targets a heading from a parent   |
 | `data-slot="table-cell"`      | a cell      | Targets a cell from a parent      |
 | `data-slot="table-caption"`   | the caption | Targets the caption from a parent |
