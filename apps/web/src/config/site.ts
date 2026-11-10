@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "carbon",
-  title: "carbon — a React design system on Base UI and StyleX",
+  title: "carbon: a react design system on base ui and stylex",
   description:
     "An opinionated React design system built on Base UI and StyleX. Every component is a source file you add to your project and own.",
   url: "https://carbon.style",
@@ -8,7 +8,7 @@ export const siteConfig = {
     path: "/og.png",
     width: 1200,
     height: 630,
-    alt: "carbon — an opinionated design system built on Base UI and StyleX.",
+    alt: "carbon: an opinionated design system on base ui and stylex",
   },
   org: { name: "arc1", url: "https://arc1.io" },
   xHandle: "@rds_agi",

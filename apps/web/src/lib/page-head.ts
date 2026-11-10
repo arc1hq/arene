@@ -115,7 +115,7 @@ export function pageHead({ title, description, path, article }: PageHead) {
 
   return {
     meta: [
-      { title: `${title} — ${siteConfig.name}` },
+      { title: `${title} · ${siteConfig.name}` },
       { name: "description", content: description },
       { property: "og:type", content: article ? "article" : "website" },
       { property: "og:title", content: title },

@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site"
 export const Route = createFileRoute("/404")({
   head: () => ({
     meta: [
-      { title: `Page not found — ${siteConfig.name}` },
+      { title: `Page not found · ${siteConfig.name}` },
       { name: "robots", content: "noindex" },
     ],
   }),
