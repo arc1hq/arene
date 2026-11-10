@@ -5,7 +5,7 @@ import { buttonStyles } from "@ui/base/button"
 import { SidebarTrigger, useSidebar } from "@ui/base/sidebar"
 import { HStack } from "@ui/base/stack"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
-import { color, space } from "@ui/theme/tokens.stylex"
+import { color, duration, ease, space } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 import GitHubIcon from "@icons/GitHubIcon"
 import { CarbonFace } from "@/components/carbon-face"
@@ -14,6 +14,7 @@ import { GrapheneLattice } from "@/components/graphene-lattice"
 import { NavItems } from "@/components/nav-items"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { siteConfig } from "@/config/site"
+import { useHeaderHidden } from "@/lib/header-hidden"
 import { shell, shellLayer } from "@/styles/tokens.stylex"
 
 const styles = stylex.create({
@@ -27,7 +28,14 @@ const styles = stylex.create({
     backdropFilter: "blur(4px)",
     borderBlockEndWidth: 1,
     borderBlockEndStyle: "solid",
+    transitionProperty: "transform",
+    transitionDuration: {
+      default: duration.panel,
+      "@media (prefers-reduced-motion: reduce)": "0s",
+    },
+    transitionTimingFunction: ease.spring,
   },
+  hidden: { transform: "translateY(-100%)" },
   brand: {
     position: "relative",
     height: "100%",
@@ -60,12 +68,13 @@ const githubSx = stylex.props(
 
 export function SiteHeader() {
   const { state, isMobile, setPeeking } = useSidebar()
+  const hidden = useHeaderHidden()
   const railed = state === "expanded"
   const peeks = !railed && !isMobile
   const triggerLabel = isMobile ? "Open sidebar" : railed ? "Collapse sidebar" : "Expand sidebar"
 
   return (
-    <header {...stylex.props(styles.header)}>
+    <header {...stylex.props(styles.header, hidden && styles.hidden)}>
       <HStack align="center" height="100%">
         <HStack
           render={<div />}

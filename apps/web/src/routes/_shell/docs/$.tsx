@@ -13,7 +13,6 @@ import { useDocContent } from "@/lib/doc-content"
 import { adjacentDocs, findDoc } from "@/lib/docs"
 import { docMarkdownPath } from "@/config/site"
 import { pageHead } from "@/lib/page-head"
-import { shellQuery } from "@/styles/tokens.stylex"
 
 const styles = stylex.create({
   article: { minWidth: 0, flexGrow: 1 },
@@ -42,7 +41,6 @@ const styles = stylex.create({
     gridColumnEnd: "title",
   },
   eyebrow: {
-    display: { default: "none", [shellQuery.toc]: "block" },
     color: color.mutedForeground,
     marginBlockEnd: space.s2,
     fontSize: text.sm,
@@ -99,7 +97,6 @@ function DocArticle({ slug }: { slug: string }) {
   return (
     <ArticleLayout toc={toc}>
       <article {...stylex.props(styles.article)}>
-        <DocsPageBar group={group} title={title} toc={toc} />
         {group && <p {...stylex.props(styles.eyebrow)}>{group}</p>}
         <header {...stylex.props(styles.header)}>
           <Heading level={1} xstyle={styles.title}>
@@ -110,6 +107,8 @@ function DocArticle({ slug }: { slug: string }) {
           </div>
           <p {...stylex.props(styles.description)}>{description}</p>
         </header>
+
+        <DocsPageBar group={group} title={title} toc={toc} />
 
         <div className="typeset typeset-docs">
           <Content components={mdxComponents} />
