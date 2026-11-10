@@ -64,18 +64,15 @@ export const states = stylex.create({
     "--carbon-key-surface": shadow.key,
   },
 
-  keyChoice: {
+  choice: {
     "--carbon-border-color": color.input,
     backgroundColor: inputBg,
-    backgroundImage: "none",
   },
 
-  keyChecked: {
-    "--carbon-border-color": color.buttonPrimaryEdge,
+  choiceChecked: {
+    "--carbon-border-color": color.primary,
     backgroundColor: color.primary,
-    backgroundImage: `linear-gradient(to bottom, ${color.buttonPrimarySheen}, transparent)`,
     color: color.primaryForeground,
-    "--carbon-key-surface": shadow.buttonPrimary,
   },
 
   keySurface: {

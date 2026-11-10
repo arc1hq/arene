@@ -43,7 +43,6 @@ const styles = stylex.create({
     width: space.s1_5,
     height: space.s1_5,
     borderRadius: radius.full,
-    boxShadow: `0 1px 1px ${color.buttonDrop}`,
     backgroundColor: color.current,
     transitionProperty: "opacity, transform",
     transitionDuration: {
@@ -58,9 +57,8 @@ const styles = stylex.create({
 const radioGroupStyles = {
   group: styles.group,
   item: styles.item,
-  key: [states.key, states.keyChoice],
-  surface: states.keySurface,
-  checked: states.keyChecked,
+  choice: states.choice,
+  checked: states.choiceChecked,
   disabled: states.disabled,
   invalid: states.invalidRing,
 }
@@ -98,16 +96,14 @@ function RadioGroupItem({ xstyle, style, className, ...props }: RadioGroupItemPr
       {...stateStyles(
         (state) => [
           styles.item,
-          states.key,
-          states.keyChoice,
+          states.choice,
           states.focusRing,
-          states.keySurface,
           (state.valid === false ||
             fieldState?.valid === false ||
             props["aria-invalid"] === true ||
             props["aria-invalid"] === "true") &&
             states.invalidRing,
-          state.checked && states.keyChecked,
+          state.checked && states.choiceChecked,
           state.disabled && states.disabled,
           xstyle,
         ],

@@ -180,21 +180,19 @@ submission reach the item through that input.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key        | What it is                                  |
-| ---------- | ------------------------------------------- |
-| `group`    | The grid and its gap                        |
-| `item`     | The circle: size, border width, hit area    |
-| `key`      | The raised key's colours at a choice's size |
-| `surface`  | The raised shadow, kept through focus       |
-| `checked`  | The glossy primary fill and inverted dot    |
-| `disabled` | The dimmed, non-interactive state           |
-| `invalid`  | The destructive border and ring             |
+| Key        | What it is                                    |
+| ---------- | --------------------------------------------- |
+| `group`    | The grid and its gap                          |
+| `item`     | The circle: size, border width, hit area      |
+| `choice`   | The hairline edge and fill at a choice's size |
+| `checked`  | The flat primary fill and inverted dot colour |
+| `disabled` | The dimmed, non-interactive state             |
+| `invalid`  | The destructive border and ring               |
 
 `item` has no colour and no focus ring. Everything else comes from `states`
-in `theme/states.ts`, the same key the checkbox uses. Merge `key`, then
-`states.focusRing`, then `surface`. Merge `invalid` before `checked`, so a
-selected invalid button keeps the primary fill and shows only the destructive
-ring.
+in `theme/states.ts`, the same material the checkbox uses. Merge `choice`, then
+`states.focusRing`. Merge `invalid` before `checked`, so a selected invalid
+button keeps the primary fill and shows only the destructive ring.
 
 ### Data attributes
 

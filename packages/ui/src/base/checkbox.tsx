@@ -9,7 +9,7 @@ import { Check, Minus } from "lucide-react"
 import { stateStyles } from "@ui/lib/state-styles"
 import { FieldStateContext } from "@ui/lib/field-state"
 import { states } from "@ui/theme/states"
-import { color, duration, ease, radius, space } from "@ui/theme/tokens.stylex"
+import { duration, ease, radius, space } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: {
@@ -34,11 +34,6 @@ const styles = stylex.create({
       insetBlock: `calc(-1 * ${space.s2})`,
     },
   },
-  checked: {
-    "--carbon-border-color": color.primary,
-    backgroundColor: color.primary,
-    color: color.primaryForeground,
-  },
   indicator: {
     display: "flex",
     alignItems: "center",
@@ -55,8 +50,8 @@ const styles = stylex.create({
 
 const checkboxStyles = {
   root: styles.root,
-  choice: states.keyChoice,
-  checked: styles.checked,
+  choice: states.choice,
+  checked: states.choiceChecked,
   disabled: states.disabled,
   invalid: states.invalidRing,
 }
@@ -77,14 +72,14 @@ function Checkbox({ xstyle, style, className, indeterminate, ...props }: Checkbo
       {...stateStyles(
         (state) => [
           styles.root,
-          states.keyChoice,
+          states.choice,
           states.focusRing,
           (state.valid === false ||
             fieldState?.valid === false ||
             props["aria-invalid"] === true ||
             props["aria-invalid"] === "true") &&
             states.invalidRing,
-          (state.checked || state.indeterminate) && styles.checked,
+          (state.checked || state.indeterminate) && states.choiceChecked,
           state.disabled && states.disabled,
           xstyle,
         ],
