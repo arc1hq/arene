@@ -7,7 +7,17 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
-import { color, duration, ease, layer, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import {
+  color,
+  duration,
+  ease,
+  layer,
+  leading,
+  radius,
+  shadow,
+  space,
+  text,
+} from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   hidden: { opacity: 0 },
@@ -23,7 +33,7 @@ const styles = stylex.create({
     paddingBlock: space.s1_5,
     backgroundColor: color.foreground,
     color: color.background,
-    boxShadow: `inset 0 1px 0 ${color.buttonPrimaryHighlight}, 0 4px 12px -2px ${color.popupShadowFar}`,
+    boxShadow: shadow.tooltip,
     fontSize: text.xs,
     lineHeight: leading.xs,
     transformOrigin: "var(--transform-origin)",

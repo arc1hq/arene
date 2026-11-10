@@ -7,3 +7,4 @@
 - The ring also shows while the thumb is being dragged. Base UI can't use `:active`, which doesn't fire for a press on the track.
 - Outside a field, label the slider with `aria-labelledby` on the root, which Base UI copies to each thumb input. An `id` alone lands on the root, which isn't labelable.
 - `sliderThumbBg` keeps the thumb white in both schemes because it sits at the tip of the primary fill, which is near-white in dark mode.
+- The thumb has a 1px border as well as `shadow.thumb`'s 0.5px ring, where the switch thumb has only the ring. The switch thumb sits on a filled track that outlines it; the slider thumb is white over a pale groove and a white page, and the ring alone let it disappear.
