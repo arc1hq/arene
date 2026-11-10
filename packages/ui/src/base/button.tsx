@@ -57,7 +57,7 @@ const styles = stylex.create({
   pressable: {
     transform: {
       default: null,
-      "@media (hover: hover)": { default: null, ":active": "translateY(1px)" },
+      "@media (hover: hover)": { default: null, ":active": "scale(0.97)" },
     },
   },
   gloss: {
