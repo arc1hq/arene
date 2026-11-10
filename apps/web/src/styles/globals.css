@@ -105,7 +105,7 @@
 
 .typeset-docs > :where(p, ul, ol, blockquote, h2, h3, h4, dl, hr, [data-slot="alert"]),
 .typeset-docs :where(.mdx-steps) :where(p) {
-  max-inline-size: 66ch;
+  max-inline-size: 44.35em;
 }
 
 @container (width < 64rem) {

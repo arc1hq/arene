@@ -1,10 +1,19 @@
 @import "@fontsource/geist-sans/latin.css";
 @import "@fontsource/geist-mono/latin.css";
 
+@font-face {
+  font-family: "Geist Sans Fallback";
+  src: local("Arial");
+  size-adjust: 107.11%;
+  ascent-override: 85.9%;
+  descent-override: 20.54%;
+  line-gap-override: 9.34%;
+}
+
 :root {
   color-scheme: light dark;
 
-  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Sans", "Geist Sans Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 

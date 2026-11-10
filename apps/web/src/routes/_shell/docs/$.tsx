@@ -52,7 +52,7 @@ const styles = stylex.create({
     gridRowEnd: "description",
     gridColumnStart: "description",
     gridColumnEnd: "description",
-    maxInlineSize: "45ch",
+    maxInlineSize: "30.25em",
     color: color.mutedForeground,
     marginBlockStart: space.s2,
     fontSize: text.sm,

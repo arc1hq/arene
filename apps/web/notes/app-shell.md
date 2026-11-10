@@ -7,7 +7,7 @@
 - Below `shellQuery.toc` the TOC becomes the page bar. It sits after the page header as a zero-height sticky anchor, so it takes no space and appears only once the title has scrolled away. The anchor is stuck exactly when that has happened, which is the whole test for showing the bar.
 - While the bar shows, scrolling down slides the header away and the bar rises into its place; scrolling up brings both back. The header stays when the rail is open, because its brand cell is the top of the rail. The page bar owns the scroll logic and publishes the decision through `lib/header-hidden.ts`; the header only reads it.
 - Headings take `scroll-margin-top` in `globals.css` under the same 64rem query, because `scroll-padding-top` on `:root` only clears the header; change both with the bar's height.
-- Prose is capped at 66ch while previews, code and tables keep the column's width. The cap is a `globals.css` rule on typeset's children, since the MDX children aren't ours to style.
+- Prose is capped at 44.35em, 66ch of Geist Sans, while previews, code and tables keep the column's width. The cap is a `globals.css` rule on typeset's children, since the MDX children aren't ours to style. The page description's 30.25em is 45ch of Geist. Neither is written in `ch`: a `ch` follows whichever font is showing, so the column narrowed under the fallback and every paragraph rewrapped when Geist arrived, which was most of the page's layout shift.
 - The current page is the solid `sidebarAccent` fill. A raised white key read as a faint outline on the rail's page fill.
 - No rail group folds. A folded group was one more thing to reveal when navigating into it.
 - Grouping components by kind (Actions, Forms, Overlays) was dropped. A reader looking for Tooltip scans for the name.

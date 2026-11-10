@@ -58,6 +58,15 @@ export function loadDocContent(slug: string): Promise<DocBody> {
   return promise
 }
 
+export function preloadDocContent(pathname: string) {
+  const slug = /^\/docs\/(.+?)\/?$/.exec(pathname)?.[1]
+  if (!slug || !importers.has(slug)) return
+  return loadDocContent(slug).then(
+    () => {},
+    () => {},
+  )
+}
+
 const subscribe = (listener: () => void) => {
   store.listeners.add(listener)
   return () => store.listeners.delete(listener)
