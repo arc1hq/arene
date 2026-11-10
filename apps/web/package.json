@@ -15,6 +15,7 @@
     "deploy": "wrangler deploy && wrangler deploy -c www/wrangler.jsonc"
   },
   "dependencies": {
+    "@base-ui/react": "^1.6.0",
     "@carbon/icons": "workspace:*",
     "@carbon/ui": "workspace:*",
     "@hookform/resolvers": "^5.9.1",

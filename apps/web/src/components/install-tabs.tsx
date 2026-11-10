@@ -1,11 +1,9 @@
 import { Children, isValidElement, type ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
-import { ClipboardTextIcon } from "@phosphor-icons/react/dist/csr/ClipboardText"
-import { TerminalWindowIcon } from "@phosphor-icons/react/dist/csr/TerminalWindow"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/base/tabs"
+import { Tabs, TabsContent } from "@ui/base/tabs"
 import { useTabGroup } from "@ui/lib/tab-group"
 import { space } from "@ui/theme/tokens.stylex"
+import { InstallMethodSwitch } from "@/components/install-method-switch"
 import { installMethods, type InstallMethod } from "@/config/site"
 
 const styles = stylex.create({
@@ -18,16 +16,8 @@ const styles = stylex.create({
     columnGap: space.s4,
     rowGap: space.s3,
   },
-  list: { height: space.s8 },
-  trigger: { paddingInline: space.s3 },
-  triggerIcon: { paddingInlineStart: space.s2_5, paddingInlineEnd: space.s3 },
   panel: { fontSize: "inherit", lineHeight: "inherit" },
 })
-
-const methodIcons: Record<InstallMethod, PhosphorIcon> = {
-  command: TerminalWindowIcon,
-  manual: ClipboardTextIcon,
-}
 
 export function InstallHeading({ children }: { children?: ReactNode }) {
   return children
@@ -43,25 +33,7 @@ export function InstallTabs({ children }: { children?: ReactNode }) {
   const heading = items.find((child) => isValidElement(child) && child.type === InstallHeading)
   const panels = items.filter((child) => child !== heading)
 
-  const list = (
-    <TabsList xstyle={styles.list} className="not-typeset">
-      {installMethods.map((method) => {
-        const Icon = methodIcons[method.value]
-        const active = method.value === value
-        return (
-          <TabsTrigger
-            key={method.value}
-            value={method.value}
-            iconPosition={active ? "start" : undefined}
-            xstyle={active ? styles.triggerIcon : styles.trigger}
-          >
-            {active && <Icon aria-hidden="true" />}
-            {method.label}
-          </TabsTrigger>
-        )
-      })}
-    </TabsList>
-  )
+  const list = <InstallMethodSwitch value={value as InstallMethod} />
 
   return (
     <Tabs
