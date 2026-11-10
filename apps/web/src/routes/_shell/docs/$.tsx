@@ -40,13 +40,6 @@ const styles = stylex.create({
     gridColumnStart: "title",
     gridColumnEnd: "title",
   },
-  eyebrow: {
-    color: color.mutedForeground,
-    marginBlockEnd: space.s2,
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    fontWeight: 500,
-  },
   description: {
     gridRowStart: "description",
     gridRowEnd: "description",
@@ -97,7 +90,6 @@ function DocArticle({ slug }: { slug: string }) {
   return (
     <ArticleLayout toc={toc}>
       <article {...stylex.props(styles.article)}>
-        {group && <p {...stylex.props(styles.eyebrow)}>{group}</p>}
         <header {...stylex.props(styles.header)}>
           <Heading level={1} xstyle={styles.title}>
             {title}
