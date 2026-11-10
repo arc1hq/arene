@@ -48,7 +48,7 @@ export default function SheetSide() {
             </VStack>
             <SheetFooter>
               <Button type="submit">Save changes</Button>
-              <SheetClose render={<Button variant="secondary" />}>Cancel</SheetClose>
+              <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
             </SheetFooter>
           </SheetContent>
         </Sheet>

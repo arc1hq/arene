@@ -13,7 +13,7 @@ export default function SpinnerButton() {
         <Spinner aria-hidden="true" />
         Please wait
       </Button>
-      <Button variant="secondary" size="sm" disabled iconPosition="end">
+      <Button variant="outline" size="sm" disabled iconPosition="end">
         Processing
         <Spinner aria-hidden="true" />
       </Button>

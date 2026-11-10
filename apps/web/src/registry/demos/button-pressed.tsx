@@ -6,7 +6,7 @@ export default function ButtonPressed() {
   return (
     <HStack align="center" gap={4} wrap="wrap">
       <Button>Press me</Button>
-      <Button variant="secondary">Press me</Button>
+      <Button variant="outline">Press me</Button>
       <ButtonGroup aria-label="No press feedback">
         <Button variant="outline">Grouped</Button>
         <Button variant="outline">Grouped</Button>

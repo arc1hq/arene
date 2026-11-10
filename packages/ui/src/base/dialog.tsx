@@ -240,7 +240,7 @@ function DialogFooter({
         <>
           {children}
           {showCloseButton && (
-            <DialogClose render={<Button variant="secondary" />}>Close</DialogClose>
+            <DialogClose render={<Button variant="outline" />}>Close</DialogClose>
           )}
         </>
       ),

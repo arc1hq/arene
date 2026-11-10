@@ -20,7 +20,7 @@ export default function DialogCustomCloseDemo() {
           <DialogDescription>Your changes to this draft will be lost.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <DialogClose render={<Button variant="secondary" />}>Keep editing</DialogClose>
+          <DialogClose render={<Button variant="outline" />}>Keep editing</DialogClose>
           <DialogClose render={<Button variant="destructive" />}>Discard</DialogClose>
         </DialogFooter>
       </DialogContent>

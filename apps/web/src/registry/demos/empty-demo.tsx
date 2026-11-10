@@ -30,7 +30,7 @@ export default function EmptyDemo() {
       <EmptyContent>
         <HStack gap={2}>
           <Button>Create project</Button>
-          <Button variant="secondary">Import project</Button>
+          <Button variant="outline">Import project</Button>
         </HStack>
       </EmptyContent>
     </Empty>

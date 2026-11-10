@@ -51,7 +51,7 @@ export default function CardEdgeToEdge() {
         </VStack>
       </CardContent>
       <CardFooter xstyle={styles.footer}>
-        <Button variant="secondary">Decline</Button>
+        <Button variant="outline">Decline</Button>
         <Button>Accept</Button>
       </CardFooter>
     </Card>

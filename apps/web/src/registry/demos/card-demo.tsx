@@ -54,7 +54,7 @@ export default function CardDemo() {
       </CardContent>
       <CardFooter xstyle={styles.footer}>
         <Button>Set up scheduled reports</Button>
-        <Button variant="secondary">See what&apos;s new</Button>
+        <Button variant="outline">See what&apos;s new</Button>
       </CardFooter>
     </Card>
   )

@@ -40,7 +40,7 @@ export default function DialogDemo() {
         </DialogHeader>
         <div {...stylex.props(styles.link)}>https://carbon.style/p/9f3a12</div>
         <DialogFooter>
-          <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
+          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <Button>Copy link</Button>
         </DialogFooter>
       </DialogContent>

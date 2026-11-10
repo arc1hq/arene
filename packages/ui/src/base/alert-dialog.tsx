@@ -331,7 +331,7 @@ type AlertDialogCancelProps = AlertDialogPrimitive.Close.Props &
   Pick<ComponentProps<typeof Button>, "variant" | "size" | "xstyle">
 
 function AlertDialogCancel({
-  variant = "secondary",
+  variant = "outline",
   size,
   xstyle,
   ...props

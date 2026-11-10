@@ -29,7 +29,7 @@ export default function CardImage() {
       </CardHeader>
       <CardFooter xstyle={styles.footer}>
         <Button>View event</Button>
-        <Button variant="secondary">Add to calendar</Button>
+        <Button variant="outline">Add to calendar</Button>
       </CardFooter>
     </Card>
   )

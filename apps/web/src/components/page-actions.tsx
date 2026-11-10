@@ -49,7 +49,7 @@ const styles = stylex.create({
 
 const arrowSx = stylex.props(
   buttonStyles.base,
-  buttonStyles.variants.secondary,
+  buttonStyles.variants.outline,
   buttonStyles.sizes.sm,
   buttonStyles.group.horizontal,
   styles.square,
@@ -80,7 +80,7 @@ function CopyPage({ markdownPath }: { markdownPath: string }) {
 
   return (
     <ButtonGroup aria-label="Page">
-      <Button variant="secondary" size="sm" iconPosition="start" onClick={copy}>
+      <Button variant="outline" size="sm" iconPosition="start" onClick={copy}>
         {copied ? <Check /> : <Copy />}
         Copy page
       </Button>
@@ -89,7 +89,7 @@ function CopyPage({ markdownPath }: { markdownPath: string }) {
         <DropdownMenuTrigger
           render={
             <Button
-              variant="secondary"
+              variant="outline"
               size="sm"
               aria-label="More page actions"
               xstyle={styles.square}
@@ -135,7 +135,7 @@ function PageArrow({ doc, direction }: { doc?: DocMeta; direction: "previous" | 
 
   if (!doc) {
     return (
-      <Button variant="secondary" size="sm" disabled aria-label={label} xstyle={styles.square}>
+      <Button variant="outline" size="sm" disabled aria-label={label} xstyle={styles.square}>
         <Icon />
       </Button>
     )
@@ -147,7 +147,7 @@ function PageArrow({ doc, direction }: { doc?: DocMeta; direction: "previous" | 
       params={{ _splat: doc.slug }}
       aria-label={`${label}: ${doc.title}`}
       data-slot="button"
-      data-variant="secondary"
+      data-variant="outline"
       {...arrowSx}
       className={clsx("carbon-icons", arrowSx.className)}
     >

@@ -88,7 +88,7 @@ export default function DrawerResponsive() {
           <ProfileFields />
         </VStack>
         <DrawerFooter>
-          <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
+          <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
           <Button>Save changes</Button>
         </DrawerFooter>
       </DrawerContent>

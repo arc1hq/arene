@@ -30,7 +30,7 @@ export default function EmptyTable() {
                 <EmptyTitle>No endpoints</EmptyTitle>
                 <EmptyDescription>Add an endpoint to start receiving events.</EmptyDescription>
               </EmptyHeader>
-              <Button size="sm" variant="secondary" iconPosition="start">
+              <Button size="sm" variant="outline" iconPosition="start">
                 <Plus />
                 Add endpoint
               </Button>

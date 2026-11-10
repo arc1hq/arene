@@ -48,7 +48,7 @@ export default function DrawerNested() {
                 <div {...stylex.props(styles.placeholder)} />
               </VStack>
               <DrawerFooter>
-                <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
+                <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
                 <Button>Save note</Button>
               </DrawerFooter>
             </DrawerContent>

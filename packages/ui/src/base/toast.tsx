@@ -226,7 +226,7 @@ function ToastDescription({ xstyle, className, ...props }: ToastDescriptionProps
 }
 
 function ToastAction({
-  render = <Button variant="secondary" size="sm" xstyle={styles.action} />,
+  render = <Button variant="outline" size="sm" xstyle={styles.action} />,
   ...props
 }: ToastPrimitive.Action.Props) {
   return <ToastPrimitive.Action data-slot="toast-action" render={render} {...props} />

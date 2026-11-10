@@ -58,7 +58,7 @@ export default function DrawerScrollable() {
           ))}
         </VStack>
         <DrawerFooter>
-          <DrawerClose render={<Button variant="secondary" />}>Close</DrawerClose>
+          <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

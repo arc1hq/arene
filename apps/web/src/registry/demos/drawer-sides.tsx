@@ -41,7 +41,7 @@ export default function DrawerSides() {
               <div {...stylex.props(styles.placeholder)} />
             </VStack>
             <DrawerFooter>
-              <DrawerClose render={<Button variant="secondary" />}>Close</DrawerClose>
+              <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>

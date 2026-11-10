@@ -19,9 +19,6 @@ import {
   text,
 } from "@ui/theme/tokens.stylex"
 
-const buttonOutlineBg = `light-dark(${color.background}, color-mix(in oklab, ${color.input} 30%, transparent))`
-const buttonOutlineBorder = `light-dark(${color.border}, ${color.input})`
-const buttonOutlineHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.input} 50%, transparent))`
 const buttonGhostHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.muted} 50%, transparent))`
 const buttonDestructiveFill = "oklch(0.577 0.245 27.325)"
 const buttonDestructiveForeground = "oklch(0.985 0 0)"
@@ -29,6 +26,7 @@ const buttonDestructiveEdge = "oklch(0 0 0 / 20%)"
 const buttonDestructiveSheen = "oklch(1 0 0 / 20%)"
 const buttonReflection = "oklch(1 0 0 / 10%)"
 const keyHoverBg = "light-dark(oklch(0.96 0 0), oklch(0.245 0 0))"
+const buttonSecondaryHoverBg = "light-dark(oklch(0.94 0 0), oklch(0.3 0 0))"
 
 type ButtonGroupOrientation = "horizontal" | "vertical"
 
@@ -106,26 +104,25 @@ const variants = stylex.create({
     "--carbon-button-drop": color.buttonDrop,
   },
   outline: {
-    backgroundClip: "padding-box",
-    "--carbon-border-color": buttonOutlineBorder,
-    backgroundColor: { default: buttonOutlineBg, ":hover": buttonOutlineHoverBg },
-    color: { default: null, ":hover": color.foreground },
-    "--carbon-menu-open-bg": color.itemHighlightBg,
-    "--carbon-menu-open-fg": color.foreground,
-  },
-  secondary: {
     backgroundColor: { default: color.keyBg, ":hover": keyHoverBg },
     backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, transparent)`,
     backgroundOrigin: "border-box",
     "--carbon-border-color": color.keyEdge,
     "--carbon-button-highlight": color.keyHighlight,
     "--carbon-button-drop": color.keyDrop,
-    color: color.secondaryForeground,
+    color: color.foreground,
     boxShadow: {
       default: shadow.key,
       ":focus-visible": `${shadow.key}, ${shadow.ring}`,
     },
-    "--carbon-menu-open-bg": color.secondary,
+    "--carbon-menu-open-bg": keyHoverBg,
+    "--carbon-menu-open-fg": color.foreground,
+  },
+  secondary: {
+    "--carbon-border-color": color.transparent,
+    backgroundColor: { default: color.secondary, ":hover": buttonSecondaryHoverBg },
+    color: color.secondaryForeground,
+    "--carbon-menu-open-bg": buttonSecondaryHoverBg,
     "--carbon-menu-open-fg": color.secondaryForeground,
   },
   ghost: {
@@ -303,7 +300,7 @@ function Button({
 }: ButtonProps) {
   const grouped = use(ButtonGroupContext)
   const glossy = variant === "default" || variant === "destructive"
-  const raised = glossy || variant === "secondary"
+  const raised = glossy || variant === "outline"
 
   const sx = stylex.props(
     styles.base,

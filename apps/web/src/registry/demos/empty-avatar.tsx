@@ -30,7 +30,7 @@ export default function EmptyAvatar() {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm" variant="secondary">
+        <Button size="sm" variant="outline">
           Leave message
         </Button>
       </EmptyContent>

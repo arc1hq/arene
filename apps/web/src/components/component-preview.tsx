@@ -124,13 +124,13 @@ export function ComponentPreview({
           {foldable &&
             (expanded ? (
               <HStack justify="center" paddingBlock={2}>
-                <Button variant="secondary" size="sm" onClick={() => setExpanded(false)}>
+                <Button variant="outline" size="sm" onClick={() => setExpanded(false)}>
                   Collapse
                 </Button>
               </HStack>
             ) : (
               <div {...stylex.props(styles.fade)}>
-                <Button variant="secondary" size="sm" onClick={() => setExpanded(true)}>
+                <Button variant="outline" size="sm" onClick={() => setExpanded(true)}>
                   View code
                 </Button>
               </div>

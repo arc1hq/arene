@@ -38,7 +38,7 @@ export default function SheetDemo() {
         </VStack>
         <SheetFooter>
           <Button type="submit">Save changes</Button>
-          <SheetClose render={<Button variant="secondary" />}>Close</SheetClose>
+          <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>

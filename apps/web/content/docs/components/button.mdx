@@ -62,7 +62,10 @@ import { Button } from "@ui/base/button"
 
 ## Variants
 
-Use the `variant` prop to change the visual style.
+Use the `variant` prop to change the visual style. `default` is the primary
+action. `outline` is the raised neutral key for everyday actions, Cancel and
+Close among them. `secondary` is a flat grey fill for actions that should stay
+quiet, and `ghost` has no fill until it is hovered.
 
 <ComponentPreview name="button-variants" />
 
@@ -106,8 +109,8 @@ Pass an `xstyle` with `borderRadius: radius.full` for a pill.
 
 ## Pressed
 
-The raised variants, `default`, `secondary` and `destructive`, move down a pixel
-while pressed. `outline` and `ghost` are flat and do not move. The rule is inside
+The raised variants, `default`, `outline` and `destructive`, move down a pixel
+while pressed. `secondary` and `ghost` are flat and do not move. The rule is inside
 `@media (hover: hover)`, so it does not apply on touch screens. A button inside a
 [ButtonGroup](/docs/components/button-group) does not move either.
 

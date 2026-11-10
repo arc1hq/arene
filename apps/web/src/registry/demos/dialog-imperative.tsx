@@ -21,7 +21,7 @@ const releaseDialog = defineDialog<Release>((release) => (
     </DialogHeader>
     <p>{release.summary}</p>
     <DialogFooter>
-      <Button variant="secondary" onClick={() => releaseDialog.close()}>
+      <Button variant="outline" onClick={() => releaseDialog.close()}>
         Close
       </Button>
     </DialogFooter>

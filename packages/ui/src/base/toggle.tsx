@@ -11,8 +11,17 @@ import { states } from "@ui/theme/states"
 import { color, radius, space } from "@ui/theme/tokens.stylex"
 
 const pressedBg = "light-dark(oklch(0.93 0 0), oklch(0.3 0 0))"
+const outlineBg = `light-dark(${color.background}, color-mix(in oklab, ${color.input} 30%, transparent))`
+const outlineEdge = `light-dark(${color.border}, ${color.input})`
+const outlineHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.input} 50%, transparent))`
 
 const styles = stylex.create({
+  outline: {
+    backgroundClip: "padding-box",
+    "--carbon-border-color": outlineEdge,
+    backgroundColor: { default: outlineBg, ":hover": outlineHoverBg },
+    color: { default: null, ":hover": color.foreground },
+  },
   pressed: {
     backgroundColor: pressedBg,
     color: color.foreground,
@@ -35,7 +44,7 @@ const minimums = stylex.create({
   sm: { minWidth: space.s7 },
   lg: { minWidth: space.s9 },
 })
-const variants = { default: buttonStyles.variants.ghost, outline: buttonStyles.variants.outline }
+const variants = { default: buttonStyles.variants.ghost, outline: styles.outline }
 const sizes = {
   default: [buttonStyles.sizes.default, minimums.default],
   sm: [buttonStyles.sizes.sm, minimums.sm],

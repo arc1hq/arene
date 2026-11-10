@@ -77,7 +77,7 @@ export default function DrawerDemo() {
           </div>
         </VStack>
         <DrawerFooter>
-          <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
+          <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
           <Button>Submit</Button>
         </DrawerFooter>
       </DrawerContent>
