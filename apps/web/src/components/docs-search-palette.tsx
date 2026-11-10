@@ -30,7 +30,11 @@ import { recentSlugs } from "@/lib/search-recent"
 const styles = stylex.create({
   dialog: {
     maxWidth: { default: "none", [breakpoints.md]: width.lg },
-    "--carbon-command-list-height": { default: "24rem", [breakpoints.maxMd]: "none" },
+    "--carbon-command-list-height": {
+      default: null,
+      [breakpoints.maxMd]: "none",
+      [breakpoints.md]: "24rem",
+    },
   },
   text: { display: "flex", flexDirection: "column", minWidth: 0 },
   truncate: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
