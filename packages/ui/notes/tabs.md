@@ -6,3 +6,4 @@
 - `renderBeforeHydration` on every indicator keeps the active tab drawn in the prerendered HTML.
 - Triggers are `height: 100%` of the list's padding box. shadcn's `calc(100% - 1px)` left the pill a pixel high.
 - `--tabs-indicator-radius` rounds the pill, the clip and the triggers together. Rounding them separately would desync the clip from the pill and the focus ring from both.
+- The pill's edge differs by scheme, through `color.wellKeyEdge` and `shadow.wellKey`. In light it is a 0.5px outset ring over a transparent border: a 1px border at the same weight blurred into the drop shadow and lost the crisp hairline. In dark it is the 1px border itself, because the inset top highlight is drawn inside the border, and a transparent border there left a band of the face above the highlight. Light has no highlight, so the transparent border costs it nothing.
