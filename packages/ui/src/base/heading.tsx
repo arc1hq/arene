@@ -19,7 +19,7 @@ const sizes = {
   xl4: textStyles.sizes.xl4,
 }
 const levelSizes = {
-  1: "xl3",
+  1: "xl2",
   2: "lg",
   3: "base",
   4: "sm",
