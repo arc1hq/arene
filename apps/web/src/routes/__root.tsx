@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router"
+import { createRootRoute, HeadContent, Outlet, Scripts, useMatches } from "@tanstack/react-router"
 import { Toaster } from "@ui/base/toast"
 import { TooltipProvider } from "@ui/base/tooltip"
 import { NotFound } from "@/components/not-found"
@@ -64,6 +64,10 @@ const themeScript = `(function(){try{var t=localStorage.getItem("carbon-theme");
 const sidebarScript = `(function(){try{if(/(?:^|; )carbon-sidebar=false/.test(document.cookie))document.documentElement.setAttribute("data-sidebar-restore","collapsed")}catch(e){}})();`
 
 function RootComponent() {
+  const hydrates = useMatches({
+    select: (matches) => matches.every((match) => match.routeId !== "/404"),
+  })
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -86,7 +90,7 @@ function RootComponent() {
           </TooltipProvider>
           <Toaster />
         </ThemeProvider>
-        <Scripts />
+        {hydrates && <Scripts />}
       </body>
     </html>
   )
