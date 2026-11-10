@@ -15,10 +15,11 @@ const sizes = {
   base: textStyles.sizes.base,
   lg: textStyles.sizes.lg,
   xl2: textStyles.sizes.xl2,
+  xl3: textStyles.sizes.xl3,
   xl4: textStyles.sizes.xl4,
 }
 const levelSizes = {
-  1: "xl2",
+  1: "xl3",
   2: "lg",
   3: "base",
   4: "sm",

@@ -8,6 +8,7 @@ export default function HeadingSize() {
       <Heading size="base">Notifications</Heading>
       <Heading size="lg">Team members</Heading>
       <Heading size="xl2">Project settings</Heading>
+      <Heading size="xl3">Account overview</Heading>
       <Heading size="xl4">Build with carbon</Heading>
     </VStack>
   )

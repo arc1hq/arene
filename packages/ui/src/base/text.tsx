@@ -14,6 +14,7 @@ const sizes = stylex.create({
   base: { fontSize: text.base, lineHeight: leading.base },
   lg: { fontSize: text.lg, lineHeight: leading.lg },
   xl2: { fontSize: text.xl2, lineHeight: leading.xl2 },
+  xl3: { fontSize: text.xl3, lineHeight: leading.xl3 },
   xl4: { fontSize: text.xl4, lineHeight: leading.xl4 },
 })
 

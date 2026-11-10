@@ -213,6 +213,7 @@ export const text = stylex.defineConsts({
   base: "1rem",
   lg: "1.125rem",
   xl2: "1.5rem",
+  xl3: "1.875rem",
   xl4: "2.25rem",
 })
 
@@ -224,6 +225,7 @@ export const leading = stylex.defineConsts({
   base: "1.5",
   lg: "calc(1.75 / 1.125)",
   xl2: "calc(2 / 1.5)",
+  xl3: "calc(2.25 / 1.875)",
   xl4: "calc(2.5 / 2.25)",
 })
 

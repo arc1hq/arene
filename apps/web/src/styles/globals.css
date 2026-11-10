@@ -88,3 +88,17 @@
 .no-transitions *::after {
   transition: none !important;
 }
+
+@layer components {
+  .typeset-docs
+    *:not(:where(.not-typeset, [data-not-typeset], .not-typeset *, [data-not-typeset] *)) {
+    &:where(h2) {
+      font-size: 1.5em;
+      line-height: calc(2 / 1.5);
+    }
+    &:where(h3) {
+      font-size: 1.25em;
+      line-height: 1.4;
+    }
+  }
+}

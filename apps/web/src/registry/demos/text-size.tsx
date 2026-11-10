@@ -9,6 +9,7 @@ export default function TextSize() {
       <Text size="base">Read the project overview.</Text>
       <Text size="lg">Build something useful.</Text>
       <Text size="xl2">Your next project</Text>
+      <Text size="xl3">Start building</Text>
       <Text size="xl4">Made for the web</Text>
     </VStack>
   )
