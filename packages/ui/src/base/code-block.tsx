@@ -437,6 +437,53 @@ type CodeBlockViewportProps = useRender.ComponentProps<"section"> & {
   reserveActions?: boolean
 }
 
+function prefixedSelection(body: HTMLElement) {
+  const word = body.firstElementChild
+  const line = body.querySelector(".line")
+  const selection = window.getSelection()
+  if (!word || !line || !selection?.rangeCount) return null
+  const range = selection.getRangeAt(0)
+  if (!body.contains(range.startContainer) || !body.contains(range.endContainer)) return null
+  return { word, line, selection, range }
+}
+
+function usePrefixedSelection(bodyRef: RefObject<HTMLDivElement | null>, prefixed: boolean) {
+  useEffect(() => {
+    const body = bodyRef.current
+    if (!body) return
+
+    const selectWord = (event: MouseEvent) => {
+      if (event.detail < 2) return
+      const found = prefixedSelection(body)
+      if (!found) return
+      const { word, line, selection, range } = found
+      const lead = document.createRange()
+      lead.setStart(line, 0)
+      lead.setEnd(range.startContainer, range.startOffset)
+      const skipped = lead.toString().trim()
+      if (skipped !== "" && skipped !== line.firstElementChild?.textContent) return
+      selection.setBaseAndExtent(word, 0, range.endContainer, range.endOffset)
+    }
+
+    const copyCommand = (event: ClipboardEvent) => {
+      const found = prefixedSelection(body)
+      if (!found || !event.clipboardData || !found.range.intersectsNode(found.word)) return
+      const command = document.createRange()
+      command.setStart(found.line, 0)
+      command.setEnd(found.range.endContainer, found.range.endOffset)
+      event.preventDefault()
+      event.clipboardData.setData("text/plain", command.toString().trimEnd())
+    }
+
+    body.addEventListener("click", selectWord)
+    body.addEventListener("copy", copyCommand)
+    return () => {
+      body.removeEventListener("click", selectWord)
+      body.removeEventListener("copy", copyCommand)
+    }
+  }, [bodyRef, prefixed])
+}
+
 function CodeBlockViewport({
   render,
   ref,
@@ -448,6 +495,8 @@ function CodeBlockViewport({
 }: CodeBlockViewportProps) {
   const { frame, viewportRef, numbered, lineNumbersStart, wrap } = useCodeBlock("CodeBlockViewport")
   const prefix = use(CodeBlockPrefixContext)
+  const prefixedBodyRef = useRef<HTMLDivElement>(null)
+  usePrefixedSelection(prefixedBodyRef, prefix != null)
   const reserveWrapped = reserveActions && wrap && frame === "panel"
   const sx = stylex.props(
     styles.viewport,
@@ -484,7 +533,10 @@ function CodeBlockViewport({
           <span aria-hidden {...stylex.props(styles.prefixBadge, wrap && styles.prefixBadgeWrap)}>
             <TerminalIcon aria-hidden="true" weight="bold" {...stylex.props(styles.prefixGlyph)} />
           </span>
-          <div {...stylex.props(styles.prefixedBody, wrap && styles.prefixedBodyWrap)}>
+          <div
+            ref={prefixedBodyRef}
+            {...stylex.props(styles.prefixedBody, wrap && styles.prefixedBodyWrap)}
+          >
             <span {...stylex.props(styles.prefixWord, wrap && styles.prefixWordWrap)}>
               {prefix}
             </span>
