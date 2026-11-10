@@ -1,0 +1,12 @@
+import { Heading } from "@ui/base/heading"
+import { VStack } from "@ui/base/stack"
+
+export default function HeadingSize() {
+  return (
+    <VStack gap={3}>
+      <Heading size="lg">Team members</Heading>
+      <Heading size="xl2">Project settings</Heading>
+      <Heading size="xl4">Build with carbon</Heading>
+    </VStack>
+  )
+}

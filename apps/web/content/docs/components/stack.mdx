@@ -25,13 +25,15 @@ npm install @base-ui/react @stylexjs/stylex clsx
 <Step>
 
 Set up the token layer, if you have not already. `Stack` reads the `space`
-scale. See [Installation](/docs/installation).
+scale through the shared `lib/spacing.ts` helper. Copy that helper too. See [Installation](/docs/installation).
 
 </Step>
 
 <Step>
 
-Copy and paste the following code into your project.
+Copy and paste the shared spacing helper and the component into your project.
+
+<ComponentSource file="src/lib/spacing.ts" title="lib/spacing.ts" />
 
 <ComponentSource name="stack" title="components/ui/stack.tsx" />
 
@@ -83,7 +85,7 @@ Every spacing prop takes a step off the scale. Each step is `0.25rem` times its
 number, so `gap={3}` is `0.75rem`. An off-scale value is a type error.
 
 ```
-0  0.5  1  1.5  2  3  4  5  6  8  10  12
+0  0.5  1  1.5  2  2.5  3  3.5  4  5  6  8  10  12  16  24
 ```
 
 Padding props resolve most-specific-first, per edge. An edge prop beats its axis

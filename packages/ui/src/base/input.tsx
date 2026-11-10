@@ -1,12 +1,12 @@
 "use client"
 
 import { createContext, use } from "react"
+import type { CSSProperties } from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
-import type { CSSProperties } from "react"
-import { stateStyles } from "@ui/lib/state-styles"
 
+import { stateStyles } from "@ui/lib/state-styles"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { FieldStateContext } from "@ui/lib/field-state"
 import { states } from "@ui/theme/states"
@@ -40,6 +40,7 @@ const styles = stylex.create({
       backgroundColor: color.transparent,
       color: color.foreground,
       fontSize: text.sm,
+      lineHeight: leading.sm,
       fontWeight: 500,
     },
   },

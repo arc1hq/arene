@@ -196,6 +196,15 @@ export const space = stylex.defineConsts({
   s24: "6rem",
 })
 
+export const width = stylex.defineConsts({
+  narrow: "12rem",
+  xs: "20rem",
+  sm: "24rem",
+  md: "28rem",
+  lg: "32rem",
+  xl3: "48rem",
+})
+
 export const text = stylex.defineConsts({
   xs: "0.75rem",
   compact: "0.8rem",

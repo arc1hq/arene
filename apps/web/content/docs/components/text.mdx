@@ -1,0 +1,101 @@
+---
+title: Text
+description: Text with paired font sizes and line heights.
+group: Components
+---
+
+<ComponentPreview name="text-demo" />
+
+## Installation
+
+<ComponentInstall name="text">
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+<Step>
+
+Set up the token layer. See [Installation](/docs/installation).
+
+</Step>
+<Step>
+
+Copy the component into your project.
+
+<ComponentSource name="text" title="components/ui/text.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Text } from "@ui/base/text"
+```
+
+```tsx
+<Text tone="muted">Changes are saved automatically.</Text>
+```
+
+Unset size, tone and weight inherit. `textStyles` exports `sizes`, `tones` and
+`weights` for use in another element's `stylex.props()` call.
+
+## Size
+
+Each size includes its line height. Leave `size` unset to inherit.
+
+<ComponentPreview name="text-size" />
+
+## Tone
+
+Leave `tone` unset to inherit the surrounding color.
+
+<ComponentPreview name="text-tone" />
+
+## Weight
+
+Leave `weight` unset to inherit the surrounding weight.
+
+<ComponentPreview name="text-weight" />
+
+## Composition
+
+Pass `render` to choose a semantic element. Put its props on that element.
+
+<ComponentPreview name="text-render" />
+
+## API reference
+
+See Base UI's [useRender reference](https://base-ui.com/react/utils/use-render)
+for composition props. Native element props are forwarded.
+
+| Prop        | Type                                           | Default        |
+| ----------- | ---------------------------------------------- | -------------- |
+| `size`      | `keyof typeof textStyles.sizes`                | None           |
+| `tone`      | `"muted"`                                      | None           |
+| `weight`    | `"normal" \| "medium" \| "semibold" \| "bold"` | None           |
+| `render`    | `useRender.RenderProp`                         | Native element |
+| `xstyle`    | `StyleXStyles`                                 | None           |
+| `className` | `string`                                       | None           |
+| `style`     | `CSSProperties`                                | None           |
+
+### Data attributes
+
+| Attribute          | On   | Effect                   |
+| ------------------ | ---- | ------------------------ |
+| `data-slot="text"` | root | Identifies the component |
+| `data-size`        | root | Mirrors `size`           |

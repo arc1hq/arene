@@ -1,0 +1,105 @@
+---
+title: Heading
+description: A semantic heading with an independent visual size.
+group: Components
+---
+
+<ComponentPreview name="heading-demo" />
+
+## Installation
+
+<ComponentInstall name="heading">
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+<Step>
+
+Set up the token layer. See [Installation](/docs/installation).
+Also copy [Text](/docs/components/text), which exports the shared typography maps.
+
+</Step>
+<Step>
+
+Copy the component into your project.
+
+<ComponentSource name="heading" title="components/ui/heading.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Heading } from "@ui/base/heading"
+```
+
+```tsx
+<Heading level={1} size="xl2">
+  Account settings
+</Heading>
+```
+
+`level` selects h1 through h6. `size` selects `lg`, `xl2` or `xl4` from
+[Text](/docs/components/text). The visual size does not change
+the heading level. `headingStyles` exports `base`, `sizes` and `weights`.
+
+## Level
+
+Choose the level for the document outline, independently of visual size.
+
+<ComponentPreview name="heading-level" />
+
+## Size
+
+Use `lg` for section titles, `xl2` for page titles and `xl4` for display headings.
+
+<ComponentPreview name="heading-size" />
+
+## Weight
+
+Headings default to semibold and inherit the surrounding color.
+
+<ComponentPreview name="heading-weight" />
+
+## Composition
+
+Pass `render` to choose a semantic element. Put its props on that element.
+
+<ComponentPreview name="heading-render" />
+
+## API reference
+
+See Base UI's [useRender reference](https://base-ui.com/react/utils/use-render)
+for composition props. Native element props are forwarded.
+
+| Prop        | Type                                 | Default        |
+| ----------- | ------------------------------------ | -------------- |
+| `level`     | `1 \| 2 \| 3 \| 4 \| 5 \| 6`         | `2`            |
+| `size`      | `keyof typeof headingStyles.sizes`   | `"xl2"`        |
+| `weight`    | `keyof typeof headingStyles.weights` | `"semibold"`   |
+| `render`    | `useRender.RenderProp`               | Native element |
+| `xstyle`    | `StyleXStyles`                       | None           |
+| `className` | `string`                             | None           |
+| `style`     | `CSSProperties`                      | None           |
+
+### Data attributes
+
+| Attribute             | On   | Effect                   |
+| --------------------- | ---- | ------------------------ |
+| `data-slot="heading"` | root | Identifies the component |
+| `data-size`           | root | Mirrors `size`           |

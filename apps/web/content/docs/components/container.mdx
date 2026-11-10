@@ -1,0 +1,90 @@
+---
+title: Container
+description: A padded and centred content column.
+group: Components
+---
+
+<ComponentPreview name="container-demo" />
+
+## Installation
+
+<ComponentInstall name="container">
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+<Step>
+
+Set up the token layer. See [Installation](/docs/installation).
+Copy `theme/widths.ts` from the installation page.
+
+</Step>
+<Step>
+
+Copy the component into your project.
+
+<ComponentSource name="container" title="components/ui/container.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Container } from "@ui/base/container"
+```
+
+```tsx
+<Container size="md">Page content</Container>
+```
+
+`size` caps the full-width column in rem using the shared width scale:
+`narrow` (12rem), `xs` (20rem), `sm` (24rem), `md` (28rem), `lg` (32rem) and `xl3` (48rem). Inline padding is `space.s6`.
+Override padding through `xstyle`. `containerStyles` exports `base` and
+`widths`.
+
+## Size
+
+Choose a width from the shared scale. Padding stays inside the width cap.
+
+<ComponentPreview name="container-size" />
+
+## Composition
+
+Pass `render` to choose a semantic element. Put its props on that element.
+
+<ComponentPreview name="container-render" />
+
+## API reference
+
+See Base UI's [useRender reference](https://base-ui.com/react/utils/use-render)
+for composition props. Native element props are forwarded.
+
+| Prop        | Type                   | Default        |
+| ----------- | ---------------------- | -------------- |
+| `size`      | `keyof typeof widths`  | `"xl3"`        |
+| `render`    | `useRender.RenderProp` | Native element |
+| `xstyle`    | `StyleXStyles`         | None           |
+| `className` | `string`               | None           |
+| `style`     | `CSSProperties`        | None           |
+
+### Data attributes
+
+| Attribute               | On   | Effect                   |
+| ----------------------- | ---- | ------------------------ |
+| `data-slot="container"` | root | Identifies the component |
+| `data-size`             | root | Mirrors `size`           |

@@ -7,7 +7,7 @@
     "./*": "./src/icons/*.tsx"
   },
   "scripts": {
-    "lint": "oxlint .",
+    "lint": "oxlint --deny-warnings .",
     "fmt": "oxfmt --write .",
     "fmt:check": "oxfmt --check .",
     "check-types": "tsc --noEmit"

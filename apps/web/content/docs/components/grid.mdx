@@ -1,0 +1,110 @@
+---
+title: Grid
+description: Equal columns or a grid that fits its available width.
+group: Components
+---
+
+<ComponentPreview name="grid-demo" />
+
+## Installation
+
+<ComponentInstall name="grid">
+
+<Steps>
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+<Step>
+
+Set up the token layer. See [Installation](/docs/installation).
+Also copy the shared `lib/spacing.ts` helper used by [Stack](/docs/components/stack).
+
+</Step>
+<Step>
+
+Copy the shared spacing helper and the component into your project.
+
+<ComponentSource file="src/lib/spacing.ts" title="lib/spacing.ts" />
+
+<ComponentSource name="grid" title="components/ui/grid.tsx" />
+
+</Step>
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Grid } from "@ui/base/grid"
+```
+
+```tsx
+<Grid columns={2} gap={4}>
+  <div>Name</div>
+  <div>Email</div>
+</Grid>
+```
+
+Use `columns` for fixed equal columns. Use `minWidth` instead for auto-fit
+columns with a minimum width in rem. A track never exceeds the available width,
+so a narrow container does not overflow. The two modes are mutually exclusive.
+
+`gap` uses the [Stack spacing scale](/docs/components/stack).
+`gridStyles` exports `base`, `columns`, `autoFit` and `gap`.
+
+## Columns
+
+Choose one, two or three equal columns. With neither mode set, the grid has one column.
+
+<ComponentPreview name="grid-columns" />
+
+## Minimum width
+
+Use `narrow` (12rem) or `xs` (20rem) for tracks that fit the available width.
+
+<ComponentPreview name="grid-min-width" />
+
+## Gap
+
+Gap is unset by default and uses the shared spacing scale.
+
+<ComponentPreview name="grid-gap" />
+
+## Composition
+
+Pass `render` to choose a semantic element. Put its props on that element.
+
+<ComponentPreview name="grid-render" />
+
+## API reference
+
+See Base UI's [useRender reference](https://base-ui.com/react/utils/use-render)
+for composition props. Native element props are forwarded.
+
+| Prop        | Type                   | Default        |
+| ----------- | ---------------------- | -------------- |
+| `columns`   | `1 \| 2 \| 3`          | None           |
+| `minWidth`  | `"narrow" \| "xs"`     | None           |
+| `gap`       | `SpacingStep`          | None           |
+| `render`    | `useRender.RenderProp` | Native element |
+| `xstyle`    | `StyleXStyles`         | None           |
+| `className` | `string`               | None           |
+| `style`     | `CSSProperties`        | None           |
+
+### Data attributes
+
+| Attribute          | On   | Effect                   |
+| ------------------ | ---- | ------------------------ |
+| `data-slot="grid"` | root | Identifies the component |

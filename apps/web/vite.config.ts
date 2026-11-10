@@ -9,6 +9,7 @@ import { docsIndexRedirect } from "./plugins/docs-index-redirect"
 import { docsMarkdown } from "./plugins/docs-markdown"
 import { docsSearchIndex } from "./plugins/docs-search-index"
 import { docsSourceHmr } from "./plugins/docs-source-hmr"
+import { stylexTokenCheck } from "./plugins/stylex-token-check"
 import { carbonRegistry } from "./plugins/registry"
 import {
   docMarkdownPath,
@@ -41,6 +42,7 @@ export default defineConfig({
       },
       useCSSLayers: { before: ["carbon.base"] },
     }),
+    stylexTokenCheck(),
     docsSourceHmr(),
     mdx(),
     docsMarkdown({
