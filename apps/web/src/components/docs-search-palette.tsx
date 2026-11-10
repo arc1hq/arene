@@ -8,7 +8,6 @@ import {
   Command,
   CommandDialog,
   CommandEmpty,
-  CommandFooter,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -16,8 +15,6 @@ import {
 } from "@ui/base/command"
 import { DialogClose } from "@ui/base/dialog"
 import { InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
-import { Kbd, KbdGroup } from "@ui/base/kbd"
-import { HStack } from "@ui/base/stack"
 import { toast } from "@ui/base/toast"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, leading, text, width } from "@ui/theme/tokens.stylex"
@@ -311,23 +308,6 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
             </CommandGroup>
           )}
         </CommandList>
-        <CommandFooter xstyle={visibility.flexFromMd}>
-          <HStack align="center" gap={1.5}>
-            <KbdGroup>
-              <Kbd>↑</Kbd>
-              <Kbd>↓</Kbd>
-            </KbdGroup>
-            Navigate
-          </HStack>
-          <HStack align="center" gap={1.5}>
-            <Kbd>↵</Kbd>
-            Open
-          </HStack>
-          <HStack align="center" gap={1.5}>
-            <Kbd>esc</Kbd>
-            Close
-          </HStack>
-        </CommandFooter>
       </Command>
     </CommandDialog>
   )
