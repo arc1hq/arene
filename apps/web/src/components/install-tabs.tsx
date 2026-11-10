@@ -19,7 +19,8 @@ const styles = stylex.create({
     rowGap: space.s3,
   },
   list: { height: space.s8 },
-  trigger: { paddingInlineStart: space.s2_5, paddingInlineEnd: space.s3 },
+  trigger: { paddingInline: space.s3 },
+  triggerIcon: { paddingInlineStart: space.s2_5, paddingInlineEnd: space.s3 },
   panel: { fontSize: "inherit", lineHeight: "inherit" },
 })
 
@@ -46,14 +47,15 @@ export function InstallTabs({ children }: { children?: ReactNode }) {
     <TabsList xstyle={styles.list} className="not-typeset">
       {installMethods.map((method) => {
         const Icon = methodIcons[method.value]
+        const active = method.value === value
         return (
           <TabsTrigger
             key={method.value}
             value={method.value}
-            iconPosition="start"
-            xstyle={styles.trigger}
+            iconPosition={active ? "start" : undefined}
+            xstyle={active ? styles.triggerIcon : styles.trigger}
           >
-            <Icon aria-hidden="true" />
+            {active && <Icon aria-hidden="true" />}
             {method.label}
           </TabsTrigger>
         )
