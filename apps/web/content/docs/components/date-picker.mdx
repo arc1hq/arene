@@ -1,0 +1,140 @@
+---
+title: Date Picker
+description: A field that opens a calendar in a popover.
+group: Components
+---
+
+<ComponentPreview name="date-picker-demo" />
+
+## Installation
+
+<ComponentInstall name="date-picker">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `state-styles.ts` and
+`field-state.ts` from the same page. The date picker also needs the
+[Calendar](/docs/components/calendar), the [Popover](/docs/components/popover)
+it opens in, and the [Select](/docs/components/select), whose trigger style it
+shares.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="date-picker" title="components/ui/date-picker.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Calendar } from "@ui/base/calendar"
+import { DatePicker, DatePickerContent, DatePickerTrigger } from "@ui/base/date-picker"
+```
+
+```tsx
+const [date, setDate] = useState<Date>()
+
+return (
+  <DatePicker>
+    <DatePickerTrigger>{date?.toLocaleDateString()}</DatePickerTrigger>
+    <DatePickerContent>
+      <Calendar mode="single" selected={date} onSelect={setDate} />
+    </DatePickerContent>
+  </DatePicker>
+)
+```
+
+## Composition
+
+```text
+DatePicker                  popover root
+├── DatePickerTrigger       the field; shows children, or placeholder when empty
+└── DatePickerContent       popup, sized to what it holds
+    └── Calendar
+```
+
+The trigger shows whatever you pass as children, so you choose the date format.
+With no children it shows `placeholder`. The popup has no padding of its own;
+the calendar brings its own.
+
+To close the popup once a date is picked, control `open` and set it to `false`
+in `onSelect`, as the first example does.
+
+Opening the popup moves focus to the selected day, or to today when nothing is
+selected, so the arrow keys move through dates straight away.
+
+## Range
+
+Pass a range calendar. `Intl.DateTimeFormat.formatRange` writes both ends
+without repeating the month or year they share.
+
+<ComponentPreview name="date-picker-range" />
+
+## Date of birth
+
+Month and year dropdowns get to a date decades back without paging through
+every month. `endMonth` stops the years at today.
+
+<ComponentPreview name="date-picker-dropdown" />
+
+## API reference
+
+`DatePicker` is the Base UI `Popover` root and takes its props. See the
+[Base UI reference](https://base-ui.com/react/components/popover).
+
+### DatePickerTrigger
+
+Wraps `Popover.Trigger` and accepts its props, plus:
+
+| Prop           | Type                | Default         |
+| -------------- | ------------------- | --------------- |
+| `placeholder`  | `ReactNode`         | `"Pick a date"` |
+| `icon`         | `ReactNode`         | calendar icon   |
+| `size`         | `"default" \| "sm"` | `"default"`     |
+| `aria-invalid` | `boolean`           | —               |
+| `xstyle`       | `StyleXStyles`      | —               |
+| `className`    | `string`            | —               |
+| `style`        | `CSSProperties`     | —               |
+
+Inside a `Field`, the trigger shows the invalid ring when the field is invalid.
+
+### DatePickerContent
+
+Takes every `PopoverContent` prop. `align` defaults to `"start"`, and
+`initialFocus` defaults to the calendar's focusable day.
+
+### Data attributes
+
+| Attribute                         | On          | Effect                         |
+| --------------------------------- | ----------- | ------------------------------ |
+| `data-slot="date-picker-trigger"` | the trigger | Trigger                        |
+| `data-placeholder`                | the trigger | Present while nothing is shown |
+| `data-size`                       | the trigger | Trigger size                   |
+| `data-slot="date-picker-content"` | the popup   | Popup surface                  |

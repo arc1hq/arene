@@ -1,0 +1,8 @@
+# Calendar
+
+- DayPicker builds a day's class by joining its `day` class with one class per active modifier (`selected`, `today`, `range_middle`, …). Passing StyleX classes through `classNames` for those keys would put several atomic classes for the same property in one attribute, so `Day` and `DayButton` are custom components that resolve every modifier in one `stylex.props()` call. The static parts go through `classNames`, merged over DayPicker's `rdp-*` defaults and the consumer's own `classNames`, because each of them gets a single class.
+- `animate` is typed `never`. DayPicker's month transition reads keyframes from its own stylesheet, which carbon doesn't load, and it removes the outgoing month on `animationend`. With no animation that event never fires.
+- The custom `DayButton` focuses itself when `modifiers.focused` turns on. DayPicker's default button does that, and keyboard navigation depends on it, so a replacement has to keep it.
+- The nav bar sits on top of the month caption, which is how DayPicker lays out its default nav. It has `pointerEvents: "none"` and the buttons turn it back on, otherwise the bar would block the caption's dropdowns. The buttons get `aria-disabled` rather than `disabled` at the first and last month, so `states.disabled` is keyed on the attribute.
+- The month and year dropdowns are native `select` elements with `appearance: none` and the Select trigger's styles. A Base UI Select would need a fake `ChangeEvent` for DayPicker's `onChange`, and the native element gives phones their own picker.
+- `focusableDay` lives here because it depends on DayPicker's DOM: the day DayPicker will focus is the one button in the grid with `tabindex="0"`.

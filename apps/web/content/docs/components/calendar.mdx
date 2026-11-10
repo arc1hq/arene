@@ -1,0 +1,151 @@
+---
+title: Calendar
+description: A month grid for picking a date, several dates or a range.
+group: Components
+---
+
+<ComponentPreview name="calendar-demo" />
+
+## Installation
+
+<ComponentInstall name="calendar">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install react-day-picker @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page.
+Calendar also needs the [Button](/docs/components/button) for the month
+arrows, the [Select](/docs/components/select) for the style its month and year
+dropdowns share, and `interop.css`, which sizes the arrow icons.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="calendar" title="components/ui/calendar.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Calendar } from "@ui/base/calendar"
+```
+
+```tsx
+const [date, setDate] = useState<Date | undefined>(new Date())
+
+return <Calendar mode="single" selected={date} onSelect={setDate} />
+```
+
+Calendar is [React DayPicker](https://daypicker.dev) with carbon's styles on
+every part. Selection, keyboard navigation, locales and disabled-date matchers
+all come from DayPicker, and every DayPicker prop works.
+
+## Range
+
+`mode="range"` selects a start and an end. The days between them sit on a
+continuous band, and `numberOfMonths` lays months side by side from the `md`
+breakpoint, stacked below it.
+
+<ComponentPreview name="calendar-range" />
+
+## Multiple
+
+`mode="multiple"` toggles each day it is given.
+
+<ComponentPreview name="calendar-multiple" />
+
+## Month and year dropdowns
+
+`captionLayout="dropdown"` swaps the caption for a month and a year dropdown.
+`startMonth` and `endMonth` bound the years they list. They are native `select`
+elements, so a phone opens its own wheel picker.
+
+<ComponentPreview name="calendar-dropdown" />
+
+## Disabled days
+
+`disabled` takes a date, an array of dates or a matcher. This one rules out
+weekends and every day before the 9th.
+
+<ComponentPreview name="calendar-disabled" />
+
+## Week numbers
+
+`showWeekNumber` adds a column of ISO week numbers. `weekStartsOn={1}` starts
+the week on Monday to match them.
+
+<ComponentPreview name="calendar-week-numbers" />
+
+:::note
+A calendar rendered on the server shows the server's month and today. Pass
+`defaultMonth` when the HTML is prerendered, or the page shows the month it
+was built in until the visitor changes it. A calendar inside a popover renders
+only in the browser, so it does not have this problem.
+:::
+
+## API reference
+
+Calendar accepts every [DayPicker prop](https://daypicker.dev/api/type-aliases/DayPickerProps)
+except `animate`. It changes one default and adds `xstyle`.
+
+| Prop              | Type                        | Default |
+| ----------------- | --------------------------- | ------- |
+| `showOutsideDays` | `boolean`                   | `true`  |
+| `xstyle`          | `StyleXStyles`              | —       |
+| `className`       | `string`                    | —       |
+| `style`           | `CSSProperties`             | —       |
+| `classNames`      | `Partial<ClassNames>`       | —       |
+| `components`      | `Partial<CustomComponents>` | —       |
+
+`classNames` adds to carbon's classes instead of replacing them, so a plain CSS
+hook can sit on any part. Every part keeps DayPicker's own `rdp-*` class too.
+`components` replaces a part outright. `CalendarDayButton` is exported so a
+custom `DayButton` can wrap it rather than rebuild the day states.
+
+The month dropdown shows short month names. Pass `formatters` with your own
+`formatMonthDropdown` to change it.
+
+### Cell size
+
+Every day, weekday and caption is `--carbon-calendar-cell-size` square, `2rem`
+by default. Set it through `xstyle` to resize the grid.
+
+### calendarStyles
+
+The style maps behind the component: `root`, `parts` (keyed by DayPicker's part
+names), `day`, `dayButton`, `outside`, `today`, `selected`, `disabled` and
+`range`.
+
+### Data attributes
+
+| Attribute                                      | On         | Effect                           |
+| ---------------------------------------------- | ---------- | -------------------------------- |
+| `data-slot="calendar"`                         | the root   | Calendar root                    |
+| `data-selected`, `data-today`, `data-outside`  | a day cell | DayPicker writes the day's state |
+| `data-disabled`, `data-hidden`, `data-focused` | a day cell | DayPicker writes the day's state |
