@@ -206,6 +206,7 @@ const styles = stylex.create({
     fontSize: "inherit",
     lineHeight: "inherit",
     color: codeCommand,
+    userSelect: "text",
     "--carbon-icon-size": space.s3,
   },
   prefixTriggerWrap: {
