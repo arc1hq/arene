@@ -1,22 +1,20 @@
 ---
 title: Installation
-description: Set up the StyleX compiler and the token layer every component reads.
+description: Set up StyleX and the carbon theme in a Vite + React project.
 order: 0
 group: Guides
 ---
 
-carbon has no package. A component is a source file in your project, and once
-it is there you own it. The shadcn CLI can write those files from carbon's
-registry, or you can copy them from these pages. Either way, two things have to
-exist before any component works: the StyleX compiler and the token layer the
-components read.
+You don't install carbon from npm. You add each component to your project as a
+source file, with the shadcn CLI or by copying it from these docs, and then edit
+it like any other file.
 
-Both fail quietly. A missing compiler leaves `stylex.props()` returning class
-names with no stylesheet behind them. A misconfigured one resolves a token to
-an empty variable and the declaration drops.
+Before you add the first component, set up StyleX and add carbon's theme files.
+This page covers both for a Vite + React + TypeScript project. File paths are
+relative to `src/`.
 
-The setup below assumes a Vite + React + TypeScript project, and every file
-path on this page is relative to `src/`.
+Follow every step. If you skip one, the build usually still passes and the
+styles are missing, with no warning.
 
 ## Setup
 
@@ -25,16 +23,16 @@ path on this page is relative to `src/`.
 <InstallTab value="command">
 
 Run the setup item. It writes `components.json` with the `@carbon` registry,
-`theme.css`, `interop.css`, the token modules and `states.ts`, and installs the
-StyleX runtime, the fonts and the compiler.
+`theme.css`, `interop.css` and the theme modules, then installs the StyleX
+runtime, the fonts and the compiler.
 
 ```bash
 npx shadcn@latest add https://carbon.style/r/init.json
 ```
 
 :::note
-Do not run `shadcn init`. It requires Tailwind, and carbon does not use it. The
-setup item writes the `components.json` that `init` would.
+Don't run `shadcn init`. It requires Tailwind, and the setup item writes the
+same `components.json`.
 :::
 
 </InstallTab>
@@ -45,7 +43,7 @@ setup item writes the `components.json` that `init` would.
 
 <Step>
 
-Install the runtime, Base UI, the fonts and the compiler.
+Install the runtime packages, then the compiler as a dev dependency.
 
 ```bash
 npm install @stylexjs/stylex @base-ui/react clsx @fontsource/geist-sans @fontsource/geist-mono
@@ -60,7 +58,7 @@ npm install -D @stylexjs/unplugin
 <Step>
 
 Copy `theme.css`. It holds the element reset, the `color-scheme` switch that
-drives dark mode, and the font stacks.
+controls dark mode, and the font stacks.
 
 <ComponentSource file="theme.css" title="styles/theme.css" />
 
@@ -68,11 +66,10 @@ drives dark mode, and the font stacks.
 
 <Step>
 
-Copy the token module. Values two components share live here: themed colors
-are `defineVars` with `light-dark()` pairs, fixed scales are `defineConsts`
-(`space`, `radius`, `text`, `leading`, `tracking`, `shadow`, `ease`,
-`duration`, `layer`), and the `interop` group publishes the flat custom
-properties the reset reads. To retheme, edit this file or scope a
+Copy the token module. Colors are `defineVars`, and each one is a
+`light-dark()` pair. The fixed scales, such as `space`, `radius`, `text` and
+`shadow`, are `defineConsts`. The `interop` group publishes the flat custom
+properties that `theme.css` reads. To retheme, edit this file, or scope
 `stylex.createTheme(color, {…})` over a subtree.
 
 <ComponentSource file="src/theme/tokens.stylex.ts" title="theme/tokens.stylex.ts" />
@@ -81,8 +78,8 @@ properties the reset reads. To retheme, edit this file or scope a
 
 <Step>
 
-Copy the breakpoints. StyleX puts a media query inside a property's value
-rather than around the rule, so breakpoints are constants you import.
+Copy the breakpoints. In StyleX a media query is a key inside a property's
+value, not a block around the rule, so a breakpoint is a constant you import.
 
 <ComponentSource file="src/theme/breakpoints.stylex.ts" title="theme/breakpoints.stylex.ts" />
 
@@ -90,10 +87,9 @@ rather than around the rule, so breakpoints are constants you import.
 
 <Step>
 
-Copy the markers. A part that reacts to its ancestor's state, such as an
-accordion's chevron when the trigger is hovered or a sidebar row's action when
-the row is, reads that state through a marker. StyleX only compiles markers
-inside a `.stylex.ts` file.
+Copy the markers. A marker lets a part read an ancestor's state. An accordion's
+chevron uses one to change when its trigger is hovered. StyleX only compiles
+markers declared in a `.stylex.ts` file.
 
 <ComponentSource file="src/theme/markers.stylex.ts" title="theme/markers.stylex.ts" />
 
@@ -101,10 +97,9 @@ inside a `.stylex.ts` file.
 
 <Step>
 
-Copy the shared state styles. Every control shows the same focus ring, the same
-destructive ring when it is invalid and the same dim when it is disabled, and
-every popup sits on one of two surfaces, so those are written here and merged
-into a component's own styles.
+Copy the shared state styles: the focus ring, the invalid ring, the disabled dim
+and the two popup surfaces. Every component merges these into its own styles
+instead of repeating them.
 
 <ComponentSource file="src/theme/states.ts" title="theme/states.ts" />
 
@@ -112,10 +107,10 @@ into a component's own styles.
 
 <Step>
 
-Copy the state-props helper. A Base UI part hands its state to a `className`
-callback, and `stylex.props()` returns a `style` as well as a class. The helper
-returns both callbacks from one list of styles, so a dynamic style keeps its
-inline variable.
+Copy the state-styles helper. Base UI passes a part's state to `className` and
+`style` callbacks, and `stylex.props()` returns both a class and a style. The
+helper builds both callbacks from one list of styles, so a dynamic style keeps
+its inline variable.
 
 <ComponentSource file="src/lib/state-styles.ts" title="lib/state-styles.ts" />
 
@@ -123,9 +118,9 @@ inline variable.
 
 <Step>
 
-Copy `interop.css`. It holds the rules StyleX cannot author: `@property`
-registrations, the scroll-driven edge masks, icon sizing inside components, and
-drawer gesture rules.
+Copy `interop.css`. It holds the rules StyleX can't express: `@property`
+registrations, the scroll-driven edge masks, sizing for icons inside components
+and the drawer's gesture rules.
 
 <ComponentSource file="interop.css" title="styles/interop.css" />
 
@@ -137,15 +132,15 @@ drawer gesture rules.
 
 </InstallTabs>
 
-The remaining steps edit files the project already has. The CLI cannot do that,
-so they are the same on both paths.
+The remaining steps edit files your project already has. The CLI can't edit
+them, so you do these steps on both paths.
 
 <Steps>
 
 <Step>
 
-Add the plugin to your Vite config. It goes first in the array, before the React
-plugin, so it sees the source before anything else rewrites it.
+Add the StyleX plugin to your Vite config. Put it first in the array, so it
+compiles your source before the React plugin transforms it.
 
 ```ts title="vite.config.ts"
 import path from "node:path"
@@ -166,28 +161,27 @@ export default defineConfig({
 })
 ```
 
-Each option is required:
+You need all four options:
 
 - `aliases` lets the compiler resolve `@/theme/tokens.stylex`. Without it the
   build fails with "Could not resolve the path to the imported file".
-- `useCSSLayers` puts the reset layer that `theme.css` opens under every atomic
-  class. Without it the reset's `* { margin: 0 }` beats every StyleX
-  declaration.
-- `resolve.tsconfigPaths` lets Vite resolve the same `@/` imports in dev.
+- `useCSSLayers` puts the reset layer from `theme.css` under every StyleX class.
+  Without it the reset's `* { margin: 0 }` overrides every StyleX declaration.
+- `resolve.tsconfigPaths` lets Vite resolve the same `@/` imports.
 - `build.cssTarget` stops Vite's CSS minifier from rewriting `light-dark()`,
-  which every themed token uses.
+  which every color token uses.
 
-The plugin appends the compiled stylesheet to your CSS bundle. You do not need
-an `@import` or a virtual module.
+The plugin appends the compiled CSS to your bundle. You don't need an `@import`
+or a virtual module.
 
 </Step>
 
 <Step>
 
-Declare your browser floor. The compiler runs its CSS through lightningcss with
-your `browserslist` as the target, and the default targets are old enough that
-`light-dark()` gets downleveled into a polyfill that only works in production
-bundles. Baseline 2024 keeps it native, and matches `cssTarget` above.
+Set `browserslist`. The StyleX compiler passes it to lightningcss as the target.
+With the default list, lightningcss replaces `light-dark()` with a polyfill that
+only works in a production bundle, so the color tokens stop working in dev. The
+list below is Baseline 2024, the same browser versions as `cssTarget` above.
 
 ```json title="package.json"
 {
@@ -199,11 +193,10 @@ bundles. Baseline 2024 keeps it native, and matches `cssTarget` above.
 
 <Step>
 
-Point `@/*` at `src/` in both `tsconfig.json` and `tsconfig.app.json`. In a Vite
-project the compiler options live in `tsconfig.app.json`, which Vite and
-TypeScript read. The shadcn CLI reads the root `tsconfig.json` to decide where a
-component goes, and without the alias there it writes into a literal `@/`
-folder. Copying by hand, the root entry is unused and harmless.
+Point `@/*` at `src/` in both `tsconfig.json` and `tsconfig.app.json`. Vite and
+TypeScript read `tsconfig.app.json`. The shadcn CLI reads only the root file to
+decide where a component goes, and without the alias there it writes into a
+folder literally named `@`. If you copy by hand, nothing reads the root entry.
 
 ```json title="tsconfig.json"
 {
@@ -223,15 +216,15 @@ folder. Copying by hand, the root entry is unused and harmless.
 
 In `tsconfig.node.json`, which type-checks `vite.config.ts`, set
 `"module": "esnext"` and `"moduleResolution": "bundler"`. Under the template's
-`nodenext`, TypeScript reads the StyleX plugin's default export as a namespace
+`nodenext`, TypeScript reads the StyleX plugin's default export as a namespace,
 and `tsc -b` fails with "This expression is not callable".
 
 </Step>
 
 <Step>
 
-Delete the starter's `src/index.css` and its import. It sets `--border` and
-`color-scheme` on `:root` outside any layer, and that beats carbon's values.
+Delete the template's `src/index.css` and its import. It sets `--border` and
+`color-scheme` on `:root` outside any layer, which overrides carbon's values.
 Then import both stylesheets at the top of your entry file, `theme.css` first.
 
 ```tsx title="main.tsx"
@@ -250,11 +243,10 @@ it imports, and installs its npm dependencies.
 npx shadcn@latest add @carbon/button
 ```
 
-Without the CLI, follow the **Manual** steps on the component's page: its npm
-dependencies, then its source.
+Without the CLI, follow the **Manual** tab on the component's page.
 
-Render it to check the setup. A failed token resolution drops the declaration
-without failing the build, so a successful build proves nothing.
+Then render it and check that it is styled. When the compiler can't resolve a
+token, it drops the declaration and the build still passes.
 
 :::note
 The first `vite` start after installing can show an "Invalid empty selector"
@@ -268,9 +260,9 @@ not affected.
 
 ## Existing components.json
 
-If the project already has a `components.json`, do not run the setup item over
-it. The CLI would ask to overwrite the file. Add the registry to the file you
-have, then add the theme and the compiler:
+If the project already has a `components.json`, the setup item would ask to
+overwrite it. Add the registry to your existing file instead, then add the
+theme and the compiler:
 
 ```bash
 npx shadcn@latest registry add @carbon=https://carbon.style/r/{name}.json
@@ -287,34 +279,33 @@ npm install -D @stylexjs/unplugin
 Then make the edits under [Setup](#setup), from the Vite config on.
 
 Set `"rsc": true` in `components.json`. With `false`, the CLI strips
-`"use client"` from about half the files it writes, and `--diff` reports
-changes that are not there. Vite ignores the directive. Leave
-`tailwind.cssVariables` at its default, `true`.
+`"use client"` from about half the files it writes, and `--diff` reports changes
+that aren't there. Vite ignores the directive. Leave `tailwind.cssVariables` at
+its default, `true`.
 
 :::warn
-Do not install carbon into a project that uses shadcn/ui components. carbon's
-components use the same file names (`button`, `input`, `dialog`, `label`,
-`field` and more) and overwrite shadcn/ui's in the same `ui` alias. carbon's
-theme also sets `--background`, `--foreground`, `--border`, `--card`, `--muted`,
-`--primary`, `--ring`, `--font-sans` and `--font-mono` on `:root`, which a
-shadcn/ui stylesheet defines too. This path is for a `components.json` that
-pulls from other registries.
+Don't add carbon to a project that uses shadcn/ui components. Both write
+`button.tsx`, `input.tsx`, `dialog.tsx`, `label.tsx`, `field.tsx` and more into
+the same `ui` alias, so carbon's files overwrite shadcn/ui's. Both also define
+`--background`, `--foreground`, `--border`, `--card`, `--muted`, `--primary`,
+`--ring`, `--font-sans` and `--font-mono` on `:root`. This path is for a
+`components.json` that pulls from other registries.
 :::
 
 ## Updating
 
-A component you add is your copy, and nothing updates it for you. To see what
-changed upstream since you added it, run `add` with `--diff` and the file's
-path. Without a path the CLI shows only the first five files.
+Nothing updates a component after you add it. To see what changed upstream, run
+`add` with `--diff` and the file's path. Without a path, the CLI shows only the
+first five files.
 
 ```bash
 npx shadcn@latest add @carbon/button --diff src/components/ui/button.tsx
 ```
 
-`--overwrite` rewrites the component and the carbon components and helpers it
-pulls in. It never writes the theme files, so a retheme in `tokens.stylex.ts`
-survives it. To take theme updates, re-run the setup item or add the theme with
-`--overwrite`. Either one replaces your edits to the token files.
+`--overwrite` rewrites the component, along with the carbon components and
+helpers it pulls in. It never writes the theme files, so it keeps your edits to
+`tokens.stylex.ts`. To get theme updates, re-run the setup item or add the theme
+with `--overwrite`. Both replace your edits to the token files.
 
 ```bash
 npx shadcn@latest add @carbon/theme --overwrite
@@ -322,14 +313,14 @@ npx shadcn@latest add @carbon/theme --overwrite
 
 ## Dark mode
 
-`color-scheme` controls dark mode. Every themed token is a `light-dark()` pair, and
-`theme.css` sets `color-scheme: light dark` on `:root`, so the page follows the
-OS with no JS. Anything that differs between light and dark is a `light-dark()`
-pair, written once, in `tokens.stylex.ts` or in the one component that uses it.
+`color-scheme` controls dark mode. Every color token is a `light-dark()` pair,
+and `theme.css` sets `color-scheme: light dark` on `:root`, so the page follows
+the OS without JavaScript. A color that differs by theme is written once as a
+pair, in `tokens.stylex.ts` or in the one component that uses it.
 
-A theme _toggle_ only has to force the scheme. `.light` and `.dark` in
-`theme.css` pin `color-scheme`, and every token follows. Set the class before
-first paint or a forced theme flashes:
+A theme toggle only has to force the scheme. The `.light` and `.dark` classes in
+`theme.css` set `color-scheme`, and every token switches with it. Set the class
+before first paint. Otherwise the page shows the OS theme for a moment first.
 
 ```html title="index.html"
 <script>
@@ -343,15 +334,15 @@ first paint or a forced theme flashes:
 ```
 
 :::note
-The storage key is yours to choose, but it must match the one your theme
-switcher writes. A mismatch means the pre-paint script and the toggle disagree
-until the first click.
+Use any storage key, as long as your theme switcher writes the same one. If the
+keys differ, this script never finds the saved theme and the page loads in the
+OS theme.
 :::
 
 `light-dark()` only works on colors. A non-color value that differs by theme,
 such as a transform or a `font-style`, needs two rules: a `.dark` override for
-the forced scheme, plus a `@media (prefers-color-scheme: dark) { :root:not(.light) … }`
-twin for system mode.
+the forced scheme, plus the same rule under
+`@media (prefers-color-scheme: dark) { :root:not(.light) … }` for system mode.
 
 ## Conventions
 
@@ -361,13 +352,16 @@ Every component takes overrides the same way:
 <Button xstyle={styles.pill} />
 ```
 
-`xstyle` takes StyleX styles, and the component merges it last, so it wins.
-`style` is still real inline CSS, for values only the runtime knows. `className`
-is a hook for plain CSS. It is concatenated and nothing resolves conflicts, so
-anything that must beat a component's own declaration goes through `xstyle`.
+`xstyle` takes StyleX styles. The component merges it last, so it overrides the
+component's own styles. `style` is plain inline CSS, for values you only know at
+runtime. `className` is a hook for plain CSS. The component concatenates it and
+resolves no conflicts, so anything that must override a component's own
+declaration goes through `xstyle`.
 
 ### Field state
 
-`Field` publishes its resolved state for plain layout parts through `field-state.ts`.
+`Field` shares its state with its layout parts through `field-state.ts`. The CLI
+adds the file with any component that imports it. If you copy by hand, copy it
+from here when a component's manual steps name it.
 
 <ComponentSource file="src/lib/field-state.ts" title="lib/field-state.ts" />

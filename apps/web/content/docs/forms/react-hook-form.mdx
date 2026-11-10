@@ -5,21 +5,21 @@ group: Guides
 order: 1
 ---
 
-This guide builds a form with [React Hook Form](https://react-hook-form.com),
-validates it with a [Zod](https://zod.dev) schema and shows each field's error
-with [Field](/docs/components/field).
+[React Hook Form](https://react-hook-form.com) holds the form state, a
+[Zod](https://zod.dev) schema validates it, and
+[Field](/docs/components/field) lays out each control with its label and error.
 
 ## Demo
 
-The form has a title and a description. On submit it validates both and shows
-the values it accepted.
+The form is a bug report with a title and a description. Submit it to see the
+schema's errors or the values it accepted.
 
 <ComponentPreview name="form-rhf-demo" />
 
 :::note
-The demo has no browser validation, so the schema errors are the only ones you
-see. Add `required`, `minLength` and the other native attributes in production.
-They cost nothing and work without JavaScript.
+The demo leaves out `required`, `minLength` and the other native attributes, so
+every error you see comes from the schema. Keep them in a real form. The browser
+checks them even when JavaScript hasn't loaded.
 :::
 
 ## Installation
@@ -29,19 +29,15 @@ npm install react-hook-form @hookform/resolvers zod
 ```
 
 The examples also use [Field](/docs/components/field),
-[Input](/docs/components/input), [Checkbox](/docs/components/checkbox),
-[Button](/docs/components/button) and [Card](/docs/components/card).
+[Fieldset](/docs/components/fieldset), [Input](/docs/components/input),
+[Input Group](/docs/components/input-group),
+[Checkbox](/docs/components/checkbox), [Button](/docs/components/button) and
+[Card](/docs/components/card).
 
-## Approach
+## One field
 
-- `useForm` holds the form state.
-- `Controller` connects one control to it and reports that control's state.
-- `Field` lays out the label, control, description and error.
-- `zodResolver` runs the schema and maps its issues onto the fields.
-
-## Anatomy
-
-Every field in this guide has the same shape.
+Every field in this guide has the same shape. `Controller` connects one control
+to the form and gives you that control's state. `Field` displays it.
 
 ```tsx
 <Controller
@@ -58,15 +54,16 @@ Every field in this guide has the same shape.
 />
 ```
 
-Pass `fieldState.invalid` to `Field` once. The label, error and control inherit it. `FieldLabel` associates with the control automatically.
+Pass `fieldState.invalid` to `Field` once. The label, the control and the error
+all read it from there. `FieldLabel` labels the control without an `htmlFor`.
 `FieldError` renders nothing while `fieldState.error` is undefined, so it needs
 no condition around it.
 
-## Form
+## Build the form
 
-### 1. Create a form schema
+### 1. Write the schema
 
-Define the shape of the form with Zod.
+The messages you write here are the ones `FieldError` shows.
 
 ```tsx title="form.tsx"
 import * as z from "zod"
@@ -83,11 +80,11 @@ const formSchema = z.object({
 })
 ```
 
-### 2. Set up the form
+### 2. Create the form
 
-Create the form with `useForm` and pass it the schema through `zodResolver`.
-Every field needs a default value, or its control starts uncontrolled and
-switches later.
+Pass the schema to `useForm` through `zodResolver`. Give every field a default
+value. Without one the input starts uncontrolled, and React warns when its first
+value arrives.
 
 ```tsx title="form.tsx"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -110,86 +107,56 @@ export function BugReportForm() {
 }
 ```
 
-### 3. Build the form
+`handleSubmit` runs the schema and calls `onSubmit` only when it passes, with the
+parsed values. When it fails, each `Controller` receives its field's error.
 
-Add one `Controller` per field, each rendering a `Field`.
+### 3. Add the fields
+
+Add one `Controller` per field. Each one renders a `Field`.
 
 <ComponentSource demo="form-rhf-demo" title="form.tsx" />
 
-### 4. Done
+## When validation runs
 
-`handleSubmit` calls `onSubmit` with the parsed values only when the schema
-passes. When it fails, React Hook Form marks the fields and `FieldError` shows
-each message.
+By default nothing validates until the first submit. After that, fields
+re-validate on every change. Set `mode` to validate earlier.
 
-## Validation
-
-### Client-side validation
-
-Pass the schema to the `resolver` option. Zod's messages become the
-`fieldState.error` each `Controller` receives.
-
-```tsx title="example-form.tsx"
-const form = useForm<z.infer<typeof formSchema>>({
+```tsx title="form.tsx"
+const form = useForm<FormValues>({
   resolver: zodResolver(formSchema),
   defaultValues: { title: "", description: "" },
+  mode: "onTouched",
 })
 ```
 
-### Validation modes
+| Mode          | Validates                                      |
+| ------------- | ---------------------------------------------- |
+| `"onSubmit"`  | On submit. The default.                        |
+| `"onBlur"`    | When a field loses focus.                      |
+| `"onChange"`  | On every change.                               |
+| `"onTouched"` | On a field's first blur, then on every change. |
+| `"all"`       | On blur and on change.                         |
 
-Use `mode` to choose when validation runs.
+## Other controls
 
-```tsx title="form.tsx"
-const form = useForm<z.infer<typeof formSchema>>({
-  resolver: zodResolver(formSchema),
-  mode: "onChange",
-})
-```
-
-| Mode          | Description                                              |
-| ------------- | -------------------------------------------------------- |
-| `"onChange"`  | Validation triggers on every change.                     |
-| `"onBlur"`    | Validation triggers on blur.                             |
-| `"onSubmit"`  | Validation triggers on submit (default).                 |
-| `"onTouched"` | Validation triggers on first blur, then on every change. |
-| `"all"`       | Validation triggers on blur and change.                  |
-
-## Displaying errors
-
-Render `FieldError` with `errors={[fieldState.error]}` next to the control.
-Set `invalid` on `Field`. The control inherits it.
-
-```tsx title="form.tsx"
-<Controller
-  name="email"
-  control={form.control}
-  render={({ field, fieldState }) => (
-    <Field invalid={fieldState.invalid}>
-      <FieldLabel>Email</FieldLabel>
-      <Input {...field} id={field.name} type="email" />
-      <FieldError errors={[fieldState.error]} />
-    </Field>
-  )}
-/>
-```
-
-## Working with different field types
-
-Use the same `Field` wrapper for Textarea, Select, RadioGroup and Switch. Connect `field.value` and `field.onChange` to each control's value and change props.
+`Field` wraps every control the same way. What changes is how the control takes
+its value. `Textarea` takes the spread, like `Input`. `Select` and `RadioGroup`
+take `value` and `onValueChange`. `Switch` and `Checkbox` take `checked` and
+`onCheckedChange`.
 
 ### Input
 
-Spread `field` onto the `Input`. It carries `name`, `value`, `onChange`,
+Spread `field` onto `Input`. It carries `name`, `value`, `onChange`,
 `onBlur` and `ref`.
 
 <ComponentPreview name="form-rhf-input" />
 
 ### Checkbox
 
-A checkbox has no `value` string, so wire it by hand. Set `checked` from
-`field.value` and pass `field.onChange` to `onCheckedChange`. For a set of
-checkboxes, the value is an array and each box adds or removes its id.
+`Checkbox` reports changes through `onCheckedChange`, not `onChange`, so
+spreading `field` doesn't work. Set `checked` from `field.value` and pass `field.onChange`
+to `onCheckedChange`. For a set of checkboxes the value is an array, and each box
+adds or removes its own id.
 
 <ComponentPreview name="form-rhf-checkbox" />
 
@@ -226,19 +193,20 @@ checkboxes, the value is an array and each box adds or removes its id.
 />
 ```
 
-The error belongs to the set, not to one box, so render it after the
-`FieldGroup` inside the `Fieldset`.
+The error belongs to the set, not to one box, so it goes after the `FieldGroup`,
+inside the `Fieldset`.
 
-### Complex forms
+### Choice cards
 
-This form has a choice-card set, an email field and a required agreement. The
-agreement's error renders inside `FieldContent`, under its description.
+A choice card is a `FieldLabel` wrapped around its `Field`. The label doesn't
+know the control's state, so pass `checked` to it. This form also has a required
+agreement checkbox. Its error is inside `FieldContent`, under the description.
 
 <ComponentPreview name="form-rhf-complex" />
 
 ## Resetting the form
 
-Use `form.reset()` to return every field to its default value.
+`form.reset()` returns every field to its default value and clears the errors.
 
 ```tsx
 <Button type="button" variant="outline" onClick={() => form.reset()}>
@@ -248,13 +216,13 @@ Use `form.reset()` to return every field to its default value.
 
 ## Array fields
 
-`useFieldArray` manages a list of fields the user can add to and remove from.
+`useFieldArray` manages a list the user can add to and remove from.
 
 <ComponentPreview name="form-rhf-array" />
 
-### Using useFieldArray
+### The hook
 
-It returns the current `fields` plus `append` and `remove`.
+`useFieldArray` returns the current `fields`, plus `append` and `remove`.
 
 ```tsx title="form.tsx"
 import { useFieldArray, useForm } from "react-hook-form"
@@ -271,22 +239,11 @@ export function ExampleForm() {
 }
 ```
 
-### Array field structure
+### Rows
 
-Wrap the list in a `Fieldset` with a `FieldsetLegend` and `FieldDescription`.
-
-```tsx title="form.tsx"
-<Fieldset>
-  <FieldsetLegend variant="label">Email Addresses</FieldsetLegend>
-  <FieldDescription>Add up to 5 email addresses where we can contact you.</FieldDescription>
-  <FieldGroup gap={4}>{/* Array items go here */}</FieldGroup>
-</Fieldset>
-```
-
-### Controller pattern for array items
-
-Map over `fields` with one `Controller` per item. Key each one by `field.id`,
-not by index, or a removed row keeps the next row's state.
+Wrap the list in a `Fieldset` with a legend, then map over `fields` with one
+`Controller` per row. Key each row by `item.id`, not by index. With index keys,
+removing a row leaves its state on the row that takes its place.
 
 ```tsx title="form.tsx"
 {
@@ -298,7 +255,7 @@ not by index, or a removed row keeps the next row's state.
       render={({ field, fieldState }) => (
         <Field orientation="horizontal" invalid={fieldState.invalid}>
           <FieldContent>
-            <InputGroup invalid={fieldState.invalid}>
+            <InputGroup>
               <Input
                 {...field}
                 id={`form-rhf-array-email-${index}`}
@@ -318,9 +275,10 @@ not by index, or a removed row keeps the next row's state.
 }
 ```
 
-### Adding items
+### Adding and removing rows
 
-Call `append` with a new item's default value.
+Call `append` with a new row's default value, and disable the button at the
+schema's limit.
 
 ```tsx title="form.tsx"
 <Button
@@ -334,10 +292,8 @@ Call `append` with a new item's default value.
 </Button>
 ```
 
-### Removing items
-
-Call `remove` with the index. Render the button only while more than one row
-remains, so the list cannot be emptied from the UI.
+Call `remove` with the row's index. Render the button only while more than one
+row remains, so the user can't empty the list.
 
 ```tsx title="form.tsx"
 {
@@ -357,10 +313,10 @@ remains, so the list cannot be emptied from the UI.
 }
 ```
 
-### Array validation
+### Validating the list
 
-Validate the list with `z.array`. A length rule on the array reports against
-the array itself, so render its error after the `FieldGroup`.
+The inner schema validates each row. `.min` and `.max` validate the list's
+length.
 
 ```tsx title="form.tsx"
 const formSchema = z.object({
@@ -371,8 +327,18 @@ const formSchema = z.object({
 })
 ```
 
-## Base UI Form
+A length error belongs to the array, not to a row, so the resolver puts it on
+`root`. Render it after the `FieldGroup`. The demo never shows one, because its
+buttons keep the list between one and five rows.
 
-Use [Form](/docs/components/form) for native validation and server errors without React Hook Form. Pass server messages through `errors`, keyed by `Field` name. Editing a field clears its server error.
+```tsx title="form.tsx"
+<FieldError errors={[form.formState.errors.emails?.root]} />
+```
+
+## Without React Hook Form
+
+[Form](/docs/components/form) handles native validation and server errors
+without React Hook Form. Pass server messages through `errors`, keyed by field name. Editing a field
+clears its server error.
 
 <ComponentPreview name="form-demo" />
