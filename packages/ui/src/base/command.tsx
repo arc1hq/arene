@@ -262,10 +262,11 @@ function CommandDialog({
       {...props}
     >
       <DialogContent
-        xstyle={[styles.dialogContent, xstyle]}
+        xstyle={[styles.dialogContent, states.instant, xstyle]}
         className={className}
         style={viewportStyle}
         showCloseButton={showCloseButton}
+        overlayProps={{ xstyle: states.instant }}
         viewportProps={{ xstyle: styles.dialogViewport }}
       >
         <DialogTitle xstyle={states.srOnly}>{title}</DialogTitle>

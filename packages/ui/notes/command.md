@@ -8,3 +8,4 @@
 - The list cap is `--carbon-command-list-height`, which the dialog sets to `none` below `md`. A context or selector would also work, but the variable keeps `CommandList` usable outside the dialog.
 - `CommandInput` takes `children` for a Cancel button at the end of the field. A full-screen panel has no outside to tap, and a corner `X` would overlap the field.
 - Items are Autocomplete items, so there is no selected state. An item's `onClick` fires on a pointer click and on Enter while highlighted, so that is where a consumer closes the dialog.
+- `CommandDialog` opens and closes with no transition on the panel or the overlay. A palette is opened from the keyboard to type into straight away, and the dialog's fade and scale read as lag.
