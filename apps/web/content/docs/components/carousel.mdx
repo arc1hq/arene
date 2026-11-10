@@ -1,0 +1,207 @@
+---
+title: Carousel
+description: A row of slides that scrolls by swipe, drag, arrow keys or buttons.
+group: Components
+---
+
+<ComponentPreview name="carousel-demo" />
+
+## Installation
+
+<ComponentInstall name="carousel">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install embla-carousel-react @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation). Carousel also needs the
+[Button](/docs/components/button) for its arrows, and `interop.css`, which
+sizes the arrow icons.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="carousel" title="components/ui/carousel.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@ui/base/carousel"
+```
+
+```tsx
+<Carousel>
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+Carousel is [Embla Carousel](https://www.embla-carousel.com) with carbon's
+parts around it. Embla handles dragging, swiping, snapping and looping. With
+focus inside the carousel, the arrow keys move between slides.
+
+## Composition
+
+```text
+Carousel                  region; context, keyboard arrows
+├── CarouselContent       viewport that clips, and the track inside it
+│   └── CarouselItem      one slide
+├── CarouselPrevious
+└── CarouselNext
+```
+
+The arrows sit outside the slides, `3rem` past the start and end edges, so leave
+room for them or place them yourself through `xstyle`.
+
+## Sizes
+
+A slide is the full width of the carousel. Give `CarouselItem` a `flexBasis`
+through `xstyle` to show several at once. These are half width, and a third from
+the `lg` breakpoint. `opts={{ align: "start" }}` snaps each slide to the start
+edge.
+
+<ComponentPreview name="carousel-size" />
+
+## Spacing
+
+The gap between slides is `--carbon-carousel-gap`, `1rem` by default. Set it on
+the carousel through `xstyle`.
+
+<ComponentPreview name="carousel-spacing" />
+
+## Orientation
+
+`orientation="vertical"` stacks the slides and scrolls them up and down. The
+track needs a height, and the arrows move above and below.
+
+<ComponentPreview name="carousel-orientation" />
+
+## API
+
+`setApi` hands you the Embla instance once it exists. Subscribe to its events
+to show the current slide, or call `scrollTo` to jump to one.
+
+<ComponentPreview name="carousel-api" />
+
+## Options and plugins
+
+`opts` takes [Embla's options](https://www.embla-carousel.com/api/options/),
+except `axis`, which `orientation` sets. `plugins` takes Embla plugins, such as
+autoplay:
+
+```bash
+npm install embla-carousel-autoplay
+```
+
+```tsx
+import Autoplay from "embla-carousel-autoplay"
+
+const autoplay = [Autoplay({ delay: 4000 })]
+
+function Gallery() {
+  return (
+    <Carousel opts={{ loop: true }} plugins={autoplay}>
+      …
+    </Carousel>
+  )
+}
+```
+
+Keep `plugins` at module scope or in a `useMemo`. Embla compares them by their
+options, but creating a plugin on every render starts it again each time.
+
+:::note
+With reduced motion turned on, the buttons and arrow keys jump to the next
+slide instead of scrolling to it. Dragging still follows the pointer.
+:::
+
+## API reference
+
+Pass `render` to replace `Carousel`, `CarouselContent` or `CarouselItem` with
+another element. Each part takes `xstyle` and `className`.
+
+### Carousel
+
+| Prop          | Type                            | Default        |
+| ------------- | ------------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"`    | `"horizontal"` |
+| `opts`        | `CarouselOptions`               | —              |
+| `plugins`     | `ReadonlyArray<CarouselPlugin>` | —              |
+| `setApi`      | `(api: CarouselApi) => void`    | —              |
+
+It renders a `role="region"` with `aria-roledescription="carousel"`. Give it an
+`aria-label` that says what the slides are.
+
+### CarouselContent
+
+| Prop            | Type                                                                    | Default |
+| --------------- | ----------------------------------------------------------------------- | ------- |
+| `viewportProps` | `ComponentProps<"div"> & { xstyle?: StyleXStyles; className?: string }` | —       |
+
+`xstyle` styles the track. `viewportProps` reaches the clipping viewport around
+it.
+
+### CarouselItem
+
+A `role="group"` with `aria-roledescription="slide"`. Its `flexBasis` sets how
+much of the carousel one slide fills.
+
+### CarouselPrevious, CarouselNext
+
+[Buttons](/docs/components/button), `outline` and `icon-sm` by default, with
+`aria-label` set. They disable themselves at the first and last slide unless
+`opts.loop` is on. Pass children to replace the arrow.
+
+### useCarousel
+
+Returns `api`, `orientation`, `canScrollPrev`, `canScrollNext`, `scrollPrev`
+and `scrollNext` inside a `Carousel`, for building your own controls.
+
+### Data attributes
+
+| Attribute                       | On           | Effect                |
+| ------------------------------- | ------------ | --------------------- |
+| `data-slot="carousel"`          | the root     | Carousel root         |
+| `data-orientation`              | the root     | Which way it scrolls  |
+| `data-slot="carousel-viewport"` | the viewport | The clipping viewport |
+| `data-slot="carousel-content"`  | the track    | The track of slides   |
+| `data-slot="carousel-item"`     | a slide      | One slide             |
+| `data-slot="carousel-previous"` | a button     | Previous button       |
+| `data-slot="carousel-next"`     | a button     | Next button           |
