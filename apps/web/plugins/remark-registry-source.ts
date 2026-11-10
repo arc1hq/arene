@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { installationPath, registryNamespace, type InstallMethod } from "../src/config/site"
 import { toConsumerSource } from "./consumer-source"
+import { clear, walk, type Attribute, type Node } from "./mdx-tree"
 import { recordEmbed } from "./embedded-sources"
 import { buildRegistry, componentSourcePath, componentsAddedBy, type Registry } from "./registry"
 
@@ -27,23 +28,27 @@ const ROOTS = {
 
 type Kind = keyof typeof ROOTS
 
-const LANGS: Record<string, string> = { css: "css", ts: "ts", tsx: "tsx", js: "js", jsx: "jsx" }
+export const TOOLING_SOURCES = {
+  "scripts/stylex-lint.mjs": "../../scripts/stylex-lint.mjs",
+  "apps/web/plugins/stylex-token-check.ts": "plugins/stylex-token-check.ts",
+  ".oxlintrc.json": "../../.oxlintrc.json",
+} as const
+
+function isToolingSource(name: string): name is keyof typeof TOOLING_SOURCES {
+  return Object.hasOwn(TOOLING_SOURCES, name)
+}
+
+const LANGS: Record<string, string> = {
+  css: "css",
+  ts: "ts",
+  tsx: "tsx",
+  js: "js",
+  jsx: "jsx",
+  mjs: "js",
+  json: "json",
+}
 
 const langOf = (name: string) => LANGS[name.split(".").pop() ?? ""] ?? "tsx"
-
-type Attribute = { type: string; name?: string; value?: unknown }
-
-type Node = {
-  type: string
-  name?: string
-  attributes?: Attribute[]
-  children?: Node[]
-  lang?: string
-  meta?: string
-  value?: string
-  url?: string
-  depth?: number
-}
 
 type CodeNode = Node & { type: "code"; lang: string; value: string }
 
@@ -64,7 +69,7 @@ function importDefault(local: string, source: string): Node {
         },
       ]),
     },
-  } as Node
+  }
 }
 
 function identifierAttribute(name: string, local: string): Attribute {
@@ -86,14 +91,7 @@ function identifierAttribute(name: string, local: string): Attribute {
 type File = {
   cwd: string
   path?: string
-  data: { _compiler?: { addDependency: (file: string) => void } }
-}
-
-type Visitor = (node: Node, parent?: Node) => void
-
-function walk(node: Node, visit: Visitor, parent?: Node) {
-  visit(node, parent)
-  for (const child of [...(node.children ?? [])]) walk(child, visit, node)
+  data: { [key: string]: unknown; _compiler?: { addDependency: (file: string) => void } }
 }
 
 function attr(node: Node, name: string) {
@@ -106,9 +104,12 @@ function attr(node: Node, name: string) {
 async function readSource(kind: Kind, name: string, file: File, tag: string) {
   const root = ROOTS[kind]
   const base = path.resolve(file.cwd, root.dir)
-  const target = path.resolve(base, `${name}${root.suffix}`)
+  const tooling = kind === "file" && isToolingSource(name) ? TOOLING_SOURCES[name] : undefined
+  const target = tooling
+    ? path.resolve(file.cwd, tooling)
+    : path.resolve(base, `${name}${root.suffix}`)
 
-  if (!target.startsWith(base + path.sep)) {
+  if (!tooling && !target.startsWith(base + path.sep)) {
     throw new Error(`<${tag}> path "${name}" escapes ${path.relative(file.cwd, base)}`)
   }
 
@@ -122,11 +123,6 @@ async function readSource(kind: Kind, name: string, file: File, tag: string) {
       `<${tag}> could not resolve "${name}": no such file ${path.relative(file.cwd, target)}`,
     )
   }
-}
-
-function clear(node: Node) {
-  for (const key of Object.keys(node)) delete (node as Record<string, unknown>)[key]
-  return node
 }
 
 const text = (value: string): Node => ({ type: "text", value })
@@ -237,9 +233,7 @@ type Options = {
 }
 
 export function remarkRegistrySource({ importDemos = true }: Options = {}) {
-  return async (mdast: unknown, vfile: unknown) => {
-    const tree = mdast as Node
-    const file = vfile as File
+  return async (tree: Node, file: File) => {
     const jobs: Promise<void>[] = []
     const demoImports = new Map<string, string>()
     const installs: { node: Node; parent?: Node }[] = []

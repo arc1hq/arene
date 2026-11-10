@@ -123,13 +123,13 @@ node "$HELPERS/setup.mjs" "$APP" >"$LOGS/setup.log" 2>&1
 
 THEME_DIGEST="$(digest "${THEME_FILES[@]}")"
 
-COMPONENTS=(button combobox sidebar field checkbox toast dialog)
+COMPONENTS=(button combobox sidebar field checkbox toast dialog text grid container)
 run add shadcn add "${COMPONENTS[@]/#/@carbon/}" --yes
 
 for name in "${COMPONENTS[@]}" input input-group sheet tooltip; do
   check "add wrote src/components/ui/$name.tsx" has_file "src/components/ui/$name.tsx"
 done
-for name in state-styles field-state; do
+for name in state-styles field-state spacing; do
   check "add wrote src/lib/$name.ts" has_file "src/lib/$name.ts"
 done
 check "add left the theme files untouched" test "$(digest "${THEME_FILES[@]}")" = "$THEME_DIGEST"
@@ -170,10 +170,14 @@ import {
 } from "@/components/ui/dialog"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Text } from "@/components/ui/text"
+import { Grid } from "@/components/ui/grid"
+import { Container } from "@/components/ui/container"
 
 export default function App() {
   return (
     <main>
+      <Container><Grid minWidth="narrow" gap={4}><Text size="sm">Projects</Text></Grid></Container>
       <Button>Save</Button>
       <Field orientation="horizontal">
         <Checkbox id="terms" />

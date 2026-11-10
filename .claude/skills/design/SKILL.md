@@ -13,14 +13,18 @@ Invariants have a mechanical reason, and breaking one breaks something. Defaults
 
 - A value two components share, or one a theme overrides with `createTheme`, is a token in `tokens.stylex.ts`. A colour only one component uses is a module `const` at the top of that component, `light-dark()` pair included. A translucent step is `color-mix(in oklab, ${color.x} N%, transparent)` where it is used, never its own token. Delete a token when its last reader goes.
 - A measurement that belongs to one component may be a literal in its block. A radius, easing, spacing, duration or `zIndex` that has a scale or a role uses the scale.
+- Use exported style maps through `xstyle` when composition only adds styling, rather than nesting typography or layout components through `render`.
+- A shared style replaces a whole entry or carries shared behaviour that must stay in one place. Mixed entries keep their own display, typography, colour and width declarations with tokens.
 - `fontSize` travels with `lineHeight` (`text.sm` with `leading.sm`, `text.compact` with `leading.compact`).
 - A value that differs by theme is a `light-dark()` pair. Components carry no other dark-mode logic. The two non-colour exceptions (theme-icon transforms in `globals.css`, highlighter `font-style`/`font-weight` in `mdx.css`) use a `.dark` rule plus a `@media (prefers-color-scheme: dark) { :root:not(.light) … }` twin; a third copies that shape.
 - `xstyle` is merged last in `stylex.props()`. `className` is merged last in `clsx()` from the named result. `style`, when taken, is `{ ...sx.style, ...style }`. Spread `sx` before `...props` so a caller's attributes win.
-- Every rendered root carries `data-slot`, kebab-cased, subparts included. Props that change appearance are mirrored as `data-variant`, `data-size`, `data-orientation`. State attributes come from `useRender`'s `state`.
+- Every rendered root carries `data-slot`, kebab-cased, exported subparts included; internal elements carry no slot. Props that change appearance are mirrored as `data-variant`, `data-size`, `data-orientation`. State attributes come from `useRender`'s `state`.
 - Anything that moves for longer than a colour fade carries `"@media (prefers-reduced-motion: reduce)": "0s"`.
 - Focus is `:focus-visible` only, and a focused control shows a ring.
 - Variants are string unions derived from a style map's keys, and the public map is exported (`buttonStyles`). There is no `cva` and no `cn`.
-- Layout that is only direction, gap, padding and alignment is a `Stack`, `HStack` or `VStack` on the closed `SpacingStep` scale. Containers own padding, children have no margins.
+- Layout that is only direction, gap, padding and alignment is a `Stack`, `HStack` or `VStack` on the closed `SpacingStep` scale. Use `Grid` for equal or auto-fit columns and `Container` for a padded, centred content column. Containers own padding, children have no margins. The shared maps live in `src/lib/spacing.ts` so the registry adds them with the component; theme imports are skipped.
+- `Text` inherits unset size, tone and weight. `Heading` separates semantic level from visual size and inherits color. Use them when the whole entry is typography.
+- Repeated content widths use the `width` constants in `tokens.stylex.ts`. The `widths` styles in `src/theme/widths.ts` pair each cap with full width for whole-entry reuse. Mixed entries read `width` directly. One-off widths stay local. Visibility styles in `src/theme/visibility.ts` name both display states because a later StyleX display replaces every condition.
 - Plain CSS selects on facts the element already carries (`data-slot`, `data-variant`, `aria-expanded`) before inventing a hook class, and wraps them in `:where()` unless the rule has to win.
 
 ## Defaults
@@ -105,15 +109,18 @@ Check every `create()` block and every element that spreads `stylex.props()` for
 2. A pseudo-class or media query at the top level of a namespace instead of nested in the value.
 3. A multi-value shorthand (`margin: "0 auto"`, `border: "1px solid"`).
 4. Dark-mode logic outside a `light-dark()` value or the two documented non-colour rules.
-5. A pure-layout block that should be a Stack.
+5. A pure-layout block that should be a Stack, Grid or Container.
 6. A dynamic style (arrow function) carrying a design value.
 7. `className` used for anything besides the plain-CSS hooks (`not-typeset`, `mdx-scrollbar`, `carbon-icons`, `scroll-fade-x`, `no-scrollbar`) and consumer passthrough.
 8. Two `stylex.props()` results concatenated into one `className`.
-9. A `fontSize` without its `lineHeight`.
+9. A `fontSize` without its `lineHeight`, enforced by `carbon/font-size-leading` in `scripts/stylex-lint.mjs`.
 10. A `className` or `style` attribute beside a `stylex.props` spread instead of merged from the named result.
 11. A Base UI state callback returning only `.className`, or one that overwrites a consumer's `style`.
 12. A focus ring, invalid ring, disabled dim, row highlight or popup surface written out instead of merged from `states`.
 13. Anything that moves without its reduced-motion entry.
+14. Text or Heading defaults that reset inherited typography without a reason.
+15. A repeated content width outside the `width` token scale, or a visibility style that omits either display state.
+16. A shared style that fragments a cohesive entry instead of replacing a whole entry or carrying shared behaviour.
 
 ## Done means
 

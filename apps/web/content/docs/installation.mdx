@@ -10,11 +10,11 @@ source file, with the shadcn CLI or by copying it from these docs, and then edit
 it like any other file.
 
 Before you add the first component, set up StyleX and add carbon's theme files.
-This page covers both for a Vite + React + TypeScript project. File paths are
-relative to `src/`.
+The carbon setup is written and tested for Vite + React + TypeScript. Other
+bundlers are not documented. File paths are relative to `src/`.
 
-Follow every step. If you skip one, the build usually still passes and the
-styles are missing, with no warning.
+Follow every step, then render a component to check the setup. A successful
+build does not prove that the styles are correct.
 
 ## Setup
 
@@ -67,10 +67,9 @@ controls dark mode, and the font stacks.
 <Step>
 
 Copy the token module. Colors are `defineVars`, and each one is a
-`light-dark()` pair. The fixed scales, such as `space`, `radius`, `text` and
+`light-dark()` pair. The fixed scales, such as `space`, `radius`, `width`, `text` and
 `shadow`, are `defineConsts`. The `interop` group publishes the flat custom
-properties that `theme.css` reads. To retheme, edit this file, or scope
-`stylex.createTheme(color, {…})` over a subtree.
+properties that `theme.css` reads. See [Theming](/docs/theming) before changing these values.
 
 <ComponentSource file="src/theme/tokens.stylex.ts" title="theme/tokens.stylex.ts" />
 
@@ -102,6 +101,28 @@ and the two popup surfaces. Every component merges these into its own styles
 instead of repeating them.
 
 <ComponentSource file="src/theme/states.ts" title="theme/states.ts" />
+
+</Step>
+
+<Step>
+
+Copy the width and visibility styles. Pass `widths.xs` through `xstyle` for a
+full-width element capped at 20rem. The keys are `narrow` (12rem), `xs` (20rem),
+`sm` (24rem), `md` (28rem), `lg` (32rem) and `xl3` (48rem). These styles read
+the `width` constants in `tokens.stylex.ts`. In a mixed style entry, read a
+constant directly, such as `maxWidth: width.md`, to keep the entry cohesive.
+
+<ComponentSource file="src/theme/widths.ts" title="theme/widths.ts" />
+
+Choose a visibility style that names the element's visible display.
+`visibility.flexFromMd` is hidden below 48rem and flex from 48rem upward;
+`visibility.flexBelowMd` is flex below 48rem and hidden above it.
+The inline-flex pair uses `inlineFlexFromMd` and `inlineFlexBelowMd`.
+`flexFromSm`, `blockFromSm`, `blockFromMd` and `blockFromXl` show from 40rem,
+40rem, 48rem and 80rem respectively. Each style writes both display states,
+because StyleX replaces the whole display property when styles are merged.
+
+<ComponentSource file="src/theme/visibility.ts" title="theme/visibility.ts" />
 
 </Step>
 
@@ -245,8 +266,10 @@ npx shadcn@latest add @carbon/button
 
 Without the CLI, follow the **Manual** tab on the component's page.
 
-Then render it and check that it is styled. When the compiler can't resolve a
-token, it drops the declaration and the build still passes.
+Then render it and check that it is styled. A missing compiler alias throws.
+An alias pointing at the wrong existing file leaves an undefined hashed `var()`
+in the CSS. Add the [lint and build checks](/docs/styling#lint-and-build-checks)
+to catch these mistakes in your project.
 
 :::note
 The first `vite` start after installing can show an "Invalid empty selector"
@@ -302,6 +325,21 @@ first five files.
 npx shadcn@latest add @carbon/button --diff src/components/ui/button.tsx
 ```
 
+To get new theme modules such as `widths.ts` and `visibility.ts`, add the theme
+without `--overwrite` and decline replacement of files you have edited:
+
+```bash
+npx shadcn@latest add @carbon/theme
+```
+
+For new entries in existing files, such as `states.ts` or `tokens.stylex.ts`,
+compare the upstream source in [Setup](#setup) and merge the missing entries
+into your local files before using the updated component. Declining replacement
+keeps the old file, so it does not add those entries.
+
+Or copy the missing modules from [Setup](#setup). Adding a component does not
+bring new theme modules because theme imports are skipped as dependencies.
+
 `--overwrite` rewrites the component, along with the carbon components and
 helpers it pulls in. It never writes the theme files, so it keeps your edits to
 `tokens.stylex.ts`. To get theme updates, re-run the setup item or add the theme
@@ -311,52 +349,11 @@ with `--overwrite`. Both replace your edits to the token files.
 npx shadcn@latest add @carbon/theme --overwrite
 ```
 
-## Dark mode
+## Writing UI
 
-`color-scheme` controls dark mode. Every color token is a `light-dark()` pair,
-and `theme.css` sets `color-scheme: light dark` on `:root`, so the page follows
-the OS without JavaScript. A color that differs by theme is written once as a
-pair, in `tokens.stylex.ts` or in the one component that uses it.
-
-A theme toggle only has to force the scheme. The `.light` and `.dark` classes in
-`theme.css` set `color-scheme`, and every token switches with it. Set the class
-before first paint. Otherwise the page shows the OS theme for a moment first.
-
-```html title="index.html"
-<script>
-  ;(function () {
-    try {
-      var t = localStorage.getItem("theme")
-      if (t === "dark" || t === "light") document.documentElement.classList.add(t)
-    } catch (e) {}
-  })()
-</script>
-```
-
-:::note
-Use any storage key, as long as your theme switcher writes the same one. If the
-keys differ, this script never finds the saved theme and the page loads in the
-OS theme.
-:::
-
-`light-dark()` only works on colors. A non-color value that differs by theme,
-such as a transform or a `font-style`, needs two rules: a `.dark` override for
-the forced scheme, plus the same rule under
-`@media (prefers-color-scheme: dark) { :root:not(.light) … }` for system mode.
-
-## Conventions
-
-Every component takes overrides the same way:
-
-```tsx
-<Button xstyle={styles.pill} />
-```
-
-`xstyle` takes StyleX styles. The component merges it last, so it overrides the
-component's own styles. `style` is plain inline CSS, for values you only know at
-runtime. `className` is a hook for plain CSS. The component concatenates it and
-resolves no conflicts, so anything that must override a component's own
-declaration goes through `xstyle`.
+Read [Styling](/docs/styling) for overrides, tokens and checks, and
+[Layout](/docs/layout) for composing a page. [Theming](/docs/theming) explains
+changing tokens, scoping a theme and dark mode.
 
 ### Field state
 

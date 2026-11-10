@@ -62,10 +62,12 @@ The CLI cannot make edits 2 to 5, so make them yourself. Without the CLI, step
 1 becomes the installs and file copies under **Manual** on the installation
 page.
 
-These failures are silent. When the compiler cannot resolve a token, it drops
-the declaration and the build still passes. Check the setup by rendering a
-component, not by building. The first `vite` start can show an "Invalid empty
-selector" overlay from the StyleX plugin; reload once.
+A missing compiler alias throws. An alias pointing at the wrong existing file
+can leave an undefined hashed `var()` in the CSS. Add the lint and token build
+checks from `https://carbon.style/docs/styling.md#lint-and-build-checks`.
+Render a component to check the setup too. The first `vite` start can show an
+"Invalid empty selector" overlay from the StyleX plugin; reload once.
+The setup is written and tested for Vite. Other bundlers are not documented.
 
 ## Adding a component
 
@@ -77,8 +79,10 @@ upstream since; without a path it shows only the first five files.
 `--overwrite` replaces the component and the carbon components and helpers it
 pulls in, never the theme files, so local token edits survive. Theme updates
 come from `npx shadcn@latest add @carbon/theme --overwrite`, which replaces
-those edits. Once `@carbon` is in `components.json`, `npx shadcn@latest mcp` can
-search and add carbon components too.
+those edits. Merge missing entries in existing theme files before using an
+updated component, or add missing modules without overwriting local files.
+Once `@carbon` is in `components.json`, `npx shadcn@latest mcp` can search and
+add carbon components too.
 
 Without the CLI:
 
@@ -90,14 +94,37 @@ Without the CLI:
 5. Adjust the `@/components/ui/*`, `@/theme/*`, `@/lib/*` and
    `@/components/icons/*` imports if the project keeps those files elsewhere.
 
-## Styling a component
+## Writing UI
 
-- Override with `xstyle`, which takes `stylex.create()` styles and is merged
-  last, so it wins.
-- `className` is concatenated with no conflict resolution, so it is for plain
-  CSS hooks only, never for beating a component's own declaration.
-- `style` is ordinary inline CSS.
-- Use the tokens (`color`, `space`, `radius`, `text` with its paired `leading`)
-  from `tokens.stylex.ts` instead of raw values.
-- Never concatenate two `stylex.props()` results. Merge every style in one
-  `stylex.props()` call.
+Read the guides before styling:
+
+- `https://carbon.style/docs/styling.md`
+- `https://carbon.style/docs/layout.md`
+- `https://carbon.style/docs/theming.md`
+
+Use Stack for one axis, Grid for columns and Container for centered padded
+content. Parents own padding and gaps; children have no margins. Text inherits
+unless an axis is set. Heading separates semantic level from visual size.
+Use a cohesive `stylex.create()` entry for mixed layout and appearance.
+
+Override with `xstyle`, merged last. `className` is a plain CSS hook with no
+conflict resolution; `style` is inline CSS for runtime values. Merge every
+StyleX style for an element in one `stylex.props()` call. Never concatenate
+two results, and preserve both its class and inline style.
+
+A shared style replaces a whole entry or carries shared behaviour. Do not
+split typography, color or width out of a mixed entry to make utilities.
+Use tokens, always pairing `fontSize` with `lineHeight`. Exported maps such as
+`textStyles` and `buttonStyles` can be reused through `xstyle`.
+
+`width` tokens belong inside mixed entries. `widths` from `theme/widths.ts`
+supplies full-width capped styles. `visibility` from `theme/visibility.ts`
+names both hidden and visible display states, because a merge replaces the
+whole property and all its conditions. Breakpoints are keys inside property
+values. Reuse `states` for focus, invalid and disabled styles; controls set
+`--carbon-border-color` for their resting border. Keep reduced-motion durations
+at `0s` and use the tokens' `light-dark()` colors.
+
+The registry does not install lint or build checks. The Styling guide embeds
+the live oxlint config, `carbon/font-size-leading` plugin and unresolved-token
+Vite plugin. Copy those when setting up enforcement in a consumer project.

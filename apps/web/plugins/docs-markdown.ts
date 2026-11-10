@@ -122,7 +122,8 @@ const quickSetup = (installationUrl: string, initUrl: string, registryUrl: strin
   [
     "## Quick setup",
     "",
-    "For a Vite + React + TypeScript project. Paths are relative to `src/`. Each step is explained",
+    "Written and tested for Vite + React + TypeScript. Other bundlers are not documented.",
+    "Paths are relative to `src/`. Each step is explained",
     `on [Installation](${installationUrl}).`,
     "",
     `1. Run \`npx shadcn@latest add ${initUrl}\`. It writes \`components.json\` with the`,

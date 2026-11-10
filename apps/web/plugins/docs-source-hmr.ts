@@ -1,9 +1,14 @@
 import path from "node:path"
 import type { EnvironmentModuleNode, Plugin } from "vite"
 import { docsEmbedding } from "./embedded-sources"
+import { TOOLING_SOURCES } from "./remark-registry-source"
 
 const WATCHED = ["../../packages/ui/src/base", "../../packages/ui/src/theme", "src/registry/demos"]
-const WATCHED_FILES = ["../../packages/ui/theme.css", "../../packages/ui/interop.css"]
+const WATCHED_FILES = [
+  "../../packages/ui/theme.css",
+  "../../packages/ui/interop.css",
+  ...Object.values(TOOLING_SOURCES),
+]
 
 function isEmbeddedSource(file: string, root: string) {
   return (
