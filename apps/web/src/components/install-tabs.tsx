@@ -1,5 +1,8 @@
 import { Children, isValidElement, type ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
+import { ClipboardTextIcon } from "@phosphor-icons/react/dist/csr/ClipboardText"
+import { TerminalWindowIcon } from "@phosphor-icons/react/dist/csr/TerminalWindow"
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/base/tabs"
 import { useTabGroup } from "@ui/lib/tab-group"
 import { space } from "@ui/theme/tokens.stylex"
@@ -16,9 +19,14 @@ const styles = stylex.create({
     rowGap: space.s3,
   },
   list: { height: space.s8 },
-  trigger: { paddingInline: space.s3 },
+  trigger: { paddingInlineStart: space.s2_5, paddingInlineEnd: space.s3 },
   panel: { fontSize: "inherit", lineHeight: "inherit" },
 })
+
+const methodIcons: Record<InstallMethod, PhosphorIcon> = {
+  command: TerminalWindowIcon,
+  manual: ClipboardTextIcon,
+}
 
 export function InstallHeading({ children }: { children?: ReactNode }) {
   return children
@@ -36,11 +44,20 @@ export function InstallTabs({ children }: { children?: ReactNode }) {
 
   const list = (
     <TabsList xstyle={styles.list} className="not-typeset">
-      {installMethods.map((method) => (
-        <TabsTrigger key={method.value} value={method.value} xstyle={styles.trigger}>
-          {method.label}
-        </TabsTrigger>
-      ))}
+      {installMethods.map((method) => {
+        const Icon = methodIcons[method.value]
+        return (
+          <TabsTrigger
+            key={method.value}
+            value={method.value}
+            iconPosition="start"
+            xstyle={styles.trigger}
+          >
+            <Icon aria-hidden="true" />
+            {method.label}
+          </TabsTrigger>
+        )
+      })}
     </TabsList>
   )
 
