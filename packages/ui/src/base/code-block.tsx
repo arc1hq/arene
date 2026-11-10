@@ -20,7 +20,10 @@ import {
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Check, Copy, Terminal, WrapText } from "lucide-react"
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
+import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
+import { TerminalIcon } from "@phosphor-icons/react/dist/csr/Terminal"
+import { TextAlignLeftIcon } from "@phosphor-icons/react/dist/csr/TextAlignLeft"
 
 import { Button } from "@ui/base/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/base/select"
@@ -189,7 +192,7 @@ const styles = stylex.create({
     color: color.background,
   },
   prefixBadgeWrap: { marginBlockStart: `calc((1.625em - ${space.s4}) / 2)` },
-  prefixGlyph: { width: "0.6875rem", height: "0.6875rem", strokeWidth: 2.5 },
+  prefixGlyph: { width: "0.6875rem", height: "0.6875rem" },
   prefixTrigger: {
     height: "auto",
     gap: space.s1,
@@ -470,7 +473,7 @@ function CodeBlockViewport({
           {...stylex.props(styles.prefixed, wrap && styles.prefixedWrap)}
         >
           <span aria-hidden {...stylex.props(styles.prefixBadge, wrap && styles.prefixBadgeWrap)}>
-            <Terminal {...stylex.props(styles.prefixGlyph)} />
+            <TerminalIcon aria-hidden="true" weight="bold" {...stylex.props(styles.prefixGlyph)} />
           </span>
           <div {...stylex.props(styles.prefixedBody, wrap && styles.prefixedBodyWrap)}>
             <span {...stylex.props(styles.prefixWord, wrap && styles.prefixWordWrap)}>
@@ -582,7 +585,7 @@ function CodeBlockWrapButton({
       aria-label={wrap ? "Disable soft wrap" : "Enable soft wrap"}
       xstyle={[styles.actionIcon, wrap && styles.actionIconPressed]}
     >
-      <WrapText {...stylex.props(styles.icon)} />
+      <TextAlignLeftIcon aria-hidden="true" {...stylex.props(styles.icon)} />
     </Button>
   )
 }
@@ -644,8 +647,14 @@ function CodeBlockCopyButton({ xstyle, ...props }: ButtonProps) {
       {...props}
     >
       <span {...stylex.props(styles.copySwatch)}>
-        <Copy {...stylex.props(styles.copyGlyph, copied && styles.copyGlyphHidden)} />
-        <Check {...stylex.props(styles.copyGlyph, !copied && styles.copyGlyphHidden)} />
+        <CopyIcon
+          aria-hidden="true"
+          {...stylex.props(styles.copyGlyph, copied && styles.copyGlyphHidden)}
+        />
+        <CheckIcon
+          aria-hidden="true"
+          {...stylex.props(styles.copyGlyph, !copied && styles.copyGlyphHidden)}
+        />
       </span>
     </Button>
   )

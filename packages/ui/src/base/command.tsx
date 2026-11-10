@@ -7,7 +7,7 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Search } from "lucide-react"
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass"
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@ui/base/dialog"
 import { Input } from "@ui/base/input"
@@ -270,7 +270,7 @@ function CommandInput({ xstyle, className, children, ...props }: CommandInputPro
       <InputGroup xstyle={[styles.inputFrame, xstyle]} className={className}>
         <AutocompletePrimitive.Input render={<Input />} {...props} />
         <InputGroupAddon>
-          <Search />
+          <MagnifyingGlassIcon aria-hidden="true" />
         </InputGroupAddon>
         {children}
       </InputGroup>

@@ -1,16 +1,17 @@
 import { Tabs, TabsList, TabsTrigger } from "@ui/base/tabs"
-import { AppWindow, Code } from "lucide-react"
+import { AppWindowIcon } from "@phosphor-icons/react/dist/csr/AppWindow"
+import { CodeIcon } from "@phosphor-icons/react/dist/csr/Code"
 
 export default function TabsIcons() {
   return (
     <Tabs defaultValue="preview">
       <TabsList>
         <TabsTrigger value="preview" iconPosition="start">
-          <AppWindow />
+          <AppWindowIcon aria-hidden="true" />
           Preview
         </TabsTrigger>
         <TabsTrigger value="code" iconPosition="start">
-          <Code />
+          <CodeIcon aria-hidden="true" />
           Code
         </TabsTrigger>
       </TabsList>

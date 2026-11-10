@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex"
-import { Trash2 } from "lucide-react"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,7 +26,7 @@ export default function AlertDialogDestructiveDemo() {
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia xstyle={styles.media}>
-            <Trash2 />
+            <TrashIcon aria-hidden="true" />
           </AlertDialogMedia>
           <AlertDialogTitle>Delete chat?</AlertDialogTitle>
           <AlertDialogDescription>

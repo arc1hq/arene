@@ -7,7 +7,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@ui/base/dropdown-menu"
-import { Pencil, Share, Trash } from "lucide-react"
+import { PencilSimpleIcon } from "@phosphor-icons/react/dist/csr/PencilSimple"
+import { ShareNetworkIcon } from "@phosphor-icons/react/dist/csr/ShareNetwork"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 
 export default function DropdownMenuDestructive() {
   return (
@@ -16,17 +18,17 @@ export default function DropdownMenuDestructive() {
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <Pencil />
+            <PencilSimpleIcon aria-hidden="true" />
             Edit
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <Share />
+            <ShareNetworkIcon aria-hidden="true" />
             Share
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
-          <Trash />
+          <TrashIcon aria-hidden="true" />
           Delete
         </DropdownMenuItem>
       </DropdownMenuContent>

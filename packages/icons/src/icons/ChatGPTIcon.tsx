@@ -1,6 +1,6 @@
-import type { LucideProps } from "lucide-react"
+import type { SVGProps } from "react"
 
-export default function ChatGPTIcon({ className, ...props }: LucideProps) {
+export default function ChatGPTIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}

@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex"
 import { Button } from "@ui/base/button"
 import { HStack } from "@ui/base/stack"
 import { radius } from "@ui/theme/tokens.stylex"
-import { ArrowUp } from "lucide-react"
+import { ArrowUpIcon } from "@phosphor-icons/react/dist/csr/ArrowUp"
 
 const styles = stylex.create({
   pill: { borderRadius: radius.full },
@@ -16,7 +16,7 @@ export default function ButtonRounded() {
         Rounded
       </Button>
       <Button size="icon" xstyle={styles.pill} aria-label="Send">
-        <ArrowUp />
+        <ArrowUpIcon aria-hidden="true" />
       </Button>
     </HStack>
   )

@@ -1,6 +1,6 @@
-import type { LucideProps } from "lucide-react"
+import type { SVGProps } from "react"
 
-export default function CarbonWordmark({ className, ...props }: LucideProps) {
+export default function CarbonWordmark({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}

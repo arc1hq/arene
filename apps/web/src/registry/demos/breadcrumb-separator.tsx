@@ -6,7 +6,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@ui/base/breadcrumb"
-import { Slash } from "lucide-react"
+import { LineSegmentIcon } from "@phosphor-icons/react/dist/csr/LineSegment"
 
 export default function BreadcrumbSeparatorDemo() {
   return (
@@ -16,13 +16,13 @@ export default function BreadcrumbSeparatorDemo() {
           <BreadcrumbLink href="#">Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
-          <Slash />
+          <LineSegmentIcon aria-hidden="true" />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <BreadcrumbLink href="#">Components</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
-          <Slash />
+          <LineSegmentIcon aria-hidden="true" />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <BreadcrumbPage>Breadcrumb</BreadcrumbPage>

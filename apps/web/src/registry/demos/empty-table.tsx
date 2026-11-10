@@ -3,7 +3,8 @@ import { Button } from "@ui/base/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@ui/base/empty"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ui/base/table"
 import { color, space } from "@ui/theme/tokens.stylex"
-import { Plus, Webhook } from "lucide-react"
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
+import { WebhooksLogoIcon } from "@phosphor-icons/react/dist/csr/WebhooksLogo"
 
 const styles = stylex.create({
   empty: { backgroundColor: color.transparent, paddingBlock: space.s10, whiteSpace: "normal" },
@@ -25,13 +26,13 @@ export default function EmptyTable() {
             <Empty xstyle={styles.empty}>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <Webhook />
+                  <WebhooksLogoIcon aria-hidden="true" />
                 </EmptyMedia>
                 <EmptyTitle>No endpoints</EmptyTitle>
                 <EmptyDescription>Add an endpoint to start receiving events.</EmptyDescription>
               </EmptyHeader>
               <Button size="sm" variant="outline" iconPosition="start">
-                <Plus />
+                <PlusIcon aria-hidden="true" />
                 Add endpoint
               </Button>
             </Empty>

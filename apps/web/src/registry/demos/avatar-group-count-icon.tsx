@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@ui/base/avatar"
-import { Plus } from "lucide-react"
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
 
 export default function AvatarGroupCountIcon() {
   return (
@@ -17,7 +17,7 @@ export default function AvatarGroupCountIcon() {
         <AvatarFallback>ER</AvatarFallback>
       </Avatar>
       <AvatarGroupCount>
-        <Plus />
+        <PlusIcon aria-hidden="true" />
       </AvatarGroupCount>
     </AvatarGroup>
   )

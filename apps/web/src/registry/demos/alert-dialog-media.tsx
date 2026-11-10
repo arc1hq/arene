@@ -1,4 +1,4 @@
-import { CircleFadingPlus } from "lucide-react"
+import { PlusCircleIcon } from "@phosphor-icons/react/dist/csr/PlusCircle"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,7 +20,7 @@ export default function AlertDialogMediaDemo() {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia>
-            <CircleFadingPlus />
+            <PlusCircleIcon aria-hidden="true" />
           </AlertDialogMedia>
           <AlertDialogTitle>Share this project?</AlertDialogTitle>
           <AlertDialogDescription>

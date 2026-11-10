@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex"
 import { Alert, AlertDescription, AlertTitle } from "@ui/base/alert"
-import { CircleCheck } from "lucide-react"
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle"
 
 const styles = stylex.create({
   alert: { maxWidth: "28rem" },
@@ -9,7 +9,7 @@ const styles = stylex.create({
 export default function AlertBasic() {
   return (
     <Alert xstyle={styles.alert}>
-      <CircleCheck />
+      <CheckCircleIcon aria-hidden="true" />
       <AlertTitle>Account updated successfully</AlertTitle>
       <AlertDescription>
         Your profile information has been saved. Changes will be reflected immediately.

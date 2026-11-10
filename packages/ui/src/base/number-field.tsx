@@ -5,7 +5,9 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
-import { ArrowLeftRight, Minus, Plus } from "lucide-react"
+import { ArrowsLeftRightIcon } from "@phosphor-icons/react/dist/csr/ArrowsLeftRight"
+import { MinusIcon } from "@phosphor-icons/react/dist/csr/Minus"
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
 
 import { InputGroupContext, inputStyles } from "@ui/base/input"
 import { InputGroup, InputGroupButton } from "@ui/base/input-group"
@@ -148,7 +150,7 @@ function NumberFieldDecrement({ children, ...props }: StepperProps) {
       aria-label="Decrease"
       {...props}
     >
-      {children ?? <Minus />}
+      {children ?? <MinusIcon aria-hidden="true" />}
     </NumberFieldStepper>
   )
 }
@@ -160,7 +162,7 @@ function NumberFieldIncrement({ children, ...props }: StepperProps) {
       aria-label="Increase"
       {...props}
     >
-      {children ?? <Plus />}
+      {children ?? <PlusIcon aria-hidden="true" />}
     </NumberFieldStepper>
   )
 }
@@ -214,7 +216,7 @@ function NumberFieldScrubAreaCursor({
       {...props}
       {...stateStyles(() => [styles.cursor, xstyle], { className, style, hook: "carbon-icons" })}
     >
-      {children ?? <ArrowLeftRight />}
+      {children ?? <ArrowsLeftRightIcon aria-hidden="true" />}
     </NumberFieldPrimitive.ScrubAreaCursor>
   )
 }

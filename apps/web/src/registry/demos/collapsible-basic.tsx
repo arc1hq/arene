@@ -9,7 +9,7 @@ import {
 } from "@ui/base/collapsible"
 import { VStack } from "@ui/base/stack"
 import { space } from "@ui/theme/tokens.stylex"
-import { ChevronDown } from "lucide-react"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
 
 const styles = stylex.create({
   card: { width: "100%", maxWidth: "24rem" },
@@ -24,7 +24,7 @@ export default function CollapsibleBasic() {
         <Collapsible>
           <CollapsibleTrigger render={<Button variant="ghost" xstyle={styles.trigger} />}>
             Product details
-            <ChevronDown {...stylex.props(collapsibleStyles.chevron)} />
+            <CaretDownIcon aria-hidden="true" {...stylex.props(collapsibleStyles.chevron)} />
           </CollapsibleTrigger>
           <CollapsibleContent xstyle={styles.content}>
             <VStack gap={2} align="start">

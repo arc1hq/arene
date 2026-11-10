@@ -8,7 +8,7 @@ import { OTPField } from "@base-ui/react/otp-field"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Minus } from "lucide-react"
+import { MinusIcon } from "@phosphor-icons/react/dist/csr/Minus"
 
 import { FieldStateContext } from "@ui/lib/field-state"
 import { states } from "@ui/theme/states"
@@ -190,7 +190,7 @@ function InputOTPSeparator({ xstyle, className, children, ...props }: InputOTPSe
       {...props}
       className={clsx("carbon-icons", sx.className, className)}
     >
-      {children ?? <Minus />}
+      {children ?? <MinusIcon aria-hidden="true" />}
     </OTPField.Separator>
   )
 }

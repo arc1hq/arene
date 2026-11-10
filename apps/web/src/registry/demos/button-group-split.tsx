@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@ui/base/dropdown-menu"
-import { ChevronDown } from "lucide-react"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
 
 export default function ButtonGroupSplit() {
   return (
@@ -17,7 +17,7 @@ export default function ButtonGroupSplit() {
         <DropdownMenuTrigger
           render={<Button variant="secondary" size="icon" aria-label="More merge options" />}
         >
-          <ChevronDown />
+          <CaretDownIcon aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem>Squash and merge</DropdownMenuItem>

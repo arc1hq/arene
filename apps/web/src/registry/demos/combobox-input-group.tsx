@@ -10,7 +10,7 @@ import {
   ComboboxList,
 } from "@ui/base/combobox"
 import { InputGroupAddon } from "@ui/base/input-group"
-import { Globe } from "lucide-react"
+import { GlobeIcon } from "@phosphor-icons/react/dist/csr/Globe"
 
 const timezones = [
   {
@@ -34,7 +34,7 @@ export default function ComboboxInputGroup() {
     <Combobox items={timezones}>
       <ComboboxInput placeholder="Select a timezone" aria-label="Timezone">
         <InputGroupAddon>
-          <Globe />
+          <GlobeIcon aria-hidden="true" />
         </InputGroupAddon>
       </ComboboxInput>
       <ComboboxContent>

@@ -6,7 +6,10 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
-import { ChevronRight, File as FileIcon, Folder as FolderIcon, FolderOpen } from "lucide-react"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
+import { FileIcon } from "@phosphor-icons/react/dist/csr/File"
+import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
+import { FolderOpenIcon } from "@phosphor-icons/react/dist/csr/FolderOpen"
 
 import { states } from "@ui/theme/states"
 import {
@@ -108,7 +111,7 @@ function File({
   ref,
   style,
   name,
-  icon = <FileIcon />,
+  icon = <FileIcon aria-hidden="true" />,
   xstyle,
   className,
   ...props
@@ -166,8 +169,13 @@ function Folder({
       className={clsx(sx.className, className)}
     >
       <CollapsiblePrimitive.Trigger className={clsx("carbon-icons", triggerSx.className)}>
-        <ChevronRight {...stylex.props(styles.chevron, open && styles.chevronOpen)} />
-        <span {...stylex.props(styles.muted)}>{open ? <FolderOpen /> : <FolderIcon />}</span>
+        <CaretRightIcon
+          aria-hidden="true"
+          {...stylex.props(styles.chevron, open && styles.chevronOpen)}
+        />
+        <span {...stylex.props(styles.muted)}>
+          {open ? <FolderOpenIcon aria-hidden="true" /> : <FolderIcon aria-hidden="true" />}
+        </span>
         <span {...stylex.props(styles.truncate)}>{label}</span>
       </CollapsiblePrimitive.Trigger>
 

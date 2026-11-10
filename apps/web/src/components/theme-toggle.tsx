@@ -1,5 +1,7 @@
 import * as stylex from "@stylexjs/stylex"
-import { Monitor, Moon, Sun } from "lucide-react"
+import { MonitorIcon } from "@phosphor-icons/react/dist/csr/Monitor"
+import { MoonIcon } from "@phosphor-icons/react/dist/csr/Moon"
+import { SunIcon } from "@phosphor-icons/react/dist/csr/Sun"
 import { Button } from "@ui/base/button"
 import { duration, ease, space } from "@ui/theme/tokens.stylex"
 import { themeIcon } from "@/styles/tokens.stylex"
@@ -35,9 +37,9 @@ export function ThemeToggle() {
       onClick={() => setTheme(next)}
       xstyle={styles.trigger}
     >
-      <Sun aria-hidden {...stylex.props(styles.glyph, styles.sun)} />
-      <Moon aria-hidden {...stylex.props(styles.glyph, styles.moon)} />
-      <Monitor aria-hidden {...stylex.props(styles.glyph, styles.system)} />
+      <SunIcon aria-hidden {...stylex.props(styles.glyph, styles.sun)} />
+      <MoonIcon aria-hidden {...stylex.props(styles.glyph, styles.moon)} />
+      <MonitorIcon aria-hidden {...stylex.props(styles.glyph, styles.system)} />
     </Button>
   )
 }

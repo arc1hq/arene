@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as stylex from "@stylexjs/stylex"
-import { X } from "lucide-react"
+import { XIcon } from "@phosphor-icons/react/dist/csr/X"
 import { Controller, useFieldArray, useForm } from "react-hook-form"
 import * as z from "zod"
 import { Button } from "@ui/base/button"
@@ -92,7 +92,7 @@ export default function FormRhfArray() {
                                 onClick={() => remove(index)}
                                 aria-label={`Remove email ${index + 1}`}
                               >
-                                <X />
+                                <XIcon aria-hidden="true" />
                               </InputGroupButton>
                             </InputGroupAddon>
                           )}

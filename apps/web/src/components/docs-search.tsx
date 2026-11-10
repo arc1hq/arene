@@ -2,7 +2,8 @@ import { useEffect, useState, type ComponentType, type Dispatch, type SetStateAc
 import { useRouterState } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Command, Search } from "lucide-react"
+import { CommandIcon } from "@phosphor-icons/react/dist/csr/Command"
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass"
 import { Button } from "@ui/base/button"
 import { Kbd } from "@ui/base/kbd"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
@@ -144,10 +145,10 @@ export function DocsSearch() {
         {...fieldSx}
         className={clsx("carbon-icons", fieldSx.className)}
       >
-        <Search aria-hidden />
+        <MagnifyingGlassIcon aria-hidden />
         <span {...stylex.props(styles.label)}>Search docs…</span>
         <Kbd aria-hidden xstyle={styles.shortcut}>
-          {modifier === "⌘" ? <Command /> : <span>{modifier}</span>}
+          {modifier === "⌘" ? <CommandIcon aria-hidden="true" /> : <span>{modifier}</span>}
           <span>K</span>
         </Kbd>
       </button>
@@ -160,7 +161,7 @@ export function DocsSearch() {
         onFocus={preload}
         xstyle={styles.compact}
       >
-        <Search />
+        <MagnifyingGlassIcon aria-hidden="true" />
       </Button>
       {Palette && <Palette open={open} onOpenChange={setOpen} />}
     </>

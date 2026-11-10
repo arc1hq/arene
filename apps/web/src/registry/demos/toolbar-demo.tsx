@@ -1,4 +1,5 @@
-import { AlignLeft, AlignRight } from "lucide-react"
+import { TextAlignLeftIcon } from "@phosphor-icons/react/dist/csr/TextAlignLeft"
+import { TextAlignRightIcon } from "@phosphor-icons/react/dist/csr/TextAlignRight"
 import {
   Toolbar,
   ToolbarButton,
@@ -14,10 +15,10 @@ export default function ToolbarDemo() {
     <Toolbar aria-label="Formatting">
       <ToggleGroup aria-label="Alignment" defaultValue={["left"]} spacing={0}>
         <ToolbarToggle value="left" aria-label="Align left">
-          <AlignLeft />
+          <TextAlignLeftIcon aria-hidden="true" />
         </ToolbarToggle>
         <ToolbarToggle value="right" aria-label="Align right">
-          <AlignRight />
+          <TextAlignRightIcon aria-hidden="true" />
         </ToolbarToggle>
       </ToggleGroup>
       <ToolbarSeparator />

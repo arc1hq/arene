@@ -4,7 +4,8 @@ import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { ChevronRight, MoreHorizontal } from "lucide-react"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
+import { DotsThreeIcon } from "@phosphor-icons/react/dist/csr/DotsThree"
 
 import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
@@ -194,7 +195,7 @@ function BreadcrumbSeparator({
       ...props,
       className: clsx("carbon-icons", sx.className, className),
       style: { ...sx.style, ...style },
-      children: <>{children ?? <ChevronRight />}</>,
+      children: <>{children ?? <CaretRightIcon aria-hidden="true" />}</>,
     },
   })
 }
@@ -222,7 +223,7 @@ function BreadcrumbEllipsis({
       style: { ...sx.style, ...style },
       children: (
         <>
-          <MoreHorizontal />
+          <DotsThreeIcon aria-hidden="true" />
         </>
       ),
     },

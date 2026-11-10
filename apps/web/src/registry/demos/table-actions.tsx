@@ -11,7 +11,7 @@ import {
 import { HStack, VStack } from "@ui/base/stack"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ui/base/table"
 import { color, leading, text } from "@ui/theme/tokens.stylex"
-import { MoreHorizontal } from "lucide-react"
+import { DotsThreeIcon } from "@phosphor-icons/react/dist/csr/DotsThree"
 
 const members = [
   { name: "Olivia Martin", email: "olivia@example.com", initials: "OM", role: "Owner" },
@@ -56,7 +56,7 @@ export default function TableActions() {
                   render={<Button variant="ghost" size="icon-sm" />}
                   aria-label={`Actions for ${member.name}`}
                 >
-                  <MoreHorizontal />
+                  <DotsThreeIcon aria-hidden="true" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem>Change role</DropdownMenuItem>

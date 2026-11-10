@@ -54,30 +54,28 @@ import {
 import { HStack, VStack } from "@ui/base/stack"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
-import {
-  AudioWaveform,
-  BadgeCheck,
-  Bell,
-  BookOpen,
-  Bot,
-  ChevronRight,
-  ChevronsUpDown,
-  Command,
-  CreditCard,
-  Folder,
-  Forward,
-  Frame,
-  GalleryVerticalEnd,
-  LogOut,
-  Map,
-  MoreHorizontal,
-  PieChart,
-  Plus,
-  Settings2,
-  Sparkles,
-  SquareTerminal,
-  Trash2,
-} from "lucide-react"
+import { WaveformIcon } from "@phosphor-icons/react/dist/csr/Waveform"
+import { SealCheckIcon } from "@phosphor-icons/react/dist/csr/SealCheck"
+import { BellIcon } from "@phosphor-icons/react/dist/csr/Bell"
+import { BookOpenIcon } from "@phosphor-icons/react/dist/csr/BookOpen"
+import { RobotIcon } from "@phosphor-icons/react/dist/csr/Robot"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
+import { CaretUpDownIcon } from "@phosphor-icons/react/dist/csr/CaretUpDown"
+import { CommandIcon } from "@phosphor-icons/react/dist/csr/Command"
+import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
+import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
+import { ArrowBendUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowBendUpRight"
+import { FrameCornersIcon } from "@phosphor-icons/react/dist/csr/FrameCorners"
+import { CardsIcon } from "@phosphor-icons/react/dist/csr/Cards"
+import { SignOutIcon } from "@phosphor-icons/react/dist/csr/SignOut"
+import { MapTrifoldIcon } from "@phosphor-icons/react/dist/csr/MapTrifold"
+import { DotsThreeIcon } from "@phosphor-icons/react/dist/csr/DotsThree"
+import { ChartPieIcon } from "@phosphor-icons/react/dist/csr/ChartPie"
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
+import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/csr/SlidersHorizontal"
+import { SparkleIcon } from "@phosphor-icons/react/dist/csr/Sparkle"
+import { TerminalWindowIcon } from "@phosphor-icons/react/dist/csr/TerminalWindow"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 
 const sidebarPrimary = "light-dark(oklch(0.205 0 0), oklch(0.922 0 0))"
 const sidebarPrimaryForeground = "light-dark(oklch(0.985 0 0), oklch(0.205 0 0))"
@@ -136,15 +134,15 @@ const styles = stylex.create({
 const data = {
   user: { name: "shadcn", email: "m@example.com", avatar: "https://github.com/shadcn.png" },
   teams: [
-    { name: "Acme Inc", logo: GalleryVerticalEnd, plan: "Enterprise" },
-    { name: "Acme Corp.", logo: AudioWaveform, plan: "Startup" },
-    { name: "Evil Corp.", logo: Command, plan: "Free" },
+    { name: "Acme Inc", logo: CardsIcon, plan: "Enterprise" },
+    { name: "Acme Corp.", logo: WaveformIcon, plan: "Startup" },
+    { name: "Evil Corp.", logo: CommandIcon, plan: "Free" },
   ],
   navMain: [
     {
       title: "Playground",
       url: "#",
-      icon: SquareTerminal,
+      icon: TerminalWindowIcon,
       isActive: true,
       items: [
         { title: "History", url: "#", isActive: true },
@@ -155,7 +153,7 @@ const data = {
     {
       title: "Models",
       url: "#",
-      icon: Bot,
+      icon: RobotIcon,
       items: [
         { title: "Genesis", url: "#" },
         { title: "Explorer", url: "#" },
@@ -165,7 +163,7 @@ const data = {
     {
       title: "Documentation",
       url: "#",
-      icon: BookOpen,
+      icon: BookOpenIcon,
       items: [
         { title: "Introduction", url: "#" },
         { title: "Get Started", url: "#" },
@@ -176,7 +174,7 @@ const data = {
     {
       title: "Settings",
       url: "#",
-      icon: Settings2,
+      icon: SlidersHorizontalIcon,
       items: [
         { title: "General", url: "#" },
         { title: "Team", url: "#" },
@@ -186,9 +184,9 @@ const data = {
     },
   ],
   projects: [
-    { name: "Design Engineering", url: "#", icon: Frame },
-    { name: "Sales & Marketing", url: "#", icon: PieChart },
-    { name: "Travel", url: "#", icon: Map },
+    { name: "Design Engineering", url: "#", icon: FrameCornersIcon },
+    { name: "Sales & Marketing", url: "#", icon: ChartPieIcon },
+    { name: "Travel", url: "#", icon: MapTrifoldIcon },
   ],
 }
 
@@ -212,7 +210,7 @@ function TeamSwitcher({ teams }: { teams: { name: string; logo: ElementType; pla
                 {activeTeam.plan}
               </span>
             </div>
-            <ChevronsUpDown {...stylex.props(styles.trailing)} />
+            <CaretUpDownIcon aria-hidden="true" {...stylex.props(styles.trailing)} />
           </DropdownMenuTrigger>
           <DropdownMenuContent
             xstyle={styles.menu}
@@ -236,7 +234,7 @@ function TeamSwitcher({ teams }: { teams: { name: string; logo: ElementType; pla
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <div {...stylex.props(styles.teamLogo)}>
-                  <Plus />
+                  <PlusIcon aria-hidden="true" />
                 </div>
                 <span {...stylex.props(styles.title, styles.muted)}>Add team</span>
               </DropdownMenuItem>
@@ -269,7 +267,10 @@ function NavMain({
               <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
                 {item.icon && <item.icon />}
                 <span {...stylex.props(sidebarStyles.truncate)}>{item.title}</span>
-                <ChevronRight {...stylex.props(collapsibleStyles.chevronInline, styles.trailing)} />
+                <CaretRightIcon
+                  aria-hidden="true"
+                  {...stylex.props(collapsibleStyles.chevronInline, styles.trailing)}
+                />
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarMenuSub>
@@ -312,23 +313,23 @@ function NavProjects({
             </SidebarMenuButton>
             <DropdownMenu>
               <DropdownMenuTrigger render={<SidebarMenuAction showOnHover aria-label="More" />}>
-                <MoreHorizontal />
+                <DotsThreeIcon aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
                 <DropdownMenuItem>
-                  <Folder {...stylex.props(styles.muted)} />
+                  <FolderIcon aria-hidden="true" {...stylex.props(styles.muted)} />
                   <span>View Project</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Forward {...stylex.props(styles.muted)} />
+                  <ArrowBendUpRightIcon aria-hidden="true" {...stylex.props(styles.muted)} />
                   <span>Share Project</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
-                  <Trash2 {...stylex.props(styles.muted)} />
+                  <TrashIcon aria-hidden="true" {...stylex.props(styles.muted)} />
                   <span>Delete Project</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -337,7 +338,7 @@ function NavProjects({
         ))}
         <SidebarMenuItem>
           <SidebarMenuButton xstyle={styles.muted}>
-            <MoreHorizontal />
+            <DotsThreeIcon aria-hidden="true" />
             <span>More</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -362,7 +363,7 @@ function NavUser({ user }: { user: { name: string; email: string; avatar: string
               <span {...stylex.props(sidebarStyles.truncate, styles.title)}>{user.name}</span>
               <span {...stylex.props(sidebarStyles.truncate, styles.detail)}>{user.email}</span>
             </div>
-            <ChevronsUpDown {...stylex.props(styles.trailing)} />
+            <CaretUpDownIcon aria-hidden="true" {...stylex.props(styles.trailing)} />
           </DropdownMenuTrigger>
           <DropdownMenuContent
             xstyle={styles.menu}
@@ -389,29 +390,29 @@ function NavUser({ user }: { user: { name: string; email: string; avatar: string
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <Sparkles />
+                <SparkleIcon aria-hidden="true" />
                 Upgrade to Pro
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <BadgeCheck />
+                <SealCheckIcon aria-hidden="true" />
                 Account
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <CreditCard />
+                <CreditCardIcon aria-hidden="true" />
                 Billing
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <Bell />
+                <BellIcon aria-hidden="true" />
                 Notifications
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <LogOut />
+                <SignOutIcon aria-hidden="true" />
                 Log out
               </DropdownMenuItem>
             </DropdownMenuGroup>

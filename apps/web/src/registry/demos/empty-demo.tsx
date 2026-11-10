@@ -9,7 +9,7 @@ import {
   EmptyTitle,
 } from "@ui/base/empty"
 import { HStack } from "@ui/base/stack"
-import { FolderCode } from "lucide-react"
+import { FolderSimpleIcon } from "@phosphor-icons/react/dist/csr/FolderSimple"
 
 const styles = stylex.create({
   empty: { width: "100%" },
@@ -20,7 +20,7 @@ export default function EmptyDemo() {
     <Empty xstyle={styles.empty}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <FolderCode />
+          <FolderSimpleIcon aria-hidden="true" />
         </EmptyMedia>
         <EmptyTitle>No projects yet</EmptyTitle>
         <EmptyDescription>

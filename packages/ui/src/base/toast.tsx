@@ -5,7 +5,11 @@ import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { CircleCheck, Info, OctagonX, TriangleAlert, X } from "lucide-react"
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle"
+import { InfoIcon } from "@phosphor-icons/react/dist/csr/Info"
+import { XCircleIcon } from "@phosphor-icons/react/dist/csr/XCircle"
+import { WarningIcon } from "@phosphor-icons/react/dist/csr/Warning"
+import { XIcon } from "@phosphor-icons/react/dist/csr/X"
 
 import { Button } from "@ui/base/button"
 import { Spinner } from "@ui/base/spinner"
@@ -239,16 +243,16 @@ function ToastClose({
 }: ToastPrimitive.Close.Props) {
   return (
     <ToastPrimitive.Close data-slot="toast-close" aria-label="Close" render={render} {...props}>
-      {children ?? <X aria-hidden="true" />}
+      {children ?? <XIcon aria-hidden="true" />}
     </ToastPrimitive.Close>
   )
 }
 
 const icons: Record<string, ReactNode> = {
-  success: <CircleCheck aria-hidden="true" />,
-  info: <Info aria-hidden="true" />,
-  warning: <TriangleAlert aria-hidden="true" />,
-  error: <OctagonX aria-hidden="true" {...stylex.props(styles.iconError)} />,
+  success: <CheckCircleIcon aria-hidden="true" />,
+  info: <InfoIcon aria-hidden="true" />,
+  warning: <WarningIcon aria-hidden="true" />,
+  error: <XCircleIcon aria-hidden="true" {...stylex.props(styles.iconError)} />,
   loading: <Spinner aria-hidden="true" />,
 }
 

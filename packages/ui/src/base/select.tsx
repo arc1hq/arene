@@ -5,7 +5,9 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Check, ChevronDown, ChevronUp } from "lucide-react"
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
+import { CaretUpIcon } from "@phosphor-icons/react/dist/csr/CaretUp"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { FieldStateContext } from "@ui/lib/field-state"
@@ -215,7 +217,7 @@ function SelectTrigger({
   style,
   className,
   size = "default",
-  icon = <ChevronDown />,
+  icon = <CaretDownIcon aria-hidden="true" />,
   "aria-invalid": ariaInvalid,
   children,
   ...props
@@ -347,7 +349,7 @@ function SelectItem({ xstyle, style, className, children, ...props }: SelectItem
       <SelectPrimitive.ItemIndicator
         render={<span data-slot="select-item-indicator" {...stylex.props(styles.indicator)} />}
       >
-        <Check />
+        <CheckIcon aria-hidden="true" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )
@@ -378,7 +380,7 @@ function SelectScrollUpButton({ xstyle, className, ...props }: SelectScrollUpBut
       {...props}
       className={clsx("carbon-icons", sx.className, className)}
     >
-      <ChevronUp />
+      <CaretUpIcon aria-hidden="true" />
     </SelectPrimitive.ScrollUpArrow>
   )
 }
@@ -395,7 +397,7 @@ function SelectScrollDownButton({ xstyle, className, ...props }: SelectScrollDow
       {...props}
       className={clsx("carbon-icons", sx.className, className)}
     >
-      <ChevronDown />
+      <CaretDownIcon aria-hidden="true" />
     </SelectPrimitive.ScrollDownArrow>
   )
 }

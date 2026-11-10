@@ -17,7 +17,7 @@ import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { PanelLeft } from "lucide-react"
+import { SidebarSimpleIcon } from "@phosphor-icons/react/dist/csr/SidebarSimple"
 
 import { Button } from "@ui/base/button"
 import { Input } from "@ui/base/input"
@@ -821,7 +821,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <PanelLeft />
+      <SidebarSimpleIcon aria-hidden="true" weight="fill" />
     </Button>
   )
 }

@@ -6,7 +6,8 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Check, ChevronRight } from "lucide-react"
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
@@ -282,7 +283,7 @@ function DropdownMenuCheckboxItem({
     >
       <span data-slot="dropdown-menu-checkbox-item-indicator" {...stylex.props(styles.indicator)}>
         <MenuPrimitive.CheckboxItemIndicator>
-          <Check />
+          <CheckIcon aria-hidden="true" />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -325,7 +326,7 @@ function DropdownMenuRadioItem({
     >
       <span data-slot="dropdown-menu-radio-item-indicator" {...stylex.props(styles.indicator)}>
         <MenuPrimitive.RadioItemIndicator>
-          <Check />
+          <CheckIcon aria-hidden="true" />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -405,7 +406,7 @@ function DropdownMenuSubTrigger({
       )}
     >
       {children}
-      <ChevronRight {...stylex.props(styles.chevron)} />
+      <CaretRightIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
     </MenuPrimitive.SubmenuTrigger>
   )
 }

@@ -4,7 +4,7 @@ import * as stylex from "@stylexjs/stylex"
 import { color } from "@ui/theme/tokens.stylex"
 import { Badge } from "@ui/base/badge"
 import { HStack } from "@ui/base/stack"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight"
 
 const styles = stylex.create({
   primary: {
@@ -32,7 +32,7 @@ export default function BadgeAsLink() {
         render={<a href="https://base-ui.com/react/utils/use-render" />}
       >
         useRender
-        <ArrowUpRight />
+        <ArrowUpRightIcon aria-hidden="true" />
       </Badge>
     </HStack>
   )

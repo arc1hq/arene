@@ -6,7 +6,7 @@ import { Button } from "@ui/base/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/base/collapsible"
 import { HStack, VStack } from "@ui/base/stack"
 import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
-import { ChevronsUpDown } from "lucide-react"
+import { CaretUpDownIcon } from "@phosphor-icons/react/dist/csr/CaretUpDown"
 
 const styles = stylex.create({
   root: { width: "100%", maxWidth: "22rem" },
@@ -36,7 +36,7 @@ export default function CollapsibleDemo() {
           <CollapsibleTrigger
             render={<Button variant="ghost" size="icon" aria-label="Toggle details" />}
           >
-            <ChevronsUpDown />
+            <CaretUpDownIcon aria-hidden="true" />
           </CollapsibleTrigger>
         </HStack>
         <HStack align="center" justify="between" xstyle={styles.row}>

@@ -6,7 +6,8 @@ import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Check, ChevronRight } from "lucide-react"
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
@@ -267,7 +268,7 @@ function ContextMenuCheckboxItem({
     >
       <span data-slot="context-menu-checkbox-item-indicator" {...stylex.props(styles.indicator)}>
         <ContextMenuPrimitive.CheckboxItemIndicator>
-          <Check />
+          <CheckIcon aria-hidden="true" />
         </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -310,7 +311,7 @@ function ContextMenuRadioItem({
     >
       <span data-slot="context-menu-radio-item-indicator" {...stylex.props(styles.indicator)}>
         <ContextMenuPrimitive.RadioItemIndicator>
-          <Check />
+          <CheckIcon aria-hidden="true" />
         </ContextMenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -393,7 +394,7 @@ function ContextMenuSubTrigger({
       )}
     >
       {children}
-      <ChevronRight {...stylex.props(styles.chevron)} />
+      <CaretRightIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
     </ContextMenuPrimitive.SubmenuTrigger>
   )
 }

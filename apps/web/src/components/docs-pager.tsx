@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft"
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 import type { DocMeta } from "@/lib/docs"
 
@@ -63,7 +64,7 @@ export function DocsPager({ prev, next }: { prev?: DocMeta; next?: DocMeta }) {
       {prev && (
         <Link to="/docs/$" params={{ _splat: prev.slug }} {...card(false)}>
           <span {...stylex.props(styles.label)}>
-            <ArrowLeft />
+            <ArrowLeftIcon aria-hidden="true" />
             Previous
           </span>
           <span {...stylex.props(styles.title)}>{prev.title}</span>
@@ -73,7 +74,7 @@ export function DocsPager({ prev, next }: { prev?: DocMeta; next?: DocMeta }) {
         <Link to="/docs/$" params={{ _splat: next.slug }} {...card(true)}>
           <span {...stylex.props(styles.label)}>
             Next
-            <ArrowRight />
+            <ArrowRightIcon aria-hidden="true" />
           </span>
           <span {...stylex.props(styles.title)}>{next.title}</span>
         </Link>

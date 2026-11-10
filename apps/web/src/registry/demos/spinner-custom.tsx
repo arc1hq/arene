@@ -2,14 +2,20 @@
 import * as stylex from "@stylexjs/stylex"
 import { spinnerStyles } from "@ui/base/spinner"
 import { HStack } from "@ui/base/stack"
-import { Loader, LoaderPinwheel, RefreshCw } from "lucide-react"
+import { SpinnerIcon } from "@phosphor-icons/react/dist/csr/Spinner"
+import { SpinnerGapIcon } from "@phosphor-icons/react/dist/csr/SpinnerGap"
+import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/csr/ArrowsClockwise"
 
 export default function SpinnerCustom() {
   return (
     <HStack align="center" gap={6}>
-      <Loader role="status" aria-label="Loading" {...stylex.props(spinnerStyles.base)} />
-      <LoaderPinwheel role="status" aria-label="Loading" {...stylex.props(spinnerStyles.base)} />
-      <RefreshCw role="status" aria-label="Loading" {...stylex.props(spinnerStyles.base)} />
+      <SpinnerIcon role="status" aria-label="Loading" {...stylex.props(spinnerStyles.base)} />
+      <SpinnerGapIcon role="status" aria-label="Loading" {...stylex.props(spinnerStyles.base)} />
+      <ArrowsClockwiseIcon
+        role="status"
+        aria-label="Loading"
+        {...stylex.props(spinnerStyles.base)}
+      />
     </HStack>
   )
 }

@@ -1,17 +1,18 @@
 import { Badge } from "@ui/base/badge"
 import { HStack } from "@ui/base/stack"
-import { BadgeCheck, Bookmark } from "lucide-react"
+import { SealCheckIcon } from "@phosphor-icons/react/dist/csr/SealCheck"
+import { BookmarkSimpleIcon } from "@phosphor-icons/react/dist/csr/BookmarkSimple"
 
 export default function BadgeWithIcon() {
   return (
     <HStack align="center" gap={2} wrap="wrap">
       <Badge variant="secondary" iconPosition="start">
-        <BadgeCheck />
+        <SealCheckIcon aria-hidden="true" />
         Verified
       </Badge>
       <Badge variant="outline" iconPosition="end">
         Bookmark
-        <Bookmark />
+        <BookmarkSimpleIcon aria-hidden="true" />
       </Badge>
     </HStack>
   )

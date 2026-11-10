@@ -7,7 +7,7 @@ import {
 } from "@ui/base/dropdown-menu"
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
-import { ChevronDown } from "lucide-react"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
 
 const styles = stylex.create({
   group: { maxWidth: "20rem" },
@@ -21,7 +21,7 @@ export default function InputGroupDropdown() {
         <DropdownMenu>
           <DropdownMenuTrigger render={<InputGroupButton />}>
             Everywhere
-            <ChevronDown />
+            <CaretDownIcon aria-hidden="true" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" sideOffset={8}>
             <DropdownMenuItem>Everywhere</DropdownMenuItem>

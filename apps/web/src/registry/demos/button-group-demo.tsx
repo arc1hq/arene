@@ -1,21 +1,24 @@
 import { Button } from "@ui/base/button"
 import { ButtonGroup } from "@ui/base/button-group"
-import { Archive, Clock, MailOpen, Trash2 } from "lucide-react"
+import { ArchiveIcon } from "@phosphor-icons/react/dist/csr/Archive"
+import { ClockIcon } from "@phosphor-icons/react/dist/csr/Clock"
+import { EnvelopeOpenIcon } from "@phosphor-icons/react/dist/csr/EnvelopeOpen"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 
 export default function ButtonGroupDemo() {
   return (
     <ButtonGroup aria-label="Message actions">
       <Button variant="outline" size="icon" aria-label="Archive">
-        <Archive />
+        <ArchiveIcon aria-hidden="true" />
       </Button>
       <Button variant="outline" size="icon" aria-label="Mark as read">
-        <MailOpen />
+        <EnvelopeOpenIcon aria-hidden="true" />
       </Button>
       <Button variant="outline" size="icon" aria-label="Snooze">
-        <Clock />
+        <ClockIcon aria-hidden="true" />
       </Button>
       <Button variant="outline" size="icon" aria-label="Delete">
-        <Trash2 />
+        <TrashIcon aria-hidden="true" />
       </Button>
     </ButtonGroup>
   )

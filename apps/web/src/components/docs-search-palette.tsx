@@ -1,8 +1,10 @@
 import { Fragment, useEffect, useMemo, useState, type ComponentType } from "react"
 import { useNavigate, useRouterState } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
-import { ChevronRight, Copy, SunMoon } from "lucide-react"
-import type { LucideProps } from "lucide-react"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
+import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
+import { SunHorizonIcon } from "@phosphor-icons/react/dist/csr/SunHorizon"
+import type { IconProps } from "@phosphor-icons/react"
 import {
   Command,
   CommandDialog,
@@ -54,7 +56,7 @@ const styles = stylex.create({
 
 const LIMIT = { pages: 6, headings: 8 }
 
-type Icon = ComponentType<LucideProps>
+type Icon = ComponentType<IconProps>
 
 type Entry = {
   value: string
@@ -210,7 +212,7 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
     const actions: (Entry & { keywords: string })[] = [
       {
         value: "action:theme",
-        icon: SunMoon,
+        icon: SunHorizonIcon,
         label: dark ? "Switch to light theme" : "Switch to dark theme",
         keywords: "theme dark light mode appearance color scheme",
         run: () => setTheme(dark ? "light" : "dark"),
@@ -219,7 +221,7 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
         ? [
             {
               value: "action:copy",
-              icon: Copy,
+              icon: CopyIcon,
               label: "Copy page as Markdown",
               keywords: "copy markdown md page llm clipboard",
               run: () => {
@@ -295,7 +297,7 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
                     {entry.crumb && (
                       <>
                         <span {...stylex.props(styles.crumb)}>{entry.crumb}</span>
-                        <ChevronRight aria-hidden {...stylex.props(styles.crumbIcon)} />
+                        <CaretRightIcon aria-hidden {...stylex.props(styles.crumbIcon)} />
                       </>
                     )}
                     {entry.detail ? (

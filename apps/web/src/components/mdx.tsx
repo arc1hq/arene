@@ -2,14 +2,12 @@ import type { ComponentProps, ReactNode } from "react"
 import type { MDXComponents } from "mdx/types"
 import { Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
-import {
-  CircleAlert,
-  CircleCheck,
-  Info,
-  NotebookPen,
-  TriangleAlert,
-  type LucideIcon,
-} from "lucide-react"
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle"
+import { InfoIcon } from "@phosphor-icons/react/dist/csr/Info"
+import { NotePencilIcon } from "@phosphor-icons/react/dist/csr/NotePencil"
+import { WarningCircleIcon } from "@phosphor-icons/react/dist/csr/WarningCircle"
+import { WarningIcon } from "@phosphor-icons/react/dist/csr/Warning"
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 import { Alert, AlertDescription, AlertTitle, type AlertVariant } from "@ui/base/alert"
 import { CodeBlock, CodeBlockTab, CodeBlockTabs, Pre } from "@ui/base/code-block"
 import { File, Files, Folder } from "@ui/base/files"
@@ -54,19 +52,19 @@ const styles = stylex.create({
   alert: { marginBlock: space.s6 },
 })
 
-const alertIcons: Record<AlertVariant, LucideIcon> = {
-  default: NotebookPen,
-  info: Info,
-  success: CircleCheck,
-  warning: TriangleAlert,
-  destructive: CircleAlert,
+const alertIcons: Record<AlertVariant, PhosphorIcon> = {
+  default: NotePencilIcon,
+  info: InfoIcon,
+  success: CheckCircleIcon,
+  warning: WarningIcon,
+  destructive: WarningCircleIcon,
 }
 
 function DocsAlert({ type, children }: { type: AlertVariant; children?: ReactNode }) {
   const Icon = alertIcons[type] ?? alertIcons.default
   return (
     <Alert variant={type} role="note" xstyle={styles.alert}>
-      <Icon aria-hidden />
+      <Icon aria-hidden="true" />
       {children}
     </Alert>
   )

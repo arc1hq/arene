@@ -91,7 +91,7 @@ export { Button, buttonStyles, type ButtonVariant }
 ```
 
 - One file per component in `packages/ui/src/base/`. Named exports in one statement at the bottom, types inline.
-- Import order: React, the Base UI primitive, `stylex`, `StyleXStyles`, `clsx`, lucide, blank line, tokens.
+- Import order: React, the Base UI primitive, `stylex`, `StyleXStyles`, `clsx`, Phosphor, blank line, tokens.
 - Base UI state arrives through `stateStyles(…)` spread onto the part, which returns both the `className` and `style` callbacks. A part that takes `style` omits Base UI's and re-declares it as `style?: CSSProperties`.
 - Polymorphism uses `render`. Pass refs to `useRender`; there is no `forwardRef`.
 - Escape hatches are named for what they reach: `xstyle`, `className`, `viewportProps` for an inner scroller, `rmiz` for a wrapped library.

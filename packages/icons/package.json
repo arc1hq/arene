@@ -12,9 +12,6 @@
     "fmt:check": "oxfmt --check .",
     "check-types": "tsc --noEmit"
   },
-  "dependencies": {
-    "lucide-react": "^1.25.0"
-  },
   "devDependencies": {
     "@carbon/typescript-config": "workspace:*",
     "@types/react": "^19.2.17",

@@ -1,7 +1,8 @@
 import { Button } from "@ui/base/button"
 import { ButtonGroup } from "@ui/base/button-group"
 import { HStack } from "@ui/base/stack"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 
 export default function ButtonGroupNested() {
   return (
@@ -13,10 +14,10 @@ export default function ButtonGroupNested() {
       </ButtonGroup>
       <ButtonGroup aria-label="Pagination">
         <Button variant="outline" size="icon" aria-label="Previous">
-          <ChevronLeft />
+          <CaretLeftIcon aria-hidden="true" />
         </Button>
         <Button variant="outline" size="icon" aria-label="Next">
-          <ChevronRight />
+          <CaretRightIcon aria-hidden="true" />
         </Button>
       </ButtonGroup>
     </HStack>

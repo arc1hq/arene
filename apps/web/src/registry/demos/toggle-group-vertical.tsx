@@ -1,4 +1,6 @@
-import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
+import { TextBIcon } from "@phosphor-icons/react/dist/csr/TextB"
+import { TextItalicIcon } from "@phosphor-icons/react/dist/csr/TextItalic"
+import { TextUnderlineIcon } from "@phosphor-icons/react/dist/csr/TextUnderline"
 
 import { ToggleGroup, ToggleGroupItem } from "@ui/base/toggle-group"
 
@@ -12,13 +14,13 @@ export default function ToggleGroupVertical() {
       defaultValue={["bold", "italic"]}
     >
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <BoldIcon />
+        <TextBIcon aria-hidden="true" />
       </ToggleGroupItem>
       <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <ItalicIcon />
+        <TextItalicIcon aria-hidden="true" />
       </ToggleGroupItem>
       <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <UnderlineIcon />
+        <TextUnderlineIcon aria-hidden="true" />
       </ToggleGroupItem>
     </ToggleGroup>
   )

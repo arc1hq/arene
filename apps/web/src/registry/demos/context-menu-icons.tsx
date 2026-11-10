@@ -7,7 +7,10 @@ import {
   ContextMenuTrigger,
 } from "@ui/base/context-menu"
 import { leading, radius, text } from "@ui/theme/tokens.stylex"
-import { ClipboardPaste, Copy, Scissors, Trash } from "lucide-react"
+import { ClipboardTextIcon } from "@phosphor-icons/react/dist/csr/ClipboardText"
+import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
+import { ScissorsIcon } from "@phosphor-icons/react/dist/csr/Scissors"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 
 const styles = stylex.create({
   dropzone: {
@@ -36,20 +39,20 @@ export default function ContextMenuIcons() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
-          <Copy />
+          <CopyIcon aria-hidden="true" />
           Copy
         </ContextMenuItem>
         <ContextMenuItem>
-          <Scissors />
+          <ScissorsIcon aria-hidden="true" />
           Cut
         </ContextMenuItem>
         <ContextMenuItem>
-          <ClipboardPaste />
+          <ClipboardTextIcon aria-hidden="true" />
           Paste
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem variant="destructive">
-          <Trash />
+          <TrashIcon aria-hidden="true" />
           Delete
         </ContextMenuItem>
       </ContextMenuContent>

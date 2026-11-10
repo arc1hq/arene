@@ -1,6 +1,6 @@
-import type { LucideProps } from "lucide-react"
+import type { SVGProps } from "react"
 
-export default function V0Icon({ className, ...props }: LucideProps) {
+export default function V0Icon({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}

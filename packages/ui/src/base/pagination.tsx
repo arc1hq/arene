@@ -4,7 +4,9 @@ import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
+import { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
+import { DotsThreeIcon } from "@phosphor-icons/react/dist/csr/DotsThree"
 
 import { buttonStyles, type ButtonSize } from "@ui/base/button"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
@@ -171,7 +173,7 @@ function PaginationPrevious({
       xstyle={[buttonStyles.iconStart[size], xstyle]}
       {...props}
     >
-      <ChevronLeft />
+      <CaretLeftIcon aria-hidden="true" />
       <span data-slot="pagination-previous-text" {...stylex.props(styles.text)}>
         {text}
       </span>
@@ -195,7 +197,7 @@ function PaginationNext({
       <span data-slot="pagination-next-text" {...stylex.props(styles.text)}>
         {text}
       </span>
-      <ChevronRight />
+      <CaretRightIcon aria-hidden="true" />
     </PaginationLink>
   )
 }
@@ -222,7 +224,7 @@ function PaginationEllipsis({
       style: { ...sx.style, ...style },
       children: (
         <>
-          <MoreHorizontal />
+          <DotsThreeIcon aria-hidden="true" />
         </>
       ),
     },

@@ -4,7 +4,8 @@ import { use, type CSSProperties } from "react"
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
-import { Check, Minus } from "lucide-react"
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
+import { MinusIcon } from "@phosphor-icons/react/dist/csr/Minus"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { FieldStateContext } from "@ui/lib/field-state"
@@ -94,7 +95,13 @@ function Checkbox({ xstyle, style, className, indeterminate, ...props }: Checkbo
             styles.indicatorHidden,
         ])}
         render={(indicatorProps, state) => (
-          <span {...indicatorProps}>{state.indeterminate ? <Minus /> : <Check />}</span>
+          <span {...indicatorProps}>
+            {state.indeterminate ? (
+              <MinusIcon aria-hidden="true" />
+            ) : (
+              <CheckIcon aria-hidden="true" />
+            )}
+          </span>
         )}
       />
     </CheckboxPrimitive.Root>

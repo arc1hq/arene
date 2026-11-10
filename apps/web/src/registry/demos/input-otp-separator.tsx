@@ -1,5 +1,5 @@
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@ui/base/input-otp"
-import { Dot } from "lucide-react"
+import { DotIcon } from "@phosphor-icons/react/dist/csr/Dot"
 
 export default function InputOTPSeparatorDemo() {
   return (
@@ -9,14 +9,14 @@ export default function InputOTPSeparatorDemo() {
         <InputOTPSlot />
       </InputOTPGroup>
       <InputOTPSeparator>
-        <Dot />
+        <DotIcon aria-hidden="true" />
       </InputOTPSeparator>
       <InputOTPGroup>
         <InputOTPSlot />
         <InputOTPSlot />
       </InputOTPGroup>
       <InputOTPSeparator>
-        <Dot />
+        <DotIcon aria-hidden="true" />
       </InputOTPSeparator>
       <InputOTPGroup>
         <InputOTPSlot />

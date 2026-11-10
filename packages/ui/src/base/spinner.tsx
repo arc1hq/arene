@@ -4,7 +4,7 @@ import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Loader2 } from "lucide-react"
+import { CircleNotchIcon } from "@phosphor-icons/react/dist/csr/CircleNotch"
 
 import { radius, space } from "@ui/theme/tokens.stylex"
 
@@ -85,7 +85,7 @@ function Spinner({
 
   return useRender({
     defaultTagName: glyph ? "svg" : "span",
-    render: render ?? (glyph ? <Loader2 /> : undefined),
+    render: render ?? (glyph ? <CircleNotchIcon /> : undefined),
     ref,
     props: {
       "data-slot": "spinner",

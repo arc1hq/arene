@@ -1,7 +1,7 @@
 import { useId } from "react"
-import type { LucideProps } from "lucide-react"
+import type { SVGProps } from "react"
 
-export default function CarbonLogo({ className, ...props }: LucideProps) {
+export default function CarbonLogo({ className, ...props }: SVGProps<SVGSVGElement>) {
   const maskId = useId()
 
   return (

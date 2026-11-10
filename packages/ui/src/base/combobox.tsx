@@ -6,7 +6,9 @@ import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { Check, ChevronDown, X } from "lucide-react"
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
+import { XIcon } from "@phosphor-icons/react/dist/csr/X"
 
 import { Button } from "@ui/base/button"
 import { Input } from "@ui/base/input"
@@ -227,7 +229,7 @@ function ComboboxTrigger({ xstyle, className, children, ...props }: ComboboxTrig
       className={clsx("carbon-icons", sx.className, className)}
     >
       {children}
-      <ChevronDown {...stylex.props(styles.chevron)} />
+      <CaretDownIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
     </ComboboxPrimitive.Trigger>
   )
 }
@@ -249,7 +251,7 @@ function ComboboxClear({ xstyle, className, ...props }: ComboboxClearProps) {
       aria-label="Clear"
       {...props}
     >
-      <X />
+      <XIcon aria-hidden="true" />
     </ComboboxPrimitive.Clear>
   )
 }
@@ -397,7 +399,7 @@ function ComboboxItem({ xstyle, style, className, children, ...props }: Combobox
       <ComboboxPrimitive.ItemIndicator
         render={<span data-slot="combobox-item-indicator" {...stylex.props(styles.indicator)} />}
       >
-        <Check />
+        <CheckIcon aria-hidden="true" />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
   )
@@ -505,7 +507,7 @@ function ComboboxChip({
           render={<Button variant="ghost" size="icon-xs" xstyle={styles.chipRemove} />}
           aria-label="Remove"
         >
-          <X />
+          <XIcon aria-hidden="true" />
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>

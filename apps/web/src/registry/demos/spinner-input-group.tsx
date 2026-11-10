@@ -4,7 +4,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from "@
 import { Spinner } from "@ui/base/spinner"
 import { VStack } from "@ui/base/stack"
 import { Textarea, textareaStyles } from "@ui/base/textarea"
-import { ArrowUp } from "lucide-react"
+import { ArrowUpIcon } from "@phosphor-icons/react/dist/csr/ArrowUp"
 
 const styles = stylex.create({
   stack: { width: "100%", maxWidth: "24rem" },
@@ -31,7 +31,7 @@ export default function SpinnerInputGroup() {
           <Spinner aria-hidden="true" />
           <InputGroupText>Validating...</InputGroupText>
           <InputGroupButton variant="default" size="icon-xs" aria-label="Send" xstyle={styles.send}>
-            <ArrowUp />
+            <ArrowUpIcon aria-hidden="true" />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

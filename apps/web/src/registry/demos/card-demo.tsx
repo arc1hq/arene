@@ -12,7 +12,7 @@ import {
 } from "@ui/base/card"
 import { HStack, VStack } from "@ui/base/stack"
 import { color, space } from "@ui/theme/tokens.stylex"
-import { ChevronRight } from "lucide-react"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 
 const styles = stylex.create({
   card: { width: "100%", maxWidth: "24rem" },
@@ -39,15 +39,15 @@ export default function CardDemo() {
       <CardContent>
         <VStack gap={2}>
           <HStack gap={2}>
-            <ChevronRight {...stylex.props(styles.chevron)} />
+            <CaretRightIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
             <span>Choose a schedule, daily or weekly.</span>
           </HStack>
           <HStack gap={2}>
-            <ChevronRight {...stylex.props(styles.chevron)} />
+            <CaretRightIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
             <span>Send to channels or specific teammates.</span>
           </HStack>
           <HStack gap={2}>
-            <ChevronRight {...stylex.props(styles.chevron)} />
+            <CaretRightIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
             <span>Include charts, tables, and key metrics.</span>
           </HStack>
         </VStack>

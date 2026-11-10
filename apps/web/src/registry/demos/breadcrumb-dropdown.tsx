@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@ui/base/dropdown-menu"
 import { color, space } from "@ui/theme/tokens.stylex"
-import { ChevronDown } from "lucide-react"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
 
 const styles = stylex.create({
   trigger: {
@@ -39,7 +39,7 @@ export default function BreadcrumbDropdown() {
           <DropdownMenu>
             <DropdownMenuTrigger {...stylex.props(styles.trigger)}>
               Components
-              <ChevronDown {...stylex.props(styles.chevron)} />
+              <CaretDownIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <DropdownMenuGroup>

@@ -13,27 +13,32 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@ui/base/command"
-import { Calculator, Calendar, CreditCard, Settings, Smile, User } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { CalculatorIcon } from "@phosphor-icons/react/dist/csr/Calculator"
+import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank"
+import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
+import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
+import { SmileyIcon } from "@phosphor-icons/react/dist/csr/Smiley"
+import { UserIcon } from "@phosphor-icons/react/dist/csr/User"
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 
-type Action = { value: string; label: string; icon: LucideIcon; shortcut?: string }
+type Action = { value: string; label: string; icon: PhosphorIcon; shortcut?: string }
 type Group = { value: string; items: Action[] }
 
 const groups: Group[] = [
   {
     value: "Suggestions",
     items: [
-      { value: "calendar", label: "Calendar", icon: Calendar },
-      { value: "emoji", label: "Search Emoji", icon: Smile },
-      { value: "calculator", label: "Calculator", icon: Calculator },
+      { value: "calendar", label: "Calendar", icon: CalendarBlankIcon },
+      { value: "emoji", label: "Search Emoji", icon: SmileyIcon },
+      { value: "calculator", label: "Calculator", icon: CalculatorIcon },
     ],
   },
   {
     value: "Settings",
     items: [
-      { value: "profile", label: "Profile", icon: User, shortcut: "⌘P" },
-      { value: "billing", label: "Billing", icon: CreditCard, shortcut: "⌘B" },
-      { value: "settings", label: "Settings", icon: Settings, shortcut: "⌘S" },
+      { value: "profile", label: "Profile", icon: UserIcon, shortcut: "⌘P" },
+      { value: "billing", label: "Billing", icon: CreditCardIcon, shortcut: "⌘B" },
+      { value: "settings", label: "Settings", icon: GearIcon, shortcut: "⌘S" },
     ],
   },
 ]

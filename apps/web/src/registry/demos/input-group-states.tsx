@@ -3,7 +3,7 @@ import * as stylex from "@stylexjs/stylex"
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon } from "@ui/base/input-group"
 import { VStack } from "@ui/base/stack"
-import { Mail } from "lucide-react"
+import { EnvelopeIcon } from "@phosphor-icons/react/dist/csr/Envelope"
 
 const styles = stylex.create({
   stack: { width: "100%", maxWidth: "20rem" },
@@ -15,13 +15,13 @@ export default function InputGroupStates() {
       <InputGroup disabled>
         <Input defaultValue="me@example.com" aria-label="Email" />
         <InputGroupAddon>
-          <Mail />
+          <EnvelopeIcon aria-hidden="true" />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup invalid>
         <Input defaultValue="not-an-email" aria-label="Email" />
         <InputGroupAddon>
-          <Mail />
+          <EnvelopeIcon aria-hidden="true" />
         </InputGroupAddon>
       </InputGroup>
       <Field invalid disabled>
@@ -29,7 +29,7 @@ export default function InputGroupStates() {
         <InputGroup>
           <Input defaultValue="not-an-email" />
           <InputGroupAddon>
-            <Mail />
+            <EnvelopeIcon aria-hidden="true" />
           </InputGroupAddon>
         </InputGroup>
       </Field>

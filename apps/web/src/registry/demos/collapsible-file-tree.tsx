@@ -9,7 +9,9 @@ import {
 } from "@ui/base/collapsible"
 import { VStack } from "@ui/base/stack"
 import { color, space } from "@ui/theme/tokens.stylex"
-import { ChevronRight, File, Folder } from "lucide-react"
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
+import { FileIcon } from "@phosphor-icons/react/dist/csr/File"
+import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
 
 const styles = stylex.create({
   card: { width: "100%", maxWidth: "16rem" },
@@ -50,8 +52,8 @@ function TreeItem({ item }: { item: FileTreeItem }) {
     return (
       <Collapsible>
         <CollapsibleTrigger render={<Button variant="ghost" size="sm" xstyle={styles.row} />}>
-          <ChevronRight {...stylex.props(collapsibleStyles.chevronInline)} />
-          <Folder />
+          <CaretRightIcon aria-hidden="true" {...stylex.props(collapsibleStyles.chevronInline)} />
+          <FolderIcon aria-hidden="true" />
           {item.name}
         </CollapsibleTrigger>
         <CollapsibleContent xstyle={styles.children}>
@@ -66,7 +68,7 @@ function TreeItem({ item }: { item: FileTreeItem }) {
   }
   return (
     <Button variant="link" size="sm" xstyle={[styles.row, styles.file]}>
-      <File />
+      <FileIcon aria-hidden="true" />
       {item.name}
     </Button>
   )

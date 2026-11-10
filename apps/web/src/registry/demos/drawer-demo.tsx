@@ -1,6 +1,7 @@
 import { useState } from "react"
 import * as stylex from "@stylexjs/stylex"
-import { Minus, Plus } from "lucide-react"
+import { MinusIcon } from "@phosphor-icons/react/dist/csr/Minus"
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
 import { Button } from "@ui/base/button"
 import {
   Drawer,
@@ -53,7 +54,7 @@ export default function DrawerDemo() {
               aria-label="Decrease goal"
               onClick={() => setGoal((value) => Math.max(200, value - 10))}
             >
-              <Minus />
+              <MinusIcon aria-hidden="true" />
             </Button>
             <VStack align="center" gap={0.5}>
               <span {...stylex.props(styles.goal)}>{goal}</span>
@@ -66,7 +67,7 @@ export default function DrawerDemo() {
               aria-label="Increase goal"
               onClick={() => setGoal((value) => Math.min(600, value + 10))}
             >
-              <Plus />
+              <PlusIcon aria-hidden="true" />
             </Button>
           </HStack>
           <div {...stylex.props(styles.chart)} aria-hidden="true">

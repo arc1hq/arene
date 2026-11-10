@@ -6,7 +6,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { ChevronDown } from "lucide-react"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
@@ -358,7 +358,7 @@ function NavigationMenuTrigger({
         data-slot="navigation-menu-trigger-icon"
         {...stateStyles((state) => [styles.chevron, state.open && styles.chevronOpen])}
       >
-        <ChevronDown aria-hidden="true" />
+        <CaretDownIcon aria-hidden="true" />
       </NavigationMenuPrimitive.Icon>
     </NavigationMenuPrimitive.Trigger>
   )

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
-import { CircleAlert, CircleCheck, CircleDashed } from "lucide-react"
+import { WarningCircleIcon } from "@phosphor-icons/react/dist/csr/WarningCircle"
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle"
+import { CircleDashedIcon } from "@phosphor-icons/react/dist/csr/CircleDashed"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -109,15 +111,15 @@ export default function NavigationMenuDemo() {
             <ul {...stylex.props(styles.narrow)}>
               <li>
                 <NavigationMenuLink href="#">
-                  <CircleAlert />
+                  <WarningCircleIcon aria-hidden="true" />
                   Backlog
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#">
-                  <CircleDashed />
+                  <CircleDashedIcon aria-hidden="true" />
                   To Do
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#">
-                  <CircleCheck />
+                  <CheckCircleIcon aria-hidden="true" />
                   Done
                 </NavigationMenuLink>
               </li>

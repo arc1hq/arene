@@ -7,7 +7,10 @@ import {
   ContextMenuTrigger,
 } from "@ui/base/context-menu"
 import { leading, radius, text } from "@ui/theme/tokens.stylex"
-import { Archive, Pencil, Share, Trash } from "lucide-react"
+import { ArchiveIcon } from "@phosphor-icons/react/dist/csr/Archive"
+import { PencilSimpleIcon } from "@phosphor-icons/react/dist/csr/PencilSimple"
+import { ShareNetworkIcon } from "@phosphor-icons/react/dist/csr/ShareNetwork"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 
 const styles = stylex.create({
   dropzone: {
@@ -36,20 +39,20 @@ export default function ContextMenuDestructive() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
-          <Pencil />
+          <PencilSimpleIcon aria-hidden="true" />
           Edit
         </ContextMenuItem>
         <ContextMenuItem>
-          <Share />
+          <ShareNetworkIcon aria-hidden="true" />
           Share
         </ContextMenuItem>
         <ContextMenuItem>
-          <Archive />
+          <ArchiveIcon aria-hidden="true" />
           Archive
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem variant="destructive">
-          <Trash />
+          <TrashIcon aria-hidden="true" />
           Delete
         </ContextMenuItem>
       </ContextMenuContent>

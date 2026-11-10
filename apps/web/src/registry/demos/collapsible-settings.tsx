@@ -8,7 +8,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/base/co
 import { Input } from "@ui/base/input"
 import { HStack, VStack } from "@ui/base/stack"
 import { space } from "@ui/theme/tokens.stylex"
-import { Maximize, Minimize } from "lucide-react"
+import { ArrowsOutIcon } from "@phosphor-icons/react/dist/csr/ArrowsOut"
+import { ArrowsInIcon } from "@phosphor-icons/react/dist/csr/ArrowsIn"
 
 const styles = stylex.create({
   card: { width: "100%", maxWidth: "20rem" },
@@ -48,7 +49,7 @@ export default function CollapsibleSettings() {
                 />
               }
             >
-              {open ? <Minimize /> : <Maximize />}
+              {open ? <ArrowsInIcon aria-hidden="true" /> : <ArrowsOutIcon aria-hidden="true" />}
             </CollapsibleTrigger>
           </HStack>
         </Collapsible>

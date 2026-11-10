@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex"
 import { Button } from "@ui/base/button"
 import { ButtonGroup } from "@ui/base/button-group"
 import { Input } from "@ui/base/input"
-import { Copy } from "lucide-react"
+import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
 
 const styles = stylex.create({
   group: { width: "100%", maxWidth: "20rem" },
@@ -25,7 +25,7 @@ export default function InputButtonGroup() {
         xstyle={styles.input}
       />
       <Button variant="outline" size="icon" aria-label="Copy link">
-        <Copy />
+        <CopyIcon aria-hidden="true" />
       </Button>
     </ButtonGroup>
   )

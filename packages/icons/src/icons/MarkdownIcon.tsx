@@ -1,6 +1,6 @@
-import type { LucideProps } from "lucide-react"
+import type { SVGProps } from "react"
 
-export default function MarkdownIcon({ className, ...props }: LucideProps) {
+export default function MarkdownIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}

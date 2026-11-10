@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex"
 import { clsx } from "clsx"
 import { buttonStyles } from "@ui/base/button"
-import { ExternalLink } from "lucide-react"
+import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/csr/ArrowSquareOut"
 
 const sx = stylex.props(
   buttonStyles.base,
@@ -21,7 +21,7 @@ export default function ButtonAsLink() {
       className={clsx("carbon-icons", sx.className)}
     >
       Base UI
-      <ExternalLink />
+      <ArrowSquareOutIcon aria-hidden="true" />
     </a>
   )
 }

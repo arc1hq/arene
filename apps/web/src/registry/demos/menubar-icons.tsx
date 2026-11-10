@@ -1,12 +1,10 @@
 import * as stylex from "@stylexjs/stylex"
-import {
-  FileIcon,
-  FolderIcon,
-  HelpCircleIcon,
-  SaveIcon,
-  SettingsIcon,
-  TrashIcon,
-} from "lucide-react"
+import { FileIcon } from "@phosphor-icons/react/dist/csr/File"
+import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
+import { QuestionIcon } from "@phosphor-icons/react/dist/csr/Question"
+import { FloppyDiskIcon } from "@phosphor-icons/react/dist/csr/FloppyDisk"
+import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 
 import {
   Menubar,
@@ -28,16 +26,16 @@ export default function MenubarIcons() {
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
           <MenubarItem>
-            <FileIcon />
+            <FileIcon aria-hidden="true" />
             New File <MenubarShortcut>⌘N</MenubarShortcut>
           </MenubarItem>
           <MenubarItem>
-            <FolderIcon />
+            <FolderIcon aria-hidden="true" />
             Open Folder
           </MenubarItem>
           <MenubarSeparator />
           <MenubarItem>
-            <SaveIcon />
+            <FloppyDiskIcon aria-hidden="true" />
             Save <MenubarShortcut>⌘S</MenubarShortcut>
           </MenubarItem>
         </MenubarContent>
@@ -47,16 +45,16 @@ export default function MenubarIcons() {
         <MenubarContent>
           <MenubarGroup>
             <MenubarItem>
-              <SettingsIcon />
+              <GearIcon aria-hidden="true" />
               Settings
             </MenubarItem>
             <MenubarItem>
-              <HelpCircleIcon />
+              <QuestionIcon aria-hidden="true" />
               Help
             </MenubarItem>
             <MenubarSeparator />
             <MenubarItem variant="destructive">
-              <TrashIcon />
+              <TrashIcon aria-hidden="true" />
               Delete
             </MenubarItem>
           </MenubarGroup>

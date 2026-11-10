@@ -13,83 +13,81 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@ui/base/command"
-import {
-  Bell,
-  Calculator,
-  Calendar,
-  ClipboardPaste,
-  Code,
-  Copy,
-  CreditCard,
-  FileText,
-  Folder,
-  FolderPlus,
-  HelpCircle,
-  Home,
-  Image,
-  Inbox,
-  LayoutGrid,
-  List,
-  Plus,
-  Scissors,
-  Settings,
-  Trash,
-  User,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { BellIcon } from "@phosphor-icons/react/dist/csr/Bell"
+import { CalculatorIcon } from "@phosphor-icons/react/dist/csr/Calculator"
+import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank"
+import { ClipboardTextIcon } from "@phosphor-icons/react/dist/csr/ClipboardText"
+import { CodeIcon } from "@phosphor-icons/react/dist/csr/Code"
+import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
+import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
+import { FileTextIcon } from "@phosphor-icons/react/dist/csr/FileText"
+import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
+import { FolderPlusIcon } from "@phosphor-icons/react/dist/csr/FolderPlus"
+import { QuestionIcon } from "@phosphor-icons/react/dist/csr/Question"
+import { HouseIcon } from "@phosphor-icons/react/dist/csr/House"
+import { ImageIcon } from "@phosphor-icons/react/dist/csr/Image"
+import { TrayIcon } from "@phosphor-icons/react/dist/csr/Tray"
+import { SquaresFourIcon } from "@phosphor-icons/react/dist/csr/SquaresFour"
+import { ListIcon } from "@phosphor-icons/react/dist/csr/List"
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
+import { ScissorsIcon } from "@phosphor-icons/react/dist/csr/Scissors"
+import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
+import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
+import { UserIcon } from "@phosphor-icons/react/dist/csr/User"
+import { MagnifyingGlassPlusIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlassPlus"
+import { MagnifyingGlassMinusIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlassMinus"
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 
-type Action = { value: string; label: string; icon: LucideIcon; shortcut?: string }
+type Action = { value: string; label: string; icon: PhosphorIcon; shortcut?: string }
 type Group = { value: string; items: Action[] }
 
 const groups: Group[] = [
   {
     value: "Navigation",
     items: [
-      { value: "home", label: "Home", icon: Home, shortcut: "⌘H" },
-      { value: "inbox", label: "Inbox", icon: Inbox, shortcut: "⌘I" },
-      { value: "documents", label: "Documents", icon: FileText, shortcut: "⌘D" },
-      { value: "folders", label: "Folders", icon: Folder, shortcut: "⌘F" },
+      { value: "home", label: "Home", icon: HouseIcon, shortcut: "⌘H" },
+      { value: "inbox", label: "Inbox", icon: TrayIcon, shortcut: "⌘I" },
+      { value: "documents", label: "Documents", icon: FileTextIcon, shortcut: "⌘D" },
+      { value: "folders", label: "Folders", icon: FolderIcon, shortcut: "⌘F" },
     ],
   },
   {
     value: "Actions",
     items: [
-      { value: "new-file", label: "New File", icon: Plus, shortcut: "⌘N" },
-      { value: "new-folder", label: "New Folder", icon: FolderPlus, shortcut: "⇧⌘N" },
-      { value: "copy", label: "Copy", icon: Copy, shortcut: "⌘C" },
-      { value: "cut", label: "Cut", icon: Scissors, shortcut: "⌘X" },
-      { value: "paste", label: "Paste", icon: ClipboardPaste, shortcut: "⌘V" },
-      { value: "delete", label: "Delete", icon: Trash, shortcut: "⌫" },
+      { value: "new-file", label: "New File", icon: PlusIcon, shortcut: "⌘N" },
+      { value: "new-folder", label: "New Folder", icon: FolderPlusIcon, shortcut: "⇧⌘N" },
+      { value: "copy", label: "Copy", icon: CopyIcon, shortcut: "⌘C" },
+      { value: "cut", label: "Cut", icon: ScissorsIcon, shortcut: "⌘X" },
+      { value: "paste", label: "Paste", icon: ClipboardTextIcon, shortcut: "⌘V" },
+      { value: "delete", label: "Delete", icon: TrashIcon, shortcut: "⌫" },
     ],
   },
   {
     value: "View",
     items: [
-      { value: "grid", label: "Grid View", icon: LayoutGrid },
-      { value: "list", label: "List View", icon: List },
-      { value: "zoom-in", label: "Zoom In", icon: ZoomIn, shortcut: "⌘+" },
-      { value: "zoom-out", label: "Zoom Out", icon: ZoomOut, shortcut: "⌘-" },
+      { value: "grid", label: "Grid View", icon: SquaresFourIcon },
+      { value: "list", label: "List View", icon: ListIcon },
+      { value: "zoom-in", label: "Zoom In", icon: MagnifyingGlassPlusIcon, shortcut: "⌘+" },
+      { value: "zoom-out", label: "Zoom Out", icon: MagnifyingGlassMinusIcon, shortcut: "⌘-" },
     ],
   },
   {
     value: "Account",
     items: [
-      { value: "profile", label: "Profile", icon: User, shortcut: "⌘P" },
-      { value: "billing", label: "Billing", icon: CreditCard, shortcut: "⌘B" },
-      { value: "settings", label: "Settings", icon: Settings, shortcut: "⌘S" },
-      { value: "notifications", label: "Notifications", icon: Bell },
-      { value: "help", label: "Help & Support", icon: HelpCircle },
+      { value: "profile", label: "Profile", icon: UserIcon, shortcut: "⌘P" },
+      { value: "billing", label: "Billing", icon: CreditCardIcon, shortcut: "⌘B" },
+      { value: "settings", label: "Settings", icon: GearIcon, shortcut: "⌘S" },
+      { value: "notifications", label: "Notifications", icon: BellIcon },
+      { value: "help", label: "Help & Support", icon: QuestionIcon },
     ],
   },
   {
     value: "Tools",
     items: [
-      { value: "calculator", label: "Calculator", icon: Calculator },
-      { value: "calendar", label: "Calendar", icon: Calendar },
-      { value: "image-editor", label: "Image Editor", icon: Image },
-      { value: "code-editor", label: "Code Editor", icon: Code },
+      { value: "calculator", label: "Calculator", icon: CalculatorIcon },
+      { value: "calendar", label: "Calendar", icon: CalendarBlankIcon },
+      { value: "image-editor", label: "Image Editor", icon: ImageIcon },
+      { value: "code-editor", label: "Code Editor", icon: CodeIcon },
     ],
   },
 ]

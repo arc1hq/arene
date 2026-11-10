@@ -6,7 +6,7 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { X } from "lucide-react"
+import { XIcon } from "@phosphor-icons/react/dist/csr/X"
 
 import { Button } from "@ui/base/button"
 import { stateStyles } from "@ui/lib/state-styles"
@@ -180,7 +180,7 @@ function SheetContent({
             render={<Button variant="ghost" size="icon-sm" xstyle={styles.close} />}
             aria-label="Close"
           >
-            <X />
+            <XIcon aria-hidden="true" />
           </SheetClose>
         )}
       </SheetPrimitive.Popup>
