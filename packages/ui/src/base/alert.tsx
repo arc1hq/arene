@@ -43,8 +43,8 @@ const styles = stylex.create({
 const variants = stylex.create({
   default: {
     borderColor: color.border,
-    backgroundColor: color.tray,
-    "--carbon-alert-accent": color.mutedForeground,
+    backgroundColor: color.card,
+    "--carbon-alert-accent": color.foreground,
   },
   info: {
     borderColor: color.infoBorder,

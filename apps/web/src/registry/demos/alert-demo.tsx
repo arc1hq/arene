@@ -11,14 +11,14 @@ const styles = stylex.create({
 export default function AlertDemo() {
   return (
     <VStack gap={4} xstyle={styles.stack}>
-      <Alert>
+      <Alert variant="success">
         <CheckCircleIcon aria-hidden="true" />
         <AlertTitle>Payment successful</AlertTitle>
         <AlertDescription>
           Your payment of $29.99 has been processed. A receipt has been sent to your email address.
         </AlertDescription>
       </Alert>
-      <Alert>
+      <Alert variant="info">
         <InfoIcon aria-hidden="true" />
         <AlertTitle>New feature available</AlertTitle>
         <AlertDescription>
