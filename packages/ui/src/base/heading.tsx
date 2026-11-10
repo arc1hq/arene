@@ -11,14 +11,24 @@ import { tracking } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({ base: { letterSpacing: tracking.tight } })
 const sizes = {
+  sm: textStyles.sizes.sm,
+  base: textStyles.sizes.base,
   lg: textStyles.sizes.lg,
   xl2: textStyles.sizes.xl2,
   xl4: textStyles.sizes.xl4,
 }
+const levelSizes = {
+  1: "xl2",
+  2: "lg",
+  3: "base",
+  4: "sm",
+  5: "sm",
+  6: "sm",
+} as const satisfies Record<number, keyof typeof sizes>
 const headingStyles = { base: styles.base, sizes, weights: textStyles.weights }
 
 type HeadingProps = useRender.ComponentProps<"h2"> & {
-  level?: 1 | 2 | 3 | 4 | 5 | 6
+  level?: keyof typeof levelSizes
   size?: keyof typeof headingStyles.sizes
   weight?: keyof typeof headingStyles.weights
   xstyle?: StyleXStyles
@@ -29,7 +39,7 @@ function Heading({
   render,
   ref,
   level = 2,
-  size = "xl2",
+  size = levelSizes[level],
   weight = "semibold",
   xstyle,
   className,

@@ -23,7 +23,7 @@ export default function LayoutPage() {
       <Stack gap={6} paddingBlock={6}>
         <Stack gap={4} justify="between" xstyle={styles.header}>
           <Stack gap={2}>
-            <Heading>Projects</Heading>
+            <Heading level={1}>Projects</Heading>
             <Text render={<p />} tone="muted">
               Your team's current work.
             </Text>
@@ -33,9 +33,7 @@ export default function LayoutPage() {
         <Grid minWidth="narrow" gap={4}>
           {["Website", "Mobile app", "Documentation"].map((name) => (
             <Stack key={name} gap={2} xstyle={styles.summary}>
-              <Heading level={3} size="lg">
-                {name}
-              </Heading>
+              <Heading>{name}</Heading>
               <Text size="sm" tone="muted">
                 Updated today
               </Text>

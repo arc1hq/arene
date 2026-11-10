@@ -49,24 +49,25 @@ import { Heading } from "@ui/base/heading"
 ```
 
 ```tsx
-<Heading level={1} size="xl2">
-  Account settings
-</Heading>
+<Heading level={1}>Account settings</Heading>
 ```
 
-`level` selects h1 through h6. `size` selects `lg`, `xl2` or `xl4` from
-[Text](/docs/components/text). The visual size does not change
-the heading level. `headingStyles` exports `base`, `sizes` and `weights`.
+`level` selects h1 through h6 and sets the default size. `size` overrides it
+with `sm`, `base`, `lg`, `xl2` or `xl4` from [Text](/docs/components/text), and
+does not change the heading level. `headingStyles` exports `base`, `sizes` and
+`weights`.
 
 ## Level
 
-Choose the level for the document outline, independently of visual size.
+Choose the level for the document outline. Each level has a default size: h1 is
+`xl2`, h2 is `lg`, h3 is `base`, and h4 through h6 are `sm`.
 
 <ComponentPreview name="heading-level" />
 
 ## Size
 
-Use `lg` for section titles, `xl2` for page titles and `xl4` for display headings.
+Set `size` when a heading should look different from its level's default, such
+as an h2 card title at `sm` or an h1 display heading at `xl4`.
 
 <ComponentPreview name="heading-size" />
 
@@ -90,7 +91,7 @@ for composition props. Native element props are forwarded.
 | Prop        | Type                                 | Default        |
 | ----------- | ------------------------------------ | -------------- |
 | `level`     | `1 \| 2 \| 3 \| 4 \| 5 \| 6`         | `2`            |
-| `size`      | `keyof typeof headingStyles.sizes`   | `"xl2"`        |
+| `size`      | `keyof typeof headingStyles.sizes`   | From `level`   |
 | `weight`    | `keyof typeof headingStyles.weights` | `"semibold"`   |
 | `render`    | `useRender.RenderProp`               | Native element |
 | `xstyle`    | `StyleXStyles`                       | None           |
@@ -102,4 +103,4 @@ for composition props. Native element props are forwarded.
 | Attribute             | On   | Effect                   |
 | --------------------- | ---- | ------------------------ |
 | `data-slot="heading"` | root | Identifies the component |
-| `data-size`           | root | Mirrors `size`           |
+| `data-size`           | root | The size in effect       |

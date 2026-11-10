@@ -23,7 +23,7 @@ Invariants have a mechanical reason, and breaking one breaks something. Defaults
 - Focus is `:focus-visible` only, and a focused control shows a ring.
 - Variants are string unions derived from a style map's keys, and the public map is exported (`buttonStyles`). There is no `cva` and no `cn`.
 - Layout that is only direction, gap, padding and alignment is a `Stack`, `HStack` or `VStack` on the closed `SpacingStep` scale. Use `Grid` for equal or auto-fit columns and `Container` for a padded, centred content column. Containers own padding, children have no margins. The shared maps live in `src/lib/spacing.ts` so the registry adds them with the component; theme imports are skipped.
-- `Text` inherits unset size, tone and weight. `Heading` separates semantic level from visual size and inherits color. Use them when the whole entry is typography.
+- `Text` inherits unset size, tone and weight. `Heading` takes its default size from `level`, `size` overrides it without changing the element, and it inherits color. Use them when the whole entry is typography.
 - Repeated content widths use the `width` constants in `tokens.stylex.ts`. The `widths` styles in `src/theme/widths.ts` pair each cap with full width for whole-entry reuse. Mixed entries read `width` directly. One-off widths stay local. Visibility styles in `src/theme/visibility.ts` name both display states because a later StyleX display replaces every condition.
 - Plain CSS selects on facts the element already carries (`data-slot`, `data-variant`, `aria-expanded`) before inventing a hook class, and wraps them in `:where()` unless the rule has to win.
 

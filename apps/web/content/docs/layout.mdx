@@ -78,9 +78,9 @@ actions available at every width.
 
 [Text](/docs/components/text) defaults to a span and inherits its size, weight
 and color. Set only the axes you need. Use `render={<p />}` for a paragraph.
-[Heading](/docs/components/heading) defaults to an h2 with `size="xl2"`,
-semibold weight and tight tracking. Choose `level` for the document hierarchy
-and `size` for appearance independently.
+[Heading](/docs/components/heading) defaults to an h2 with semibold weight and
+tight tracking. `level` sets the document hierarchy and a default size for that
+level. Set `size` to change the appearance without changing the level.
 
 Use these components for standalone text. Inside a control whose style already
 owns typography, ordinary text inherits that style without another wrapper.

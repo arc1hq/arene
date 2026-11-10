@@ -104,7 +104,8 @@ Read the guides before styling:
 
 Use Stack for one axis, Grid for columns and Container for centered padded
 content. Parents own padding and gaps; children have no margins. Text inherits
-unless an axis is set. Heading separates semantic level from visual size.
+unless an axis is set. Heading takes its default size from `level`, and `size`
+overrides it.
 Use a cohesive `stylex.create()` entry for mixed layout and appearance.
 
 Override with `xstyle`, merged last. `className` is a plain CSS hook with no
