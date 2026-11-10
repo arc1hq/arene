@@ -3,7 +3,7 @@ import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@ui/base/avata
 import { color } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  online: { backgroundColor: color.calloutSuccessAccent },
+  online: { backgroundColor: color.success },
 })
 
 export default function AvatarWithBadge() {

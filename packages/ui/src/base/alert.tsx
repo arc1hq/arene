@@ -6,7 +6,7 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
-import { color, leading, radius, shadow, space, text } from "@ui/theme/tokens.stylex"
+import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: {
@@ -14,13 +14,12 @@ const styles = stylex.create({
     gridTemplateColumns: "auto 1fr auto",
     rowGap: space.s0_5,
     width: "100%",
-    paddingInline: space.s2_5,
-    paddingBlock: space.s2,
+    paddingInline: space.s4,
+    paddingBlock: space.s3,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderStyle: "solid",
-    backgroundColor: color.card,
-    boxShadow: shadow.xs,
+    color: color.foreground,
     textAlign: "start",
     fontSize: text.sm,
     lineHeight: leading.sm,
@@ -29,7 +28,7 @@ const styles = stylex.create({
   title: { gridColumn: "2", fontWeight: 500 },
   description: {
     gridColumn: "2",
-    color: "var(--carbon-alert-description)",
+    color: color.mutedForeground,
     textWrap: { default: "balance", [breakpoints.md]: "pretty" },
   },
   action: {
@@ -43,12 +42,29 @@ const styles = stylex.create({
 
 const variants = stylex.create({
   default: {
-    color: color.cardForeground,
-    "--carbon-alert-description": color.mutedForeground,
+    borderColor: color.border,
+    backgroundColor: color.tray,
+    "--carbon-alert-accent": color.mutedForeground,
+  },
+  info: {
+    borderColor: color.infoBorder,
+    backgroundColor: color.infoBg,
+    "--carbon-alert-accent": color.info,
+  },
+  success: {
+    borderColor: color.successBorder,
+    backgroundColor: color.successBg,
+    "--carbon-alert-accent": color.success,
+  },
+  warning: {
+    borderColor: color.warningBorder,
+    backgroundColor: color.warningBg,
+    "--carbon-alert-accent": color.warning,
   },
   destructive: {
-    color: color.destructive,
-    "--carbon-alert-description": `color-mix(in oklab, ${color.destructive} 90%, transparent)`,
+    borderColor: `color-mix(in oklab, ${color.destructive} 30%, transparent)`,
+    backgroundColor: `color-mix(in oklab, ${color.destructive} 6%, transparent)`,
+    "--carbon-alert-accent": color.destructive,
   },
 })
 

@@ -11,7 +11,7 @@ import { HStack } from "@ui/base/stack"
 import { color } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  online: { backgroundColor: color.calloutSuccessAccent },
+  online: { backgroundColor: color.success },
 })
 
 export default function AvatarDemo() {

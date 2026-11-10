@@ -211,8 +211,9 @@
 :where([data-slot="alert"]) > svg {
   grid-column: 1;
   grid-row: 1 / span 2;
-  margin-inline-end: 0.5rem;
+  margin-inline-end: 0.75rem;
   translate: 0 0.125rem;
+  color: var(--carbon-alert-accent);
 }
 
 :where([data-slot="alert-title"], [data-slot="alert-description"]) a {

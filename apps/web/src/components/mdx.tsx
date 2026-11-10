@@ -1,7 +1,16 @@
 import type { ComponentProps, ReactNode } from "react"
 import type { MDXComponents } from "mdx/types"
 import { Link } from "@tanstack/react-router"
-import { Callout, CalloutDescription, CalloutTitle } from "@ui/base/callout"
+import * as stylex from "@stylexjs/stylex"
+import {
+  CircleAlert,
+  CircleCheck,
+  Info,
+  NotebookPen,
+  TriangleAlert,
+  type LucideIcon,
+} from "lucide-react"
+import { Alert, AlertDescription, AlertTitle, type AlertVariant } from "@ui/base/alert"
 import { CodeBlock, CodeBlockTab, CodeBlockTabs, Pre } from "@ui/base/code-block"
 import { File, Files, Folder } from "@ui/base/files"
 import { ImageZoom } from "@ui/base/image-zoom"
@@ -9,6 +18,7 @@ import { Step, Steps } from "@ui/base/steps"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/base/tabs"
 import { ComponentPreview } from "@/components/component-preview"
 import { InstallHeading, InstallTab, InstallTabs } from "@/components/install-tabs"
+import { space } from "@ui/theme/tokens.stylex"
 
 type MDXPreProps = ComponentProps<"pre"> & {
   icon?: ReactNode
@@ -40,6 +50,28 @@ function MDXPre({
   )
 }
 
+const styles = stylex.create({
+  alert: { marginBlock: space.s6 },
+})
+
+const alertIcons: Record<AlertVariant, LucideIcon> = {
+  default: NotebookPen,
+  info: Info,
+  success: CircleCheck,
+  warning: TriangleAlert,
+  destructive: CircleAlert,
+}
+
+function DocsAlert({ type, children }: { type: AlertVariant; children?: ReactNode }) {
+  const Icon = alertIcons[type] ?? alertIcons.default
+  return (
+    <Alert variant={type} role="note" xstyle={styles.alert}>
+      <Icon aria-hidden />
+      {children}
+    </Alert>
+  )
+}
+
 function Anchor({ href = "", children, ...props }: ComponentProps<"a">) {
   if (href.startsWith("/")) {
     return (
@@ -60,9 +92,9 @@ export const mdxComponents: MDXComponents = {
   a: Anchor,
   img: (props: ComponentProps<"img">) => <ImageZoom {...props} />,
   pre: MDXPre,
-  Callout,
-  CalloutTitle,
-  CalloutDescription,
+  DocsAlert,
+  AlertTitle,
+  AlertDescription,
   CodeBlock,
   CodeBlockTabs,
   CodeBlockTab,

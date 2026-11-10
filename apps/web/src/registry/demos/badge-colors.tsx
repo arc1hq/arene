@@ -5,24 +5,24 @@ import { color } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   info: {
-    backgroundColor: color.calloutInfoBg,
-    borderColor: color.calloutInfoBorder,
-    color: color.calloutInfoAccent,
+    backgroundColor: color.infoBg,
+    borderColor: color.infoBorder,
+    color: color.info,
   },
   success: {
-    backgroundColor: color.calloutSuccessBg,
-    borderColor: color.calloutSuccessBorder,
-    color: color.calloutSuccessAccent,
+    backgroundColor: color.successBg,
+    borderColor: color.successBorder,
+    color: color.success,
   },
   warn: {
-    backgroundColor: color.calloutWarnBg,
-    borderColor: color.calloutWarnBorder,
-    color: color.calloutWarnAccent,
+    backgroundColor: color.warningBg,
+    borderColor: color.warningBorder,
+    color: color.warning,
   },
   tip: {
-    backgroundColor: color.calloutTipBg,
-    borderColor: color.calloutTipBorder,
-    color: color.calloutTipAccent,
+    backgroundColor: color.tipBg,
+    borderColor: color.tipBorder,
+    color: color.tip,
   },
 })
 

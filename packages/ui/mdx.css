@@ -158,13 +158,11 @@
   user-select: none;
 }
 
-[data-slot="callout"] > div > :first-child,
-[data-slot="callout-description"] > :first-child {
+[data-slot="alert-description"] > :first-child {
   margin-block-start: 0;
 }
 
-[data-slot="callout"] > div > :last-child,
-[data-slot="callout-description"] > :last-child {
+[data-slot="alert-description"] > :last-child {
   margin-block-end: 0;
 }
 

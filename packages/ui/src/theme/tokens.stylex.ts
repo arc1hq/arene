@@ -62,26 +62,26 @@ export const color = stylex.defineVars({
   wellKey: "light-dark(oklch(1 0 0), oklch(0.3 0 0))",
   wellKeyEdge: "light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 60%))",
 
-  calloutInfoBorder:
+  infoBorder:
     "light-dark(color-mix(in oklab, oklch(68.5% 0.169 237.323) 25%, transparent), color-mix(in oklab, oklch(74.6% 0.16 232.661) 25%, transparent))",
-  calloutInfoBg:
+  infoBg:
     "light-dark(color-mix(in oklab, oklch(68.5% 0.169 237.323) 6%, transparent), color-mix(in oklab, oklch(74.6% 0.16 232.661) 6%, transparent))",
-  calloutInfoAccent: "light-dark(oklch(58.8% 0.158 241.966), oklch(74.6% 0.16 232.661))",
-  calloutTipBorder:
+  info: "light-dark(oklch(58.8% 0.158 241.966), oklch(74.6% 0.16 232.661))",
+  tipBorder:
     "light-dark(color-mix(in oklab, oklch(60.6% 0.25 292.717) 25%, transparent), color-mix(in oklab, oklch(70.2% 0.183 293.541) 25%, transparent))",
-  calloutTipBg:
+  tipBg:
     "light-dark(color-mix(in oklab, oklch(60.6% 0.25 292.717) 6%, transparent), color-mix(in oklab, oklch(70.2% 0.183 293.541) 6%, transparent))",
-  calloutTipAccent: "light-dark(oklch(54.1% 0.281 293.009), oklch(70.2% 0.183 293.541))",
-  calloutWarnBorder:
+  tip: "light-dark(oklch(54.1% 0.281 293.009), oklch(70.2% 0.183 293.541))",
+  warningBorder:
     "light-dark(color-mix(in oklab, oklch(76.9% 0.188 70.08) 30%, transparent), color-mix(in oklab, oklch(82.8% 0.189 84.429) 25%, transparent))",
-  calloutWarnBg:
+  warningBg:
     "light-dark(color-mix(in oklab, oklch(76.9% 0.188 70.08) 7%, transparent), color-mix(in oklab, oklch(82.8% 0.189 84.429) 6%, transparent))",
-  calloutWarnAccent: "light-dark(oklch(66.6% 0.179 58.318), oklch(82.8% 0.189 84.429))",
-  calloutSuccessBorder:
+  warning: "light-dark(oklch(66.6% 0.179 58.318), oklch(82.8% 0.189 84.429))",
+  successBorder:
     "light-dark(color-mix(in oklab, oklch(69.6% 0.17 162.48) 25%, transparent), color-mix(in oklab, oklch(76.5% 0.177 163.223) 25%, transparent))",
-  calloutSuccessBg:
+  successBg:
     "light-dark(color-mix(in oklab, oklch(69.6% 0.17 162.48) 6%, transparent), color-mix(in oklab, oklch(76.5% 0.177 163.223) 6%, transparent))",
-  calloutSuccessAccent: "light-dark(oklch(59.6% 0.145 163.225), oklch(76.5% 0.177 163.223))",
+  success: "light-dark(oklch(59.6% 0.145 163.225), oklch(76.5% 0.177 163.223))",
 
   transparent: "transparent",
   current: "currentColor",
@@ -111,8 +111,6 @@ export const radius = stylex.defineConsts({
 })
 
 export const shadow = stylex.defineConsts({
-  xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-
   ring: `0 0 0 2px color-mix(in oklab, ${color.ring} 30%, transparent)`,
   ringInvalid: `0 0 0 2px ${color.invalidRing}`,
   rowRing: `0 0 0 2px ${color.ring}`,

@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Displays a callout for user attention.
+description: Displays a notice that calls for the user's attention.
 group: Components
 ---
 
@@ -85,11 +85,14 @@ A basic alert with an icon, title and description.
 
 <ComponentPreview name="alert-basic" />
 
-## Destructive
+## Variants
 
-Use `variant="destructive"` to create a destructive alert.
+Use the `variant` prop to set the tone: `default`, `info`, `success`, `warning`
+or `destructive`. Each is a flat tinted fill with a matching border, and the
+icon takes the variant's accent colour. The title and description keep the
+page's own text colours, so every variant reads the same way.
 
-<ComponentPreview name="alert-destructive" />
+<ComponentPreview name="alert-variants" />
 
 ## Action
 
@@ -97,26 +100,19 @@ Use `AlertAction` to add a button or other action element to the alert.
 
 <ComponentPreview name="alert-action" />
 
-## Custom colors
-
-Pass `xstyle` to change the border, background and text colors. Set
-`--carbon-alert-description` in the same block to recolor the description,
-which otherwise reads the variant's muted color.
-
-<ComponentPreview name="alert-colors" />
-
 ## API reference
 
 Pass `render` to replace a part's element or compose it with another component.
 
 ### Alert
 
-Renders a `div` with `role="alert"`. Every part also takes `xstyle` and
-`className`.
+Renders a `div` with `role="alert"`, which a screen reader announces as soon as
+it appears. For a notice that is part of the page, such as a note in an article,
+pass `role="note"` instead. Every part also takes `xstyle` and `className`.
 
-| Prop      | Type                         | Default     |
-| --------- | ---------------------------- | ----------- |
-| `variant` | `"default" \| "destructive"` | `"default"` |
+| Prop      | Type                                                             | Default     |
+| --------- | ---------------------------------------------------------------- | ----------- |
+| `variant` | `"default" \| "info" \| "success" \| "warning" \| "destructive"` | `"default"` |
 
 ### alertStyles
 
@@ -125,7 +121,7 @@ to any element.
 
 | Key        | Description                                |
 | ---------- | ------------------------------------------ |
-| `base`     | The grid, padding, border and type         |
+| `base`     | The grid, padding, border width and type   |
 | `variants` | One entry per `variant`, keyed by its name |
 
 ### Data attributes
@@ -140,6 +136,6 @@ to any element.
 
 ### CSS variables
 
-| Variable                     | On       | Effect                                                        |
-| ---------------------------- | -------- | ------------------------------------------------------------- |
-| `--carbon-alert-description` | the root | The description's color. Set by the variant, read by the part |
+| Variable                | On       | Effect                                                       |
+| ----------------------- | -------- | ------------------------------------------------------------ |
+| `--carbon-alert-accent` | the root | The icon's colour. Set by the variant, read by `interop.css` |
