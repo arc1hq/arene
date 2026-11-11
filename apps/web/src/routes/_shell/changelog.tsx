@@ -28,7 +28,18 @@ const description = "New components, changes and fixes in carbon, newest first."
 const wide = "@container (min-width: 48rem)"
 
 const styles = stylex.create({
-  header: { marginBlockEnd: space.s16 },
+  page: {
+    display: "grid",
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [wide]: "minmax(7rem, 1fr) minmax(0, 42rem) minmax(0, 1fr)",
+    },
+    columnGap: space.s8,
+  },
+  header: {
+    gridColumn: { default: "1", [wide]: "2" },
+    marginBlockEnd: space.s16,
+  },
   description: {
     maxInlineSize: "30.25em",
     color: color.mutedForeground,
@@ -38,14 +49,17 @@ const styles = stylex.create({
     textWrap: "pretty",
   },
   timeline: {
-    display: "flex",
-    flexDirection: "column",
+    gridColumnStart: "1",
+    gridColumnEnd: "-1",
+    display: "grid",
+    gridTemplateColumns: "subgrid",
     rowGap: { default: space.s16, [wide]: space.s24 },
   },
   release: {
+    gridColumnStart: "1",
+    gridColumnEnd: "-1",
     display: "grid",
-    gridTemplateColumns: { default: "minmax(0, 1fr)", [wide]: "10rem minmax(0, 1fr)" },
-    columnGap: space.s10,
+    gridTemplateColumns: "subgrid",
     rowGap: space.s4,
     scrollMarginTop: `calc(${shell.headerHeight} + ${space.s6})`,
   },
@@ -73,7 +87,7 @@ const styles = stylex.create({
     lineHeight: leading.xs,
     fontVariantNumeric: "tabular-nums",
   },
-  body: { minWidth: 0 },
+  body: { minWidth: 0, gridColumn: { default: "1", [wide]: "2" } },
   summary: {
     maxInlineSize: "36em",
     color: color.mutedForeground,
@@ -136,7 +150,7 @@ export const Route = createFileRoute("/_shell/changelog")({
 
 function Changelog() {
   return (
-    <div>
+    <div {...stylex.props(styles.page)}>
       <header {...stylex.props(styles.header)}>
         <Heading level={1} size="xl3">
           Changelog
