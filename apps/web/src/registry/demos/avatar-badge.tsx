@@ -9,8 +9,8 @@ const styles = stylex.create({
 export default function AvatarWithBadge() {
   return (
     <Avatar>
-      <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-      <AvatarFallback>CN</AvatarFallback>
+      <AvatarImage src="https://github.com/rudrodip.png" alt="@rudrodip" />
+      <AvatarFallback>RD</AvatarFallback>
       <AvatarBadge xstyle={styles.online} />
     </Avatar>
   )

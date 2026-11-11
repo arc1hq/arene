@@ -18,26 +18,26 @@ export default function AvatarDemo() {
   return (
     <HStack align="center" gap={6} wrap="wrap">
       <Avatar>
-        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>CN</AvatarFallback>
+        <AvatarImage src="https://github.com/rudrodip.png" alt="@rudrodip" />
+        <AvatarFallback>RD</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>ER</AvatarFallback>
+        <AvatarImage src="https://github.com/ry.png" alt="@ry" />
+        <AvatarFallback>RY</AvatarFallback>
         <AvatarBadge xstyle={styles.online} />
       </Avatar>
       <AvatarGroup>
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="https://github.com/rudrodip.png" alt="@rudrodip" />
+          <AvatarFallback>RD</AvatarFallback>
         </Avatar>
         <Avatar>
-          <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-          <AvatarFallback>LR</AvatarFallback>
+          <AvatarImage src="https://github.com/rudro-jamie.png" alt="@rudro-jamie" />
+          <AvatarFallback>RJ</AvatarFallback>
         </Avatar>
         <Avatar>
-          <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-          <AvatarFallback>ER</AvatarFallback>
+          <AvatarImage src="https://github.com/sachigoyal.png" alt="@sachigoyal" />
+          <AvatarFallback>SG</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>

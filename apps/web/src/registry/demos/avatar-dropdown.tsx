@@ -30,8 +30,8 @@ export default function AvatarDropdown() {
         }
       >
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarImage src="https://github.com/rudrodip.png" alt="@rudrodip" />
+          <AvatarFallback>RD</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent xstyle={styles.menu}>
