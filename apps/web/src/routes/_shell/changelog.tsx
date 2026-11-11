@@ -1,21 +1,42 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { Heading } from "@ui/base/heading"
 import { VStack } from "@ui/base/stack"
-import { color, leading, radius, shadow, space, text } from "@ui/theme/tokens.stylex"
-import { ChangeText } from "@/components/changelog-change"
+import {
+  color,
+  duration,
+  ease,
+  leading,
+  radius,
+  shadow,
+  space,
+  text,
+} from "@ui/theme/tokens.stylex"
 import {
   changeKinds,
   formatReleaseDate,
   releaseShotPath,
   releases,
+  type Change,
   type Release,
 } from "@/lib/changelog"
+import { pageHead } from "@/lib/page-head"
 import { shell } from "@/styles/tokens.stylex"
+
+const description = "New components, changes and fixes in carbon, newest first."
 
 const wide = "@container (min-width: 48rem)"
 
 const styles = stylex.create({
+  header: { marginBlockEnd: space.s16 },
+  description: {
+    maxInlineSize: "30.25em",
+    color: color.mutedForeground,
+    marginBlockStart: space.s3,
+    fontSize: text.base,
+    lineHeight: leading.base,
+    textWrap: "pretty",
+  },
   timeline: {
     display: "flex",
     flexDirection: "column",
@@ -94,21 +115,46 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
   },
+  link: {
+    color: color.foreground,
+    textDecorationLine: "underline",
+    textDecorationColor: {
+      default: color.transparent,
+      ":hover": `color-mix(in oklab, ${color.foreground} 60%, transparent)`,
+    },
+    textUnderlineOffset: "4px",
+    transitionProperty: "text-decoration-color",
+    transitionDuration: duration.color,
+    transitionTimingFunction: ease.standard,
+  },
 })
 
-export const Route = createFileRoute("/_shell/changelog/")({ component: Timeline })
+export const Route = createFileRoute("/_shell/changelog")({
+  head: () => pageHead({ title: "Changelog", description, path: "/changelog" }),
+  component: Changelog,
+})
 
-function Timeline() {
+function Changelog() {
   return (
-    <div {...stylex.props(styles.timeline)}>
-      {releases.map((release, index) => (
-        <ReleaseEntry key={release.id} release={release} eager={index === 0} />
-      ))}
+    <div>
+      <header {...stylex.props(styles.header)}>
+        <Heading level={1} size="xl3">
+          Changelog
+        </Heading>
+        <p {...stylex.props(styles.description)}>{description}</p>
+      </header>
+
+      <div {...stylex.props(styles.timeline)}>
+        {releases.map((release, index) => (
+          <ReleaseEntry key={release.id} release={release} eager={index === 0} />
+        ))}
+      </div>
     </div>
   )
 }
 
 function ReleaseEntry({ release, eager }: { release: Release; eager: boolean }) {
+  const { shot } = release
   const count = release.changes.length
 
   return (
@@ -132,16 +178,16 @@ function ReleaseEntry({ release, eager }: { release: Release; eager: boolean }) 
           <p {...stylex.props(styles.summary)}>{release.summary}</p>
         </VStack>
 
-        {release.shot && (
+        {shot && (
           <figure {...stylex.props(styles.frame)}>
             <div {...stylex.props(styles.panel)}>
               {(["light", "dark"] as const).map((scheme) => (
                 <img
                   key={scheme}
                   src={releaseShotPath(release.id, scheme)}
-                  alt={release.shot?.alt}
-                  width={release.shot?.width}
-                  height={release.shot?.height}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
                   loading={eager ? "eager" : "lazy"}
                   decoding="async"
                   data-scheme-image={scheme}
@@ -174,5 +220,14 @@ function ReleaseEntry({ release, eager }: { release: Release; eager: boolean }) 
         </dl>
       </VStack>
     </section>
+  )
+}
+
+function ChangeText({ change }: { change: Change }) {
+  if (!change.doc) return change.text
+  return (
+    <Link to="/docs/$" params={{ _splat: change.doc }} {...stylex.props(styles.link)}>
+      {change.text}
+    </Link>
   )
 }

@@ -194,7 +194,7 @@ Four things StyleX cannot express, and where each lives:
 | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | Pierre Highlights spans, `.mdx-steps` counters, file-tree keyframes, alert description margins                  | `packages/ui/mdx.css`             |
 | `@property`, scroll-driven masks, drawer gestures, icon sizing                                                    | `packages/ui/interop.css`         |
-| `.no-transitions`, `::selection`, `.typeset-docs`, the prose measure and heading scroll margin, `[data-active]` on TOC items, the pre-hydration collapsed rail, the install-tabs heading row margins, the margin around code blocks and file trees in prose | `apps/web/src/styles/globals.css` |
+| `.no-transitions`, `::selection`, `.typeset-docs`, the changelog's light/dark screenshot swap (`data-scheme-image`), the prose measure and heading scroll margin, `[data-active]` on TOC items, the pre-hydration collapsed rail, the install-tabs heading row margins, the margin around code blocks and file trees in prose | `apps/web/src/styles/globals.css` |
 | Everything else                                                                                                   | `stylex.create()`                 |
 
 Choose the styling mechanism based on who owns the state:
@@ -218,6 +218,13 @@ Shared styling conventions:
 - **Reduced motion is `0s`**, except where the motion is the message: the spinner, the skeleton sweep and the indeterminate progress sweep keep moving, and the skeleton and progress swap their sweeps for an opacity pulse
 - **Field state comes from Base UI.** `Field` wraps `Field.Root`; controls read its callback state. `field-state.ts` publishes that state for layout parts and preserves explicitly requested invalid styling while disabled, because Base UI clears validity for disabled controls. `FieldContext` holds only layout.
 - **Direction.** Prefer logical properties. DirectionProvider and full RTL support are not currently provided; document LTR assumptions where physical transforms or offsets require them.
+
+## Changelog (apps/web)
+
+`/changelog` is one route, `src/routes/_shell/changelog.tsx`, rendering `releases` from `src/lib/changelog.ts`, newest first. A release is a date, a title, a summary, an optional screenshot and a list of changes, each `added`, `changed` or `fixed`, linking a docs slug when it names one.
+
+- Screenshots are `public/changelog/<id>-light.webp` and `-dark.webp`. Both are rendered and `globals.css` hides one by `data-scheme-image`, using the `.dark` rule plus `prefers-color-scheme` twin, because a `<picture>` media query cannot follow the theme toggle
+- `scripts/changelog-shots.mjs` takes them at 2x over the Chrome DevTools protocol, with the dev server running (`node scripts/changelog-shots.mjs` from `apps/web`). A shot is a docs page's viewport or one of its preview stages, cropped a few pixels inside the stage's edge. Its `width` and `height` in `changelog.ts` must match the file, or the image box shifts as it loads
 
 ## App shell (apps/web)
 
