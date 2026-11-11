@@ -78,6 +78,9 @@ function Home() {
           <Link to="/docs/$" params={{ _splat: docsEntrySlug }} {...stylex.props(styles.link)}>
             docs
           </Link>
+          <Link to="/changelog" {...stylex.props(styles.link)}>
+            changelog
+          </Link>
           <a
             href={siteConfig.socials.github}
             target="_blank"
