@@ -1,13 +1,14 @@
 "use client"
 
 import type { CSSProperties } from "react"
-import { use, useState } from "react"
+import { use } from "react"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 
-import { stateStyles } from "@ui/lib/state-styles"
 import { FieldStateContext } from "@ui/lib/field-state"
+import { useFocusVisible } from "@ui/lib/focus-visible"
+import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, radius, shadow, space } from "@ui/theme/tokens.stylex"
 
@@ -161,15 +162,14 @@ function Slider<Value extends number | readonly number[]>({
 
 function SliderThumb({ index, invalid }: { index: number; invalid: boolean }) {
   const fieldState = use(FieldStateContext)
-  const [focusVisible, setFocusVisible] = useState(false)
+  const { focusVisible, setFocusVisible, focusProps } = useFocusVisible()
 
   return (
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
       data-focus-visible={focusVisible ? "" : undefined}
       index={index}
-      onFocus={(event) => setFocusVisible(event.target.matches(":focus-visible"))}
-      onBlur={() => setFocusVisible(false)}
+      {...focusProps}
       onKeyDown={() => setFocusVisible(true)}
       {...stateStyles((state) => [
         styles.thumb,

@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, use } from "react"
+import { createContext, use, type CSSProperties } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -26,7 +26,6 @@ const buttonDestructiveEdge = "oklch(0 0 0 / 20%)"
 const buttonDestructiveSheen = "oklch(1 0 0 / 20%)"
 const buttonReflection = "oklch(1 0 0 / 10%)"
 const keyHoverBg = "light-dark(oklch(0.96 0 0), oklch(0.245 0 0))"
-const buttonSecondaryHoverBg = "light-dark(oklch(0.94 0 0), oklch(0.3 0 0))"
 
 type ButtonGroupOrientation = "horizontal" | "vertical"
 
@@ -120,9 +119,9 @@ const variants = stylex.create({
   },
   secondary: {
     "--carbon-border-color": color.transparent,
-    backgroundColor: { default: color.secondary, ":hover": buttonSecondaryHoverBg },
+    backgroundColor: { default: color.secondary, ":hover": color.secondaryHoverBg },
     color: color.secondaryForeground,
-    "--carbon-menu-open-bg": buttonSecondaryHoverBg,
+    "--carbon-menu-open-bg": color.secondaryHoverBg,
     "--carbon-menu-open-fg": color.secondaryForeground,
   },
   ghost: {
@@ -282,12 +281,13 @@ const buttonStyles = {
 type ButtonVariant = keyof typeof variants
 type ButtonSize = keyof typeof sizes
 
-type ButtonProps = Omit<ButtonPrimitive.Props, "className"> & {
+type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "style"> & {
   variant?: ButtonVariant
   size?: ButtonSize
   iconPosition?: "start" | "end" | "both"
   xstyle?: StyleXStyles
   className?: string
+  style?: CSSProperties
 }
 
 function Button({
@@ -296,6 +296,7 @@ function Button({
   iconPosition,
   xstyle,
   className,
+  style,
   ...props
 }: ButtonProps) {
   const grouped = use(ButtonGroupContext)
@@ -324,6 +325,7 @@ function Button({
       {...sx}
       {...props}
       className={clsx("carbon-icons", sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }

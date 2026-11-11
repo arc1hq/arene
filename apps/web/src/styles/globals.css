@@ -103,6 +103,15 @@
   }
 }
 
+.typeset-docs
+  :where(
+    [data-slot="code-block"][data-frame="tray"],
+    [data-slot="code-block-tabs"]:not([data-slot="code-block-tabs"] *),
+    [data-slot="files"]
+  ):not(.not-typeset *) {
+  margin-block: 1.5rem;
+}
+
 .typeset-docs > :where(p, ul, ol, blockquote, h2, h3, h4, dl, hr, [data-slot="alert"]),
 .typeset-docs :where(.mdx-steps) :where(p) {
   max-inline-size: 44.35em;

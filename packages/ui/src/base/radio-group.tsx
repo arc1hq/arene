@@ -57,6 +57,8 @@ const styles = stylex.create({
 const radioGroupStyles = {
   group: styles.group,
   item: styles.item,
+  indicator: styles.indicator,
+  indicatorHidden: styles.indicatorHidden,
   choice: states.choice,
   checked: states.choiceChecked,
   disabled: states.disabled,

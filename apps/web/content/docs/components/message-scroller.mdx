@@ -1,0 +1,560 @@
+---
+title: Message Scroller
+description: A chat scroll container that anchors turns, opens saved transcripts, follows streamed replies, loads history without jumping, and jumps to any message.
+group: Components
+---
+
+<ComponentPreview name="message-scroller-demo" />
+
+A streamed reply changes the transcript while someone may be reading it. The
+scroller keeps the reader's place through that: it moves the view only when the
+reader asked to move, starts each new turn near the top with part of the last
+one still in view, follows a reply only while the reader is at the live edge,
+and keeps the visible row in place when layout above it changes.
+
+It owns the scroll viewport and nothing else. Messages, model state, transport
+and persistence stay in your code. The behaviour comes from the headless
+`@shadcn/react/message-scroller` package; this component adds carbon's frame,
+scrollbar, edge fade and jump button on top.
+
+## Installation
+
+<ComponentInstall name="message-scroller">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @shadcn/react @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page,
+which hides the jump button's screen-reader label and draws the focus ring.
+The viewport also needs `interop.css`, whose `scroll-fade-y` mask fades the transcript at the
+edge it can scroll toward, and which sizes the button's icon.
+
+</Step>
+
+<Step>
+
+Add [Button](/docs/components/button). The jump button renders it.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="message-scroller" title="components/ui/message-scroller.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@ui/base/message-scroller"
+```
+
+```tsx
+<MessageScrollerProvider>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        {messages.map((message) => (
+          <MessageScrollerItem
+            key={message.id}
+            messageId={message.id}
+            scrollAnchor={message.role === "user"}
+          >
+            {message.text}
+          </MessageScrollerItem>
+        ))}
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+A row can hold anything. The examples on this page draw each turn as a
+[Message](/docs/components/message) with a [Bubble](/docs/components/bubble)
+in it, but the scroller does not depend on either.
+
+`MessageScroller` fills its parent, so put it in a box with a fixed or
+flex-constrained height. Inside a [Card](/docs/components/card), give the
+`CardContent` around it `flexGrow: 1`, `minHeight: 0` and no inline padding;
+`MessageScrollerContent` brings its own.
+
+## Composition
+
+```text
+MessageScrollerProvider
+└── MessageScroller
+    ├── MessageScrollerViewport
+    │   └── MessageScrollerContent
+    │       └── MessageScrollerItem
+    └── MessageScrollerButton
+```
+
+- `MessageScrollerProvider` renders nothing. It holds the scroll state and the
+  behaviour props, and the hooks read from it, so a control outside the frame,
+  in a card header or a toolbar, can drive the transcript as long as it sits
+  inside the provider.
+- `MessageScroller` is the frame. It lays out the viewport and positions the
+  button.
+- `MessageScrollerViewport` is the element that scrolls. It keeps the visible
+  row in place when older rows are prepended.
+- `MessageScrollerContent` is the transcript column, a live region that
+  announces new rows.
+- `MessageScrollerItem` is one row. Wrap every direct child of the content in
+  one, whether it is a message, a date marker or a typing row, so the scroller
+  can measure it, anchor to it and jump to it.
+- `MessageScrollerButton` scrolls to the latest message, or to the start with
+  `direction="start"`. It shows only while there is something to scroll to.
+
+## Anchoring turns
+
+An anchor is the row a new turn starts from. Give it `scrollAnchor`. When an
+anchored row is appended, the viewport moves it near the top and the reply
+grows into the space below, instead of the view snapping to the bottom.
+
+An appended row without `scrollAnchor` moves nothing. Switch the anchor to the
+assistant below and send: the question arrives without moving the view, and
+the reply is what settles at the top.
+
+<ComponentPreview name="message-scroller-anchoring" />
+
+## Group chat
+
+Anchoring is not tied to a role. Mark whichever row starts a turn in your
+product: the message that asks the model to respond, a "Marcus joined" marker,
+a handoff to a person. Typing indicators and history controls should not
+anchor.
+
+```tsx
+<MessageScrollerItem messageId="marcus-joined" scrollAnchor>
+  <Marker variant="separator">
+    <MarkerContent>Marcus joined the chat</MarkerContent>
+  </Marker>
+</MessageScrollerItem>
+```
+
+<ComponentPreview name="message-scroller-group-chat" />
+
+## Keeping context visible
+
+`scrollPreviousItemPeek` keeps a slice of the previous row in view above a new
+anchor, so the question still reads as part of the same thread. The default is
+`64` pixels, added to `scrollMargin`.
+
+<ComponentPreview name="message-scroller-previous-context" />
+
+## Following a stream
+
+With `autoScroll`, a reply that is streaming stays in view while the reader is
+at the live edge. A wheel, a touch drag, a scroll key or the scrollbar releases
+it, and so does a jump to a message. New text then arrives without moving
+the reader. `MessageScrollerButton` and `scrollToEnd` start following again.
+
+`autoScroll` works with anchoring. The anchored question settles near the top,
+the reply streams into the room below it, and once the reply fills the
+viewport the view follows it.
+
+<ComponentPreview name="message-scroller-streaming" />
+
+The status in that card reads `end` from `useMessageScrollerScrollable`. It is
+`false` while the view follows, because following keeps the reader at the
+bottom, and `true` once the reader scrolls away and text keeps arriving below.
+
+Pass `aria-busy` to `MessageScrollerContent` while a turn streams. The log
+announces a reply's row when it is added, which is when it holds only its first
+words; while the content is busy, a screen reader that supports `aria-busy`
+waits and reads the finished row.
+
+## Opening position
+
+`defaultScrollPosition` sets where a saved thread opens, once, on the first
+render that has rows. `"last-anchor"` opens at the last anchored row with its
+reply below, which is usually where the reader left off. It falls back to
+`"end"` when there is no anchor or the last turn already fits. `"end"`, the
+default, opens at the bottom and `"start"` at the top.
+
+<ComponentPreview name="message-scroller-opening-position" />
+
+The demo loads its transcript after a short delay, the way a saved thread
+arrives from a request, and the position applies when the rows do. Remount the
+provider with a new `key` to open a different thread.
+
+A scroll container always paints at its top before script runs. For `"end"`
+and `"last-anchor"`, the viewport carries `data-pending-scroll` until the
+opening position is applied, and the component hides it while that attribute
+is there, so the first frame shows the empty frame rather than the oldest
+messages followed by a jump. A prerendered page needs nothing more: the
+attribute is in the HTML, and the viewport shows once the page has hydrated.
+`"start"` never hides the viewport.
+
+To show a prerendered transcript at its end before hydration, put a script
+right after the viewport that scrolls it to the bottom and removes the
+attribute itself.
+
+```tsx
+const id = useId()
+
+<MessageScroller>
+  <MessageScrollerViewport id={id} suppressHydrationWarning>
+    <MessageScrollerContent>{/* transcript */}</MessageScrollerContent>
+  </MessageScrollerViewport>
+  <script
+    dangerouslySetInnerHTML={{
+      __html: `(() => {
+        const viewport = document.getElementById(${JSON.stringify(id)})
+        if (!viewport) return
+        viewport.scrollTop = viewport.scrollHeight
+        viewport.removeAttribute("data-pending-scroll")
+      })()`,
+    }}
+  />
+  <MessageScrollerButton />
+</MessageScroller>
+```
+
+The script only runs from the server's HTML, so it covers the first load and
+not a client navigation, where the attribute does the work as before. It is
+only for `"end"`: it scrolls to the bottom, so with `"last-anchor"` the view
+would show the end and then jump to the anchor. Leave it out when the rows
+load on the client. Under a Content Security Policy, give the script a `nonce`.
+
+## Loading earlier messages
+
+When rows are prepended, the viewport keeps the first visible message where it
+was, so the reader stays on the same line while history loads above. Give rows
+stable `messageId` values: that is the row the viewport holds still. Pass
+`preserveScrollOnPrepend={false}` to the viewport to turn this off.
+
+<ComponentPreview name="message-scroller-load-history" />
+
+:::note
+Keep the "load earlier" control out of `MessageScrollerContent`, or at least
+out of its first row. The viewport recognises a prepend by its old first row
+moving down. A control that stays first while history is inserted after it
+hides the prepend, and the view jumps.
+:::
+
+## Animating new messages
+
+A row can animate in. Put the entrance on the message inside
+`MessageScrollerItem`, not on the item: the scroller places a row by its
+measured box, and a transform on the item moves that box while the scroller
+is measuring it. Animate `transform` and `opacity` only. Height, margin and
+padding change the layout the scroller is positioning.
+
+```tsx
+const rise = stylex.keyframes({
+  from: { opacity: 0, transform: `translateY(${space.s6})` },
+  to: { opacity: 1, transform: "none" },
+})
+
+const styles = stylex.create({
+  enter: {
+    animationName: rise,
+    animationDuration: {
+      default: duration.panel,
+      "@media (prefers-reduced-motion: reduce)": "0s",
+    },
+    animationTimingFunction: ease.decelerate,
+  },
+})
+
+<MessageScrollerItem messageId={message.id} scrollAnchor>
+  <Message align="end" xstyle={styles.enter}>
+    {/* bubble */}
+  </Message>
+</MessageScrollerItem>
+```
+
+<ComponentPreview name="message-scroller-animation" />
+
+An animation runs whenever its element mounts, including in the first render
+of a saved thread, so the demo animates only the messages sent after the page
+loaded.
+
+## Jumping to messages
+
+`useMessageScroller` returns `scrollToMessage`, `scrollToStart` and
+`scrollToEnd`, for search results, permalinks, outlines and toolbar buttons.
+
+```tsx
+const { scrollToMessage, scrollToStart, scrollToEnd } = useMessageScroller()
+
+scrollToMessage("user-3", { align: "start", behavior: "smooth" })
+```
+
+<ComponentPreview name="message-scroller-commands" />
+
+`scrollToMessage` targets the `messageId` on an item. It returns `true` when
+the scroll ran or was queued, not when the row is in view. Called before the
+rows mount, it queues the target, which covers a permalink resolved on the
+client. Once rows have mounted, an unknown id returns `false`.
+
+## Tracking the reader's position
+
+`useMessageScrollerVisibility` returns `currentAnchorId`, the anchored turn the
+reader is in, and `visibleMessageIds`, the rows on screen in document order.
+`currentAnchorId` stays set after its row scrolls above the viewport, so it
+answers "which question am I reading the answer to".
+
+<ComponentPreview name="message-scroller-visibility" />
+
+Visibility is tracked only while something subscribes to the hook, and only
+rows with a `messageId` take part.
+
+## Reading scroll state
+
+`useMessageScrollerScrollable` returns `{ start, end }`, the edges the viewport
+can still scroll toward. The reader is at the top when `start` is `false`, at
+the latest message when `end` is `false`, and everything fits when both are.
+While `autoScroll` follows a stream, `end` stays `false`. To style the scroller
+from this state, read `data-scrollable` instead.
+
+<ComponentPreview name="message-scroller-scrollable" />
+
+## Virtualization
+
+The scroller renders every row as real DOM, so selection, find-in-page and
+screen readers reach all of it, and `skipOffscreen` lets the browser skip the
+rows far from view. For a transcript too long for that, let a virtualizer such
+as TanStack Virtual own the rows, with the viewport as its scroll element.
+
+`MessageScrollerContent` spaces its rows with a `1.5rem` `rowGap` and pads
+them with `1rem`. Under a virtualizer its only child is the list, and each row
+sits at an offset the virtualizer computes, so neither reaches the rows. Pass
+the gap to the virtualizer as `gap`. Move the block padding into it as well:
+remove it through `xstyle` and pass it as `paddingStart` and `paddingEnd`, so
+the visible range and `scrollToIndex` are computed from where the rows are
+drawn.
+
+```tsx
+import { useRef, type ReactNode } from "react"
+import * as stylex from "@stylexjs/stylex"
+import { useVirtualizer } from "@tanstack/react-virtual"
+
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@ui/base/message-scroller"
+
+const styles = stylex.create({
+  content: { paddingBlock: 0 },
+  list: { position: "relative", width: "100%" },
+  listHeight: (height: number) => ({ height: `${height}px` }),
+  row: { position: "absolute", insetBlockStart: 0, insetInlineStart: 0, width: "100%" },
+  rowOffset: (start: number) => ({ transform: `translateY(${start}px)` }),
+})
+
+function VirtualTranscript({ messages }: { messages: { id: string; content: ReactNode }[] }) {
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const virtualizer = useVirtualizer({
+    count: messages.length,
+    getScrollElement: () => viewportRef.current,
+    getItemKey: (index) => messages[index]?.id ?? index,
+    estimateSize: () => 96,
+    gap: 24,
+    paddingStart: 16,
+    paddingEnd: 16,
+    overscan: 8,
+  })
+
+  return (
+    <MessageScrollerProvider>
+      <MessageScroller>
+        <MessageScrollerViewport ref={viewportRef}>
+          <MessageScrollerContent xstyle={styles.content}>
+            <div {...stylex.props(styles.list, styles.listHeight(virtualizer.getTotalSize()))}>
+              {virtualizer.getVirtualItems().map((row) => (
+                <div
+                  key={row.key}
+                  ref={virtualizer.measureElement}
+                  data-index={row.index}
+                  {...stylex.props(styles.row, styles.rowOffset(row.start))}
+                >
+                  {messages[row.index]?.content}
+                </div>
+              ))}
+            </div>
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+        <MessageScrollerButton />
+      </MessageScroller>
+    </MessageScrollerProvider>
+  )
+}
+```
+
+The rows are not `MessageScrollerItem`s, so anchoring, prepend preservation,
+visibility tracking and `scrollToMessage` do not reach them, and
+`"last-anchor"` opens at the end. Following a stream, the `"start"` and
+`"end"` opening positions and the jump button still work, because they read
+only the viewport and the content's size. Jump to a row with the virtualizer's `scrollToIndex`.
+
+## Accessibility
+
+`MessageScrollerViewport` is a focusable region named "Messages", so keyboard
+users can focus the transcript and scroll it with the arrow, page, home and end
+keys. While it has keyboard focus, the frame draws an inset ring. Pass `aria-label` to name it after the conversation.
+
+`MessageScrollerContent` is a `role="log"` live region with
+`aria-relevant="additions"`. New rows are announced; edits to a row as it
+streams are not.
+
+`MessageScrollerButton` renders a real button with a hidden label, "Scroll to
+latest" or "Scroll to start". When there is nothing to scroll to, it is `inert`
+and leaves the tab order, so it never becomes a focus stop that does nothing.
+
+## API reference
+
+Every part wraps the `@shadcn/react/message-scroller` part of the same name and
+accepts its props. The parts that render an element also take `xstyle`,
+`className` and `style`. `MessageScroller` takes no `ref`; put one on the
+viewport to reach the scrolling element.
+
+### MessageScrollerProvider
+
+| Prop                     | Type                                | Default |
+| ------------------------ | ----------------------------------- | ------- |
+| `autoScroll`             | `boolean`                           | `false` |
+| `defaultScrollPosition`  | `"start" \| "end" \| "last-anchor"` | `"end"` |
+| `scrollPreviousItemPeek` | `number`                            | `64`    |
+| `scrollMargin`           | `number`                            | `0`     |
+| `scrollEdgeThreshold`    | `number`                            | `8`     |
+
+`scrollMargin` is the space kept above a row that a command or an anchor
+aligns to. `scrollEdgeThreshold` is how near an edge still counts as at it,
+which decides when the button shows.
+
+### MessageScrollerViewport
+
+| Prop                      | Type      | Default      |
+| ------------------------- | --------- | ------------ |
+| `preserveScrollOnPrepend` | `boolean` | `true`       |
+| `aria-label`              | `string`  | `"Messages"` |
+| `role`                    | `string`  | `"region"`   |
+| `tabIndex`                | `number`  | `0`          |
+
+### MessageScrollerContent
+
+| Prop              | Type      | Default       |
+| ----------------- | --------- | ------------- |
+| `role`            | `string`  | `"log"`       |
+| `aria-relevant`   | `string`  | `"additions"` |
+| `aria-busy`       | `boolean` | —             |
+| `spacerClassName` | `string`  | —             |
+
+The content is a column with `1.5rem` between rows and `1rem` of padding.
+Change either through `xstyle`.
+
+### MessageScrollerItem
+
+| Prop           | Type      | Default |
+| -------------- | --------- | ------- |
+| `messageId`    | `string`  | —       |
+| `scrollAnchor` | `boolean` | `false` |
+
+For a long transcript, add `messageScrollerStyles.skipOffscreen` to each
+item's `xstyle`. It sets `content-visibility: auto`, so the browser skips
+layout and paint for rows far outside the viewport. A skipped row measures as a
+`10rem` placeholder until it has rendered once, so only use it where the
+scroller mounts on screen: a transcript that opens below the fold or in a
+hidden panel lands at the wrong opening position. It also clips anything a row
+draws outside its own box.
+
+### MessageScrollerButton
+
+| Prop           | Type                                                    | Default      |
+| -------------- | ------------------------------------------------------- | ------------ |
+| `direction`    | `"start" \| "end"`                                      | `"end"`      |
+| `behavior`     | `ScrollBehavior`                                        | `"smooth"`   |
+| `variant`      | [Button](/docs/components/button#api-reference) variant | `"outline"`  |
+| `size`         | [Button](/docs/components/button#api-reference) size    | `"icon-sm"`  |
+| `render`       | `ReactElement \| (props, state) => ReactElement`        | —            |
+| `nativeButton` | `boolean`                                               | `true`       |
+| `children`     | `ReactNode`                                             | arrow, label |
+
+The button renders [Button](/docs/components/button), and `render` replaces
+that button's element. A function `render` is Button's, so its state is Base
+UI Button's `{ disabled }`, not the headless part's `{ active, direction }`.
+Read those from the `data-active` and `data-direction` attributes on the
+element instead. It is centred over the bottom edge, or the top edge for
+`direction="start"`, and slides in and out of that edge as it shows and hides.
+
+### Hooks
+
+| Hook                           | Returns                                           |
+| ------------------------------ | ------------------------------------------------- |
+| `useMessageScroller`           | `{ scrollToMessage, scrollToStart, scrollToEnd }` |
+| `useMessageScrollerScrollable` | `{ start, end }`, the edges it can scroll toward  |
+| `useMessageScrollerVisibility` | `{ currentAnchorId, visibleMessageIds }`          |
+
+Each command takes `{ align, behavior, scrollMargin }`. `align` is `"start"`,
+`"center"`, `"end"` or `"nearest"`, `"start"` by default; `behavior` is
+`"auto"` by default. `scrollToStart` and `scrollToEnd` return `false` only
+before the viewport mounts.
+
+### messageScrollerStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key                  | What it is                                                     |
+| -------------------- | -------------------------------------------------------------- |
+| `root`               | The frame: a full-size, clipped, positioned column             |
+| `focused`            | The frame's inset ring, while the viewport has keyboard focus  |
+| `viewport`           | The scroller and its thin scrollbar                            |
+| `content`            | The transcript column, its row gap and padding                 |
+| `item`               | A row: no shrinking, no minimum width                          |
+| `skipOffscreen`      | `content-visibility: auto` for long transcripts                |
+| `button`             | The jump button's position and its slide                       |
+| `buttonInactive`     | Hidden: transparent, scaled down, ignoring the pointer         |
+| `directions`         | `start` and `end`: which edge the button sits on               |
+| `inactiveDirections` | `start` and `end`: the edge the hidden button slides back into |
+
+### Data attributes
+
+| Attribute                               | On              | Effect                                                       |
+| --------------------------------------- | --------------- | ------------------------------------------------------------ |
+| `data-slot="message-scroller"`          | the frame       | Targets the frame from a parent                              |
+| `data-slot="message-scroller-viewport"` | the scroller    | Targets the element that scrolls                             |
+| `data-slot="message-scroller-content"`  | the column      | Targets the transcript column                                |
+| `data-slot="message-scroller-item"`     | a row           | Targets one row                                              |
+| `data-slot="message-scroller-button"`   | the jump button | Targets the button; `data-variant` and `data-size` mirror it |
+| `data-scrollable`                       | frame, scroller | `"start"`, `"end"` or `"start end"`; absent when it fits     |
+| `data-autoscrolling`                    | frame, scroller | Present during a scroll to the latest message; hides the bar |
+| `data-pending-scroll`                   | frame, scroller | Present until the opening position applies; hides the view   |
+| `data-message-id`, `data-scroll-anchor` | a row           | Mirror `messageId` and `scrollAnchor`                        |
+| `data-direction`, `data-active`         | the jump button | Mirror `direction`, and whether there is anywhere to go      |

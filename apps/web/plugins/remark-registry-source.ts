@@ -4,7 +4,14 @@ import { installationPath, registryNamespace, type InstallMethod } from "../src/
 import { toConsumerSource } from "./consumer-source"
 import { clear, walk, type Attribute, type Node } from "./mdx-tree"
 import { recordEmbed } from "./embedded-sources"
-import { buildRegistry, componentSourcePath, componentsAddedBy, type Registry } from "./registry"
+import {
+  buildRegistry,
+  componentSourcePath,
+  componentsAddedBy,
+  libSourcePath,
+  type Registry,
+  type RegistryItem,
+} from "./registry"
 
 const REWRITTEN_LANGS = new Set(["ts", "tsx", "js", "jsx"])
 
@@ -27,6 +34,11 @@ const ROOTS = {
 } as const
 
 type Kind = keyof typeof ROOTS
+
+const INSTALL_SOURCES: Partial<Record<RegistryItem["type"], (name: string) => string>> = {
+  "registry:ui": componentSourcePath,
+  "registry:lib": libSourcePath,
+}
 
 export const TOOLING_SOURCES = {
   "scripts/stylex-lint.mjs": "../../scripts/stylex-lint.mjs",
@@ -159,7 +171,12 @@ function manualPackages(nodes: Node[]): string[] {
   return []
 }
 
-function assertManualDependencies(name: string, dependencies: string[], manual: Node[]) {
+function assertManualDependencies(
+  name: string,
+  source: string,
+  dependencies: string[],
+  manual: Node[],
+) {
   const expected = new Set(dependencies.map(unpinned))
   const listedPackages = new Set(manualPackages(manual))
   const missing = [...expected].filter((pkg) => !listedPackages.has(pkg))
@@ -171,7 +188,7 @@ function assertManualDependencies(name: string, dependencies: string[], manual: 
     extra.length > 0 && `extra ${extra.join(", ")}`,
   ].filter(Boolean)
   throw new Error(
-    `<ComponentInstall name="${name}">: the manual npm install fence disagrees with ${name}.tsx's imports (${problems.join("; ")})`,
+    `<ComponentInstall name="${name}">: the manual npm install fence disagrees with ${path.basename(source)}'s imports (${problems.join("; ")})`,
   )
 }
 
@@ -192,18 +209,20 @@ function expandInstall(node: Node, registry: Registry, file: File) {
   if (!name) throw new Error("<ComponentInstall> needs a `name` attribute")
 
   const item = registry.items.get(name)
-  if (!item || item.type !== "registry:ui") {
-    throw new Error(`<ComponentInstall> "${name}" is not a published registry component`)
+  const sourceOf = item && INSTALL_SOURCES[item.type]
+  if (!sourceOf) {
+    throw new Error(`<ComponentInstall> "${name}" is not a published registry component or lib`)
   }
 
   const manual = node.children ?? []
-  assertManualDependencies(name, item.dependencies ?? [], manual)
+  const source = sourceOf(name)
+  assertManualDependencies(name, source, item.dependencies ?? [], manual)
 
   const added = componentsAddedBy(registry, name)
-  for (const component of [name, ...added.map((dependency) => dependency.name)]) {
-    const source = componentSourcePath(component)
-    file.data._compiler?.addDependency(source)
-    if (file.path) recordEmbed(path.resolve(file.cwd, file.path), source)
+  const sources = [source, ...added.map((dependency) => componentSourcePath(dependency.name))]
+  for (const embedded of sources) {
+    file.data._compiler?.addDependency(embedded)
+    if (file.path) recordEmbed(path.resolve(file.cwd, file.path), embedded)
   }
 
   const links = added.map((component) => link(`/docs/${component.slug}`, component.title))

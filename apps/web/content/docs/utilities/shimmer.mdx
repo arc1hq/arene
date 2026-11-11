@@ -1,0 +1,200 @@
+---
+title: Shimmer
+description: A style map that sweeps a highlight across text while it streams.
+group: Utilities
+---
+
+<ComponentPreview name="shimmer-demo" />
+
+## Installation
+
+<ComponentInstall name="shimmer">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @stylexjs/stylex
+```
+
+</Step>
+
+<Step>
+
+Set up the StyleX compiler, if you have not already. See
+[Installation](/docs/installation).
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource file="src/lib/shimmer.ts" title="lib/shimmer.ts" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { shimmerStyles } from "@ui/lib/shimmer"
+```
+
+Merge `shimmerStyles.base` into the `stylex.props()` call of a text element.
+
+```tsx
+<p {...stylex.props(styles.text, shimmerStyles.base)}>Generating response…</p>
+```
+
+On a carbon component, pass it through `xstyle`, which the component merges
+last.
+
+```tsx
+<MarkerContent xstyle={shimmerStyles.base}>Thinking…</MarkerContent>
+```
+
+[Trace](/docs/components/trace) merges `base` into the title of a running line
+itself, so a trace needs nothing from this page unless you tune the sweep.
+
+| Key       | What it does                                                |
+| --------- | ----------------------------------------------------------- |
+| `base`    | Paints the text with a moving gradient and loops the sweep  |
+| `once`    | Plays a single sweep instead of looping                     |
+| `reverse` | Sweeps from right to left instead of left to right          |
+| `none`    | Turns the effect off and renders the text in its own colour |
+
+The gradient is built from `currentColor`, so the shimmer takes the element's
+text colour, from `mutedForeground` to a status colour, with nothing to set.
+The highlight is a `light-dark()` pair: a faded copy of the text colour in the
+light scheme, and a brighter one in the dark scheme, so it stays visible on a
+dark background. The text is painted with `background-clip: text`, and the
+highlight moves by animating `background-position`.
+
+`once`, `reverse` and `none` change `base`, so merge them after it.
+
+## With Marker
+
+The shimmer works on any element that renders text. A common use is a
+[Marker](/docs/components/marker) that shows a live status while an assistant
+works.
+
+<ComponentPreview name="marker-shimmer" />
+
+## Tuning
+
+Four custom properties tune the sweep: colour, duration, spread and angle. They
+inherit, so set them on the shimmering element or on any element above it, such
+as the list around a set of lines.
+
+On an element you style yourself, put them in an entry merged into the same
+`stylex.props()` call as `base`:
+
+```tsx
+const styles = stylex.create({
+  slow: { "--carbon-shimmer-duration": "3s" },
+})
+
+<p {...stylex.props(styles.text, shimmerStyles.base, styles.slow)}>…</p>
+```
+
+On a carbon component, set them with `style`, cast to `CSSProperties`. `xstyle`
+rejects a StyleX entry that sets only custom properties, because StyleX types
+it as having nothing in common with CSS properties.
+
+```tsx
+const slow = { "--carbon-shimmer-duration": "3s" } as CSSProperties
+
+<Trace style={slow}>…</Trace>
+```
+
+## Color
+
+Set `--carbon-shimmer-color` to pick the highlight colour. The default is
+derived from the text colour.
+
+<ComponentPreview name="shimmer-color" />
+
+## Duration
+
+Set `--carbon-shimmer-duration` to the length of one sweep. The default is
+`2s`.
+
+<ComponentPreview name="shimmer-duration" />
+
+## Spread
+
+Set `--carbon-shimmer-spread` to the width of the highlight band. The default
+is `calc(3ch + 40px)`: a fixed base plus a `3ch` term that grows with the font
+size.
+
+<ComponentPreview name="shimmer-spread" />
+
+## Angle
+
+Set `--carbon-shimmer-angle` to tilt the band. The default is `20deg`.
+
+<ComponentPreview name="shimmer-angle" />
+
+## Reverse
+
+The highlight sweeps from left to right. Merge `shimmerStyles.reverse` to sweep
+from right to left. carbon assumes a left-to-right layout, so in a
+right-to-left one, merge `reverse` to make the sweep follow the text.
+
+<ComponentPreview name="shimmer-reverse" />
+
+## Play once
+
+Merge `shimmerStyles.once` to play a single sweep, as a reveal when streaming
+finishes. Set `--carbon-shimmer-duration` to control how long it takes. The
+demo remounts the text to replay it.
+
+<ComponentPreview name="shimmer-once" />
+
+## Turning it off
+
+Merge `shimmerStyles.none` conditionally to stop the effect, for example when a
+response finishes streaming.
+
+<ComponentPreview name="shimmer-none" />
+
+## Reduced motion
+
+When the user prefers reduced motion, `base` drops the gradient and the
+animation, and the text renders in its own colour. There is nothing to
+configure.
+
+## API reference
+
+### shimmerStyles
+
+| Key       | Description                                                                       |
+| --------- | --------------------------------------------------------------------------------- |
+| `base`    | The gradient, `background-clip: text`, the transparent fill and the looping sweep |
+| `once`    | `animation-iteration-count: 1`                                                    |
+| `reverse` | `animation-direction: reverse`                                                    |
+| `none`    | Removes the gradient and the animation and restores the text fill                 |
+
+### CSS variables
+
+They inherit. See [Tuning](#tuning) for where to set them.
+
+| Variable                    | Default                                 | Effect                     |
+| --------------------------- | --------------------------------------- | -------------------------- |
+| `--carbon-shimmer-duration` | `2s`                                    | The length of one sweep    |
+| `--carbon-shimmer-spread`   | `calc(3ch + 40px)`                      | The width of the highlight |
+| `--carbon-shimmer-angle`    | `20deg`                                 | The tilt of the band       |
+| `--carbon-shimmer-color`    | A `light-dark()` tint of `currentColor` | The highlight colour       |

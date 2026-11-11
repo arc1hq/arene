@@ -1,0 +1,427 @@
+---
+title: Trace
+description: Displays the steps an agent takes, such as reasoning, tool calls and sources, as a list of lines.
+group: Components
+---
+
+<ComponentPreview name="trace-demo" />
+
+`Trace` is a list of lines. Each line has an icon, a title, and an optional
+description and status. A line can expand to show more detail, link to a page,
+or open a dialog or sheet. Every line has the same shape, so reasoning, tool
+calls, sources and plans built from it look and behave the same.
+
+Use it for the steps an agent takes, such as calling a tool, running a
+subagent or editing a file. Use [Marker](/docs/components/marker) for notes and
+dividers between turns.
+
+## Installation
+
+<ComponentInstall name="trace">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex @phosphor-icons/react clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `state-styles.ts` from the same
+page. The trace also needs `interop.css`, which sizes the icons inside a line.
+
+</Step>
+
+<Step>
+
+Install [Collapsible](/docs/components/collapsible), which an expanding line
+is built on, and [Shimmer](/docs/utilities/shimmer), which sweeps the title of
+a running line.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="trace" title="components/ui/trace.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Trace, TraceIcon, TraceLine, TraceTitle } from "@ui/base/trace"
+```
+
+```tsx
+<Trace>
+  <TraceLine>
+    <TraceIcon>
+      <MagnifyingGlassIcon />
+    </TraceIcon>
+    <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+  </TraceLine>
+</Trace>
+```
+
+Wrap the line in a `TraceCollapsible` to show more detail when it expands:
+
+```tsx
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@ui/base/trace"
+```
+
+```tsx
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Ran node --version</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## Composition
+
+```text
+Trace
+└── TraceLine
+    ├── TraceIcon
+    ├── TraceTitle
+    ├── TraceDescription
+    └── TraceIcon
+```
+
+A line that expands:
+
+```text
+Trace
+└── TraceCollapsible
+    ├── TraceCollapsibleTrigger
+    │   └── TraceLine
+    └── TraceCollapsibleContent
+```
+
+`TraceLine` is always the line. To make it a link or open a dialog, render it
+as that element with `render`. A line rendered as an `a` or a `button` shows a
+pointer, lights up on hover and shows a ring on keyboard focus:
+
+```tsx
+<TraceLine render={<a href="/docs" />}>…</TraceLine>
+```
+
+To make it expand, wrap it in `TraceCollapsibleTrigger`, which styles itself
+and adds the chevron.
+
+## Line
+
+A `TraceLine` on its own is a step with no detail to show. It reads as plain
+text and does not change on hover.
+
+<ComponentPreview name="trace-static" />
+
+## Status
+
+Set `status` on `TraceLine` when a step is running, has failed or has not
+started yet.
+
+<ComponentPreview name="trace-status" />
+
+| Status      | Use for                                                                       |
+| ----------- | ----------------------------------------------------------------------------- |
+| none        | Work that is done: "Ran pnpm install".                                        |
+| `"error"`   | Work that failed. Say so in the title: "Failed to run pnpm lint".             |
+| `"running"` | Work in progress. Write the title in the present tense: "Running pnpm build". |
+| `"pending"` | Work that has not started, such as a plan step: "Run pnpm test".              |
+
+An error line turns destructive and keeps that colour on hover. A pending line
+is dimmed. A running line sweeps its title with
+[`shimmerStyles.base`](/docs/utilities/shimmer). The icon is yours to choose;
+the examples use a [Spinner](/docs/components/spinner) while a step runs.
+
+## Description
+
+Put secondary text such as a diff stat, a duration or a count in a
+`TraceDescription` after the `TraceTitle`. It is set in the mono face at the
+metadata size, and it does not truncate: the title gives way first.
+
+<ComponentPreview name="trace-description" />
+
+## Collapsible
+
+Wrap the line in a `TraceCollapsible` to show more detail when it expands. Put
+the `TraceLine` inside `TraceCollapsibleTrigger` and the detail in
+`TraceCollapsibleContent`. The trigger adds a chevron to the end of the line,
+which turns when the row opens, and the content hangs under the title behind a
+hairline guide.
+
+<ComponentPreview name="trace-collapsible" />
+
+`TraceCollapsibleContent` mutes its text. A block with its own surface keeps
+its own colour: a [Code Block](/docs/components/code-block) sets the foreground
+colour on its panel, so the output in the examples is not muted.
+
+## Open state
+
+Rows start closed. Use `defaultOpen` on `TraceCollapsible` to start open, or
+`open` with `onOpenChange` to control a row.
+
+<ComponentPreview name="trace-open" />
+
+To open a row while it streams and let the reader's click win, pass
+`open ?? running`. The thinking row in the demo at the top of the page does
+this: it opens while the reasoning streams in and closes when it ends, unless
+the reader has opened or closed it themselves.
+
+```tsx
+const [open, setOpen] = useState<boolean>()
+
+<TraceCollapsible open={open ?? running} onOpenChange={setOpen}>
+  <TraceCollapsibleTrigger>
+    <TraceLine status={running ? "running" : undefined}>…</TraceLine>
+  </TraceCollapsibleTrigger>
+  <TraceCollapsibleContent>{text}</TraceCollapsibleContent>
+</TraceCollapsible>
+```
+
+## Link
+
+Render the `TraceLine` as an anchor, or as your router's link component. For a
+new tab, end the line with an arrow-up-right icon and add "(opens in a new tab)"
+to the title, visually hidden with `states.srOnly`.
+
+<ComponentPreview name="trace-link" />
+
+```tsx
+<TraceLine render={<a href="https://docs.astro.build" target="_blank" rel="noreferrer" />}>
+  <TraceTitle>
+    Install Astro
+    <span {...stylex.props(states.srOnly)}> (opens in a new tab)</span>
+  </TraceTitle>
+  <TraceIcon>
+    <ArrowUpRightIcon />
+  </TraceIcon>
+</TraceLine>
+```
+
+## Dialog
+
+Render the `TraceLine` as the [Dialog](/docs/components/dialog)'s trigger. The
+dialog owns its open state, Escape and focus return. The trigger goes in the
+line's `render`, not the other way round: a trigger expects to render a native
+`button`, and the line is a `span` by default.
+
+<ComponentPreview name="trace-dialog" />
+
+```tsx
+<Dialog>
+  <TraceLine render={<DialogTrigger />}>
+    <TraceTitle>Searched the web for cache keys</TraceTitle>
+    <TraceIcon>
+      <CaretRightIcon />
+    </TraceIcon>
+  </TraceLine>
+  <DialogContent>…</DialogContent>
+</Dialog>
+```
+
+## Sheet
+
+The same shape as the dialog, with a [Sheet](/docs/components/sheet). A
+[Drawer](/docs/components/drawer) or [Popover](/docs/components/popover) works
+the same way.
+
+<ComponentPreview name="trace-sheet" />
+
+## Group
+
+Put lines that sit next to each other in a `Trace`. It stacks them with a
+small gap and gives every row the full width to truncate in.
+
+<ComponentPreview name="trace-group" />
+
+## Sources
+
+A collapsible row whose content is a `Trace` of [link](#link) lines, one per
+source the agent read.
+
+<ComponentPreview name="trace-sources" />
+
+## Nesting
+
+A row's content can hold another `Trace`, so a summary expands into steps and a
+step into its output. Set the parent's status and title from its children.
+Pass `keepMounted` to a `TraceCollapsibleContent` that holds rows, so the rows
+inside keep their open state while the parent is closed.
+
+<ComponentPreview name="trace-steps" />
+
+## Whole turn
+
+Three levels: the turn, a summary, and the rows. Text between steps sits
+between two `Trace` lists.
+
+<ComponentPreview name="trace-turn" />
+
+## Accessibility
+
+`Trace` adds no roles of its own. Each line gets its semantics from the
+element that wraps it.
+
+- A `TraceLine` on its own is a `span`. It is read as text and is not a tab
+  stop.
+- Inside a `TraceCollapsibleTrigger` it is the content of a button with
+  `aria-expanded`. Rendered as a link, or as the trigger of a dialog or sheet,
+  it is that element, with its keyboard and focus behaviour.
+- `TraceIcon` is hidden from assistive technology, so `TraceTitle` is the
+  accessible name. Write it as a sentence that says what happened, such as
+  "Edited trace.tsx", not just "trace.tsx".
+- Status is shown with colour and motion, so put it in the title too: "Running
+  pnpm build" while it runs, "Failed to run pnpm build" when it fails.
+- For a line that changes from running to done while it streams, pass
+  `role="status"` to the line, so assistive technology announces the new
+  title. The line has to stay mounted, because a live region announces changes
+  inside it, not a region that replaces it, and it cannot sit in a trigger,
+  whose content is the button's name. Leave the role off the `Trace`: a status
+  region is read whole on every change, so when its rows stream detail, like
+  the reasoning in the demo at the top of the page, each chunk reads the list
+  again. Inside a [Message Scroller](/docs/components/message-scroller), the
+  transcript's log announces each row when it is added.
+- The shimmer on a running title stops when the reader prefers reduced motion.
+  The title still says what is happening.
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+Every part also takes `xstyle` and `className`. `Trace`, `TraceLine`,
+`TraceIcon`, `TraceTitle` and `TraceDescription` take `style` as real inline
+CSS, merged over the compiled styles.
+
+### Trace
+
+A `div` that stacks its rows.
+
+### TraceLine
+
+One line: icons, a title and a description. It is a `span`, so it is not a
+button or a tab stop until `render` makes it an `a` or a `button`.
+
+| Prop     | Type                                | Default |
+| -------- | ----------------------------------- | ------- |
+| `status` | `"running" \| "error" \| "pending"` | —       |
+
+### TraceIcon
+
+A decorative icon slot, hidden from assistive technology. Before the title it
+names the action; after it, it is the indicator, and it sits closer to the text
+before it.
+
+### TraceTitle
+
+One sentence on one line. It truncates, and it shimmers while its line is
+running.
+
+### TraceDescription
+
+Secondary text after the title, such as a count or a duration. It does not
+truncate.
+
+### TraceCollapsible
+
+A row that expands. It wraps [Collapsible](/docs/components/collapsible) and
+accepts its props.
+
+| Prop           | Type                               | Default |
+| -------------- | ---------------------------------- | ------- |
+| `open`         | `boolean`                          | —       |
+| `defaultOpen`  | `boolean`                          | `false` |
+| `onOpenChange` | `(open: boolean, details) => void` | —       |
+
+### TraceCollapsibleTrigger
+
+The button that opens and closes the row. Put a `TraceLine` inside it; the line
+adds the chevron. It wraps `CollapsibleTrigger` and accepts its props.
+
+### TraceCollapsibleContent
+
+The detail of a row that expands. It wraps `CollapsibleContent` and accepts its
+props.
+
+| Prop          | Type      | Default |
+| ------------- | --------- | ------- |
+| `keepMounted` | `boolean` | `false` |
+
+`xstyle` and `className` apply to the inner element that draws the guide line,
+and `style` to the animated panel.
+
+### traceStyles
+
+The style map behind the component, exported so you can apply the same styles
+to any element.
+
+| Key           | Description                                                       |
+| ------------- | ----------------------------------------------------------------- |
+| `base`        | The stacked list                                                  |
+| `line`        | The row: icon gap, type, the muted colour, link and button styles |
+| `statuses`    | One entry per `status`, keyed by its name                         |
+| `icon`        | The icon slot                                                     |
+| `title`       | The truncating title                                              |
+| `description` | The mono metadata after the title                                 |
+| `content`     | The indented, guide-lined detail of an expanding row              |
+
+### Data attributes
+
+| Attribute                                     | On                  | Effect                     |
+| --------------------------------------------- | ------------------- | -------------------------- |
+| `data-slot="trace"`                           | the root            | Targets the list           |
+| `data-slot="trace-line"`                      | the line            | Targets a line             |
+| `data-status`                                 | the line            | Reflects the `status` prop |
+| `data-slot="trace-icon"`                      | the icon slot       | Targets an icon            |
+| `data-slot="trace-title"`                     | the title           | Targets the title          |
+| `data-slot="trace-description"`               | the description     | Targets the description    |
+| `data-slot="trace-collapsible"`               | an expanding row    | Targets the row            |
+| `data-slot="trace-collapsible-trigger"`       | its trigger         | Targets the button         |
+| `data-slot="trace-collapsible-content"`       | its animated panel  | Targets the panel          |
+| `data-slot="trace-collapsible-content-inner"` | the guide-lined box | Targets the detail         |
+
+### CSS variables
+
+| Variable             | On       | Effect                                                                            |
+| -------------------- | -------- | --------------------------------------------------------------------------------- |
+| `--carbon-icon-size` | the root | The icon size, `1rem`. The guide under an expanding row follows the icon's centre |
+
+Set it with `style` on `Trace`, or on a `TraceCollapsible` to resize one row.
+
+Cast the object to `CSSProperties`, as [Sidebar](/docs/components/sidebar#width)
+does. `xstyle` rejects a StyleX entry that sets only custom properties.

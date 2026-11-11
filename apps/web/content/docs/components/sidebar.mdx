@@ -438,6 +438,10 @@ on hydration.
 </SidebarMenuItem>
 ```
 
+The badge measures itself after mount, and the button pads its end by the
+badge's width so a long label truncates before it. As with the action,
+prerendered HTML ships without that padding.
+
 ## SidebarMenuSkeleton
 
 `SidebarMenuSkeleton` renders a skeleton for a `SidebarMenu`. The text bar is between 50% and 90% wide, chosen from the

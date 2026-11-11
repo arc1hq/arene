@@ -29,6 +29,7 @@ export const color = stylex.defineVars({
   buttonPrimarySheen: "light-dark(oklch(1 0 0 / 14%), oklch(1 0 0 / 40%))",
   buttonDestructiveHighlight: "oklch(1 0 0 / 16%)",
   buttonDrop: "light-dark(oklch(0 0 0 / 20%), oklch(0 0 0 / 50%))",
+  secondaryHoverBg: "light-dark(oklch(0.94 0 0), oklch(0.3 0 0))",
   keyBg: "light-dark(oklch(0.98 0 0), oklch(0.21 0 0))",
   keyTop: "light-dark(oklch(1 0 0), oklch(1 0 0 / 5%))",
   keyEdge: "light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 36%))",

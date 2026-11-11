@@ -231,8 +231,8 @@ type Node = {
   children?: Node[]
 }
 
-const installPage = (fence: string) => `
-<ComponentInstall name="toggle">
+const installPage = (fence: string, name = "toggle") => `
+<ComponentInstall name="${name}">
 
 <Steps>
 <Step>
@@ -310,4 +310,18 @@ test("<ComponentInstall> rejects a manual fence that disagrees with the componen
     },
   )
   await assert.rejects(expand(installPage("echo no install here")), /missing/)
+})
+
+test("<ComponentInstall> takes a lib and checks its fence against the lib's imports", async () => {
+  const dependencies = (item("shimmer").dependencies ?? []).map(unpinned)
+  const tree = await expand(installPage(`npm install ${dependencies.join(" ")}`, "shimmer"))
+
+  const commands = find(tree, (node) => node.type === "code").map((node) => node.value)
+  assert.ok(commands.includes("npx shadcn@latest add @carbon/shimmer"), commands.join(" "))
+
+  await assert.rejects(
+    expand(installPage(`npm install ${[...dependencies, "left-pad"].join(" ")}`, "shimmer")),
+    /shimmer\.ts's imports \(extra left-pad\)/,
+  )
+  await assert.rejects(expand(installPage("npm install", "theme")), /not a published/)
 })

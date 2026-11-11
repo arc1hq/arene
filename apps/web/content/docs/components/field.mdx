@@ -32,12 +32,16 @@ which is where a choice card's focus ring comes from. The field builds on
 description.
 
 Paste `field-state.ts` and `state-styles.ts` from the same installation page.
+The choice card's ring also needs the `lib/focus-visible.ts` helper, which
+tells it whether its focus came from the keyboard.
 
 </Step>
 
 <Step>
 
-Copy and paste the following code into your project.
+Copy and paste the focus-visible helper and the component into your project.
+
+<ComponentSource file="src/lib/focus-visible.ts" title="lib/focus-visible.ts" />
 
 <ComponentSource name="field" title="components/ui/field.tsx" />
 
@@ -319,13 +323,16 @@ The style maps behind the component. Spread them onto any element.
 | `invalid`      | The destructive text colour                                |
 | `control`      | Full width that becomes `auto` once a responsive row forms |
 | `card`         | The choice-card panel: raised surface, radius, inset       |
+| `cardChecked`  | The card's selected edge                                   |
+| `cardFocused`  | The card's focus ring, painted without a pseudo-class      |
 | `description`  | Muted small text                                           |
 | `error`        | Destructive small text                                     |
 
-`card` is the panel alone. The component merges the selected edge and the focus
-ring over it. The ring is `states.ring` from `theme/states.ts`, with no
-pseudo-class on it. The card tracks focus itself, from a focus event that
-bubbles up from the control inside it.
+`card` is the panel alone. Merge `cardChecked` and `cardFocused` over it for the
+selected edge and the focus ring. `cardFocused` is `states.ring` from
+`theme/states.ts` with the card's lift kept under it, and has no pseudo-class:
+the card tracks focus itself, from a focus event that bubbles up from the
+control inside it.
 
 ### FieldItem
 

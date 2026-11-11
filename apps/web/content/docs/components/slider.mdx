@@ -29,13 +29,17 @@ Set up the token layer and the StyleX compiler, if you have not already. See
 `state-styles.ts` from the same page. The slider imports both. The examples
 caption the slider with [Field](/docs/components/field).
 
-Paste `field-state.ts` from the same installation page.
+Paste `field-state.ts` from the same installation page. The thumb's ring also
+needs the `lib/focus-visible.ts` helper, which tells it whether its focus came
+from the keyboard.
 
 </Step>
 
 <Step>
 
-Copy and paste the following code into your project.
+Copy and paste the focus-visible helper and the component into your project.
+
+<ComponentSource file="src/lib/focus-visible.ts" title="lib/focus-visible.ts" />
 
 <ComponentSource name="slider" title="components/ui/slider.tsx" />
 

@@ -107,6 +107,18 @@ export const states = stylex.create({
     boxShadow: `${shadow.field}, ${shadow.fieldFocus}`,
   },
 
+  fieldFocusedInset: {
+    "::after": {
+      content: "''",
+      position: "absolute",
+      inset: 0,
+      zIndex: layer.overlay,
+      borderRadius: "inherit",
+      boxShadow: `inset 0 0 0 1px ${color.fieldFocusEdge}, inset 0 0 0 3px ${color.fieldHalo}`,
+      pointerEvents: "none",
+    },
+  },
+
   well: {
     backgroundColor: color.well,
     boxShadow: shadow.well,

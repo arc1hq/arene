@@ -216,12 +216,13 @@
   color: var(--carbon-alert-accent);
 }
 
-:where([data-slot="alert-title"], [data-slot="alert-description"]) a {
+:where([data-slot="alert-title"], [data-slot="alert-description"], [data-slot="marker-content"]) a {
   text-decoration-line: underline;
   text-underline-offset: 3px;
 }
 
-:where([data-slot="alert-title"], [data-slot="alert-description"]) a:hover {
+:where([data-slot="alert-title"], [data-slot="alert-description"], [data-slot="marker-content"])
+  a:hover {
   color: var(--foreground);
 }
 
@@ -251,4 +252,10 @@
 
 :where([data-slot="resizable-handle"]:is([data-separator="hover"], [data-separator="active"])) {
   color: var(--ring);
+}
+
+:where([data-slot="attachment-media"][data-variant="image"]) > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

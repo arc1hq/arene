@@ -1,7 +1,7 @@
 "use client"
 
 import type { CSSProperties, ReactNode } from "react"
-import { Children, createContext, isValidElement, use, useState } from "react"
+import { Children, createContext, isValidElement, use } from "react"
 import { useRender } from "@base-ui/react/use-render"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import * as stylex from "@stylexjs/stylex"
@@ -9,6 +9,7 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { FieldStateContext } from "@ui/lib/field-state"
+import { useFocusVisible } from "@ui/lib/focus-visible"
 import { stateStyles } from "@ui/lib/state-styles"
 import { labelStyles } from "@ui/base/label"
 import { Separator } from "@ui/base/separator"
@@ -148,6 +149,8 @@ const fieldStyles = {
   invalid: styles.invalid,
   control: styles.control,
   card: styles.card,
+  cardChecked: styles.cardChecked,
+  cardFocused: [states.ring, styles.cardFocused],
   description: styles.description,
   error: styles.error,
 }
@@ -295,32 +298,22 @@ function FieldLabel({
   ...props
 }: FieldLabelProps) {
   const field = use(FieldContext)
-  const [focused, setFocused] = useState(false)
   const card = Children.toArray(children).some(
     (child) => isValidElement(child) && child.type === Field,
   )
+  const { focusVisible, focusProps } = useFocusVisible({ onFocus, onBlur })
+  const focused = card && focusVisible
   const grows = field !== null && !field.inContent && field.orientation !== "vertical"
   const resolve = (isDisabled: boolean) => [
     labelStyles.base,
     isDisabled && labelStyles.disabled,
     styles.label,
     grows && styles.labelGrow,
-    card && styles.card,
-    card && checked && styles.cardChecked,
-    card && focused && states.ring,
-    card && focused && styles.cardFocused,
+    card && fieldStyles.card,
+    card && checked && fieldStyles.cardChecked,
+    focused && fieldStyles.cardFocused,
     xstyle,
   ]
-  const handlers = {
-    onFocus: (event: Parameters<NonNullable<FieldPrimitive.Label.Props["onFocus"]>>[0]) => {
-      onFocus?.(event)
-      if (card) setFocused(event.target.matches(":focus-visible"))
-    },
-    onBlur: (event: Parameters<NonNullable<FieldPrimitive.Label.Props["onBlur"]>>[0]) => {
-      onBlur?.(event)
-      setFocused(false)
-    },
-  }
   const sx = stylex.props(...resolve(!!disabled))
   const { render, ref, nativeLabel, ...hostProps } = props
   const host = useRender({
@@ -338,7 +331,7 @@ function FieldLabel({
     },
     props: {
       ...hostProps,
-      ...handlers,
+      ...focusProps,
       "data-slot": "field-label",
       "data-checked": card && checked ? "" : undefined,
       className: clsx("carbon-icons", sx.className, className),
@@ -353,7 +346,7 @@ function FieldLabel({
       data-checked={card && checked ? "" : undefined}
       {...props}
       nativeLabel={nativeLabel}
-      {...handlers}
+      {...focusProps}
       {...stateStyles((state) => resolve(disabled ?? state.disabled), {
         className,
         style,

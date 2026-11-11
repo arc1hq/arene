@@ -3,7 +3,12 @@ import type { EnvironmentModuleNode, Plugin } from "vite"
 import { docsEmbedding } from "./embedded-sources"
 import { TOOLING_SOURCES } from "./remark-registry-source"
 
-const WATCHED = ["../../packages/ui/src/base", "../../packages/ui/src/theme", "src/registry/demos"]
+const WATCHED = [
+  "../../packages/ui/src/base",
+  "../../packages/ui/src/lib",
+  "../../packages/ui/src/theme",
+  "src/registry/demos",
+]
 const WATCHED_FILES = [
   "../../packages/ui/theme.css",
   "../../packages/ui/interop.css",

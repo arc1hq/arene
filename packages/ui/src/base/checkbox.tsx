@@ -51,6 +51,8 @@ const styles = stylex.create({
 
 const checkboxStyles = {
   root: styles.root,
+  indicator: styles.indicator,
+  indicatorHidden: styles.indicatorHidden,
   choice: states.choice,
   checked: states.choiceChecked,
   disabled: states.disabled,

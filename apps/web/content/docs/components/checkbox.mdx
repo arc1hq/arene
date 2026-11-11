@@ -162,13 +162,15 @@ form submission reach the control through that input.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key        | What it is                                     |
-| ---------- | ---------------------------------------------- |
-| `root`     | The box: size, border width, corner, hit area  |
-| `choice`   | The hairline edge and fill at a choice's size  |
-| `checked`  | The flat primary fill and inverted tick colour |
-| `disabled` | The dimmed, non-interactive state              |
-| `invalid`  | The destructive border and ring                |
+| Key               | What it is                                     |
+| ----------------- | ---------------------------------------------- |
+| `root`            | The box: size, border width, corner, hit area  |
+| `indicator`       | The tick's box and its fade                    |
+| `indicatorHidden` | The tick faded out and scaled down             |
+| `choice`          | The hairline edge and fill at a choice's size  |
+| `checked`         | The flat primary fill and inverted tick colour |
+| `disabled`        | The dimmed, non-interactive state              |
+| `invalid`         | The destructive border and ring                |
 
 `root` carries no colour and no focus ring. Everything else comes from `states`
 in `theme/states.ts`. Merge `choice`, then `states.focusRing`. Merge `invalid`

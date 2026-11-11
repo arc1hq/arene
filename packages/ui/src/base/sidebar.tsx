@@ -1,6 +1,6 @@
 "use client"
 
-import type { ComponentProps } from "react"
+import type { ComponentProps, CSSProperties } from "react"
 import {
   createContext,
   use,
@@ -85,6 +85,8 @@ const SidebarMenuItemContext = createContext<{
   setSize: (size: SidebarMenuButtonSize) => void
   hasAction: boolean
   setHasAction: (hasAction: boolean) => void
+  hasBadge: boolean
+  setBadgeWidth: (width: number) => void
 } | null>(null)
 
 const styles = stylex.create({
@@ -317,6 +319,9 @@ const styles = stylex.create({
     WebkitTextStrokeColor: "currentColor",
   },
   menuButtonWithAction: { paddingInlineEnd: space.s8 },
+  menuButtonWithBadge: {
+    paddingInlineEnd: `calc(var(--carbon-sidebar-badge-width) + ${space.s1} + ${space.s2})`,
+  },
   menuButtonIcon: { width: space.s8, height: space.s8, padding: space.s2 },
   menuButtonIconLg: { padding: 0 },
   menuAction: {
@@ -1061,8 +1066,16 @@ function SidebarMenuItem({
 }: useRender.ComponentProps<"li"> & Overrides) {
   const [size, setSize] = useState<SidebarMenuButtonSize>("default")
   const [hasAction, setHasAction] = useState(false)
-  const value = useMemo(() => ({ size, setSize, hasAction, setHasAction }), [size, hasAction])
+  const [badgeWidth, setBadgeWidth] = useState(0)
+  const hasBadge = badgeWidth > 0
+  const value = useMemo(
+    () => ({ size, setSize, hasAction, setHasAction, hasBadge, setBadgeWidth }),
+    [size, hasAction, hasBadge],
+  )
   const sx = stylex.props(styles.menuItem, sidebarMenuItem, xstyle)
+  const badgeStyle: CSSProperties & { "--carbon-sidebar-badge-width"?: string } = hasBadge
+    ? { "--carbon-sidebar-badge-width": `${badgeWidth}px` }
+    : {}
 
   return (
     <SidebarMenuItemContext value={value}>
@@ -1075,7 +1088,7 @@ function SidebarMenuItem({
           ...sx,
           ...props,
           className: clsx(sx.className, className),
-          style: { ...sx.style, ...style },
+          style: { ...sx.style, ...badgeStyle, ...style },
         },
       })}
     </SidebarMenuItemContext>
@@ -1116,6 +1129,7 @@ function SidebarMenuButton({
     isActive && styles.rowActive,
     isActive && styles.rowActiveLabel,
     item?.hasAction && !iconMode && styles.menuButtonWithAction,
+    item?.hasBadge && !iconMode && styles.menuButtonWithBadge,
     iconMode && styles.menuButtonIcon,
     iconMode && size === "lg" && styles.menuButtonIconLg,
     xstyle,
@@ -1214,6 +1228,22 @@ function SidebarMenuBadge({
 }: useRender.ComponentProps<"div"> & Overrides) {
   const { iconMode } = use(SidebarPanelContext)
   const item = use(SidebarMenuItemContext)
+  const setBadgeWidth = item?.setBadgeWidth
+  const badgeRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const badge = badgeRef.current
+    if (!setBadgeWidth || !badge) return
+    const measure = () => setBadgeWidth(badge.offsetWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(badge)
+    return () => {
+      observer.disconnect()
+      setBadgeWidth(0)
+    }
+  }, [setBadgeWidth])
+
   const sx = stylex.props(
     styles.menuBadge,
     menuActionTop[item?.size ?? "default"],
@@ -1224,7 +1254,7 @@ function SidebarMenuBadge({
   return useRender({
     defaultTagName: "div",
     render,
-    ref,
+    ref: [ref ?? null, badgeRef],
     props: {
       "data-slot": "sidebar-menu-badge",
       ...sx,

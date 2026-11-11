@@ -1,0 +1,398 @@
+---
+title: Code Block
+description: Displays code, terminal output and tool results in a raised panel, with a title, copy and wrap.
+group: Components
+---
+
+<ComponentPreview name="code-block-demo" />
+
+`CodeBlock` shows code and program output: source files, terminal sessions, tool
+calls and model output. It renders whatever you put in its `<pre>` as is, so
+plain text needs no highlighter. Syntax highlighting is an optional layer: see
+[Syntax highlighting](#syntax-highlighting).
+
+## Installation
+
+<ComponentInstall name="code-block">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation). The code block reads `markers.stylex.ts`
+and `states.ts` from that page, and needs `interop.css`, which fades the
+viewport's edges as it scrolls (`scroll-fade-x`, `scroll-fade-y`) and sizes the
+title icon. Highlighted code also needs `mdx.css`; see
+[Syntax highlighting](#syntax-highlighting).
+
+</Step>
+
+<Step>
+
+Install [Button](/docs/components/button) and [Select](/docs/components/select).
+The copy and wrap buttons are buttons, and the package-manager tabs use a
+select.
+
+</Step>
+
+<Step>
+
+Copy and paste the tab-group helper and the component into your project. The
+helper keeps the package-manager choice in sync across the page.
+
+<ComponentSource file="src/lib/tab-group.ts" title="lib/tab-group.ts" />
+
+<ComponentSource name="code-block" title="components/ui/code-block.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { CodeBlock, Pre } from "@ui/base/code-block"
+```
+
+```tsx
+<CodeBlock title="Terminal">
+  <Pre>
+    <code>{output}</code>
+  </Pre>
+</CodeBlock>
+```
+
+## Composition
+
+```text
+CodeBlock
+├── CodeBlockHeader            (when there is a title)
+│   ├── CodeBlockTitle
+│   └── CodeBlockActions
+└── CodeBlockPanel
+    ├── CodeBlockActions       (floating, when there is no title)
+    └── CodeBlockViewport
+        └── Pre
+            └── code
+```
+
+`CodeBlock` assembles these parts for you. Each one is exported, so you can
+build the same tree by hand with `CodeBlockRoot` at the top. A tray holds the
+title row and a raised panel, and the viewport inside the panel scrolls.
+
+## Plain code
+
+Put a string in `<code>` inside `Pre`. Nothing parses or tokenizes it, so
+the block is cheap to re-render while output streams in. Without a title, the
+copy button floats over the top end of the panel and shows on hover or focus.
+It always shows on narrow screens.
+
+<ComponentPreview name="code-block-plain" />
+
+The panel sets its own text color, so a block inside muted content, such as a
+[Trace](/docs/components/trace), still reads at full contrast.
+
+## Title
+
+`title` adds a header row above the panel. It renders as the figure's
+`<figcaption>` and truncates when it is too long. `icon` puts an icon before it.
+
+<ComponentPreview name="code-block-title" />
+
+## Copy
+
+The copy button copies the text of the `<pre>`. On highlighted code it leaves
+out lines marked as removed in a diff. Set `allowCopy={false}` to hide it.
+
+<ComponentPreview name="code-block-copy" />
+
+## Long output
+
+The viewport scrolls in both directions and is capped at `40rem`. Pass a
+different cap through `viewportProps`.
+
+<ComponentPreview name="code-block-scroll" />
+
+```tsx
+const styles = stylex.create({
+  viewport: { maxHeight: "16rem" },
+})
+
+<CodeBlock viewportProps={{ xstyle: styles.viewport }}>…</CodeBlock>
+```
+
+## Wrapping
+
+Long lines scroll by default. When a line overflows, a wrap button appears next
+to the copy button. Set `defaultWrap` to start wrapped, which suits error
+messages and terminal output.
+
+<ComponentPreview name="code-block-wrap" />
+
+To control it, pass `wrap` and `onWrapChange`. The built-in wrap button calls
+`onWrapChange`.
+
+```tsx
+const [wrap, setWrap] = useState(true)
+
+<CodeBlock title="Terminal" wrap={wrap} onWrapChange={setWrap}>
+  <Pre>
+    <code>{output}</code>
+  </Pre>
+</CodeBlock>
+```
+
+## Streaming
+
+Append to the string as output arrives. The block re-renders one text node, and
+the wrap button appears once a line overflows.
+
+<ComponentPreview name="code-block-streaming" />
+
+## Package-manager tabs
+
+`CodeBlockTabs` shows one command for several package managers. A `Select`
+stands in for the command's first word, and the choice is shared by every
+`CodeBlockTabs` with the same `groupId`. Set `persist` to keep it across
+reloads. This page's own commands use it:
+
+```bash
+npm install @phosphor-icons/react
+```
+
+Each `CodeBlockTab` holds one highlighted `CodeBlock`. Its `prefix` is the word
+the select shows, when that differs from `value` (`npx` for npm, for example).
+
+```tsx
+<CodeBlockTabs defaultValue="npm" groupId="package-manager" persist>
+  <CodeBlockTab value="npm">{npmBlock}</CodeBlockTab>
+  <CodeBlockTab value="pnpm">{pnpmBlock}</CodeBlockTab>
+</CodeBlockTabs>
+```
+
+:::note
+The tabs need highlighted markup. `mdx.css` hides the first token of the
+command's `.line` so the select can take its place, and plain text has no
+tokens to hide.
+:::
+
+## Syntax highlighting
+
+`CodeBlock` doesn't tokenize code. It styles the markup that
+[Pierre Highlights](https://diffs.com/docs#highlights) produces, through the
+rules in `mdx.css`. The CLI doesn't add `mdx.css`, so to highlight code:
+
+1. Install `@pierre/highlights`.
+2. Copy `mdx.css` below and import it after `interop.css`, outside any
+   `@layer`.
+3. Give the `CodeBlock` the `highlights` class.
+4. Render each line as a `<span className="line">` and join the lines with
+   `"\n"`, so the copy button keeps the line breaks.
+5. Render each token as a `<span>` with the token's `htmlStyle` as its inline
+   style. With `defaultColor: false`, that style holds `--hls-light` and
+   `--hls-dark`, and `mdx.css` picks one with `light-dark()`.
+
+```tsx
+import { Fragment, type CSSProperties } from "react"
+import { codeToTokens, type Lang } from "@pierre/highlights"
+import { githubDark, githubLight } from "@pierre/highlights/themes"
+import { CodeBlock, Pre } from "@ui/base/code-block"
+
+const themes = { light: githubLight, dark: githubDark }
+
+export function HighlightedCode({
+  code,
+  lang,
+  title,
+}: {
+  code: string
+  lang: Lang
+  title?: string
+}) {
+  const { tokens } = codeToTokens(code, { lang, themes, defaultColor: false })
+
+  return (
+    <CodeBlock title={title} className="highlights">
+      <Pre>
+        <code>
+          {tokens.map((line, index) => (
+            <Fragment key={index}>
+              {index > 0 && "\n"}
+              <span className="line">
+                {line.map((token, position) => (
+                  <span key={position} style={token.htmlStyle as CSSProperties}>
+                    {token.content}
+                  </span>
+                ))}
+              </span>
+            </Fragment>
+          ))}
+        </code>
+      </Pre>
+    </CodeBlock>
+  )
+}
+```
+
+`codeToTokens` is synchronous once the package is imported, and the import
+loads about 370 kB of WebAssembly. Tokenize on the server or at build time when
+you can, and send the client the rendered markup. Every block on this page is
+tokenized at build time.
+
+With the `highlights` class, padding moves from the `<pre>` to each `.line`, so
+a highlighted line's background reaches both edges of the panel. Highlighted
+blocks also get these from `mdx.css`:
+
+- Line numbers, on by default for blocks of more than one line. Set
+  `data-line-numbers={false}` on the block to turn them off, and
+  `data-line-numbers-start` to start from another number.
+- `.highlighted`, `.highlighted-word`, `.diff.add` and `.diff.remove` on a line
+  or token, which tint it.
+- `keepBackground`, which paints the theme's own background on the panel. It
+  reads `--hls-light-bg` and `--hls-dark-bg`, which `codeToTokens` returns as a
+  CSS string in `bg`. Set them on the block's `style`.
+
+`mdx.css` also styles the viewport's thin scrollbar (`mdx-scrollbar`). Without
+it, plain code still renders and the browser draws its own scrollbar.
+
+<ComponentSource file="mdx.css" title="styles/mdx.css" />
+
+## API reference
+
+Pass `render` to replace a part's element. Every part takes `xstyle`,
+`className` and `style`. `style` is real inline CSS, merged over the compiled
+styles.
+
+### CodeBlock
+
+`CodeBlockRoot` with a header, a panel and a viewport already inside. It takes
+every `CodeBlockRoot` prop, plus:
+
+| Prop            | Type                     | Default |
+| --------------- | ------------------------ | ------- |
+| `title`         | `ReactNode`              | —       |
+| `icon`          | `ReactNode`              | —       |
+| `viewportProps` | `CodeBlockViewportProps` | —       |
+
+A string `title` also labels the viewport (`Code: <title>`). Without one the
+viewport is labelled "Code block".
+
+### CodeBlockRoot
+
+The `<figure>`. It holds the wrap state and reads its frame from the
+surrounding context.
+
+| Prop                      | Type                      | Default |
+| ------------------------- | ------------------------- | ------- |
+| `wrap`                    | `boolean`                 | —       |
+| `defaultWrap`             | `boolean`                 | `false` |
+| `onWrapChange`            | `(wrap: boolean) => void` | —       |
+| `allowCopy`               | `boolean`                 | `true`  |
+| `keepBackground`          | `boolean`                 | `false` |
+| `data-line-numbers`       | `boolean`                 | `true`  |
+| `data-line-numbers-start` | `number \| string`        | `1`     |
+
+### CodeBlockHeader and CodeBlockTitle
+
+The header is the row above the panel. `CodeBlockTitle` is the `<figcaption>`
+and takes `icon`.
+
+### CodeBlockActions
+
+The built-in wrap and copy buttons. The wrap button shows only while a line
+overflows or the block is wrapped.
+
+| Prop       | Type      | Default |
+| ---------- | --------- | ------- |
+| `floating` | `boolean` | `false` |
+
+`floating` positions the buttons over the panel, for a block without a header.
+
+### CodeBlockCopyButton
+
+A ghost `icon-xs` [Button](/docs/components/button) that copies the `<pre>`'s
+text. It takes every Button prop and must be inside a `CodeBlockRoot`.
+
+### CodeBlockPanel
+
+The raised panel inside the tray. It sets the text color, and draws an inset
+focus ring while the viewport has keyboard focus.
+
+### CodeBlockViewport
+
+The scrolling `<section>`. It is focusable, so the keyboard can scroll it.
+
+| Prop             | Type      | Default |
+| ---------------- | --------- | ------- |
+| `reserveActions` | `boolean` | `false` |
+
+`reserveActions` keeps the text clear of floating actions. `CodeBlock` sets it
+when there is no title.
+
+### Pre
+
+The `<pre>`. It pads plain code and wraps it when the block is wrapped. Put a
+`<code>` inside it.
+
+### CodeBlockTabs and CodeBlockTab
+
+| Prop           | On              | Type      | Default             |
+| -------------- | --------------- | --------- | ------------------- |
+| `defaultValue` | `CodeBlockTabs` | `string`  | —                   |
+| `groupId`      | `CodeBlockTabs` | `string`  | —                   |
+| `persist`      | `CodeBlockTabs` | `boolean` | `false`             |
+| `value`        | `CodeBlockTab`  | `string`  | —                   |
+| `prefix`       | `CodeBlockTab`  | `string`  | `value`             |
+| `selectLabel`  | `CodeBlockTab`  | `string`  | `"Package manager"` |
+
+### CodeBlockFrameContext
+
+`"framed"` by default. A provider set to `"flush"` drops the tray and the panel's
+shadow and removes the viewport's height cap, for a block that sits inside
+another surface. The docs' preview cards use it for the source under each demo.
+
+### Data attributes
+
+| Attribute                         | On             | Effect                                            |
+| --------------------------------- | -------------- | ------------------------------------------------- |
+| `data-slot="code-block"`          | the figure     | Where `mdx.css` scopes the highlighter rules      |
+| `data-slot="code-block-header"`   | the header     |                                                   |
+| `data-slot="code-block-title"`    | the figcaption |                                                   |
+| `data-slot="code-block-actions"`  | the actions    |                                                   |
+| `data-slot="code-block-panel"`    | the panel      | `keepBackground` paints here                      |
+| `data-slot="code-block-viewport"` | the viewport   |                                                   |
+| `data-slot="code-block-pre"`      | the `<pre>`    |                                                   |
+| `data-slot="code-block-tabs"`     | the tabs root  |                                                   |
+| `data-slot="code-block-tab"`      | each tab       |                                                   |
+| `data-frame`                      | the figure     | `tray`, `panel` inside tabs, or `flush`           |
+| `data-wrap`                       | the figure     | `true` while wrapped                              |
+| `data-line-numbers`               | the figure     | `mdx.css` numbers highlighted lines when `true`   |
+| `data-keep-background`            | the panel      | `mdx.css` paints the theme background when `true` |
+
+### CSS variables
+
+| Variable           | On            | Effect                                                           |
+| ------------------ | ------------- | ---------------------------------------------------------------- |
+| `--code-pad-x`     | the figure    | Inline padding of the text, `1rem`                               |
+| `--code-pad-start` | the viewport  | Start padding of the text. `--code-pad-x` when unset             |
+| `--code-pad-end`   | the viewport  | End padding of the text. `--code-pad-x`, or room for the actions |
+| `--code-gutter`    | `.highlights` | The width of the line-number gutter                              |

@@ -44,7 +44,6 @@ const styles = stylex.create({
     backgroundColor: { default: null, ":hover": color.itemHighlightBg },
   },
   root: {
-    marginBlock: space.s6,
     borderRadius: radius.xl,
     padding: space.s1,
     backgroundColor: color.tray,

@@ -1,0 +1,222 @@
+---
+title: Marker
+description: Displays an inline status, system note, bordered row or labelled separator in a conversation.
+group: Components
+---
+
+<ComponentPreview name="marker-demo" />
+
+## Installation
+
+<ComponentInstall name="marker">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation). The marker also needs `interop.css`, which
+sizes the icons inside it and styles links inside its content.
+
+</Step>
+
+<Step>
+
+Install [Separator](/docs/components/separator), whose styles draw the lines of
+the `separator` variant.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="marker" title="components/ui/marker.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Marker, MarkerContent, MarkerIcon } from "@ui/base/marker"
+```
+
+```tsx
+<Marker>
+  <MarkerIcon>
+    <CheckIcon />
+  </MarkerIcon>
+  <MarkerContent>Explored 4 files</MarkerContent>
+</Marker>
+```
+
+## Composition
+
+```text
+Marker
+├── MarkerIcon
+└── MarkerContent
+```
+
+## Variants
+
+Use `variant` to switch between an inline marker, a bordered row and a
+labelled separator.
+
+<ComponentPreview name="marker-variants" />
+
+| Variant     | Description                                        |
+| ----------- | -------------------------------------------------- |
+| `default`   | An inline marker for status, notes and actions     |
+| `border`    | A default marker with a hairline under the row     |
+| `separator` | A centred label with a divider line on either side |
+
+## Status
+
+Set `role="status"` and put a [Spinner](/docs/components/spinner) in
+`MarkerIcon` for a streaming or in-progress marker, so the update is
+announced.
+
+<ComponentPreview name="marker-status" />
+
+## Shimmer
+
+Merge [`shimmerStyles.base`](/docs/utilities/shimmer) into `MarkerContent`
+through `xstyle` to animate streaming status text.
+
+<ComponentPreview name="marker-shimmer" />
+
+## Separator
+
+Use the `separator` variant for a labelled divider, such as a date or a
+section break, in a conversation.
+
+<ComponentPreview name="marker-separator" />
+
+## Border
+
+Use the `border` variant for status rows that keep the default alignment and
+separate themselves from the next row.
+
+<ComponentPreview name="marker-border" />
+
+## With icon
+
+Use `MarkerIcon` to render an icon beside the content. To stack the icon above
+the content, pass `flexDirection: "column"` through `xstyle`.
+
+<ComponentPreview name="marker-icon" />
+
+## Links and buttons
+
+Turn a marker into a link or a button with `render`. A marker rendered as an
+`a` is underlined, and an `a` or `button` marker shows a pointer, turns to the
+foreground colour on hover and shows a ring on keyboard focus. A link inside
+`MarkerContent` is underlined and lights up on hover too.
+
+<ComponentPreview name="marker-link-button" />
+
+```tsx
+<Marker render={<a href="/pulls/42" />}>
+  <MarkerContent>View the pull request</MarkerContent>
+</Marker>
+```
+
+## Accessibility
+
+`Marker` renders a plain `div` with no role, because the right semantics depend
+on what the marker is for.
+
+- **Status and progress.** For a marker that updates while work runs, such as
+  "Thinking…" or a running tool, pass `role="status"` so assistive
+  technology announces the change.
+- **Labelled separators.** A separator with text needs no role. Its lines are
+  hidden with `aria-hidden`, and the label is read as ordinary content.
+- **Decorative icons.** `MarkerIcon` sets `aria-hidden`, so `MarkerContent`
+  carries the meaning. A marker with only an icon still needs text: put it in a
+  `MarkerContent` with `xstyle={states.srOnly}`, which hides it visually. An
+  `aria-label` on the marker is not read, because a `div` with no role cannot
+  be named.
+- **Interactive markers.** A marker that navigates or acts should render a real
+  `a` or `button` through `render`, so it is focusable and exposes the right
+  role. Its accessible name comes from the marker text.
+
+:::warn
+Don't put `role="separator"` on a labelled divider. A separator takes its
+accessible name from `aria-label`, not from its text, and its contents are
+treated as presentational, so the visible label would not be announced.
+:::
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+Every part also takes `xstyle`, `className` and `style`, which is real inline
+CSS merged over the compiled styles.
+
+### Marker
+
+Renders a `div`. With `variant="separator"` it renders a hidden line, styled
+with `separatorStyles` from [Separator](/docs/components/separator), before and
+after its children.
+
+| Prop      | Type                                   | Default     |
+| --------- | -------------------------------------- | ----------- |
+| `variant` | `"default" \| "border" \| "separator"` | `"default"` |
+
+### MarkerIcon
+
+Renders a `span` with `aria-hidden`, sized by `--carbon-icon-size`.
+
+### MarkerContent
+
+Renders a `span` that wraps long words rather than overflowing.
+
+### markerStyles
+
+The style map behind the component, exported so you can apply the same styles
+to any element.
+
+| Key        | Description                                                    |
+| ---------- | -------------------------------------------------------------- |
+| `base`     | The row, muted text, link and hover styles, and the focus ring |
+| `variants` | One entry per `variant`, keyed by its name                     |
+| `icon`     | The icon box                                                   |
+| `content`  | The content's wrapping                                         |
+
+### Data attributes
+
+| Attribute                    | On          | Effect                      |
+| ---------------------------- | ----------- | --------------------------- |
+| `data-slot="marker"`         | the root    | Targets the marker          |
+| `data-variant`               | the root    | Reflects the `variant` prop |
+| `data-slot="marker-icon"`    | the icon    | Targets the icon box        |
+| `data-slot="marker-content"` | the content | Targets the text            |
+
+### CSS variables
+
+| Variable             | On       | Effect                                                 |
+| -------------------- | -------- | ------------------------------------------------------ |
+| `--carbon-icon-size` | the root | The icon size, `1rem`. Set it with `style` on `Marker` |
+
+Cast the object to `CSSProperties`, as [Sidebar](/docs/components/sidebar#width)
+does. `xstyle` rejects a StyleX entry that sets only custom properties.

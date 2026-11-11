@@ -1,0 +1,4 @@
+# Message
+
+- The header, the footer and the avatar are tracks of the message's grid rather than children of `MessageContent`, so the avatar aligns to the bottom of the content's row and a footer cannot push it down. shadcn nests the header and footer in the content and lifts the avatar a fixed 2rem through `:has()`, which is off the browser floor. Measuring the footer instead moved the avatar when a prerendered page hydrated.
+- The explicit grid is the single content cell. The header (`span 1 / 1` in rows) and a start avatar (the same in columns) grow implicit tracks before it, and the footer and an end avatar (line 2) grow one after. A part that is absent leaves no track and so no gap. An explicit avatar column or header row would keep its gap when empty, and indent a message that has no avatar.

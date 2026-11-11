@@ -11,6 +11,7 @@ import {
   useState,
   type ComponentProps,
   type CSSProperties,
+  type FocusEvent,
   type ReactNode,
   type RefObject,
 } from "react"
@@ -27,6 +28,7 @@ import { Button } from "@ui/base/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/base/select"
 import { useTabGroup } from "@ui/lib/tab-group"
 import { codeBlock as codeBlockMarker } from "@ui/theme/markers.stylex"
+import { states } from "@ui/theme/states"
 import {
   color,
   duration,
@@ -42,6 +44,8 @@ import {
 const codeCommand = "light-dark(oklch(0.49 0.19 295), oklch(0.73 0.13 300))"
 
 type ButtonProps = ComponentProps<typeof Button>
+
+type Overrides = { xstyle?: StyleXStyles }
 
 const InTabsContext = createContext(false)
 
@@ -76,9 +80,9 @@ const styles = stylex.create({
     position: "relative",
     fontSize: text.code,
     lineHeight: leading.code,
+    "--code-pad-x": space.s4,
   },
   rootTray: {
-    marginBlock: space.s6,
     borderRadius: radius.xl,
     padding: space.s1,
     backgroundColor: color.tray,
@@ -106,7 +110,7 @@ const styles = stylex.create({
   headerActions: { marginInlineEnd: `calc(-1 * ${space.s1_5})`, color: color.mutedForeground },
   actions: { display: "flex", alignItems: "center", gap: space.s0_5 },
 
-  panel: { position: "relative", overflow: "clip" },
+  panel: { position: "relative", overflow: "clip", color: color.foreground },
   panelRaised: {
     borderRadius: radius.lg,
     backgroundColor: color.card,
@@ -159,10 +163,6 @@ const styles = stylex.create({
     overflow: "auto",
     paddingBlock: space.s3_5,
     outlineStyle: "none",
-    boxShadow: {
-      default: null,
-      ":focus-visible": `inset 0 0 0 1px ${color.fieldFocusEdge}, inset 0 0 0 3px ${color.fieldHalo}`,
-    },
   },
 
   prefixed: {
@@ -228,10 +228,13 @@ const styles = stylex.create({
   pre: {
     width: "max-content",
     minWidth: "100%",
+    paddingInlineStart: "var(--code-pad-start, var(--code-pad-x))",
+    paddingInlineEnd: "var(--code-pad-end, var(--code-pad-x))",
     fontFamily: font.mono,
     lineHeight: 1.625,
     tabSize: 2,
   },
+  preWrap: { width: "100%", whiteSpace: "pre-wrap", overflowWrap: "anywhere" },
 
   icon: { flexShrink: 0, "--carbon-icon-size": space.s3_5 },
   actionIcon: { color: { default: null, ":hover": color.foreground } },
@@ -260,22 +263,27 @@ const styles = stylex.create({
     padding: space.s1,
     backgroundColor: color.tray,
   },
-  tabsRootSpaced: { marginBlock: space.s6 },
 })
 
-type CodeBlockRootProps = useRender.ComponentProps<"figure"> & {
-  allowCopy?: boolean | "true" | "false"
-  keepBackground?: boolean
-  "data-line-numbers"?: boolean | "true" | "false"
-  "data-line-numbers-start"?: number | string
-  xstyle?: StyleXStyles
-}
+type CodeBlockRootProps = useRender.ComponentProps<"figure"> &
+  Overrides & {
+    allowCopy?: boolean | "true" | "false"
+    keepBackground?: boolean
+    wrap?: boolean
+    defaultWrap?: boolean
+    onWrapChange?: (wrap: boolean) => void
+    "data-line-numbers"?: boolean | "true" | "false"
+    "data-line-numbers-start"?: number | string
+  }
 
 function CodeBlockRoot({
   render,
   ref,
   allowCopy = true,
   keepBackground = false,
+  wrap: wrapProp,
+  defaultWrap = false,
+  onWrapChange,
   xstyle,
   style,
   className,
@@ -292,7 +300,12 @@ function CodeBlockRoot({
       ? "flush"
       : "tray"
   const numbered = lineNumbers !== false && lineNumbers !== "false"
-  const [wrap, setWrap] = useState(false)
+  const [uncontrolledWrap, setUncontrolledWrap] = useState(defaultWrap)
+  const wrap = wrapProp ?? uncontrolledWrap
+  const setWrap = (next: boolean) => {
+    setUncontrolledWrap(next)
+    onWrapChange?.(next)
+  }
   const overflows = useOverflows(viewportRef)
 
   const sx = stylex.props(styles.root, frame === "tray" && styles.rootTray, codeBlockMarker, xstyle)
@@ -338,11 +351,12 @@ function CodeBlockRoot({
 function CodeBlockHeader({
   render,
   ref,
+  xstyle,
   style,
   className,
   ...props
-}: useRender.ComponentProps<"div">) {
-  const sx = stylex.props(styles.header)
+}: useRender.ComponentProps<"div"> & Overrides) {
+  const sx = stylex.props(styles.header, xstyle)
   return useRender({
     defaultTagName: "div",
     render,
@@ -357,12 +371,21 @@ function CodeBlockHeader({
   })
 }
 
-type CodeBlockTitleProps = useRender.ComponentProps<"figcaption"> & {
-  icon?: ReactNode
-}
+type CodeBlockTitleProps = useRender.ComponentProps<"figcaption"> &
+  Overrides & {
+    icon?: ReactNode
+  }
 
-function CodeBlockTitle({ render, ref, icon, style, className, ...props }: CodeBlockTitleProps) {
-  const sx = stylex.props(styles.caption)
+function CodeBlockTitle({
+  render,
+  ref,
+  icon,
+  xstyle,
+  style,
+  className,
+  ...props
+}: CodeBlockTitleProps) {
+  const sx = stylex.props(styles.caption, xstyle)
   const caption = useRender({
     defaultTagName: "figcaption",
     render,
@@ -384,41 +407,72 @@ function CodeBlockTitle({ render, ref, icon, style, className, ...props }: CodeB
   )
 }
 
-function CodeBlockActions({ floating = false }: { floating?: boolean }) {
+type CodeBlockActionsProps = Omit<useRender.ComponentProps<"div">, "children"> &
+  Overrides & {
+    floating?: boolean
+  }
+
+function CodeBlockActions({
+  render,
+  ref,
+  floating = false,
+  xstyle,
+  style,
+  className,
+  ...props
+}: CodeBlockActionsProps) {
   const { frame, copyable, wrap, setWrap, overflows } = useCodeBlock("CodeBlockActions")
   const wrappable = wrap || overflows
-  if (!wrappable && !copyable) return null
+  const anchored = floating && frame === "flush"
+  const placement = !floating
+    ? styles.headerActions
+    : frame === "panel"
+      ? [styles.inlineActions, wrap && styles.inlineActionsWrap]
+      : styles.floatingActions
 
-  const actions = (
-    <div
-      {...stylex.props(
-        !floating
-          ? styles.headerActions
-          : frame === "panel"
-            ? [styles.inlineActions, wrap && styles.inlineActionsWrap]
-            : styles.floatingActions,
-      )}
-    >
-      <div {...stylex.props(styles.actions)}>
-        {wrappable && <CodeBlockWrapButton wrap={wrap} onWrapChange={setWrap} />}
-        {copyable && <CodeBlockCopyButton />}
-      </div>
+  const buttons = (
+    <div {...stylex.props(styles.actions)}>
+      {wrappable && <CodeBlockWrapButton wrap={wrap} onWrapChange={setWrap} />}
+      {copyable && <CodeBlockCopyButton />}
     </div>
   )
 
-  if (!floating || frame !== "flush") return actions
-  return <div {...stylex.props(styles.floatingAnchor)}>{actions}</div>
+  const sx = stylex.props(anchored ? styles.floatingAnchor : placement, xstyle)
+  const element = useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    props: {
+      "data-slot": "code-block-actions",
+      ...sx,
+      ...props,
+      className: clsx(sx.className, className),
+      style: { ...sx.style, ...style },
+      children: anchored ? <div {...stylex.props(placement)}>{buttons}</div> : buttons,
+    },
+  })
+
+  return wrappable || copyable ? element : null
 }
 
 function CodeBlockPanel({
   render,
   ref,
+  xstyle,
   style,
   className,
+  onFocus,
+  onBlur,
   ...props
-}: useRender.ComponentProps<"div">) {
-  const { frame, keepBackground } = useCodeBlock("CodeBlockPanel")
-  const sx = stylex.props(styles.panel, frame !== "flush" && styles.panelRaised)
+}: useRender.ComponentProps<"div"> & Overrides) {
+  const { frame, viewportRef, keepBackground } = useCodeBlock("CodeBlockPanel")
+  const [focused, setFocused] = useState(false)
+  const sx = stylex.props(
+    styles.panel,
+    frame !== "flush" && styles.panelRaised,
+    focused && states.fieldFocusedInset,
+    xstyle,
+  )
   return useRender({
     defaultTagName: "div",
     render,
@@ -428,15 +482,26 @@ function CodeBlockPanel({
       "data-keep-background": keepBackground,
       ...sx,
       ...props,
+      onFocus: (event: FocusEvent<HTMLDivElement>) => {
+        if (event.target === viewportRef.current) {
+          setFocused(event.target.matches(":focus-visible"))
+        }
+        onFocus?.(event)
+      },
+      onBlur: (event: FocusEvent<HTMLDivElement>) => {
+        if (event.target === viewportRef.current) setFocused(false)
+        onBlur?.(event)
+      },
       className: clsx(sx.className, className),
       style: { ...sx.style, ...style },
     },
   })
 }
 
-type CodeBlockViewportProps = useRender.ComponentProps<"section"> & {
-  reserveActions?: boolean
-}
+type CodeBlockViewportProps = useRender.ComponentProps<"section"> &
+  Overrides & {
+    reserveActions?: boolean
+  }
 
 function prefixedSelection(body: HTMLElement) {
   const word = body.firstElementChild
@@ -489,6 +554,7 @@ function CodeBlockViewport({
   render,
   ref,
   reserveActions = false,
+  xstyle,
   style,
   className,
   children,
@@ -504,6 +570,7 @@ function CodeBlockViewport({
     prefix != null && styles.viewportCompact,
     frame === "flush" && styles.viewportFlush,
     reserveWrapped && styles.viewportWrapReserve,
+    xstyle,
   )
   const viewportStyle: CSSProperties & {
     "--code-pad-end": string | undefined
@@ -555,7 +622,7 @@ function CodeBlockViewport({
 type CodeBlockProps = Omit<CodeBlockRootProps, "title"> & {
   title?: ReactNode
   icon?: ReactNode
-  viewportProps?: useRender.ComponentProps<"section">
+  viewportProps?: CodeBlockViewportProps
 }
 
 function CodeBlock({ title, icon, viewportProps, children, ...props }: CodeBlockProps) {
@@ -588,8 +655,9 @@ function Pre({
   xstyle,
   className,
   ...props
-}: useRender.ComponentProps<"pre"> & { xstyle?: StyleXStyles }) {
-  const sx = stylex.props(styles.pre, xstyle)
+}: useRender.ComponentProps<"pre"> & Overrides) {
+  const wrap = use(CodeBlockContext)?.wrap ?? false
+  const sx = stylex.props(styles.pre, wrap && styles.preWrap, xstyle)
   return useRender({
     defaultTagName: "pre",
     render,
@@ -741,12 +809,12 @@ function optionsFrom(children: ReactNode): CodeBlockTabOption[] {
   )
 }
 
-type CodeBlockTabsProps = useRender.ComponentProps<"div"> & {
-  defaultValue: string
-  groupId?: string
-  persist?: boolean
-  xstyle?: StyleXStyles
-}
+type CodeBlockTabsProps = useRender.ComponentProps<"div"> &
+  Overrides & {
+    defaultValue: string
+    groupId?: string
+    persist?: boolean
+  }
 
 function CodeBlockTabs({
   render,
@@ -761,8 +829,7 @@ function CodeBlockTabs({
   ...props
 }: CodeBlockTabsProps) {
   const [value, onValueChange] = useTabGroup(defaultValue, groupId, persist)
-  const nested = use(InTabsContext)
-  const sx = stylex.props(styles.tabsRoot, !nested && styles.tabsRootSpaced, xstyle)
+  const sx = stylex.props(styles.tabsRoot, xstyle)
 
   const element = useRender({
     defaultTagName: "div",
@@ -816,11 +883,12 @@ function CodeBlockTabsSelect({ "aria-label": label }: { "aria-label": string }) 
   )
 }
 
-type CodeBlockTabProps = useRender.ComponentProps<"div"> & {
-  value: string
-  prefix?: string
-  selectLabel?: string
-}
+type CodeBlockTabProps = useRender.ComponentProps<"div"> &
+  Overrides & {
+    value: string
+    prefix?: string
+    selectLabel?: string
+  }
 
 function CodeBlockTab({
   render,
@@ -828,11 +896,13 @@ function CodeBlockTab({
   value,
   prefix: _prefix,
   selectLabel = "Package manager",
+  xstyle,
   style,
   className,
   ...props
 }: CodeBlockTabProps) {
   const { value: active } = useCodeBlockTabs("CodeBlockTab")
+  const sx = stylex.props(xstyle)
 
   const element = useRender({
     defaultTagName: "div",
@@ -842,9 +912,10 @@ function CodeBlockTab({
       "data-slot": "code-block-tab",
       "data-value": value,
       hidden: value !== active,
+      ...sx,
       ...props,
-      className,
-      style,
+      className: clsx(sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 

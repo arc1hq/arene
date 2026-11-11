@@ -1,0 +1,342 @@
+---
+title: Attachment
+description: A file or image attachment with its media, metadata, upload state and actions.
+group: Components
+---
+
+<ComponentPreview name="attachment-demo" />
+
+Use an attachment for a file or an image in a chat composer, a message thread or
+an upload list. It shows the file's media, name and metadata, and takes actions
+and an upload state.
+
+## Installation
+
+<ComponentInstall name="attachment">
+
+<Steps>
+
+<Step>
+
+Install the following dependencies:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page.
+The trigger's focus ring comes from it. Paste `shimmer.ts` from the
+[Shimmer](/docs/utilities/shimmer) page too. The title shimmers through it while
+a file uploads. The attachment also needs `interop.css`, which sizes icons, fits
+an image to the media slot and provides the group's `scroll-fade-x` and
+`no-scrollbar` classes.
+
+</Step>
+
+<Step>
+
+Add the [Button](/docs/components/button). `AttachmentAction` renders it.
+
+</Step>
+
+<Step>
+
+Copy and paste the following code into your project.
+
+<ComponentSource name="attachment" title="components/ui/attachment.tsx" />
+
+</Step>
+
+<Step>
+
+Update the import paths to match your project setup.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "@ui/base/attachment"
+```
+
+```tsx
+<Attachment>
+  <AttachmentMedia>
+    <FileTextIcon aria-hidden="true" />
+  </AttachmentMedia>
+  <AttachmentContent>
+    <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+  </AttachmentContent>
+  <AttachmentActions>
+    <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+      <XIcon aria-hidden="true" />
+    </AttachmentAction>
+  </AttachmentActions>
+</Attachment>
+```
+
+## Composition
+
+```text
+Attachment
+├── AttachmentMedia
+├── AttachmentContent
+│   ├── AttachmentTitle
+│   └── AttachmentDescription
+├── AttachmentActions
+│   └── AttachmentAction
+└── AttachmentTrigger
+```
+
+Use `AttachmentGroup` to lay out several attachments in a row that scrolls:
+
+```text
+AttachmentGroup
+├── Attachment
+└── Attachment
+```
+
+The attachment is a flat card with a hairline edge. It passes its `state` and
+`orientation` to every part through context, so the media, the title and the
+description restyle themselves for an upload or an error.
+
+## Image
+
+Set `variant="image"` on `AttachmentMedia` and put an `img` inside it. The image
+covers the slot. Use `orientation="vertical"` to stack the media above the
+content.
+
+<ComponentPreview name="attachment-image" />
+
+A vertical attachment is 120px wide with content and 96px with media alone. Its
+actions sit over the image's top corner, and `AttachmentAction` defaults to the
+`outline` variant there so it stays visible on a photo.
+
+## States
+
+Set `state` to follow the upload. `idle` dashes the edge, `uploading` and
+`processing` shimmer the title, and `error` turns the edge, the fill, the media
+and the description destructive. An image dims while it is not `idle` or `done`. For a percentage, put a
+[Progress](/docs/components/progress) in the content, as the uploading example
+does.
+
+<ComponentPreview name="attachment-states" />
+
+The shimmer stops under reduced motion, and the title shows in its plain colour.
+
+## Sizes
+
+Use `size` to switch between `default`, `sm` and `xs`.
+
+<ComponentPreview name="attachment-sizes" />
+
+## Group
+
+Wrap attachments in `AttachmentGroup` for a row that scrolls sideways, snaps to
+each attachment and fades at the edge that has more to show.
+
+<ComponentPreview name="attachment-group" />
+
+## Trigger
+
+Add an `AttachmentTrigger` to make the whole attachment open a link or a dialog.
+It covers the attachment behind the actions, so the actions stay clickable. The
+trigger highlights the attachment on hover and draws the focus ring around it.
+While the pointer is on an action, only the action highlights.
+
+<ComponentPreview name="attachment-trigger" />
+
+```tsx
+<Dialog>
+  <Attachment>
+    {/* media, content, actions */}
+    <AttachmentTrigger aria-label="Preview research-summary.pdf" render={<DialogTrigger />} />
+  </Attachment>
+  <DialogContent>{/* … */}</DialogContent>
+</Dialog>
+```
+
+The dialog's trigger goes in the attachment trigger's `render`, not the other
+way round. `DialogTrigger` passes `data-slot="dialog-trigger"` to the element
+it renders, which would replace the attachment trigger's own slot.
+
+## Accessibility
+
+`AttachmentAction` renders a [Button](/docs/components/button), and
+`AttachmentTrigger` renders a `button`, or your element through `render`.
+
+### Label icon-only actions
+
+An `AttachmentAction` usually holds only an icon. Give each one an `aria-label`
+that names the action and the file.
+
+```tsx
+<AttachmentAction aria-label="Remove sales-dashboard.pdf">
+  <XIcon aria-hidden="true" />
+</AttachmentAction>
+```
+
+### Label the trigger
+
+`AttachmentTrigger` has no text of its own. Give it an `aria-label` that says
+what activating it does.
+
+```tsx
+<AttachmentTrigger
+  render={<a href={url} target="_blank" rel="noreferrer" aria-label="Open workspace.png" />}
+/>
+```
+
+The trigger sits under the actions, so each action and the trigger can be
+focused and clicked on their own.
+
+### Keyboard scrolling
+
+When the attachments in a group have a trigger or actions, keyboard users reach
+the ones off screen by tabbing to them. For a row of attachments with nothing to
+focus, give the group `tabIndex={0}`, `role="group"` and an `aria-label` so the
+row itself can be focused and scrolled.
+
+### Meaning beyond colour
+
+The `error` state is a colour. Put the reason for the failure in
+`AttachmentDescription` so the state is not carried by colour alone.
+
+## API reference
+
+Pass `render` to replace a part's element or compose it with another component.
+Every part also takes `xstyle`, `className` and `style`.
+
+### Attachment
+
+Renders a `div`.
+
+| Prop          | Type                                                         | Default        |
+| ------------- | ------------------------------------------------------------ | -------------- |
+| `state`       | `"idle" \| "uploading" \| "processing" \| "error" \| "done"` | `"done"`       |
+| `size`        | `"default" \| "sm" \| "xs"`                                  | `"default"`    |
+| `orientation` | `"horizontal" \| "vertical"`                                 | `"horizontal"` |
+
+A horizontal attachment fits its content, with a 160px minimum. Pass a width
+through `xstyle` to fill a column.
+
+### AttachmentMedia
+
+Renders a `div`.
+
+| Prop      | Type                | Default  |
+| --------- | ------------------- | -------- |
+| `variant` | `"icon" \| "image"` | `"icon"` |
+
+A square tile, 40px at `default`, 32px at `sm` and 28px at `xs`. In a vertical
+attachment it takes the full width and its icon grows to 24px. A
+[Spinner](/docs/components/spinner) inside it follows the icon size.
+
+### AttachmentContent
+
+Renders a `div`. Holds the title and description and takes the remaining width.
+
+### AttachmentTitle
+
+Renders a `span`, truncated to one line. Shimmers while the attachment is
+`uploading` or `processing`.
+
+### AttachmentDescription
+
+Renders a `span` at 12px, truncated to one line.
+
+### AttachmentActions
+
+Renders a `div` that holds the actions above the trigger.
+
+### AttachmentAction
+
+Renders a [Button](/docs/components/button) and accepts its props.
+
+| Prop      | Type            | Default                                            |
+| --------- | --------------- | -------------------------------------------------- |
+| `variant` | `ButtonVariant` | `"ghost"`, or `"outline"` in a vertical attachment |
+| `size`    | `ButtonSize`    | `"icon-xs"`                                        |
+
+### AttachmentTrigger
+
+Renders a `button` with `type="button"` that covers the attachment, its edge
+included. With `render`, it renders your element and leaves `type` to you.
+
+### AttachmentGroup
+
+Renders a `div` that scrolls sideways and snaps each attachment to its start.
+
+### attachmentStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key                | What it is                                      |
+| ------------------ | ----------------------------------------------- |
+| `base`             | The card: fill, hairline edge, inset and radius |
+| `orientations`     | One entry per `orientation`                     |
+| `sizes`            | One entry per `size`, the variables it changes  |
+| `states`           | One entry per `state`: the edge or fill         |
+| `media`            | The media tile                                  |
+| `mediaVertical`    | The full-width tile of a vertical attachment    |
+| `mediaError`       | The destructive tile                            |
+| `mediaDimmed`      | The dimmed image while in progress or failed    |
+| `content`          | The flexible column                             |
+| `contentVertical`  | The fixed-width column of a vertical attachment |
+| `title`            | The truncated title                             |
+| `description`      | The truncated metadata                          |
+| `descriptionError` | The destructive metadata                        |
+| `actions`          | The actions row, above the trigger              |
+| `actionsVertical`  | The actions pinned over the image               |
+| `trigger`          | The covering trigger, its hover and focus ring  |
+| `group`            | The scrolling, snapping row                     |
+
+### Data attributes
+
+| Attribute                            | On              | Effect                                |
+| ------------------------------------ | --------------- | ------------------------------------- |
+| `data-slot="attachment"`             | the root        | Targets the attachment from a parent  |
+| `data-state`                         | the root        | Reflects `state`                      |
+| `data-size`                          | the root        | Reflects `size`                       |
+| `data-orientation`                   | the root        | Reflects `orientation`                |
+| `data-slot="attachment-media"`       | the media       | Where `interop.css` fits an image     |
+| `data-variant`                       | the media       | Reflects `variant`                    |
+| `data-slot="attachment-content"`     | the content     | Targets the content from a parent     |
+| `data-slot="attachment-title"`       | the title       | Targets the title from a parent       |
+| `data-slot="attachment-description"` | the description | Targets the description from a parent |
+| `data-slot="attachment-actions"`     | the actions     | Targets the actions from a parent     |
+| `data-slot="attachment-action"`      | each action     | Targets an action from a parent       |
+| `data-slot="attachment-trigger"`     | the trigger     | Targets the trigger from a parent     |
+| `data-slot="attachment-group"`       | the group       | Targets the group from a parent       |
+
+### CSS variables
+
+The root sets these, and each `size` other than `default` overrides some of
+them. Set one through `style` to override it. `xstyle` rejects a style that
+holds only custom properties.
+
+| Variable                         | Effect                                             |
+| -------------------------------- | -------------------------------------------------- |
+| `--carbon-attachment-inset`      | The padding, and what the media's corner subtracts |
+| `--carbon-attachment-gap`        | The gap between media, content and actions         |
+| `--carbon-attachment-radius`     | The corner radius                                  |
+| `--carbon-attachment-media-size` | The media tile's width in a horizontal attachment  |
+| `--carbon-attachment-icon-size`  | The icon size in the media tile                    |

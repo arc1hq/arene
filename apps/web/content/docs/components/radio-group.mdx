@@ -180,14 +180,16 @@ submission reach the item through that input.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key        | What it is                                    |
-| ---------- | --------------------------------------------- |
-| `group`    | The grid and its gap                          |
-| `item`     | The circle: size, border width, hit area      |
-| `choice`   | The hairline edge and fill at a choice's size |
-| `checked`  | The flat primary fill and inverted dot colour |
-| `disabled` | The dimmed, non-interactive state             |
-| `invalid`  | The destructive border and ring               |
+| Key               | What it is                                    |
+| ----------------- | --------------------------------------------- |
+| `group`           | The grid and its gap                          |
+| `item`            | The circle: size, border width, hit area      |
+| `indicator`       | The dot and its fade                          |
+| `indicatorHidden` | The dot faded out and scaled down             |
+| `choice`          | The hairline edge and fill at a choice's size |
+| `checked`         | The flat primary fill and inverted dot colour |
+| `disabled`        | The dimmed, non-interactive state             |
+| `invalid`         | The destructive border and ring               |
 
 `item` has no colour and no focus ring. Everything else comes from `states`
 in `theme/states.ts`, the same material the checkbox uses. Merge `choice`, then

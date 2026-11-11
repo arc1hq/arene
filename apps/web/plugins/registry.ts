@@ -16,7 +16,7 @@ type FileType = "registry:ui" | "registry:lib" | "registry:file"
 
 type RegistryFile = { path: string; type: FileType; target: string; content: string }
 
-type RegistryItem = {
+export type RegistryItem = {
   $schema: string
   name: string
   type: "registry:ui" | "registry:lib" | "registry:item"
@@ -227,7 +227,7 @@ export async function buildRegistry(): Promise<Registry> {
   for (const name of published.libs) {
     await sourceItem(
       name,
-      path.join(LIB_DIR, `${name}.ts`),
+      libSourcePath(name),
       {
         type: "registry:lib",
         title: name,
@@ -240,7 +240,7 @@ export async function buildRegistry(): Promise<Registry> {
   for (const [name, { title, description }] of published.components) {
     await sourceItem(
       name,
-      path.join(BASE_DIR, `${name}.tsx`),
+      componentSourcePath(name),
       { type: "registry:ui", title, description },
       `@ui/${name}.tsx`,
     )
@@ -333,6 +333,8 @@ export function componentsAddedBy({ items, components }: Registry, name: string)
 }
 
 export const componentSourcePath = (name: string) => path.join(BASE_DIR, `${name}.tsx`)
+
+export const libSourcePath = (name: string) => path.join(LIB_DIR, `${name}.ts`)
 
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
 
