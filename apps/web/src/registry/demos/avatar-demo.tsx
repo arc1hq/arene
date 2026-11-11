@@ -18,12 +18,12 @@ export default function AvatarDemo() {
   return (
     <HStack align="center" gap={6} wrap="wrap">
       <Avatar>
-        <AvatarImage src="https://github.com/rudrodip.png" alt="@rudrodip" />
-        <AvatarFallback>RD</AvatarFallback>
+        <AvatarImage src="https://github.com/arc1hq.png" alt="@arc1hq" />
+        <AvatarFallback>A1</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/ry.png" alt="@ry" />
-        <AvatarFallback>RY</AvatarFallback>
+        <AvatarImage src="https://github.com/sachigoyal.png" alt="@sachigoyal" />
+        <AvatarFallback>SG</AvatarFallback>
         <AvatarBadge xstyle={styles.online} />
       </Avatar>
       <AvatarGroup>
