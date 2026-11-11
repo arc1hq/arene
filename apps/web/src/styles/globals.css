@@ -122,3 +122,28 @@
     scroll-margin-top: 3rem;
   }
 }
+
+:where([data-scheme-image]) {
+  display: block;
+}
+
+:where([data-scheme-image="dark"]) {
+  display: none;
+}
+
+.dark :where([data-scheme-image="light"]) {
+  display: none;
+}
+
+.dark :where([data-scheme-image="dark"]) {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) :where([data-scheme-image="light"]) {
+    display: none;
+  }
+  :root:not(.light) :where([data-scheme-image="dark"]) {
+    display: block;
+  }
+}

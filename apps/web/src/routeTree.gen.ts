@@ -12,6 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as ShellRouteRouteImport } from './routes/_shell/route'
+import { Route as ShellChangelogRouteRouteImport } from './routes/_shell/changelog/route'
+import { Route as ShellChangelogIndexRouteImport } from './routes/_shell/changelog/index'
+import { Route as ShellChangelogFeedRouteImport } from './routes/_shell/changelog/feed'
+import { Route as ShellChangelogLedgerRouteImport } from './routes/_shell/changelog/ledger'
 import { Route as ShellDocsIndexRouteImport } from './routes/_shell/docs/index'
 import { Route as ShellDocsSplatRouteImport } from './routes/_shell/docs/$'
 
@@ -29,6 +33,26 @@ const ShellRouteRoute = ShellRouteRouteImport.update({
   id: '/_shell',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShellChangelogRouteRoute = ShellChangelogRouteRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellChangelogIndexRoute = ShellChangelogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShellChangelogRouteRoute,
+} as any)
+const ShellChangelogFeedRoute = ShellChangelogFeedRouteImport.update({
+  id: '/feed',
+  path: '/feed',
+  getParentRoute: () => ShellChangelogRouteRoute,
+} as any)
+const ShellChangelogLedgerRoute = ShellChangelogLedgerRouteImport.update({
+  id: '/ledger',
+  path: '/ledger',
+  getParentRoute: () => ShellChangelogRouteRoute,
+} as any)
 const ShellDocsIndexRoute = ShellDocsIndexRouteImport.update({
   id: '/docs/',
   path: '/docs/',
@@ -43,13 +67,20 @@ const ShellDocsSplatRoute = ShellDocsSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/changelog': typeof ShellChangelogRouteRouteWithChildren
+  '/changelog/feed': typeof ShellChangelogFeedRoute
+  '/changelog/ledger': typeof ShellChangelogLedgerRoute
   '/docs/$': typeof ShellDocsSplatRoute
+  '/changelog/': typeof ShellChangelogIndexRoute
   '/docs/': typeof ShellDocsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/changelog/feed': typeof ShellChangelogFeedRoute
+  '/changelog/ledger': typeof ShellChangelogLedgerRoute
   '/docs/$': typeof ShellDocsSplatRoute
+  '/changelog': typeof ShellChangelogIndexRoute
   '/docs': typeof ShellDocsIndexRoute
 }
 export interface FileRoutesById {
@@ -57,15 +88,44 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_shell': typeof ShellRouteRouteWithChildren
   '/404': typeof R404Route
+  '/_shell/changelog': typeof ShellChangelogRouteRouteWithChildren
+  '/_shell/changelog/feed': typeof ShellChangelogFeedRoute
+  '/_shell/changelog/ledger': typeof ShellChangelogLedgerRoute
   '/_shell/docs/$': typeof ShellDocsSplatRoute
+  '/_shell/changelog/': typeof ShellChangelogIndexRoute
   '/_shell/docs/': typeof ShellDocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/404' | '/docs/$' | '/docs/'
+  fullPaths:
+    | '/'
+    | '/404'
+    | '/changelog'
+    | '/changelog/feed'
+    | '/changelog/ledger'
+    | '/docs/$'
+    | '/changelog/'
+    | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/docs/$' | '/docs'
-  id: '__root__' | '/' | '/_shell' | '/404' | '/_shell/docs/$' | '/_shell/docs/'
+  to:
+    | '/'
+    | '/404'
+    | '/changelog/feed'
+    | '/changelog/ledger'
+    | '/docs/$'
+    | '/changelog'
+    | '/docs'
+  id:
+    | '__root__'
+    | '/'
+    | '/_shell'
+    | '/404'
+    | '/_shell/changelog'
+    | '/_shell/changelog/feed'
+    | '/_shell/changelog/ledger'
+    | '/_shell/docs/$'
+    | '/_shell/changelog/'
+    | '/_shell/docs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -97,6 +157,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_shell/changelog': {
+      id: '/_shell/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof ShellChangelogRouteRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/changelog/': {
+      id: '/_shell/changelog/'
+      path: '/'
+      fullPath: '/changelog/'
+      preLoaderRoute: typeof ShellChangelogIndexRouteImport
+      parentRoute: typeof ShellChangelogRouteRoute
+    }
+    '/_shell/changelog/feed': {
+      id: '/_shell/changelog/feed'
+      path: '/feed'
+      fullPath: '/changelog/feed'
+      preLoaderRoute: typeof ShellChangelogFeedRouteImport
+      parentRoute: typeof ShellChangelogRouteRoute
+    }
+    '/_shell/changelog/ledger': {
+      id: '/_shell/changelog/ledger'
+      path: '/ledger'
+      fullPath: '/changelog/ledger'
+      preLoaderRoute: typeof ShellChangelogLedgerRouteImport
+      parentRoute: typeof ShellChangelogRouteRoute
+    }
     '/_shell/docs/': {
       id: '/_shell/docs/'
       path: '/docs'
@@ -114,12 +202,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ShellChangelogRouteRouteChildren {
+  ShellChangelogFeedRoute: typeof ShellChangelogFeedRoute
+  ShellChangelogLedgerRoute: typeof ShellChangelogLedgerRoute
+  ShellChangelogIndexRoute: typeof ShellChangelogIndexRoute
+}
+
+const ShellChangelogRouteRouteChildren: ShellChangelogRouteRouteChildren = {
+  ShellChangelogFeedRoute: ShellChangelogFeedRoute,
+  ShellChangelogLedgerRoute: ShellChangelogLedgerRoute,
+  ShellChangelogIndexRoute: ShellChangelogIndexRoute,
+}
+
+const ShellChangelogRouteRouteWithChildren =
+  ShellChangelogRouteRoute._addFileChildren(ShellChangelogRouteRouteChildren)
+
 interface ShellRouteRouteChildren {
+  ShellChangelogRouteRoute: typeof ShellChangelogRouteRouteWithChildren
   ShellDocsSplatRoute: typeof ShellDocsSplatRoute
   ShellDocsIndexRoute: typeof ShellDocsIndexRoute
 }
 
 const ShellRouteRouteChildren: ShellRouteRouteChildren = {
+  ShellChangelogRouteRoute: ShellChangelogRouteRouteWithChildren,
   ShellDocsSplatRoute: ShellDocsSplatRoute,
   ShellDocsIndexRoute: ShellDocsIndexRoute,
 }

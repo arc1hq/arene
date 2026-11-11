@@ -36,12 +36,15 @@ export const llmsFullTxtPath = "/llms-full.txt"
 
 export type NavItem = {
   label: string
-  to?: "/docs"
+  to?: "/docs" | "/changelog"
   splat?: string
   activePrefix: string
 }
 
-export const navItems: NavItem[] = [{ label: "Docs", to: "/docs", activePrefix: "/docs" }]
+export const navItems: NavItem[] = [
+  { label: "Docs", to: "/docs", activePrefix: "/docs" },
+  { label: "Changelog", to: "/changelog", activePrefix: "/changelog" },
+]
 
 export function activeNavItem(pathname: string) {
   let best: NavItem | undefined
