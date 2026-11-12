@@ -76,7 +76,7 @@ function isEditable(target: EventTarget | null) {
   return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
 }
 
-export function DocsSearch() {
+export function useDocsSearch() {
   const [open, setOpen] = useState(false)
   const [Palette, setPalette] = useState<Palette>()
   const [modifier, setModifier] = useState("⌘")
@@ -130,6 +130,13 @@ export function DocsSearch() {
     setOpen(true)
   }
 
+  const palette = Palette ? <Palette open={open} onOpenChange={setOpen} /> : null
+
+  return { modifier, preload, show, palette }
+}
+
+export function DocsSearch() {
+  const { modifier, preload, show, palette } = useDocsSearch()
   const fieldSx = stylex.props(styles.field, states.focusRing, states.fieldSurface)
 
   return (
@@ -161,7 +168,7 @@ export function DocsSearch() {
       >
         <MagnifyingGlassIcon aria-hidden="true" />
       </Button>
-      {Palette && <Palette open={open} onOpenChange={setOpen} />}
+      {palette}
     </>
   )
 }

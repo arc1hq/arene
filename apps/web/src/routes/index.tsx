@@ -1,8 +1,11 @@
+import { Fragment, type ReactNode } from "react"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { HStack, VStack } from "@ui/base/stack"
-import { color, duration, ease, space, width } from "@ui/theme/tokens.stylex"
+import { states } from "@ui/theme/states"
+import { color, duration, ease, radius, space, width } from "@ui/theme/tokens.stylex"
 import { CarbonFace } from "@/components/carbon-face"
+import { useDocsSearch } from "@/components/docs-search"
 import { docsEntrySlug, siteConfig } from "@/config/site"
 import { absoluteUrl, homeStructuredData } from "@/lib/page-head"
 import { a11y } from "@/styles/a11y"
@@ -20,14 +23,37 @@ export const Route = createFileRoute("/")({
   component: Home,
 })
 
+const MARK_SIZE = "10rem"
+const HEXAGON_INSET = 22.345
+
 const styles = stylex.create({
   page: { minHeight: "100svh", paddingInline: space.s6 },
   above: { flexGrow: 2 },
   below: { flexGrow: 3 },
   block: { marginInline: "auto", width: "100%", maxWidth: width.md, paddingBlock: space.s12 },
-  mark: { width: "10rem", height: "10rem" },
+  mark: { width: MARK_SIZE, height: MARK_SIZE },
+  search: {
+    display: "inline-flex",
+    alignItems: "baseline",
+    gap: space.s2,
+    marginBlockEnd: `calc(${MARK_SIZE} * ${HEXAGON_INSET} / 256)`,
+    borderRadius: radius.sm,
+    color: color.foreground,
+    cursor: "pointer",
+  },
+  shortcut: { color: color.mutedForeground },
   lede: { color: color.mutedForeground, marginBlockStart: space.s8, textWrap: "pretty" },
   name: { color: color.foreground, fontWeight: 600 },
+  facts: {
+    display: "grid",
+    gridTemplateColumns: "6rem 1fr",
+    columnGap: space.s4,
+    rowGap: space.s2,
+    marginBlockStart: space.s10,
+  },
+  term: { color: color.mutedForeground },
+  value: { color: color.foreground, textWrap: "pretty" },
+  nav: { marginBlockStart: space.s10 },
   link: {
     color: color.foreground,
     textDecorationLine: "underline",
@@ -40,8 +66,51 @@ const styles = stylex.create({
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
   },
-  nav: { marginBlockStart: space.s10 },
 })
+
+function External({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" {...stylex.props(styles.link)}>
+      {children}
+    </a>
+  )
+}
+
+const facts: { term: string; value: ReactNode }[] = [
+  { term: "primitives", value: <External href="https://base-ui.com/">base-ui</External> },
+  {
+    term: "styling",
+    value: (
+      <>
+        <External href="https://stylexjs.com/">stylex</External>, compiled to atomic css
+      </>
+    ),
+  },
+  { term: "tokens", value: "oklch, as light-dark() pairs" },
+  { term: "install", value: "shadcn cli, or copy the source" },
+]
+
+function Search() {
+  const search = useDocsSearch()
+  return (
+    <>
+      <button
+        type="button"
+        aria-keyshortcuts="Meta+K Control+K /"
+        onClick={search.show}
+        onPointerEnter={search.preload}
+        onFocus={search.preload}
+        {...stylex.props(styles.search, states.focusRing)}
+      >
+        <span>search</span>
+        <span aria-hidden {...stylex.props(styles.shortcut)}>
+          {search.modifier === "⌘" ? "⌘K" : `${search.modifier} K`}
+        </span>
+      </button>
+      {search.palette}
+    </>
+  )
+}
 
 function Home() {
   return (
@@ -50,45 +119,34 @@ function Home() {
       <div {...stylex.props(styles.block)}>
         <h1 {...stylex.props(a11y.srOnly)}>carbon</h1>
 
-        <CarbonFace xstyle={styles.mark} delay={1500} interactive />
+        <HStack align="end" justify="between" gap={4}>
+          <CarbonFace xstyle={styles.mark} delay={1500} interactive />
+          <Search />
+        </HStack>
 
         <p {...stylex.props(styles.lede)}>
-          <strong {...stylex.props(styles.name)}>carbon</strong> is an opinionated design system
-          built on top of{" "}
-          <a
-            href="https://base-ui.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            {...stylex.props(styles.link)}
-          >
-            base-ui
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://stylexjs.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            {...stylex.props(styles.link)}
-          >
-            stylex
-          </a>
+          <strong {...stylex.props(styles.name)}>carbon</strong> is an opinionated design system for
+          react
         </p>
 
-        <HStack render={<nav />} align="center" gap={5} xstyle={styles.nav}>
+        <dl {...stylex.props(styles.facts)}>
+          {facts.map(({ term, value }) => (
+            <Fragment key={term}>
+              <dt {...stylex.props(styles.term)}>{term}</dt>
+              <dd {...stylex.props(styles.value)}>{value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+
+        <HStack render={<nav />} align="center" gap={5} wrap="wrap" xstyle={styles.nav}>
           <Link to="/docs/$" params={{ _splat: docsEntrySlug }} {...stylex.props(styles.link)}>
             docs
           </Link>
           <Link to="/changelog" {...stylex.props(styles.link)}>
             changelog
           </Link>
-          <a
-            href={siteConfig.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            {...stylex.props(styles.link)}
-          >
-            github
-          </a>
+          <External href={siteConfig.socials.github}>github</External>
+          <External href={siteConfig.socials.x}>x</External>
         </HStack>
       </div>
       <div {...stylex.props(styles.below)} />
