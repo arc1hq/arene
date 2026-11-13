@@ -5,8 +5,9 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 const WAKE = { x: 185.16, y: 95 }
 const CENTER = { x: 128, y: 126 }
 const SEP = 30
+export const HEAD_PATH = "M250 128L189 22.345L67 22.345L6 128L67 233.655L189 233.655Z"
 
-const MOODS = {
+export const MOODS = {
   neutral: { sx: 1, sy: 1, tilt: 0, asym: 0 },
   curious: { sx: 1.06, sy: 1.1, tilt: -8, asym: 0.16 },
   excited: { sx: 1.14, sy: 1.2, tilt: 0, asym: 0 },
@@ -333,6 +334,7 @@ export function CarbonFace({
   return (
     <svg
       ref={svgRef}
+      data-slot="carbon-face"
       viewBox="0 0 256 256"
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
@@ -365,10 +367,7 @@ export function CarbonFace({
         </g>
       </mask>
       <g ref={headRef}>
-        <path
-          d="M250 128L189 22.345L67 22.345L6 128L67 233.655L189 233.655Z"
-          mask={`url(#${maskId})`}
-        />
+        <path d={HEAD_PATH} mask={`url(#${maskId})`} />
       </g>
     </svg>
   )

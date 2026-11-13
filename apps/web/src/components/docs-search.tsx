@@ -11,8 +11,9 @@ import { states } from "@ui/theme/states"
 import { color, duration, ease, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 import { rememberVisit } from "@/lib/search-recent"
+import type { SearchPaletteProps } from "./docs-search-palette"
 
-type Palette = ComponentType<{ open: boolean; onOpenChange: (open: boolean) => void }>
+type Palette = ComponentType<SearchPaletteProps>
 
 let paletteRequest: Promise<Palette> | undefined
 function loadPalette() {

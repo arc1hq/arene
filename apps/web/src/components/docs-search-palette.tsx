@@ -26,9 +26,12 @@ import { fetchText, writeClipboard } from "@/lib/clipboard"
 import { docGroups, type DocMeta } from "@/lib/docs"
 import { searchIndexPath, type SearchIndex } from "@/lib/search-index"
 import { recentSlugs } from "@/lib/search-recent"
+import { SearchBuddy } from "@/components/search-buddy"
 
 const styles = stylex.create({
   dialog: {
+    overflow: "visible",
+    isolation: "isolate",
     maxWidth: { default: "none", [breakpoints.md]: width.lg },
     "--carbon-command-list-height": {
       default: null,
@@ -134,7 +137,7 @@ function prefersDark() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
 }
 
-type SearchPaletteProps = { open: boolean; onOpenChange: (open: boolean) => void }
+export type SearchPaletteProps = { open: boolean; onOpenChange: (open: boolean) => void }
 
 export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
   const navigate = useNavigate()
@@ -277,6 +280,7 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
       description="Search pages, headings, posts and actions."
       xstyle={styles.dialog}
     >
+      <SearchBuddy query={input} empty={results.length === 0} />
       <Command
         items={results}
         filter={null}
