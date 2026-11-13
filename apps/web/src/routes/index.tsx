@@ -1,6 +1,8 @@
 import { Fragment, type ReactNode } from "react"
 import { createFileRoute, Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
+import { CommandIcon } from "@phosphor-icons/react/dist/csr/Command"
+import { Kbd, KbdGroup } from "@ui/base/kbd"
 import { HStack, VStack } from "@ui/base/stack"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, radius, space, width } from "@ui/theme/tokens.stylex"
@@ -24,7 +26,6 @@ export const Route = createFileRoute("/")({
 })
 
 const MARK_SIZE = "10rem"
-const HEXAGON_INSET = 22.345
 
 const styles = stylex.create({
   page: { minHeight: "100svh", paddingInline: space.s6 },
@@ -34,14 +35,12 @@ const styles = stylex.create({
   mark: { width: MARK_SIZE, height: MARK_SIZE },
   search: {
     display: "inline-flex",
-    alignItems: "baseline",
+    alignItems: "center",
     gap: space.s2,
-    marginBlockEnd: `calc(${MARK_SIZE} * ${HEXAGON_INSET} / 256)`,
     borderRadius: radius.sm,
-    color: color.foreground,
+    color: color.mutedForeground,
     cursor: "pointer",
   },
-  shortcut: { color: color.mutedForeground },
   lede: { color: color.mutedForeground, marginBlockStart: space.s8, textWrap: "pretty" },
   name: { color: color.foreground, fontWeight: 600 },
   facts: {
@@ -96,16 +95,19 @@ function Search() {
     <>
       <button
         type="button"
+        aria-label="Search docs"
         aria-keyshortcuts="Meta+K Control+K /"
         onClick={search.show}
         onPointerEnter={search.preload}
         onFocus={search.preload}
         {...stylex.props(styles.search, states.focusRing)}
       >
-        <span>search</span>
-        <span aria-hidden {...stylex.props(styles.shortcut)}>
-          {search.modifier === "⌘" ? "⌘K" : `${search.modifier} K`}
-        </span>
+        <KbdGroup aria-hidden>
+          <Kbd>{search.modifier === "⌘" ? <CommandIcon aria-hidden /> : search.modifier}</Kbd>
+          <Kbd>K</Kbd>
+        </KbdGroup>
+        <span aria-hidden>or</span>
+        <Kbd aria-hidden>/</Kbd>
       </button>
       {search.palette}
     </>
@@ -119,10 +121,7 @@ function Home() {
       <div {...stylex.props(styles.block)}>
         <h1 {...stylex.props(a11y.srOnly)}>carbon</h1>
 
-        <HStack align="end" justify="between" gap={4}>
-          <CarbonFace xstyle={styles.mark} delay={1500} interactive />
-          <Search />
-        </HStack>
+        <CarbonFace xstyle={styles.mark} delay={1500} interactive />
 
         <p {...stylex.props(styles.lede)}>
           <strong {...stylex.props(styles.name)}>carbon</strong> is an opinionated design system for
@@ -136,6 +135,10 @@ function Home() {
               <dd {...stylex.props(styles.value)}>{value}</dd>
             </Fragment>
           ))}
+          <dt {...stylex.props(styles.term)}>search</dt>
+          <dd {...stylex.props(styles.value)}>
+            <Search />
+          </dd>
         </dl>
 
         <HStack render={<nav />} align="center" gap={5} wrap="wrap" xstyle={styles.nav}>
