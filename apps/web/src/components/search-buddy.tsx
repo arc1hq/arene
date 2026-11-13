@@ -70,6 +70,9 @@ const styles = stylex.create({
     userSelect: "none",
     touchAction: "manipulation",
   },
+  sclera: {
+    fill: color.background,
+  },
 })
 
 type Controller = { query: (value: string, empty: boolean) => void }
@@ -916,6 +919,11 @@ export function SearchBuddy({ query, empty }: { query: string; empty: boolean })
             {eye(CENTER.x + SEP, eyeRRef)}
           </g>
         </mask>
+        <path
+          d={HEAD_PATH}
+          transform="translate(128 128) scale(0.94) translate(-128 -128)"
+          {...stylex.props(styles.sclera)}
+        />
         <path d={HEAD_PATH} mask={`url(#${maskId})`} />
         <text
           ref={zRef}
