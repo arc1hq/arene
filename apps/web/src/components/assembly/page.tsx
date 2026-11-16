@@ -106,7 +106,7 @@ export function AssemblyPage({
         <div {...attr("mark")} {...stylex.props(styles.mark)}>
           {face && (
             <CarbonFace
-              delay={face === "landed" ? LANDED_DELAY : 0}
+              delay={face === "landed" ? LANDED_DELAY : undefined}
               interactive
               xstyle={face === "pending" && styles.hidden}
             />
