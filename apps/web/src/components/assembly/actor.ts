@@ -5,7 +5,13 @@ type Move = { t0: number; t1: number; ease: (u: number) => number; points: Vec[]
 
 type Sway = [number, number, number, number]
 
-export type Track = { home: Vec; sway: Sway; moves: Move[]; downs: [number, number][] }
+export type Track = {
+  home: Vec
+  sway: Sway
+  moves: Move[]
+  downs: [number, number][]
+  cheers: number[]
+}
 
 const FITTS = { a: 0.22, b: 0.13, w: 36 }
 const SAMPLES = 18
@@ -93,6 +99,7 @@ export class Actor {
       sway: [i * 1.7, i * 2.3 + 1, i * 0.9 + 2, i * 3.1 + 0.4],
       moves: [],
       downs: [],
+      cheers: [],
     }
   }
 
@@ -139,6 +146,7 @@ export class Actor {
   }
 
   wiggle(size: number) {
+    this.cheer()
     const o = this.at
     const points = [1, -1, 0.8, -0.6, 0.3, 0].map((k) => ({
       x: o.x + k * size,
@@ -157,6 +165,7 @@ export class Actor {
   }
 
   hop(height = 14) {
+    this.cheer()
     const o = this.at
     return this.path([{ x: o.x + 3, y: o.y - height }, o], 0.32, minJerk)
   }
@@ -258,6 +267,10 @@ export class Actor {
     this.press()
     this.t += hold
     return this.release()
+  }
+
+  private cheer() {
+    this.track.cheers.push(this.t)
   }
 
   private hold(points: Vec[], duration: number) {

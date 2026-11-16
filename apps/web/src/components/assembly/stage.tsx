@@ -181,8 +181,8 @@ export function AssemblyStage() {
                     strokeWidth={BUDDY_RING}
                     stroke={HALO}
                   />
-                  <rect {...stylex.props(styles.eye)} />
-                  <rect {...stylex.props(styles.eye)} />
+                  <path {...stylex.props(styles.eye)} />
+                  <path {...stylex.props(styles.eye)} />
                 </g>
               ))}
             </svg>

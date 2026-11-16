@@ -28,9 +28,13 @@ const DUSK = { lead: 0.06, stagger: 0.025, span: 0.17 }
 const SWAP = { settle: 0.04, fade: 0.08 }
 const BUDDY_SIZE = 22
 const FACE_VIEWBOX = 256
-const EYE = { w: 46, h: 74, sep: 38, y: 126 }
+const EYE = { w: 46, h: 74, sep: 38, y: 126, min: 6 }
+const SMILE = { bend: 2, lift: 8 }
+const PERK = 0.12
+const KAPPA = 4 / 3
+const QUARTER = 0.5523
 
-type Eyes = { root: SVGGElement; head: SVGPathElement; left: SVGRectElement; right: SVGRectElement }
+type Eyes = { root: SVGGElement; head: SVGPathElement; left: SVGPathElement; right: SVGPathElement }
 type Frame = { root: HTMLElement; size: HTMLElement | null }
 type Bubble = { root: HTMLElement; text: HTMLElement | null }
 
@@ -38,6 +42,24 @@ const fixed = (v: number, digits = 3) => v.toFixed(digits)
 
 const shadow = (k: number) =>
   k > 0.01 ? `drop-shadow(0 1px 1.5px oklch(0 0 0 / ${fixed(k * 0.24)}))` : "none"
+
+function eyePath(cx: number, cy: number, w: number, h: number, smile: number) {
+  const r = Math.min(w, h) / 2
+  const k = QUARTER * r
+  const top = cy - h / 2
+  const shoulder = top + r
+  const base = cy + h / 2 - r
+  const dip = base + KAPPA * r * (1 - SMILE.bend * smile)
+  const [l, c, rt] = [cx - r, cx, cx + r].map((v) => fixed(v, 2))
+  return [
+    `M${l} ${fixed(shoulder, 2)}`,
+    `C${l} ${fixed(shoulder - k, 2)} ${fixed(cx - k, 2)} ${fixed(top, 2)} ${c} ${fixed(top, 2)}`,
+    `C${fixed(cx + k, 2)} ${fixed(top, 2)} ${rt} ${fixed(shoulder - k, 2)} ${rt} ${fixed(shoulder, 2)}`,
+    `L${rt} ${fixed(base, 2)}`,
+    `C${rt} ${fixed(dip, 2)} ${l} ${fixed(dip, 2)} ${l} ${fixed(base, 2)}`,
+    "Z",
+  ].join("")
+}
 
 const STEP_META = new Map(STEPS.map((step) => [step.id, step]))
 
@@ -52,8 +74,7 @@ function queryParts(board: HTMLElement) {
 
   const eyes = new Map<string, Eyes>()
   for (const root of all<SVGGElement>(select("buddy"))) {
-    const head = root.querySelector("path")
-    const [left, right] = root.querySelectorAll<SVGRectElement>("rect")
+    const [head, left, right] = root.querySelectorAll<SVGPathElement>("path")
     const id = root.getAttribute(ATTR.buddy)
     if (id && head && left && right) eyes.set(id, { root, head, left, right })
   }
@@ -152,17 +173,17 @@ export function createPainter(board: HTMLElement, sim: Sim, drift: () => Vec) {
       )
       set(eyes.head, "fill", CURSOR_COLOR[buddy.cursor])
       set(eyes.root, "filter", shadow(s))
-      const h = Math.max(EYE.h * buddy.lid.x, 6)
+      const smile = clamp(buddy.smile.x)
+      const h = Math.max(EYE.h * buddy.lid.x, EYE.min)
       const w = EYE.w * (1 + (1 - Math.min(buddy.lid.x, 1)) * 0.2)
-      for (const [rect, side] of [
+      const y = EYE.y + buddy.lookY.x - smile * SMILE.lift
+      for (const [eye, side] of [
         [eyes.left, -1],
         [eyes.right, 1],
       ] as const) {
-        set(rect, "x", fixed(half + side * EYE.sep - w / 2 + buddy.lookX.x, 2))
-        set(rect, "y", fixed(EYE.y - h / 2 + buddy.lookY.x, 2))
-        set(rect, "width", fixed(w, 2))
-        set(rect, "height", fixed(h, 2))
-        set(rect, "rx", fixed(Math.min(w, h) / 2, 2))
+        const perk = 1 + side * buddy.perk.x * PERK
+        const x = half + side * EYE.sep + buddy.lookX.x
+        set(eye, "d", eyePath(x, y, w * perk, Math.max(h * perk, EYE.min), smile))
       }
     }
   }

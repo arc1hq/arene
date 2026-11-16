@@ -88,6 +88,9 @@ export type Buddy = {
   lid: Spring
   lookX: Spring
   lookY: Spring
+  smile: Spring
+  perk: Spring
+  cheering: boolean
 }
 
 type Leg = { sector: number; mate: Owner; depart: number }
@@ -101,7 +104,9 @@ const SPRINGS = {
   morph: critical(220),
   trail: { stiffness: 620, damping: 40 },
   tilt: { stiffness: 300, damping: 22 },
-  look: critical(420),
+  look: { stiffness: 380, damping: 30 },
+  smile: critical(600),
+  perk: critical(260),
   lid: critical(1400),
   pop: { stiffness: 420, damping: 27 },
   shrink: critical(380),
@@ -114,7 +119,13 @@ const SWING_LIMIT = 26
 const NOD = 70
 const SMOOTHING = 18
 const TRAIL = { x: 17, y: 26 }
-const LOOK = 13
+const LOOK = 24
+const LOOK_REACH = 30
+const LOOK_LEAD = 0.12
+const CHEER = 0.55
+const CHEER_LID = 0.86
+const CHEER_POP = 3.4
+const CHEER_SPIN = 160
 const BLINK = 0.11
 const VANISH = -0.3
 const BUDDY_DELAY = 0.12
@@ -212,6 +223,9 @@ export function createSim(center: Vec) {
         lid: spring(1),
         lookX: spring(0),
         lookY: spring(0),
+        smile: spring(0),
+        perk: spring(0),
+        cheering: false,
       }
     })
 
@@ -359,6 +373,45 @@ export function createSim(center: Vec) {
     trackTip(piece, dt)
   }
 
+  const focus = (buddy: Buddy, now: number): { at: Vec; listening: boolean } => {
+    const { piece } = buddy
+    if (!script || now < script.start) return { at: piece.tip, listening: false }
+    const talk = script.bubbles.filter((b) => now >= b.t0 && now < b.t1).at(-1)
+    const partner =
+      talk?.cursor === buddy.cursor
+        ? script.bubbles.find((b) => b.cursor !== buddy.cursor)?.cursor
+        : talk?.cursor
+    const other = partner && buddies[CURSORS.indexOf(partner)]
+    if (other) {
+      return { at: { x: other.x.x, y: other.y.x }, listening: talk?.cursor !== buddy.cursor }
+    }
+    return { at: tipTarget(script.tracks[buddy.cursor], now + LOOK_LEAD), listening: false }
+  }
+
+  const gaze = (buddy: Buddy, at: Vec, dt: number) => {
+    const dx = at.x - buddy.x.x
+    const dy = at.y - buddy.y.x
+    const d = Math.hypot(dx, dy)
+    const reach = d > 1 ? (clamp(d / LOOK_REACH) * LOOK) / d : 0
+    const rad = (buddy.tilt.x * Math.PI) / 180
+    const [cos, sin] = [Math.cos(rad), Math.sin(rad)]
+    stepSpring(buddy.lookX, (dx * cos + dy * sin) * reach, SPRINGS.look, dt)
+    stepSpring(buddy.lookY, (dy * cos - dx * sin) * reach, SPRINGS.look, dt)
+  }
+
+  const cheer = (buddy: Buddy, now: number, dt: number) => {
+    const cheers = script?.tracks[buddy.cursor].cheers ?? []
+    const at = cheers.filter((c) => now >= c && now < c + CHEER).at(-1)
+    const cheering = at !== undefined
+    if (cheering && !buddy.cheering) {
+      buddy.scale.v += CHEER_POP
+      buddy.tilt.v += (cheers.indexOf(at) % 2 ? 1 : -1) * CHEER_SPIN
+    }
+    buddy.cheering = cheering
+    stepSpring(buddy.smile, cheering ? 1 : 0, SPRINGS.smile, dt)
+    return cheering
+  }
+
   const stepBuddy = (buddy: Buddy, now: number, dt: number) => {
     const { piece } = buddy
     const shown = script && now >= script.start + BUDDY_DELAY && now < script.finale.gather ? 1 : 0
@@ -367,14 +420,14 @@ export function createSim(center: Vec) {
     stepSpring(buddy.x, piece.tip.x + TRAIL.x, SPRINGS.trail, dt)
     stepSpring(buddy.y, piece.tip.y + TRAIL.y, SPRINGS.trail, dt)
     stepSpring(buddy.tilt, clamp(buddy.x.v * 0.025, -16, 16), SPRINGS.tilt, dt)
-    const { x: vx, y: vy } = piece.velocity
-    const speed = Math.hypot(vx, vy)
-    const look = clamp(speed / 700) * LOOK
-    stepSpring(buddy.lookX, speed > 1 ? (vx / speed) * look : 0, SPRINGS.look, dt)
-    stepSpring(buddy.lookY, speed > 1 ? (vy / speed) * look : 0, SPRINGS.look, dt)
+    const { at, listening } = focus(buddy, now)
+    gaze(buddy, at, dt)
+    stepSpring(buddy.perk, listening ? 1 : 0, SPRINGS.perk, dt)
+    const cheering = cheer(buddy, now, dt)
+    const speed = Math.hypot(piece.velocity.x, piece.velocity.y)
     const blinks = script?.blinks[buddy.cursor] ?? []
     const blinking = blinks.some((b) => now >= b && now < b + BLINK)
-    const lid = blinking ? 0.08 : piece.down ? 0.42 : speed > 1100 ? 1.16 : 1
+    const lid = blinking ? 0.08 : cheering ? CHEER_LID : piece.down ? 0.42 : speed > 1100 ? 1.16 : 1
     stepSpring(buddy.lid, lid, SPRINGS.lid, dt)
   }
 
