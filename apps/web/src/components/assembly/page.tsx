@@ -63,9 +63,16 @@ const styles = stylex.create({
   },
 })
 
-const facts = [
-  { term: "primitives", value: "base-ui" },
-  { term: "styling", value: "stylex, compiled to atomic css" },
+const facts: { term: string; value: ReactNode }[] = [
+  { term: "primitives", value: <External href="https://base-ui.com/">base-ui</External> },
+  {
+    term: "styling",
+    value: (
+      <>
+        <External href="https://stylexjs.com/">stylex</External>, compiled to atomic css
+      </>
+    ),
+  },
   { term: "tokens", value: "oklch, as light-dark() pairs" },
 ]
 
