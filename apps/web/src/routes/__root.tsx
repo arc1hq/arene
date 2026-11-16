@@ -1,5 +1,5 @@
+import { lazy, Suspense } from "react"
 import { createRootRoute, HeadContent, Outlet, Scripts, useMatches } from "@tanstack/react-router"
-import { Toaster } from "@ui/base/toast"
 import { TooltipProvider } from "@ui/base/tooltip"
 import { NotFound } from "@/components/not-found"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -8,6 +8,8 @@ import { absoluteUrl } from "@/lib/page-head"
 import "@/styles/globals.css"
 
 const ogImage = absoluteUrl(siteConfig.ogImage.path)
+
+const Toaster = lazy(() => import("@ui/base/toast").then((m) => ({ default: m.Toaster })))
 
 export const Route = createRootRoute({
   head: () => ({
@@ -88,7 +90,9 @@ function RootComponent() {
           <TooltipProvider>
             <Outlet />
           </TooltipProvider>
-          <Toaster />
+          <Suspense>
+            <Toaster />
+          </Suspense>
         </ThemeProvider>
         {hydrates && <Scripts />}
       </body>

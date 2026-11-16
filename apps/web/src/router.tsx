@@ -9,9 +9,11 @@ export function getRouter() {
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
     hydrate: () =>
-      import("@/lib/doc-content").then(({ preloadDocContent }) =>
-        preloadDocContent(window.location.pathname),
-      ),
+      window.location.pathname === "/"
+        ? import("@/components/assembly/director").then(({ boot }) => boot())
+        : import("@/lib/doc-content").then(({ preloadDocContent }) =>
+            preloadDocContent(window.location.pathname),
+          ),
   })
 
   return router

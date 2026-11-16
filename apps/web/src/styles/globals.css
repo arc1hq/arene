@@ -48,6 +48,23 @@
   }
 }
 
+[data-assembly-still] [data-assembly-section],
+[data-assembly-still] [data-assembly-mark] > * {
+  opacity: 1 !important;
+}
+
+[data-assembly-still] [data-assembly-section="specimen"] {
+  --assembly-motion: 0 !important;
+}
+
+[data-assembly-still] [data-assembly-board] * {
+  transition: none !important;
+}
+
+[data-assembly-still] [data-assembly-seed] {
+  display: none;
+}
+
 ::selection {
   background: var(--foreground);
   color: var(--background);
@@ -99,6 +116,9 @@
     &:where(h3) {
       font-size: 1.25em;
       line-height: 1.4;
+    }
+    &:where(:not(pre) > code) {
+      border: 1px solid var(--color-border);
     }
   }
 }
