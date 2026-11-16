@@ -25,6 +25,9 @@ const styles = stylex.create({
     "--carbon-avatar-cutout": color.card,
     boxShadow: shadow.raised,
   },
+  tall: {
+    minHeight: "28rem",
+  },
   block: {
     height: "28rem",
     flexWrap: "nowrap",
@@ -61,6 +64,7 @@ export function ComponentPreview({
   component: Component,
   align = "center",
   block = false,
+  tall = false,
   collapsed = true,
   hideCode = false,
   style,
@@ -71,6 +75,7 @@ export function ComponentPreview({
   component?: ComponentType
   align?: keyof typeof alignments
   block?: boolean
+  tall?: boolean
   collapsed?: boolean
   hideCode?: boolean
   style?: StyleXStyles
@@ -103,7 +108,13 @@ export function ComponentPreview({
   return (
     <div {...cardSx} className={clsx("not-typeset", cardSx.className)}>
       <div
-        {...stylex.props(styles.stage, alignments[align], block && styles.block, stageStyle)}
+        {...stylex.props(
+          styles.stage,
+          alignments[align],
+          tall && styles.tall,
+          block && styles.block,
+          stageStyle,
+        )}
         data-align={align}
       >
         <Component />

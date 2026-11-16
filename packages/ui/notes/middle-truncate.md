@@ -1,0 +1,19 @@
+# Middle Truncate
+
+- Layout does the truncation and nothing measures. The component this replaces measured each string with a canvas in an inline script per instance, needed a boot script in the root layout, and measured again from a `ResizeObserver` per instance after hydration. A measure taken while the document is still being parsed is also wrong when a later sibling takes width.
+- The head and the tail are absolutely positioned into the grid's columns, and two invisible `attr()` pseudo-elements carry the same strings to size those columns. In-flow grid or flex children are blocks, and Chrome and Safari put a line break around a block in copied text. An out-of-flow box adds none.
+- There is one sizer per half, never one over the whole string. The whole string is narrower than its two halves by the kerning across the cut, so a string that fits would be ellipsized.
+- The tail is a `direction: rtl` box so it overflows and is cut at its start. Its text sits in an `ltr` isolate, or punctuation at either end would move to the other side.
+- A browser always draws the first character of a line, clipped, and never replaces it with the ellipsis. A head narrower than one character plus the ellipsis therefore renders `b.tton.tsx`. That is why the head's column never goes below `2em`. The head always takes `MIN_HEAD` characters before the tail gets any, because a `2em` floor wider than the head's own text opens a gap in a string that fits. A string with nothing left for the tail is one box with an ordinary ellipsis and no floor.
+- Below the tail's width plus `2em` the tail gives up characters. Its own ellipsis is hidden, with `visibility: hidden` on the box and `visible` on the text inside, because the ellipsis is styled by the block. That keeps one ellipsis on screen and still cuts at a character boundary. It costs a gap about one ellipsis wide in that range.
+- Two other ways to get one ellipsis were tried. An atomic spacer in the tail's line, so the tail drew the ellipsis for both halves, fails in Firefox, which ignores overflow from invisible content, and in WebKit, which misplaces an ellipsis that replaces an atomic inline. Shrinking both halves in proportion leaves a half-clipped character beside the ellipsis.
+- The ellipsis is the browser's, so up to one character of slack sits between it and the tail. A measured string puts that slack at the far end. Closing it needs the head's box to be as wide as its visible text, which CSS cannot know.
+- The tail's text ends in a generated left-to-right mark. Without it Chrome and Safari place a pointer on the last half character at the start of the `rtl` line, which comes before the tail in the document, so dragging a selection to the end of the string dropped the tail.
+- A triple click selects one block, and each half is its own block. The `mousedown` handler selects the root instead, or a triple click and a copy gave half the string.
+- Text decoration does not propagate into an inline grid or an absolutely positioned box, so the root, the head and the tail each inherit it. An underline set on a grandparent still does not reach the text.
+- No column reaches zero width. WebKit leaves the text of a zero-width clipped box out of a selection, so copying lost that half.
+- The clipping is `overflow-x: clip`. `hidden` would also clip descenders when the line height is tight.
+- `white-space: pre` keeps a space that falls at the cut.
+- `width: fit-content` stops a stretched root, such as a child of a column flex container, from pushing the tail to the far edge.
+- `title` is set when the pointer enters, from one `scrollWidth` read, so a string nobody hovers costs no layout read and no observer.
+- The root is `direction: ltr`. The strings it is for are paths, hashes and URLs, and the head and tail offsets assume it.

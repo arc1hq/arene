@@ -23,6 +23,14 @@ export const changeKinds: { value: ChangeKind; label: string }[] = [
 
 export const releases: Release[] = [
   {
+    id: "2026-11-16",
+    date: "2026-11-16",
+    title: "Middle Truncate",
+    summary:
+      "A path, hash or URL that keeps its start and its end. The browser's layout cuts it, so no script measures the text.",
+    changes: [{ kind: "added", text: "Middle Truncate", doc: "components/middle-truncate" }],
+  },
+  {
     id: "2026-11-11",
     date: "2026-11-11",
     title: "Chat components",

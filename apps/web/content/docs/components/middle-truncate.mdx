@@ -1,0 +1,133 @@
+---
+title: Middle Truncate
+description: Shortens a string in the middle, so a path, a hash or a URL keeps both its start and its end.
+group: Components
+---
+
+<ComponentPreview name="middle-truncate-demo" tall />
+
+## Installation
+
+<ComponentInstall name="middle-truncate">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the StyleX compiler, if you have not already. See
+[Installation](/docs/installation). The component reads no tokens and needs no
+stylesheet of its own.
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="middle-truncate" title="components/ui/middle-truncate.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { MiddleTruncate } from "@ui/base/middle-truncate"
+```
+
+```tsx
+<MiddleTruncate>packages/ui/src/base/navigation-menu.tsx</MiddleTruncate>
+```
+
+The component is as wide as its text until its container is narrower. Then the
+start of the string gives way and the end stays. Constrain it as you would an
+element with `text-overflow: ellipsis`. Give its parent a width, or
+`min-width: 0` when the parent is a flex item.
+
+It sets no font, size or colour. Put it inside [Text](/docs/components/text) or
+pass `xstyle`. It inherits `text-decoration` from its parent element, so it is
+underlined when it is a link or sits directly inside one.
+
+:::note
+`children` is one string. The component splits it into two parts, so it cannot
+take elements.
+:::
+
+:::warn
+Do not stretch the component with a width or `flex-grow`. A root wider than its
+text opens a gap at the cut. Stretch its parent instead.
+:::
+
+## End
+
+`end` is the number of characters kept after the ellipsis. It defaults to 8,
+which covers a file extension or the last digits of a hash.
+
+<ComponentPreview name="middle-truncate-end" />
+
+## Narrow containers
+
+The browser's layout cuts the string, so the cut is correct before hydration
+and after every resize. No script measures it.
+
+- The start keeps at least `2em`, enough for one character and the ellipsis.
+- Below the width of the end plus `2em`, the end loses characters from its own
+  start, and a gap about one ellipsis wide opens at the cut.
+- Below about `3em` only the start shows. Below `2em` the ellipsis is clipped.
+- The start always takes the first eight characters of the string. A string
+  shorter than `end` plus eight keeps a shorter end, and a string of eight
+  characters or fewer is cut at its end like any ellipsis.
+
+## Copying and the title
+
+The whole string is in the document once. Selecting the truncated text and
+copying it gives the original string, with no line break at the cut. A triple
+click selects the whole string.
+
+When the pointer enters a string that is cut, the component sets `title` to the
+full string. Pass your own `title` to replace it.
+
+## API reference
+
+Pass `render` to replace the element or compose it with another component.
+
+The component renders a `span` through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render), and takes `xstyle`,
+`className` and inline `style` alongside every `span` attribute.
+
+### MiddleTruncate
+
+| Prop        | Type                                               | Default    |
+| ----------- | -------------------------------------------------- | ---------- |
+| `children`  | `string`                                           | —          |
+| `end`       | `number`                                           | `8`        |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<span />` |
+| `xstyle`    | `StyleXStyles`                                     | —          |
+| `className` | `string`                                           | —          |
+
+### Data attributes
+
+| Attribute                     | On       | Effect                              |
+| ----------------------------- | -------- | ----------------------------------- |
+| `data-slot="middle-truncate"` | the root | Targets the component from a parent |
+| `data-head`                   | the root | The text before the ellipsis        |
+| `data-tail`                   | the root | The text after the ellipsis         |
