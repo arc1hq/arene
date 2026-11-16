@@ -7,15 +7,15 @@ export default function BubbleDemo() {
   return (
     <VStack gap={8} xstyle={widths.sm}>
       <Bubble align="end">
-        <BubbleContent>Hey there! What&apos;s up?</BubbleContent>
+        <BubbleContent>Morning. Is the build green yet?</BubbleContent>
       </Bubble>
       <BubbleGroup>
         <Bubble variant="secondary">
-          <BubbleContent>Hey! Want to see chat bubbles?</BubbleContent>
+          <BubbleContent>Not yet. Two date tests still fail.</BubbleContent>
         </Bubble>
         <Bubble variant="secondary">
           <BubbleContent>
-            I can group messages, switch sides, and keep the whole thread easy to scan.
+            Both fail on the year 1900. The leap year rule treats it as a leap year.
           </BubbleContent>
           <BubbleReactions role="img" aria-label="Reaction: thumbs up">
             <span>👍</span>
@@ -23,11 +23,11 @@ export default function BubbleDemo() {
         </Bubble>
       </BubbleGroup>
       <Bubble align="end">
-        <BubbleContent>Sure. Hit me with your best demo.</BubbleContent>
+        <BubbleContent>Divisible by 100 but not by 400, so no.</BubbleContent>
       </Bubble>
       <Bubble variant="secondary">
         <BubbleContent>
-          Yes. You are reading a demo that is demoing itself. Very meta. Very on-brand.
+          Right. I added that case to the rule, and both tests pass now. The build is running.
         </BubbleContent>
         <BubbleReactions role="img" aria-label="Reactions: thumbs up, fire, eyes, and 2 more">
           <span>👍</span>

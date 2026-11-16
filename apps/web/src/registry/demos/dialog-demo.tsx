@@ -32,13 +32,15 @@ const styles = stylex.create({
 export default function DialogDemo() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Share project</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>Invite people</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Share project</DialogTitle>
-          <DialogDescription>Anyone with this link can view the project.</DialogDescription>
+          <DialogTitle>Invite to project</DialogTitle>
+          <DialogDescription>
+            Send this link to anyone who should join as a viewer.
+          </DialogDescription>
         </DialogHeader>
-        <div {...stylex.props(styles.link)}>https://carbon.style/p/9f3a12</div>
+        <div {...stylex.props(styles.link)}>https://example.com/invite/9f3a12</div>
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <Button>Copy link</Button>

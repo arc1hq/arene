@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: For sighted users to preview content available behind a link.
+description: A card that previews what is behind a link while the pointer rests on it.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex
@@ -32,7 +32,7 @@ The card's opaque box is the shared popup surface. `state-styles.ts` reads the p
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="hover-card" title="components/ui/hover-card.tsx" />
 
@@ -40,7 +40,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -56,8 +56,10 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui/base/hover-ca
 
 ```tsx
 <HoverCard>
-  <HoverCardTrigger href="https://github.com/vercel">@nextjs</HoverCardTrigger>
-  <HoverCardContent>The React framework, created and maintained by @vercel.</HoverCardContent>
+  <HoverCardTrigger href="https://github.com/arc1hq">@arc1hq</HoverCardTrigger>
+  <HoverCardContent>
+    The team behind carbon, a React design system on Base UI and StyleX.
+  </HoverCardContent>
 </HoverCard>
 ```
 

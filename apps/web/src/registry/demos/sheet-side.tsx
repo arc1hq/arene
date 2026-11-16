@@ -29,10 +29,8 @@ export default function SheetSide() {
             xstyle={side === "top" || side === "bottom" ? styles.short : undefined}
           >
             <SheetHeader>
-              <SheetTitle>Edit profile</SheetTitle>
-              <SheetDescription>
-                Make changes to your profile here. Click save when you&apos;re done.
-              </SheetDescription>
+              <SheetTitle>Profile</SheetTitle>
+              <SheetDescription>Update your name and username, then save.</SheetDescription>
             </SheetHeader>
             <VStack grow scrollable gap={2} paddingInline={4} className="no-scrollbar">
               {Array.from({ length: 10 }).map((_, index) => (

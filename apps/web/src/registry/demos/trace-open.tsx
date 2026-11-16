@@ -36,11 +36,11 @@ export default function TraceOpen() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran node --version</TraceTitle>
+            <TraceTitle>Ran git status --short</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
-          <Output>{"$ node --version\nv24.18.0"}</Output>
+          <Output>{"$ git status --short\n M src/lib/format-date.ts"}</Output>
         </TraceCollapsibleContent>
       </TraceCollapsible>
       <TraceCollapsible open={open} onOpenChange={setOpen}>
@@ -49,15 +49,19 @@ export default function TraceOpen() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran pnpm --version</TraceTitle>
+            <TraceTitle>Ran git log --oneline -2</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
-          <Output>{"$ pnpm --version\n10.33.4"}</Output>
+          <Output>
+            {
+              "$ git log --oneline -2\n3f2c1ab Show event times in the local zone\n9d81e0c Add the events list"
+            }
+          </Output>
         </TraceCollapsibleContent>
       </TraceCollapsible>
       <Button variant="outline" size="sm" onClick={() => setOpen(!open)}>
-        {open ? "Hide" : "Show"} the pnpm output
+        {open ? "Hide" : "Show"} the git log
       </Button>
     </VStack>
   )

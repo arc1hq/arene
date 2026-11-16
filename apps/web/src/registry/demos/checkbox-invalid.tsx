@@ -7,20 +7,20 @@ export default function CheckboxInvalid() {
   return (
     <VStack gap={5} width="100%" maxWidth="24rem">
       <VStack gap={2}>
-        <Label htmlFor="checkbox-invalid-bare">Accept terms and conditions</Label>
+        <Label htmlFor="checkbox-invalid-bare">Agree to the usage policy</Label>
         <Checkbox
           id="checkbox-invalid-bare"
           aria-invalid
           aria-describedby="checkbox-invalid-bare-error"
         />
         <FieldError id="checkbox-invalid-bare-error">
-          You must accept the terms to continue.
+          Agree to the usage policy to continue.
         </FieldError>
       </VStack>
       <Field invalid>
-        <FieldLabel>Accept terms and conditions</FieldLabel>
+        <FieldLabel>Agree to the usage policy</FieldLabel>
         <Checkbox />
-        <FieldError>You must accept the terms to continue.</FieldError>
+        <FieldError>Agree to the usage policy to continue.</FieldError>
       </Field>
     </VStack>
   )

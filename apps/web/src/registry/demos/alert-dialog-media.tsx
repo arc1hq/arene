@@ -1,4 +1,4 @@
-import { PlusCircleIcon } from "@phosphor-icons/react/dist/csr/PlusCircle"
+import { UserPlusIcon } from "@phosphor-icons/react/dist/csr/UserPlus"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,20 +16,22 @@ import { Button } from "@ui/base/button"
 export default function AlertDialogMediaDemo() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline" />}>Share project</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button variant="outline" />}>
+        Add collaborator
+      </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia>
-            <PlusCircleIcon aria-hidden="true" />
+            <UserPlusIcon aria-hidden="true" />
           </AlertDialogMedia>
-          <AlertDialogTitle>Share this project?</AlertDialogTitle>
+          <AlertDialogTitle>Add Grace Hopper?</AlertDialogTitle>
           <AlertDialogDescription>
-            Anyone with the link will be able to view and edit it.
+            She will be able to edit every page in this project.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Share</AlertDialogAction>
+          <AlertDialogAction>Add</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

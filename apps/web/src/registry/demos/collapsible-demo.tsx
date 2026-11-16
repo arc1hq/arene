@@ -31,7 +31,7 @@ export default function CollapsibleDemo() {
     <Collapsible open={open} onOpenChange={setOpen} xstyle={styles.root}>
       <VStack gap={2}>
         <HStack gap={4} align="center" justify="between" paddingInline={4}>
-          <h4 {...stylex.props(styles.title)}>Order #4189</h4>
+          <h4 {...stylex.props(styles.title)}>Loan #2207</h4>
           <CollapsibleTrigger
             render={<Button variant="ghost" size="icon" aria-label="Toggle details" />}
           >
@@ -40,17 +40,17 @@ export default function CollapsibleDemo() {
         </HStack>
         <HStack align="center" justify="between" xstyle={styles.row}>
           <Text tone="muted">Status</Text>
-          <Text weight="medium">Shipped</Text>
+          <Text weight="medium">On loan</Text>
         </HStack>
       </VStack>
       <CollapsibleContent xstyle={styles.content}>
         <VStack gap={2}>
           <VStack xstyle={styles.row}>
             <Text render={<p />} weight="medium">
-              Shipping address
+              Borrower
             </Text>
             <Text render={<p />} tone="muted">
-              100 Market St, San Francisco
+              Emmy Noether, Göttingen
             </Text>
           </VStack>
           <VStack xstyle={styles.row}>
@@ -58,7 +58,7 @@ export default function CollapsibleDemo() {
               Items
             </Text>
             <Text render={<p />} tone="muted">
-              2x Studio Headphones
+              1x Disquisitiones Arithmeticae
             </Text>
           </VStack>
         </VStack>

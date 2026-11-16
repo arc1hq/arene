@@ -3,13 +3,13 @@ import { RadioGroup, RadioGroupItem } from "@ui/base/radio-group"
 import { Label } from "@ui/base/label"
 import { HStack, VStack } from "@ui/base/stack"
 const channels = [
-  { id: "email", label: "Email only" },
-  { id: "sms", label: "SMS only" },
-  { id: "both", label: "Email and SMS" },
+  { id: "email", label: "Email" },
+  { id: "sms", label: "Text message" },
+  { id: "both", label: "Email and text" },
 ]
 function Options({ bare = false }: { bare?: boolean }) {
   return (
-    <RadioGroup aria-label={bare ? "Notification preferences" : undefined}>
+    <RadioGroup aria-label={bare ? "Run alerts" : undefined}>
       {channels.map((channel) => (
         <HStack key={channel.id} gap={2} align="center">
           <RadioGroupItem
@@ -28,9 +28,9 @@ export default function RadioGroupInvalid() {
     <VStack gap={5}>
       <Options bare />
       <Field invalid>
-        <FieldLabel>Notification preferences</FieldLabel>
+        <FieldLabel>Run alerts</FieldLabel>
         <Options />
-        <FieldError>Pick a notification channel to continue.</FieldError>
+        <FieldError>Choose where run alerts should go.</FieldError>
       </Field>
     </VStack>
   )

@@ -31,28 +31,28 @@ const PAGE_SIZE = 4
 
 const pairs: [string, string][] = [
   [
-    "Can you summarize the incident channel?",
-    "The export queue started backing up around 09:42 UTC. No checkout paths were affected.",
+    "What did the overnight benchmark find?",
+    "The matrix solver is 18% slower on the largest inputs. Small inputs did not change.",
   ],
   [
-    "Was checkout affected?",
-    "No. Payment authorization, order creation and confirmation emails stayed inside their normal latency.",
+    "Did any results change?",
+    "No. Every output matched the reference values to the last stored digit, on all three machines.",
   ],
   [
-    "What changed in the last deploy?",
-    "Only the export worker. Large CSV jobs moved onto the shared retry policy.",
+    "Which commit caused the slowdown?",
+    "The one that moved the solver to double-precision accumulators.",
   ],
   [
-    "Why did that slow things down?",
-    "Each failed attempt held a worker slot longer than before, so the queue drained more slowly.",
+    "Why would that cost 18%?",
+    "The wider values no longer fit in cache for the largest matrices, so each pass reads more memory.",
   ],
   [
-    "Do we need to roll back?",
-    "Not yet. Queue depth has been falling since retry concurrency was reduced.",
+    "Should we revert it?",
+    "Not yet. The precision fix closed two open bug reports, so it is worth keeping.",
   ],
   [
-    "Keep watching for customer-visible issues.",
-    "I will watch the queue and the support tags for another fifteen minutes.",
+    "Try blocking the loop so each tile fits in cache.",
+    "I will rerun the benchmark with 64-row tiles and post the numbers here.",
   ],
 ]
 

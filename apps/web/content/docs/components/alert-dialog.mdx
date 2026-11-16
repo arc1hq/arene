@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: A modal dialog that interrupts the user with important content and expects a response.
+description: A modal dialog that stops the user to confirm or cancel an important action.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -34,7 +34,7 @@ Copy `states.ts` for the shared popup surface and install the
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="alert-dialog" title="components/ui/alert-dialog.tsx" />
 
@@ -42,7 +42,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -68,11 +68,13 @@ import {
 
 ```tsx
 <AlertDialog>
-  <AlertDialogTrigger render={<Button variant="outline" />}>Show dialog</AlertDialogTrigger>
+  <AlertDialogTrigger render={<Button variant="outline" />}>Delete project</AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
-      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-      <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+      <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+      <AlertDialogDescription>
+        Its pages, drafts and settings are removed for everyone. You can't undo this.
+      </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>Cancel</AlertDialogCancel>

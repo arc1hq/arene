@@ -17,22 +17,22 @@ import {
 const styles = stylex.create({ menubar: { width: "18rem" } })
 
 export default function MenubarRadio() {
-  const [user, setUser] = React.useState("benoit")
+  const [user, setUser] = React.useState("alan")
   const [theme, setTheme] = React.useState("system")
 
   return (
     <Menubar xstyle={styles.menubar}>
       <MenubarMenu>
-        <MenubarTrigger>Profiles</MenubarTrigger>
+        <MenubarTrigger>Accounts</MenubarTrigger>
         <MenubarContent>
           <MenubarRadioGroup value={user} onValueChange={setUser}>
-            <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
-            <MenubarRadioItem value="benoit">Benoit</MenubarRadioItem>
-            <MenubarRadioItem value="luis">Luis</MenubarRadioItem>
+            <MenubarRadioItem value="ada">Ada</MenubarRadioItem>
+            <MenubarRadioItem value="alan">Alan</MenubarRadioItem>
+            <MenubarRadioItem value="emmy">Emmy</MenubarRadioItem>
           </MenubarRadioGroup>
           <MenubarSeparator />
-          <MenubarItem inset>Edit...</MenubarItem>
-          <MenubarItem inset>Add Profile...</MenubarItem>
+          <MenubarItem inset>Manage...</MenubarItem>
+          <MenubarItem inset>Add Account...</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>

@@ -14,7 +14,7 @@ export default function MarkerDemo() {
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>Switched to a new branch</MarkerContent>
+        <MarkerContent>Created branch fix/leap-years</MarkerContent>
       </Marker>
       <Marker role="status">
         <MarkerIcon>
@@ -23,13 +23,13 @@ export default function MarkerDemo() {
         <MarkerContent xstyle={shimmerStyles.base}>Thinking…</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>Conversation compacted</MarkerContent>
+        <MarkerContent>Earlier messages summarised</MarkerContent>
       </Marker>
       <Marker>
         <MarkerIcon>
           <MagnifyingGlassIcon />
         </MarkerIcon>
-        <MarkerContent>Explored 4 files</MarkerContent>
+        <MarkerContent>Searched 3 files</MarkerContent>
       </Marker>
     </VStack>
   )

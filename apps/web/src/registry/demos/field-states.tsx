@@ -33,7 +33,7 @@ export default function FieldStates() {
             <Textarea placeholder="Message" />
           </Field>
           <Field invalid disabled={disabled}>
-            <FieldLabel>Accept terms</FieldLabel>
+            <FieldLabel>Agree to policy</FieldLabel>
             <Checkbox />
           </Field>
           <Field invalid disabled={disabled}>
@@ -48,14 +48,14 @@ export default function FieldStates() {
             </RadioGroup>
           </Field>
           <Field invalid disabled={disabled}>
-            <FieldLabel>Fruit</FieldLabel>
+            <FieldLabel>Element</FieldLabel>
             <Select>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="apple">Apple</SelectItem>
+                  <SelectItem value="hydrogen">Hydrogen</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>

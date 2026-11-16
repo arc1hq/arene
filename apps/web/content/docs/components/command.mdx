@@ -22,7 +22,7 @@ and render from a function child, the way a `Combobox` does.
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -50,7 +50,7 @@ and [Dialog](/docs/components/dialog). The search field is an `InputGroup`, and
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="command" title="components/ui/command.tsx" />
 
@@ -58,7 +58,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -85,9 +85,9 @@ import {
 
 ```tsx
 const actions = [
-  { value: "calendar", label: "Calendar" },
-  { value: "emoji", label: "Search Emoji" },
-  { value: "calculator", label: "Calculator" },
+  { value: "new-document", label: "New Document" },
+  { value: "search-files", label: "Search Files" },
+  { value: "toggle-theme", label: "Toggle Theme" },
 ]
 
 export function Example() {

@@ -6,23 +6,23 @@ export default function SeparatorMenu() {
   return (
     <HStack gap={4} align="center" xstyle={textStyles.sizes.sm}>
       <VStack gap={1}>
-        <Text weight="medium">Settings</Text>
+        <Text weight="medium">Builds</Text>
         <Text size="xs" tone="muted">
-          Manage preferences
+          Runs and logs
         </Text>
       </VStack>
       <Separator orientation="vertical" />
       <VStack gap={1}>
-        <Text weight="medium">Account</Text>
+        <Text weight="medium">Members</Text>
         <Text size="xs" tone="muted">
-          Profile & security
+          People and roles
         </Text>
       </VStack>
       <Separator orientation="vertical" />
       <VStack gap={1}>
-        <Text weight="medium">Help</Text>
+        <Text weight="medium">Docs</Text>
         <Text size="xs" tone="muted">
-          Support & docs
+          Guides and API
         </Text>
       </VStack>
     </HStack>

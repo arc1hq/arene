@@ -15,9 +15,9 @@ import {
 type Action = { value: string; label: string }
 
 const suggestions: Action[] = [
-  { value: "calendar", label: "Calendar" },
-  { value: "emoji", label: "Search Emoji" },
-  { value: "calculator", label: "Calculator" },
+  { value: "new-document", label: "New Document" },
+  { value: "search-files", label: "Search Files" },
+  { value: "toggle-theme", label: "Toggle Theme" },
 ]
 
 export default function CommandBasic() {
@@ -26,7 +26,7 @@ export default function CommandBasic() {
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        Open Menu
+        Open palette
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command items={suggestions}>

@@ -11,19 +11,19 @@ export default function TraceGroup() {
         <TraceIcon>
           <MagnifyingGlassIcon />
         </TraceIcon>
-        <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+        <TraceTitle>Searched for timeZone</TraceTitle>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <FileTextIcon />
         </TraceIcon>
-        <TraceTitle>Read pnpm-workspace.yaml</TraceTitle>
+        <TraceTitle>Read src/lib/format-date.ts</TraceTitle>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
+        <TraceTitle>Ran npx vitest run</TraceTitle>
       </TraceLine>
     </Trace>
   )

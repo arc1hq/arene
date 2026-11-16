@@ -31,22 +31,22 @@ export default function CardEdgeToEdge() {
   return (
     <Card xstyle={widths.sm}>
       <CardHeader>
-        <CardTitle>Terms of Service</CardTitle>
-        <CardDescription>Review the terms before accepting the agreement.</CardDescription>
+        <CardTitle>Data sharing agreement</CardTitle>
+        <CardDescription>Read the agreement before you join the study.</CardDescription>
       </CardHeader>
       <CardContent xstyle={styles.content}>
         <VStack gap={4} xstyle={styles.panel}>
           <p>
-            These terms govern your use of the workspace, including access to shared documents,
-            project files, and collaboration tools.
+            This agreement covers the survey data held by the Noether Group, including raw
+            responses, derived tables and the notebooks that analyse them.
           </p>
           <p>
-            You are responsible for the content you upload and for ensuring that your team has the
-            appropriate permissions to view or edit it.
+            You may use the data only for the study named in your application. Do not copy it to
+            another workspace or share it with anyone outside the study.
           </p>
           <p>
-            We may update features or limits as the service evolves. When those changes materially
-            affect your workflow, we will notify your workspace administrators.
+            Publications that use the data must cite the dataset by its DOI. Send a draft to the
+            data steward at least two weeks before you submit it.
           </p>
         </VStack>
       </CardContent>

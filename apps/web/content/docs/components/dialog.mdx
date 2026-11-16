@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: A window overlaid on the page, rendering the content underneath inert.
+description: A window that opens over the page and makes the content behind it inert.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -33,7 +33,7 @@ Copy `states.ts` for the shared popup surface and install the
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="dialog" title="components/ui/dialog.tsx" />
 
@@ -41,7 +41,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -66,11 +66,11 @@ import {
 
 ```tsx
 <Dialog>
-  <DialogTrigger render={<Button variant="outline" />}>Share project</DialogTrigger>
+  <DialogTrigger render={<Button variant="outline" />}>Invite people</DialogTrigger>
   <DialogContent>
     <DialogHeader>
-      <DialogTitle>Share project</DialogTitle>
-      <DialogDescription>Anyone with this link can view the project.</DialogDescription>
+      <DialogTitle>Invite to project</DialogTitle>
+      <DialogDescription>Send this link to anyone who should join as a viewer.</DialogDescription>
     </DialogHeader>
     <DialogFooter>
       <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>

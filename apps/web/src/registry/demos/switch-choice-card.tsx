@@ -20,13 +20,13 @@ const styles = stylex.create({
 const settings = [
   {
     id: "share",
-    title: "Share across devices",
-    description: "Focus is shared across devices, and turns off when you leave the app.",
+    title: "Sync across devices",
+    description: "Focus mode follows you to every device you are signed in on.",
   },
   {
     id: "notifications",
-    title: "Enable notifications",
-    description: "Receive notifications when focus mode is enabled or disabled.",
+    title: "Tell collaborators",
+    description: "Let your lab know when you turn focus mode on or off.",
   },
 ]
 

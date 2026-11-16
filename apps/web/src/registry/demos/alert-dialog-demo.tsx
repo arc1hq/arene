@@ -14,13 +14,12 @@ import { Button } from "@ui/base/button"
 export default function AlertDialogDemo() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline" />}>Show dialog</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button variant="outline" />}>Delete project</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogTitle>Delete this project?</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete your account from our
-            servers.
+            Its pages, drafts and settings are removed for everyone. You can&apos;t undo this.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

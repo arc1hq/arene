@@ -10,8 +10,8 @@ const styles = stylex.create({
 export default function AlertActionDemo() {
   return (
     <Alert xstyle={styles.alert}>
-      <AlertTitle>Dark mode is now available</AlertTitle>
-      <AlertDescription>Enable it under your profile settings to get started.</AlertDescription>
+      <AlertTitle>Offline editing is available</AlertTitle>
+      <AlertDescription>Turn it on to keep writing when your connection drops.</AlertDescription>
       <AlertAction>
         <Button size="xs">Enable</Button>
       </AlertAction>

@@ -4,8 +4,8 @@ import { toast } from "@ui/base/toast"
 export default function ToastDemo() {
   function showToast() {
     const id = toast.add({
-      title: "Event created",
-      description: "Sunday, December 3 at 9:00 AM",
+      title: "Page published",
+      description: "Monday, March 9 at 9:41 AM",
       actionProps: {
         children: "Undo",
         onClick() {

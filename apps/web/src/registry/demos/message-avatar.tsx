@@ -10,12 +10,12 @@ export default function MessageAvatarDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarFallback>RK</AvatarFallback>
+            <AvatarFallback>AT</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="secondary">
-            <BubbleContent>The build failed during dependency installation.</BubbleContent>
+            <BubbleContent>The nightly import stopped halfway through.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -27,25 +27,25 @@ export default function MessageAvatarDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>Can you share the exact error?</BubbleContent>
+            <BubbleContent>What does the log say?</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarFallback>RK</AvatarFallback>
+            <AvatarFallback>AT</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <BubbleGroup>
             <Bubble variant="secondary">
-              <BubbleContent>Here&apos;s the error from the logs.</BubbleContent>
+              <BubbleContent>This is the last entry before it stopped.</BubbleContent>
             </Bubble>
             <Bubble variant="secondary">
               <BubbleContent>
-                Something went wrong with the build. The libraries are not installed correctly. Try
-                running the build again.
+                The import ran out of memory on the largest file. The other files finished, so only
+                that one needs to run again.
               </BubbleContent>
             </Bubble>
           </BubbleGroup>

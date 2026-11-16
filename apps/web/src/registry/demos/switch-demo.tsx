@@ -5,8 +5,8 @@ import { Switch } from "@ui/base/switch"
 export default function SwitchDemo() {
   return (
     <HStack gap={2} align="center">
-      <Switch id="airplane-mode" name="airplane-mode" />
-      <Label htmlFor="airplane-mode">Airplane Mode</Label>
+      <Switch id="focus-mode" name="focus-mode" />
+      <Label htmlFor="focus-mode">Focus mode</Label>
     </HStack>
   )
 }

@@ -6,10 +6,11 @@ group: Components
 
 <ComponentPreview name="trace-demo" />
 
-`Trace` is a list of lines. Each line has an icon, a title, and an optional
-description and status. A line can expand to show more detail, link to a page,
-or open a dialog or sheet. Every line has the same shape, so reasoning, tool
-calls, sources and plans built from it look and behave the same.
+`Trace` renders a stack of lines. A line holds an icon and a title, and can
+also carry a description and a status. A line can open to reveal more detail,
+act as a link, or be the trigger of a dialog or sheet. Every line has the same
+shape, so reasoning, tool calls, sources and plans built from it look and
+behave the same.
 
 Use it for the steps an agent takes, such as calling a tool, running a
 subagent or editing a file. Use [Marker](/docs/components/marker) for notes and
@@ -23,7 +24,7 @@ dividers between turns.
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex @phosphor-icons/react clsx
@@ -49,7 +50,7 @@ a running line.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="trace" title="components/ui/trace.tsx" />
 
@@ -57,7 +58,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -77,12 +78,12 @@ import { Trace, TraceIcon, TraceLine, TraceTitle } from "@ui/base/trace"
     <TraceIcon>
       <MagnifyingGlassIcon />
     </TraceIcon>
-    <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+    <TraceTitle>Searched for timeZone</TraceTitle>
   </TraceLine>
 </Trace>
 ```
 
-Wrap the line in a `TraceCollapsible` to show more detail when it expands:
+For a line that reveals detail when it opens, wrap it in a `TraceCollapsible`:
 
 ```tsx
 import {
@@ -104,10 +105,10 @@ import {
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Ran node --version</TraceTitle>
+        <TraceTitle>Ran npx tsc --version</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
-    <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
+    <TraceCollapsibleContent>Version 7.0.2</TraceCollapsibleContent>
   </TraceCollapsible>
 </Trace>
 ```
@@ -158,12 +159,12 @@ started yet.
 
 <ComponentPreview name="trace-status" />
 
-| Status      | Use for                                                                       |
+| Status      | Marks                                                                         |
 | ----------- | ----------------------------------------------------------------------------- |
-| none        | Work that is done: "Ran pnpm install".                                        |
-| `"error"`   | Work that failed. Say so in the title: "Failed to run pnpm lint".             |
-| `"running"` | Work in progress. Write the title in the present tense: "Running pnpm build". |
-| `"pending"` | Work that has not started, such as a plan step: "Run pnpm test".              |
+| none        | Finished work, such as "Ran npm ci".                                          |
+| `"error"`   | Failed work. The title names the failure, as in "Error running tsc --noEmit". |
+| `"running"` | Work under way, titled in the present tense, as in "Running npx vitest".      |
+| `"pending"` | Work not yet started, such as a step in a plan: "Run git push".               |
 
 An error line turns destructive and keeps that colour on hover. A pending line
 is dimmed. A running line sweeps its title with
@@ -172,16 +173,16 @@ the examples use a [Spinner](/docs/components/spinner) while a step runs.
 
 ## Description
 
-Put secondary text such as a diff stat, a duration or a count in a
-`TraceDescription` after the `TraceTitle`. It is set in the mono face at the
+A `TraceDescription` placed after the `TraceTitle` holds secondary text, such
+as a diff stat, a duration or a count. It is set in the mono face at the
 metadata size, and it does not truncate: the title gives way first.
 
 <ComponentPreview name="trace-description" />
 
 ## Collapsible
 
-Wrap the line in a `TraceCollapsible` to show more detail when it expands. Put
-the `TraceLine` inside `TraceCollapsibleTrigger` and the detail in
+A line wrapped in a `TraceCollapsible` reveals more detail when it opens. The
+`TraceLine` goes inside `TraceCollapsibleTrigger`, and the detail goes in
 `TraceCollapsibleContent`. The trigger adds a chevron to the end of the line,
 which turns when the row opens, and the content hangs under the title behind a
 hairline guide.
@@ -194,12 +195,12 @@ colour on its panel, so the output in the examples is not muted.
 
 ## Open state
 
-Rows start closed. Use `defaultOpen` on `TraceCollapsible` to start open, or
-`open` with `onOpenChange` to control a row.
+Rows start closed. Pass `defaultOpen` to `TraceCollapsible` for a row that
+starts open, or pair `open` with `onOpenChange` to control it.
 
 <ComponentPreview name="trace-open" />
 
-To open a row while it streams and let the reader's click win, pass
+To keep a row open while it streams, unless the reader has toggled it, pass
 `open ?? running`. The thinking row in the demo at the top of the page does
 this: it opens while the reasoning streams in and closes when it ends, unless
 the reader has opened or closed it themselves.
@@ -224,9 +225,9 @@ to the title, visually hidden with `states.srOnly`.
 <ComponentPreview name="trace-link" />
 
 ```tsx
-<TraceLine render={<a href="https://docs.astro.build" target="_blank" rel="noreferrer" />}>
+<TraceLine render={<a href="https://vitest.dev/guide/" target="_blank" rel="noreferrer" />}>
   <TraceTitle>
-    Install Astro
+    Getting Started
     <span {...stylex.props(states.srOnly)}> (opens in a new tab)</span>
   </TraceTitle>
   <TraceIcon>
@@ -238,16 +239,16 @@ to the title, visually hidden with `states.srOnly`.
 ## Dialog
 
 Render the `TraceLine` as the [Dialog](/docs/components/dialog)'s trigger. The
-dialog owns its open state, Escape and focus return. The trigger goes in the
-line's `render`, not the other way round: a trigger expects to render a native
-`button`, and the line is a `span` by default.
+dialog handles its open state, Escape and returning focus. The trigger goes in
+the line's `render`, not the other way round: a trigger expects to render a
+native `button`, and the line is a `span` by default.
 
 <ComponentPreview name="trace-dialog" />
 
 ```tsx
 <Dialog>
   <TraceLine render={<DialogTrigger />}>
-    <TraceTitle>Searched the web for cache keys</TraceTitle>
+    <TraceTitle>Searched the web for time zone handling</TraceTitle>
     <TraceIcon>
       <CaretRightIcon />
     </TraceIcon>
@@ -281,34 +282,34 @@ source the agent read.
 ## Nesting
 
 A row's content can hold another `Trace`, so a summary expands into steps and a
-step into its output. Set the parent's status and title from its children.
-Pass `keepMounted` to a `TraceCollapsibleContent` that holds rows, so the rows
-inside keep their open state while the parent is closed.
+step into its output. Derive the parent's title and status from the rows
+inside it. Pass `keepMounted` to a `TraceCollapsibleContent` that holds rows, so
+the rows inside keep their open state while the parent is closed.
 
 <ComponentPreview name="trace-steps" />
 
 ## Whole turn
 
-Three levels: the turn, a summary, and the rows. Text between steps sits
-between two `Trace` lists.
+A full turn nests three levels: the turn, a summary, then the rows. Prose that
+falls between steps goes between two `Trace` lists.
 
 <ComponentPreview name="trace-turn" />
 
 ## Accessibility
 
-`Trace` adds no roles of its own. Each line gets its semantics from the
-element that wraps it.
+`Trace` does not add any roles. A line takes its semantics from whatever
+element wraps it.
 
-- A `TraceLine` on its own is a `span`. It is read as text and is not a tab
-  stop.
+- Outside any wrapper, a `TraceLine` renders a `span`. Screen readers read it
+  as plain text, and keyboard focus skips it.
 - Inside a `TraceCollapsibleTrigger` it is the content of a button with
   `aria-expanded`. Rendered as a link, or as the trigger of a dialog or sheet,
   it is that element, with its keyboard and focus behaviour.
 - `TraceIcon` is hidden from assistive technology, so `TraceTitle` is the
   accessible name. Write it as a sentence that says what happened, such as
-  "Edited trace.tsx", not just "trace.tsx".
+  "Edited format-date.ts", not just "format-date.ts".
 - Status is shown with colour and motion, so put it in the title too: "Running
-  pnpm build" while it runs, "Failed to run pnpm build" when it fails.
+  tsc --noEmit" while it runs, "Error running tsc --noEmit" when it fails.
 - For a line that changes from running to done while it streams, pass
   `role="status"` to the line, so assistive technology announces the new
   title. The line has to stay mounted, because a live region announces changes
@@ -318,8 +319,8 @@ element that wraps it.
   the reasoning in the demo at the top of the page, each chunk reads the list
   again. Inside a [Message Scroller](/docs/components/message-scroller), the
   transcript's log announces each row when it is added.
-- The shimmer on a running title stops when the reader prefers reduced motion.
-  The title still says what is happening.
+- When the reader prefers reduced motion, a running title does not shimmer.
+  Its text still describes the work in progress.
 
 ## API reference
 
@@ -354,7 +355,7 @@ running.
 
 ### TraceDescription
 
-Secondary text after the title, such as a count or a duration. It does not
+Text that follows the title, such as a duration or a count. It does not
 truncate.
 
 ### TraceCollapsible
@@ -370,13 +371,13 @@ accepts its props.
 
 ### TraceCollapsibleTrigger
 
-The button that opens and closes the row. Put a `TraceLine` inside it; the line
+The button that toggles the row. Put a `TraceLine` inside it; the line
 adds the chevron. It wraps `CollapsibleTrigger` and accepts its props.
 
 ### TraceCollapsibleContent
 
-The detail of a row that expands. It wraps `CollapsibleContent` and accepts its
-props.
+The panel an expanding row reveals. It wraps `CollapsibleContent` and accepts
+its props.
 
 | Prop          | Type      | Default |
 | ------------- | --------- | ------- |

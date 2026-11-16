@@ -22,21 +22,23 @@ const styles = stylex.create({
     lineHeight: leading.xs,
     color: color.mutedForeground,
   },
-  artist: { fontWeight: 600, color: color.foreground },
 })
 
-const works = [
+const photos = [
   {
-    artist: "Ornella Binni",
-    art: "https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=300&q=80",
+    title: "Bicycle on a wet street",
+    alt: "A bicycle leaning against a wall on a wet, narrow street",
+    src: "https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=300&q=80",
   },
   {
-    artist: "Tom Byrom",
-    art: "https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=300&q=80",
+    title: "Stairs to a curved roof",
+    alt: "A wide stairway rising to a curved concrete roof",
+    src: "https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=300&q=80",
   },
   {
-    artist: "Vladimir Malyavko",
-    art: "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=300&q=80",
+    title: "Faceted glass facade",
+    alt: "A building facade of angled glass and stone panels",
+    src: "https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=300&q=80",
   },
 ]
 
@@ -44,20 +46,18 @@ export default function ScrollAreaHorizontal() {
   return (
     <ScrollArea xstyle={styles.area}>
       <HStack gap={4} padding={4} xstyle={styles.row}>
-        {works.map((artwork) => (
-          <figure key={artwork.artist} {...stylex.props(styles.figure)}>
+        {photos.map((photo) => (
+          <figure key={photo.title} {...stylex.props(styles.figure)}>
             <div {...stylex.props(styles.frame)}>
               <img
-                src={artwork.art}
-                alt={`Work by ${artwork.artist}`}
+                src={photo.src}
+                alt={photo.alt}
                 width={300}
                 height={400}
                 {...stylex.props(styles.image)}
               />
             </div>
-            <figcaption {...stylex.props(styles.caption)}>
-              Photo by <span {...stylex.props(styles.artist)}>{artwork.artist}</span>
-            </figcaption>
+            <figcaption {...stylex.props(styles.caption)}>{photo.title}</figcaption>
           </figure>
         ))}
       </HStack>

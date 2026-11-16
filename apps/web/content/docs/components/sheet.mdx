@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: Extends the Dialog component to display content that complements the main content of the screen.
+description: A dialog that slides in from an edge of the screen and holds content related to the page.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -33,7 +33,7 @@ Copy `states.ts` for the shared popup surface and install the
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="sheet" title="components/ui/sheet.tsx" />
 
@@ -41,7 +41,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -69,8 +69,8 @@ import {
   <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
   <SheetContent>
     <SheetHeader>
-      <SheetTitle>Are you absolutely sure?</SheetTitle>
-      <SheetDescription>This action cannot be undone.</SheetDescription>
+      <SheetTitle>Profile</SheetTitle>
+      <SheetDescription>Update your name and username, then save.</SheetDescription>
     </SheetHeader>
   </SheetContent>
 </Sheet>
@@ -99,8 +99,8 @@ it a `VStack` with `paddingInline={4}`.
 
 ## Side
 
-Use the `side` prop on `SheetContent` to set the edge of the screen where the
-sheet appears. Values are `top`, `right`, `bottom`, or `left`.
+Set `side` on `SheetContent` to choose the edge the sheet slides in from:
+`top`, `right`, `bottom` or `left`.
 
 <ComponentPreview name="sheet-side" />
 
@@ -111,7 +111,8 @@ or bottom sheet is the height of its content. Cap it with `maxHeight` through
 
 ## No close button
 
-Use `showCloseButton={false}` on `SheetContent` to hide the close button.
+Pass `showCloseButton={false}` to `SheetContent` to leave out the corner button.
+Escape and a click outside still close the sheet.
 
 <ComponentPreview name="sheet-no-close-button" />
 

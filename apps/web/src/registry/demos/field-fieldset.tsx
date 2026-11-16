@@ -12,21 +12,21 @@ const styles = stylex.create({
 export default function FieldFieldset() {
   return (
     <Fieldset xstyle={widths.sm}>
-      <FieldsetLegend>Address Information</FieldsetLegend>
-      <FieldDescription>We need your address to deliver your order.</FieldDescription>
+      <FieldsetLegend>Lab Address</FieldsetLegend>
+      <FieldDescription>Samples and equipment ship to this address.</FieldDescription>
       <FieldGroup>
         <Field>
           <FieldLabel>Street Address</FieldLabel>
-          <Input id="field-fieldset-street" type="text" placeholder="123 Main St" />
+          <Input id="field-fieldset-street" type="text" placeholder="14 Gauss Lane" />
         </Field>
         <div {...stylex.props(styles.columns)}>
           <Field>
             <FieldLabel>City</FieldLabel>
-            <Input id="field-fieldset-city" type="text" placeholder="New York" />
+            <Input id="field-fieldset-city" type="text" placeholder="Göttingen" />
           </Field>
           <Field>
             <FieldLabel>Postal Code</FieldLabel>
-            <Input id="field-fieldset-zip" type="text" placeholder="90502" />
+            <Input id="field-fieldset-zip" type="text" placeholder="37073" />
           </Field>
         </div>
       </FieldGroup>

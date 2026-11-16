@@ -36,8 +36,8 @@ export default function QuestionnaireSkipDemo() {
     const constraints =
       constraintStatus === "skipped" ? "Skipped" : (answers.get("constraints") ?? "None")
     toast.add({
-      title: "Agent brief submitted",
-      description: `Task: ${answers.get("task") ?? "None"} · Constraints: ${constraints} · Review: ${
+      title: "Brief sent",
+      description: `Purpose: ${answers.get("task") ?? "None"} · Limits: ${constraints} · Before handoff: ${
         answers.get("review") ?? "None"
       }`,
     })
@@ -47,44 +47,35 @@ export default function QuestionnaireSkipDemo() {
     <Questionnaire items={items} onSubmit={handleSubmit} xstyle={widths.md}>
       <QuestionnaireProgress />
       <QuestionnaireItem name="task" required>
-        <QuestionnaireTitle>What kind of change is this?</QuestionnaireTitle>
-        <QuestionnaireDescription>
-          Choose the category that best describes the work.
-        </QuestionnaireDescription>
+        <QuestionnaireTitle>What is this change for?</QuestionnaireTitle>
+        <QuestionnaireDescription>Pick the closest match.</QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="feature">New feature</QuestionnaireChoice>
-          <QuestionnaireChoice value="fix">Bug fix</QuestionnaireChoice>
-          <QuestionnaireChoice value="refactor">Refactor</QuestionnaireChoice>
+          <QuestionnaireChoice value="add">Adding something new</QuestionnaireChoice>
+          <QuestionnaireChoice value="fix">Fixing something broken</QuestionnaireChoice>
+          <QuestionnaireChoice value="cleanup">Cleaning up old code</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="constraints" onStatusChange={setConstraintStatus}>
-        <QuestionnaireTitle>Are there any implementation constraints?</QuestionnaireTitle>
+        <QuestionnaireTitle>Is anything off limits?</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Answer if needed, or intentionally skip this question.
+          Answer if it matters, or press Skip to leave it out on purpose.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="no-dependencies">Do not add dependencies</QuestionnaireChoice>
-          <QuestionnaireChoice value="no-migrations">
-            Do not change the database
-          </QuestionnaireChoice>
-          <QuestionnaireChoice value="preserve-api">Preserve the public API</QuestionnaireChoice>
-          <QuestionnaireInput
-            aria-label="Another implementation constraint"
-            placeholder="Describe another constraint…"
-          />
+          <QuestionnaireChoice value="no-packages">No new packages</QuestionnaireChoice>
+          <QuestionnaireChoice value="no-schema">No schema changes</QuestionnaireChoice>
+          <QuestionnaireChoice value="no-breaking">No breaking API changes</QuestionnaireChoice>
+          <QuestionnaireInput aria-label="Another limit" placeholder="Describe another limit…" />
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="review" required>
-        <QuestionnaireTitle>How should the work be reviewed?</QuestionnaireTitle>
-        <QuestionnaireDescription>
-          Choose the checks the agent should complete before handoff.
-        </QuestionnaireDescription>
+        <QuestionnaireTitle>What should the agent do before handing off?</QuestionnaireTitle>
+        <QuestionnaireDescription>Pick the check it finishes with.</QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="tests">Run the test suite</QuestionnaireChoice>
-          <QuestionnaireChoice value="diff">Review the final diff</QuestionnaireChoice>
-          <QuestionnaireChoice value="both">Tests and diff review</QuestionnaireChoice>
+          <QuestionnaireChoice value="tests">Run every test</QuestionnaireChoice>
+          <QuestionnaireChoice value="diff">Reread its own diff</QuestionnaireChoice>
+          <QuestionnaireChoice value="both">Both of those</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
@@ -92,7 +83,7 @@ export default function QuestionnaireSkipDemo() {
         <QuestionnairePrevious />
         <QuestionnaireSkip />
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Submit brief</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Send brief</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

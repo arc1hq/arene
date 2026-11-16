@@ -16,12 +16,15 @@ import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 import { GlobeIcon } from "@phosphor-icons/react/dist/csr/Globe"
 
 const results = [
-  { title: "Caching build outputs", url: "https://nextjs.org/docs/app/guides/caching" },
   {
-    title: "Image optimization reference",
-    url: "https://nextjs.org/docs/app/api-reference/components/image",
+    title: "Intl.DateTimeFormat | MDN",
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat",
   },
-  { title: "Deploy hooks and cache keys", url: "https://vercel.com/docs/deploy-hooks" },
+  {
+    title: "Date | MDN",
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+  },
+  { title: "Command-line API | nodejs.org", url: "https://nodejs.org/api/cli.html" },
 ]
 
 export default function TraceDialog() {
@@ -32,15 +35,15 @@ export default function TraceDialog() {
           <TraceIcon>
             <GlobeIcon />
           </TraceIcon>
-          <TraceTitle>Searched the web for cache keys</TraceTitle>
+          <TraceTitle>Searched the web for time zone handling</TraceTitle>
           <TraceIcon>
             <CaretRightIcon />
           </TraceIcon>
         </TraceLine>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Searched the web for cache keys</DialogTitle>
-            <DialogDescription>Three results were used in the response.</DialogDescription>
+            <DialogTitle>Searched the web for time zone handling</DialogTitle>
+            <DialogDescription>The response cites these three pages.</DialogDescription>
           </DialogHeader>
           <Trace>
             {results.map((result) => (

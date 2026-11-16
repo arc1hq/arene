@@ -11,21 +11,21 @@ import { HStack } from "@ui/base/stack"
 import { widths } from "@ui/theme/widths"
 
 const items = [
-  { label: "Select a fruit", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-  { label: "Grapes", value: "grapes", disabled: true },
-  { label: "Pineapple", value: "pineapple" },
+  { label: "Select an element", value: null },
+  { label: "Hydrogen", value: "hydrogen" },
+  { label: "Helium", value: "helium" },
+  { label: "Carbon", value: "carbon" },
+  { label: "Nitrogen", value: "nitrogen", disabled: true },
+  { label: "Oxygen", value: "oxygen" },
 ]
 
 export default function SelectDisabled() {
   return (
     <HStack gap={4} align="center" wrap="wrap">
       <Field disabled>
-        <FieldLabel>Fruit</FieldLabel>
+        <FieldLabel>Element</FieldLabel>
         <Select items={items}>
-          <SelectTrigger xstyle={widths.narrow} aria-label="Fruit">
+          <SelectTrigger xstyle={widths.narrow} aria-label="Element">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -40,7 +40,7 @@ export default function SelectDisabled() {
         </Select>
       </Field>
       <Select items={items}>
-        <SelectTrigger xstyle={widths.narrow} aria-label="Fruit">
+        <SelectTrigger xstyle={widths.narrow} aria-label="Element">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

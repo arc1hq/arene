@@ -10,16 +10,16 @@ const styles = stylex.create({
 })
 
 const plans = [
-  { id: "monthly", label: "Monthly ($9.99/month)" },
-  { id: "yearly", label: "Yearly ($99.99/year)" },
-  { id: "lifetime", label: "Lifetime ($299.99)" },
+  { id: "monthly", label: "Monthly ($12/month)" },
+  { id: "yearly", label: "Yearly ($120/year)" },
+  { id: "lifetime", label: "Lifetime ($360)" },
 ]
 
 export default function RadioGroupFieldset() {
   return (
     <Fieldset xstyle={styles.fieldset}>
-      <FieldsetLegend variant="label">Subscription plan</FieldsetLegend>
-      <FieldDescription>Yearly and lifetime plans offer significant savings.</FieldDescription>
+      <FieldsetLegend variant="label">Billing period</FieldsetLegend>
+      <FieldDescription>Paying yearly costs two months less than monthly.</FieldDescription>
       <RadioGroup defaultValue="monthly" name="subscription-plan">
         {plans.map((plan) => (
           <Field key={plan.id} orientation="horizontal">

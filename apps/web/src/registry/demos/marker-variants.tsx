@@ -6,13 +6,13 @@ export default function MarkerVariants() {
   return (
     <VStack gap={8} xstyle={widths.sm}>
       <Marker>
-        <MarkerContent>A default marker for inline notes.</MarkerContent>
+        <MarkerContent>The default marker sits inline with the text.</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>A separator marker</MarkerContent>
+        <MarkerContent>The separator variant</MarkerContent>
       </Marker>
       <Marker variant="border">
-        <MarkerContent>A border marker for row boundaries.</MarkerContent>
+        <MarkerContent>The border variant marks off a row.</MarkerContent>
       </Marker>
     </VStack>
   )

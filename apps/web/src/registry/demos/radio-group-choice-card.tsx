@@ -11,13 +11,13 @@ const styles = stylex.create({
 })
 
 const plans = [
-  { id: "plus", title: "Plus", description: "For individuals and small teams." },
-  { id: "pro", title: "Pro", description: "For growing businesses." },
-  { id: "enterprise", title: "Enterprise", description: "For large teams and enterprises." },
+  { id: "student", title: "Student", description: "For one person and one notebook." },
+  { id: "lab", title: "Lab", description: "For a research group of up to ten." },
+  { id: "institute", title: "Institute", description: "For departments with many groups." },
 ]
 
 export default function RadioGroupChoiceCard() {
-  const [plan, setPlan] = useState("plus")
+  const [plan, setPlan] = useState("student")
 
   return (
     <RadioGroup value={plan} onValueChange={setPlan} xstyle={styles.group}>

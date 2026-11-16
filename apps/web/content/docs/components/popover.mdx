@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Displays rich content in a portal, triggered by a button.
+description: A floating panel that opens from a button and can hold any content.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -33,7 +33,7 @@ the hover card all use. `state-styles.ts` reads the popup's transition state.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="popover" title="components/ui/popover.tsx" />
 
@@ -41,7 +41,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -68,7 +68,7 @@ import {
   <PopoverContent>
     <PopoverHeader>
       <PopoverTitle>Dimensions</PopoverTitle>
-      <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+      <PopoverDescription>Set the size of the selected frame.</PopoverDescription>
     </PopoverHeader>
   </PopoverContent>
 </Popover>

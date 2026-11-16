@@ -17,36 +17,36 @@ import { widths } from "@ui/theme/widths"
 
 const items = [
   {
-    name: "context",
+    name: "reading",
     required: true,
-    choices: [{ value: "source" }, { value: "tests" }, { value: "docs" }, { value: "history" }],
+    choices: [{ value: "issue" }, { value: "tests" }, { value: "decisions" }, { value: "blame" }],
   },
 ] as const
 
 export default function QuestionnaireMultiple() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const context = new FormData(event.currentTarget).getAll("context")
-    toast.add({ title: "Context selected", description: context.join(", ") || "None" })
+    const reading = new FormData(event.currentTarget).getAll("reading")
+    toast.add({ title: "Reading list set", description: reading.join(", ") || "None" })
   }
 
   return (
     <Questionnaire items={items} shortcuts="letters" onSubmit={handleSubmit} xstyle={widths.md}>
-      <QuestionnaireItem name="context" multiple required>
-        <QuestionnaireTitle>What context should the agent inspect?</QuestionnaireTitle>
+      <QuestionnaireItem name="reading" multiple required>
+        <QuestionnaireTitle>What should the agent read before it starts?</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Select every source that may affect the implementation.
+          Pick everything that bears on the change.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="source">Relevant source files</QuestionnaireChoice>
-          <QuestionnaireChoice value="tests">Existing tests</QuestionnaireChoice>
-          <QuestionnaireChoice value="docs">Architecture documentation</QuestionnaireChoice>
-          <QuestionnaireChoice value="history">Recent commit history</QuestionnaireChoice>
+          <QuestionnaireChoice value="issue">The original issue</QuestionnaireChoice>
+          <QuestionnaireChoice value="tests">The failing tests</QuestionnaireChoice>
+          <QuestionnaireChoice value="decisions">Past design decisions</QuestionnaireChoice>
+          <QuestionnaireChoice value="blame">Git blame for the file</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireActions>
-        <QuestionnaireSubmit>Share context</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Start reading</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

@@ -7,12 +7,12 @@ export default function BubbleAlignment() {
     <VStack gap={8} xstyle={widths.sm}>
       <Bubble variant="secondary">
         <BubbleContent>
-          This bubble is aligned to the start. This is the default alignment.
+          Start is the default side. It suits the other person in the conversation.
         </BubbleContent>
       </Bubble>
       <Bubble align="end">
         <BubbleContent>
-          This bubble is aligned to the end. Use this for user messages.
+          End moves the bubble to the far side. It suits the user&apos;s own messages.
         </BubbleContent>
       </Bubble>
     </VStack>

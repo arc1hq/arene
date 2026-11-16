@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Displays a notice that calls for the user's attention.
+description: A notice that stands out from the page to tell the reader something important.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -32,7 +32,7 @@ places the icon and sizes it.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="alert" title="components/ui/alert.tsx" />
 
@@ -40,7 +40,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -57,8 +57,8 @@ import { Alert, AlertAction, AlertDescription, AlertTitle } from "@ui/base/alert
 ```tsx
 <Alert>
   <InfoIcon />
-  <AlertTitle>Heads up!</AlertTitle>
-  <AlertDescription>You can add components to your app using the cli.</AlertDescription>
+  <AlertTitle>Two-step sign-in</AlertTitle>
+  <AlertDescription>Ask for a code from your phone when you sign in.</AlertDescription>
   <AlertAction>
     <Button variant="outline">Enable</Button>
   </AlertAction>
@@ -81,7 +81,7 @@ the last. Both columns collapse to nothing when empty.
 
 ## Basic
 
-A basic alert with an icon, title and description.
+The default variant with an icon, a title and a description.
 
 <ComponentPreview name="alert-basic" />
 
@@ -96,7 +96,7 @@ page's own text colours, so every variant reads the same way.
 
 ## Action
 
-Use `AlertAction` to add a button or other action element to the alert.
+Put a button in `AlertAction`. It sits in the alert's last column, beside the text.
 
 <ComponentPreview name="alert-action" />
 

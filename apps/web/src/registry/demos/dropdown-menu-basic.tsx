@@ -15,15 +15,15 @@ export default function DropdownMenuBasic() {
       <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuLabel>Workspace</DropdownMenuLabel>
+          <DropdownMenuItem>Members</DropdownMenuItem>
+          <DropdownMenuItem>Usage</DropdownMenuItem>
+          <DropdownMenuItem>Preferences</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>GitHub</DropdownMenuItem>
-        <DropdownMenuItem>Support</DropdownMenuItem>
-        <DropdownMenuItem disabled>API</DropdownMenuItem>
+        <DropdownMenuItem>Documentation</DropdownMenuItem>
+        <DropdownMenuItem>Feedback</DropdownMenuItem>
+        <DropdownMenuItem disabled>Changelog</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

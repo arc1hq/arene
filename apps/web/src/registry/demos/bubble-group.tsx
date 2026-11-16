@@ -7,17 +7,17 @@ export default function BubbleGroupDemo() {
   return (
     <VStack gap={8} xstyle={widths.sm}>
       <Bubble variant="secondary">
-        <BubbleContent>Can you tell me what&apos;s the issue?</BubbleContent>
+        <BubbleContent>What are you seeing?</BubbleContent>
       </Bubble>
       <BubbleGroup>
         <Bubble align="end">
-          <BubbleContent>You tell me!</BubbleContent>
+          <BubbleContent>The totals are off.</BubbleContent>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>It worked yesterday. You broke it!</BubbleContent>
+          <BubbleContent>They matched this morning.</BubbleContent>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>Find the bug and fix it.</BubbleContent>
+          <BubbleContent>Can you find out why?</BubbleContent>
           <BubbleReactions align="start" role="img" aria-label="Reaction: eyes">
             <span>👀</span>
           </BubbleReactions>
@@ -25,8 +25,7 @@ export default function BubbleGroupDemo() {
       </BubbleGroup>
       <Bubble variant="secondary">
         <BubbleContent>
-          Want me to diff yesterday&apos;s you against today&apos;s you? It&apos;s a bit
-          embarrassing.
+          The sum switched to 32-bit floats today. Small values now get lost next to large ones.
         </BubbleContent>
       </Bubble>
     </VStack>

@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -39,7 +39,7 @@ tells it whether its focus came from the keyboard.
 
 <Step>
 
-Copy and paste the focus-visible helper and the component into your project.
+Paste the focus-visible helper and the component into your project.
 
 <ComponentSource file="src/lib/focus-visible.ts" title="lib/focus-visible.ts" />
 
@@ -49,7 +49,7 @@ Copy and paste the focus-visible helper and the component into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -78,21 +78,21 @@ import { FieldsetLegend, Fieldset } from "@ui/base/fieldset"
 ```tsx
 <Fieldset>
   <FieldsetLegend>Profile</FieldsetLegend>
-  <FieldDescription>This appears on invoices and emails.</FieldDescription>
+  <FieldDescription>Shown on every notebook entry you write.</FieldDescription>
   <FieldGroup>
     <Field>
       <FieldLabel>Full name</FieldLabel>
-      <Input id="name" autoComplete="off" placeholder="Evil Rabbit" />
-      <FieldDescription>This appears on invoices and emails.</FieldDescription>
+      <Input id="name" autoComplete="off" placeholder="Ada Lovelace" />
+      <FieldDescription>Use the name you publish under.</FieldDescription>
     </Field>
     <Field invalid>
       <FieldLabel>Username</FieldLabel>
       <Input id="username" autoComplete="off" />
-      <FieldError>Choose another username.</FieldError>
+      <FieldError>That username is taken.</FieldError>
     </Field>
     <Field orientation="horizontal">
       <Checkbox id="newsletter" />
-      <FieldLabel>Subscribe to the newsletter</FieldLabel>
+      <FieldLabel>Email me the weekly digest</FieldLabel>
     </Field>
   </FieldGroup>
 </Fieldset>
@@ -116,7 +116,7 @@ Field
 
 ### FieldGroup
 
-Related fields in one group. Use `FieldSeparator` between sections when needed.
+Groups related fields. Put a `FieldSeparator` between sections that need one.
 
 ```text
 FieldGroup
@@ -127,7 +127,7 @@ FieldGroup
 
 ### Fieldset
 
-Semantic grouping with a legend and description, usually containing a
+A `fieldset` element with a legend and a description. It usually holds a
 `FieldGroup`.
 
 ```text
@@ -145,8 +145,8 @@ Fieldset
 <Field>
   <FieldLabel>Label</FieldLabel>
   {/* Input, Checkbox, etc. */}
-  <FieldDescription>Optional helper text.</FieldDescription>
-  <FieldError>Validation message.</FieldError>
+  <FieldDescription>Helper text, when the field needs it.</FieldDescription>
+  <FieldError>Shown when the value is invalid.</FieldError>
 </Field>
 ```
 

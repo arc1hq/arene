@@ -8,28 +8,28 @@ const styles = stylex.create({
 
 const items = [
   {
-    value: "notifications",
-    trigger: "Notification Settings",
+    value: "reminders",
+    trigger: "Reminders",
     content:
-      "Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices.",
+      "Choose when you hear about reviews that are due. Reminders arrive as a daily email digest or as a notification on your phone.",
   },
   {
-    value: "privacy",
-    trigger: "Privacy & Security",
+    value: "access",
+    trigger: "Sharing and access",
     content:
-      "Control your privacy settings and security preferences. Enable two-factor authentication, manage connected devices, and review active sessions.",
+      "Decide who can open the workspace. Invite collaborators by email, require two-step sign-in and sign out devices you no longer use.",
   },
   {
-    value: "billing",
-    trigger: "Billing & Subscription",
+    value: "plan",
+    trigger: "Plan and invoices",
     content:
-      "View your current plan, payment history, and upcoming invoices. Update your payment method or cancel your subscription.",
+      "See which plan the workspace is on and download past invoices. Change the card on file or cancel the plan at any time.",
   },
 ]
 
 export default function AccordionMultiple() {
   return (
-    <Accordion multiple defaultValue={["notifications", "privacy"]} xstyle={styles.accordion}>
+    <Accordion multiple defaultValue={["reminders", "access"]} xstyle={styles.accordion}>
       {items.map((item) => (
         <AccordionItem key={item.value} value={item.value}>
           <AccordionTrigger>{item.trigger}</AccordionTrigger>

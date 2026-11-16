@@ -26,8 +26,8 @@ const items = [
 type Errors = Partial<Record<"detail" | "audience", string>>
 
 function validate(answers: FormData): Errors {
-  if (answers.get("audience") === "public" && answers.get("detail") === "summary") {
-    return { detail: "A public answer needs enough context. Choose a complete answer." }
+  if (answers.get("audience") === "customers" && answers.get("detail") === "short") {
+    return { detail: "Notes for customers need more than a few lines. Pick the full write-up." }
   }
   return {}
 }
@@ -51,8 +51,8 @@ export default function QuestionnaireValidation() {
       return
     }
     toast.add({
-      title: "Agent response configured",
-      description: `Detail: ${answers.get("detail")} · Audience: ${answers.get("audience")}`,
+      title: "Release notes set up",
+      description: `Length: ${answers.get("detail")} · Readers: ${answers.get("audience")}`,
     })
   }
 
@@ -66,29 +66,29 @@ export default function QuestionnaireValidation() {
     >
       <QuestionnaireProgress />
       <QuestionnaireItem name="detail" required invalid={Boolean(errors.detail)}>
-        <QuestionnaireTitle>How much detail should the answer include?</QuestionnaireTitle>
-        <QuestionnaireDescription>Choose the response depth.</QuestionnaireDescription>
+        <QuestionnaireTitle>How long should the release notes be?</QuestionnaireTitle>
+        <QuestionnaireDescription>Pick a length.</QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="summary" onChange={() => clearError("detail")}>
-            Concise summary
+          <QuestionnaireChoice value="short" onChange={() => clearError("detail")}>
+            A few lines
           </QuestionnaireChoice>
-          <QuestionnaireChoice value="complete" onChange={() => clearError("detail")}>
-            Complete answer
+          <QuestionnaireChoice value="full" onChange={() => clearError("detail")}>
+            A full write-up
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError>{errors.detail}</QuestionnaireError>
       </QuestionnaireItem>
       <QuestionnaireItem name="audience" required invalid={Boolean(errors.audience)}>
-        <QuestionnaireTitle>Who will read the answer?</QuestionnaireTitle>
+        <QuestionnaireTitle>Who are the notes for?</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Public answers require complete context.
+          Notes for customers need the full write-up.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="team" onChange={() => clearError("audience")}>
-            My team
+          <QuestionnaireChoice value="engineers" onChange={() => clearError("audience")}>
+            Our engineers
           </QuestionnaireChoice>
-          <QuestionnaireChoice value="public" onChange={() => clearError("audience")}>
-            Public audience
+          <QuestionnaireChoice value="customers" onChange={() => clearError("audience")}>
+            Customers
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError>{errors.audience}</QuestionnaireError>
@@ -96,7 +96,7 @@ export default function QuestionnaireValidation() {
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Validate answers</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Check answers</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

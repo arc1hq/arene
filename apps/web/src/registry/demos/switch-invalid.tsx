@@ -7,20 +7,20 @@ export default function SwitchInvalid() {
   return (
     <VStack gap={5} width="100%" maxWidth="24rem">
       <VStack gap={2}>
-        <Label htmlFor="switch-invalid-bare">Accept terms and conditions</Label>
+        <Label htmlFor="switch-invalid-bare">Agree to the usage policy</Label>
         <Switch
           id="switch-invalid-bare"
           aria-invalid
           aria-describedby="switch-invalid-bare-error"
         />
         <FieldError id="switch-invalid-bare-error">
-          You must accept the terms and conditions to continue.
+          Agree to the usage policy to continue.
         </FieldError>
       </VStack>
       <Field invalid>
-        <FieldLabel>Accept terms and conditions</FieldLabel>
+        <FieldLabel>Agree to the usage policy</FieldLabel>
         <Switch />
-        <FieldError>You must accept the terms and conditions to continue.</FieldError>
+        <FieldError>Agree to the usage policy to continue.</FieldError>
       </Field>
     </VStack>
   )

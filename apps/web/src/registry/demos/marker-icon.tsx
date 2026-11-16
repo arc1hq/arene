@@ -17,19 +17,19 @@ export default function MarkerIconDemo() {
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>Switched to a new branch</MarkerContent>
+        <MarkerContent>Created branch fix/leap-years</MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerIcon>
           <MagnifyingGlassIcon />
         </MarkerIcon>
-        <MarkerContent>Explored 4 files</MarkerContent>
+        <MarkerContent>Searched 3 files</MarkerContent>
       </Marker>
       <Marker xstyle={styles.stacked}>
         <MarkerIcon>
           <BookOpenTextIcon />
         </MarkerIcon>
-        <MarkerContent>Syncing completed</MarkerContent>
+        <MarkerContent>Notes synced</MarkerContent>
       </Marker>
     </VStack>
   )

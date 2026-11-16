@@ -12,25 +12,25 @@ export default function TraceStatus() {
         <TraceIcon>
           <CheckCircleIcon />
         </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
+        <TraceTitle>Ran npm ci</TraceTitle>
       </TraceLine>
       <TraceLine status="error">
         <TraceIcon>
           <WarningCircleIcon />
         </TraceIcon>
-        <TraceTitle>Failed to run pnpm lint</TraceTitle>
+        <TraceTitle>Error running tsc --noEmit</TraceTitle>
       </TraceLine>
       <TraceLine status="running">
         <TraceIcon>
           <Spinner />
         </TraceIcon>
-        <TraceTitle>Running pnpm build</TraceTitle>
+        <TraceTitle>Running npx vitest</TraceTitle>
       </TraceLine>
       <TraceLine status="pending">
         <TraceIcon>
           <CircleIcon />
         </TraceIcon>
-        <TraceTitle>Run pnpm test</TraceTitle>
+        <TraceTitle>Run git push</TraceTitle>
       </TraceLine>
     </Trace>
   )

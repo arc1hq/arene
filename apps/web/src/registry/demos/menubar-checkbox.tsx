@@ -18,23 +18,23 @@ export default function MenubarCheckbox() {
       <MenubarMenu>
         <MenubarTrigger>View</MenubarTrigger>
         <MenubarContent xstyle={styles.content}>
-          <MenubarCheckboxItem>Always Show Bookmarks Bar</MenubarCheckboxItem>
-          <MenubarCheckboxItem defaultChecked>Always Show Full URLs</MenubarCheckboxItem>
+          <MenubarCheckboxItem>Always Show Ruler</MenubarCheckboxItem>
+          <MenubarCheckboxItem defaultChecked>Always Show Word Count</MenubarCheckboxItem>
           <MenubarSeparator />
           <MenubarItem inset>
-            Reload <MenubarShortcut>⌘R</MenubarShortcut>
+            Zoom In <MenubarShortcut>⌘+</MenubarShortcut>
           </MenubarItem>
           <MenubarItem disabled inset>
-            Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
+            Zoom Out <MenubarShortcut>⌘-</MenubarShortcut>
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>Format</MenubarTrigger>
         <MenubarContent>
-          <MenubarCheckboxItem defaultChecked>Strikethrough</MenubarCheckboxItem>
-          <MenubarCheckboxItem>Code</MenubarCheckboxItem>
-          <MenubarCheckboxItem>Superscript</MenubarCheckboxItem>
+          <MenubarCheckboxItem defaultChecked>Small Caps</MenubarCheckboxItem>
+          <MenubarCheckboxItem>Subscript</MenubarCheckboxItem>
+          <MenubarCheckboxItem>Highlight</MenubarCheckboxItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>

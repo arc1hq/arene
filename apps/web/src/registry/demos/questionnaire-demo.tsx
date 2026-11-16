@@ -24,51 +24,51 @@ import { widths } from "@ui/theme/widths"
 
 const items = [
   {
-    name: "direction",
+    name: "problem",
     required: true,
-    title: "What should the agent build next?",
-    description: "Choose a direction or describe another task.",
+    title: "Which problem should the agent tackle first?",
+    description: "Pick one, or write in a different problem.",
     choices: [
       {
-        value: "tool-calls",
-        label: "Tool call timeline",
-        description: "Show what the agent ran and what came back.",
+        value: "flaky-tests",
+        label: "Flaky tests",
+        description: "Find the tests that fail at random and fix them.",
       },
       {
-        value: "approvals",
-        label: "Approval checkpoints",
-        description: "Ask before sensitive or destructive actions.",
+        value: "slow-build",
+        label: "Slow builds",
+        description: "Profile the build and cut its slowest steps.",
       },
       {
-        value: "handoffs",
-        label: "Sub-agent handoffs",
-        description: "Make delegated work and results easier to follow.",
+        value: "type-errors",
+        label: "Type errors",
+        description: "Clear the errors left over from the last upgrade.",
       },
     ],
-    input: { label: "Another agent feature", placeholder: "Describe another feature…" },
+    input: { label: "Another problem", placeholder: "Describe a different problem…" },
   },
   {
-    name: "signals",
+    name: "report",
     required: false,
     multiple: true,
-    title: "What should every progress update include?",
-    description: "Select all that apply, or skip this question.",
+    title: "What should the agent report back?",
+    description: "Pick any number of these, or skip the question.",
     choices: [
-      { value: "progress", label: "Progress" },
-      { value: "decisions", label: "Decisions" },
-      { value: "risks", label: "Risks" },
-      { value: "next-step", label: "Next step" },
+      { value: "cause", label: "Root cause" },
+      { value: "files", label: "Files changed" },
+      { value: "tests", label: "Test results" },
+      { value: "questions", label: "Open questions" },
     ],
   },
   {
-    name: "timing",
+    name: "urgency",
     required: true,
-    title: "When should work begin?",
-    description: "Choose when the agent should begin the work.",
+    title: "How soon is this needed?",
+    description: "The agent schedules the work around your answer.",
     choices: [
-      { value: "now", label: "Start now" },
-      { value: "next-cycle", label: "Next development cycle" },
-      { value: "backlog", label: "Add it to the backlog" },
+      { value: "today", label: "Today" },
+      { value: "this-week", label: "Some time this week" },
+      { value: "later", label: "Whenever there is time" },
     ],
   },
 ] as const
@@ -78,10 +78,10 @@ export default function QuestionnaireDemo() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Agent plan saved",
-      description: `Direction: ${answers.get("direction") ?? "None"} · Signals: ${
-        answers.getAll("signals").join(", ") || "None"
-      } · Timing: ${answers.get("timing") ?? "None"}`,
+      title: "Request sent",
+      description: `Problem: ${answers.get("problem") ?? "None"} · Report: ${
+        answers.getAll("report").join(", ") || "None"
+      } · Needed: ${answers.get("urgency") ?? "None"}`,
     })
   }
 
@@ -126,7 +126,7 @@ export default function QuestionnaireDemo() {
         <QuestionnairePrevious />
         <QuestionnaireSkip />
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Save plan</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Send request</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

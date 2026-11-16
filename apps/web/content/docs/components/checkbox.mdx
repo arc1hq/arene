@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex @phosphor-icons/react
@@ -36,7 +36,7 @@ Paste `field-state.ts` from the same installation page.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="checkbox" title="components/ui/checkbox.tsx" />
 
@@ -44,7 +44,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -60,7 +60,7 @@ import { Checkbox } from "@ui/base/checkbox"
 
 ```tsx
 <Checkbox id="terms" />
-<Label htmlFor="terms">Accept terms and conditions</Label>
+<Label htmlFor="terms">Agree to the usage policy</Label>
 ```
 
 Lay a checkbox and its label out in an `HStack`, or in a horizontal

@@ -21,11 +21,11 @@ export default function MenubarSubmenu() {
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
           <MenubarSub>
-            <MenubarSubTrigger>Share</MenubarSubTrigger>
+            <MenubarSubTrigger>Export</MenubarSubTrigger>
             <MenubarSubContent>
-              <MenubarItem>Email link</MenubarItem>
-              <MenubarItem>Messages</MenubarItem>
-              <MenubarItem>Notes</MenubarItem>
+              <MenubarItem>PDF</MenubarItem>
+              <MenubarItem>Markdown</MenubarItem>
+              <MenubarItem>Plain Text</MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
           <MenubarSeparator />

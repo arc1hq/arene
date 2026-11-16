@@ -23,12 +23,12 @@ import { widths } from "@ui/theme/widths"
 const formSchema = z.object({
   title: z
     .string()
-    .min(5, "Bug title must be at least 5 characters.")
-    .max(32, "Bug title must be at most 32 characters."),
+    .min(5, "Use at least 5 characters for the summary.")
+    .max(32, "Keep the summary to 32 characters or fewer."),
   description: z
     .string()
-    .min(20, "Description must be at least 20 characters.")
-    .max(100, "Description must be at most 100 characters."),
+    .min(20, "Write at least 20 characters of detail.")
+    .max(100, "Keep the details to 100 characters or fewer."),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -56,8 +56,8 @@ export default function FormRhfDemo() {
   return (
     <Card xstyle={widths.md}>
       <CardHeader>
-        <CardTitle>Bug Report</CardTitle>
-        <CardDescription>Help us improve by reporting bugs you encounter.</CardDescription>
+        <CardTitle>Lab Observation</CardTitle>
+        <CardDescription>Record what you saw so the next run can repeat it.</CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-demo" onSubmit={form.handleSubmit((data) => setSubmitted(data))}>
@@ -67,11 +67,11 @@ export default function FormRhfDemo() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field invalid={fieldState.invalid}>
-                  <FieldLabel>Bug Title</FieldLabel>
+                  <FieldLabel>Summary</FieldLabel>
                   <Input
                     {...field}
                     id="form-rhf-demo-title"
-                    placeholder="Login button not working on mobile"
+                    placeholder="Pendulum period drifts upward"
                     autoComplete="off"
                   />
                   <FieldError errors={[fieldState.error]} />
@@ -83,12 +83,12 @@ export default function FormRhfDemo() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field invalid={fieldState.invalid}>
-                  <FieldLabel>Description</FieldLabel>
+                  <FieldLabel>Details</FieldLabel>
                   <InputGroup>
                     <Input
                       {...field}
                       id="form-rhf-demo-description"
-                      placeholder="I'm having an issue with the login button on mobile."
+                      placeholder="The period grew by two percent after ten minutes of swinging."
                       autoComplete="off"
                     />
                     <InputGroupAddon align="inline-end">
@@ -96,7 +96,7 @@ export default function FormRhfDemo() {
                     </InputGroupAddon>
                   </InputGroup>
                   <FieldDescription>
-                    Include steps to reproduce, expected behavior, and what actually happened.
+                    Note the setup, what you expected, and what you measured instead.
                   </FieldDescription>
                   <FieldError errors={[fieldState.error]} />
                 </Field>

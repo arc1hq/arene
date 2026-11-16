@@ -22,15 +22,17 @@ const styles = stylex.create({
 export default function AlertDialogDestructiveDemo() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="destructive" />}>Delete chat</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button variant="destructive" />}>
+        Delete branch
+      </AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia xstyle={styles.media}>
             <TrashIcon aria-hidden="true" />
           </AlertDialogMedia>
-          <AlertDialogTitle>Delete chat?</AlertDialogTitle>
+          <AlertDialogTitle>Delete branch?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes the conversation and any memories saved during it.
+            Its commits stay in history, and any open reviews on it are closed.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

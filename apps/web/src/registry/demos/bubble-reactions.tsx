@@ -9,7 +9,7 @@ export default function BubbleReactionsDemo() {
   return (
     <VStack gap={12} xstyle={widths.sm}>
       <Bubble variant="secondary" align="end">
-        <BubbleContent>I don&apos;t need tests, I know my code works.</BubbleContent>
+        <BubbleContent>The function is pure, so I left the tests out.</BubbleContent>
         <BubbleReactions align="start" role="img" aria-label="Reactions: thumbs up, surprised">
           <span>👍</span>
           <span>😮</span>
@@ -17,7 +17,8 @@ export default function BubbleReactionsDemo() {
       </Bubble>
       <Bubble variant="secondary">
         <BubbleContent>
-          Bold. Fine, I&apos;ll add some tests. I&apos;ll let you know when they&apos;re done.
+          Pure functions are the easiest to test. I&apos;ll write a few property tests and report
+          back.
         </BubbleContent>
         <BubbleReactions role="img" aria-label="Reactions: eyes, rocket, and 2 more">
           <span>👀</span>
@@ -26,7 +27,7 @@ export default function BubbleReactionsDemo() {
         </BubbleReactions>
       </Bubble>
       <Bubble align="end">
-        <BubbleContent>Tests passed on the first try. All 142 of them. Looking good!</BubbleContent>
+        <BubbleContent>All 200 generated cases pass, including the empty input.</BubbleContent>
         <BubbleReactions
           side="top"
           align="start"
@@ -38,14 +39,14 @@ export default function BubbleReactionsDemo() {
         </BubbleReactions>
       </Bubble>
       <Bubble variant="destructive">
-        <BubbleContent>Are you sure I can run this command?</BubbleContent>
+        <BubbleContent>This deletes the old fixtures. Should I run it?</BubbleContent>
         <BubbleReactions>
           <Button
             variant="ghost"
             size="xs"
-            onClick={() => toast.add({ title: "Running the command" })}
+            onClick={() => toast.add({ title: "Deleting the old fixtures" })}
           >
-            Yes, run it
+            Delete them
           </Button>
         </BubbleReactions>
       </Bubble>

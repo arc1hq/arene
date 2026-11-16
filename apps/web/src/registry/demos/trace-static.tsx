@@ -9,7 +9,7 @@ export default function TraceStatic() {
         <TraceIcon>
           <GitBranchIcon />
         </TraceIcon>
-        <TraceTitle>Created branch fix/frozen-lockfile</TraceTitle>
+        <TraceTitle>Created branch fix/event-time-zone</TraceTitle>
       </TraceLine>
     </Trace>
   )

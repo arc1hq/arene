@@ -13,9 +13,9 @@ export default function CheckboxDescription() {
     <HStack gap={2} align="start" xstyle={styles.field}>
       <Checkbox id="terms-checkbox-desc" name="terms-checkbox-desc" defaultChecked />
       <VStack gap={1}>
-        <Label htmlFor="terms-checkbox-desc">Accept terms and conditions</Label>
+        <Label htmlFor="terms-checkbox-desc">Agree to the usage policy</Label>
         <Text size="sm" tone="muted">
-          By clicking this checkbox, you agree to the terms and conditions.
+          The policy covers how lab data is stored, shared and deleted.
         </Text>
       </VStack>
     </HStack>

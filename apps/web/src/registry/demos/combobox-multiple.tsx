@@ -13,13 +13,13 @@ import {
 } from "@ui/base/combobox"
 import { widths } from "@ui/theme/widths"
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const
+const typefaces = ["Geist", "Inter", "Manrope", "Source Serif", "JetBrains Mono"] as const
 
 export default function ComboboxMultiple() {
   const anchor = useComboboxAnchor()
 
   return (
-    <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0]]}>
+    <Combobox multiple autoHighlight items={typefaces} defaultValue={[typefaces[0]]}>
       <ComboboxChips ref={anchor} xstyle={widths.xs}>
         <ComboboxValue>
           {(values: string[]) => (
@@ -27,7 +27,7 @@ export default function ComboboxMultiple() {
               {values.map((value) => (
                 <ComboboxChip key={value}>{value}</ComboboxChip>
               ))}
-              <ComboboxChipsInput placeholder="Add framework" aria-label="Frameworks" />
+              <ComboboxChipsInput placeholder="Add typeface" aria-label="Typefaces" />
             </Fragment>
           )}
         </ComboboxValue>

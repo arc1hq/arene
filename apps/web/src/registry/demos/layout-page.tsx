@@ -28,7 +28,7 @@ export default function LayoutPage() {
               Your team's current work.
             </Text>
           </Stack>
-          <Button>Create project</Button>
+          <Button>New project</Button>
         </Stack>
         <Grid minWidth="narrow" gap={4}>
           {["Website", "Mobile app", "Documentation"].map((name) => (

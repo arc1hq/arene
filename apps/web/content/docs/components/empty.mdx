@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -33,7 +33,7 @@ Set up the token layer and the StyleX compiler, if you have not already. See
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="empty" title="components/ui/empty.tsx" />
 
@@ -41,7 +41,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -68,11 +68,11 @@ import {
     <EmptyMedia variant="icon">
       <Icon />
     </EmptyMedia>
-    <EmptyTitle>No data</EmptyTitle>
-    <EmptyDescription>No data found</EmptyDescription>
+    <EmptyTitle>No notebooks yet</EmptyTitle>
+    <EmptyDescription>Notebooks you write show up here.</EmptyDescription>
   </EmptyHeader>
   <EmptyContent>
-    <Button>Add data</Button>
+    <Button>New notebook</Button>
   </EmptyContent>
 </Empty>
 ```

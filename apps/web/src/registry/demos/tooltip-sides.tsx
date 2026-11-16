@@ -17,7 +17,7 @@ export default function TooltipSides() {
           <TooltipTrigger render={<Button variant="outline" xstyle={styles.trigger} />}>
             {side}
           </TooltipTrigger>
-          <TooltipContent side={side}>Add to library</TooltipContent>
+          <TooltipContent side={side}>Pin to sidebar</TooltipContent>
         </Tooltip>
       ))}
     </HStack>

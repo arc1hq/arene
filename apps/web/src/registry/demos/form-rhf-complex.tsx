@@ -31,18 +31,18 @@ import { color, font, leading, radius, space, text } from "@ui/theme/tokens.styl
 import { widths } from "@ui/theme/widths"
 
 const addons = [
-  { id: "analytics", title: "Analytics", description: "Advanced analytics and reporting" },
-  { id: "backup", title: "Backup", description: "Automated daily backups" },
-  { id: "support", title: "Priority Support", description: "24/7 premium customer support" },
+  { id: "plotting", title: "Plotting", description: "Charts and fitted curves for every run" },
+  { id: "archive", title: "Archive", description: "Raw data kept for ten years" },
+  { id: "review", title: "Peer Review", description: "A second reader for each report" },
 ]
 
 const formSchema = z.object({
   addons: z
     .array(z.string())
-    .min(1, "Please select at least one add-on")
-    .max(2, "You can select up to 2 add-ons"),
+    .min(1, "Choose at least one add-on")
+    .max(2, "Choose no more than 2 add-ons"),
   billingEmail: z.email("Enter a valid email address."),
-  terms: z.boolean().refine((value) => value, "You must accept the terms to continue."),
+  terms: z.boolean().refine((value) => value, "Agree to the usage policy to continue."),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -70,8 +70,8 @@ export default function FormRhfComplex() {
   return (
     <Card xstyle={widths.sm}>
       <CardHeader>
-        <CardTitle>You&apos;re almost there!</CardTitle>
-        <CardDescription>Choose your add-ons and billing details.</CardDescription>
+        <CardTitle>Finish setting up your lab</CardTitle>
+        <CardDescription>Pick add-ons and where invoices should go.</CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-complex" onSubmit={form.handleSubmit((data) => setSubmitted(data))}>
@@ -82,9 +82,7 @@ export default function FormRhfComplex() {
               render={({ field, fieldState }) => (
                 <Fieldset>
                   <FieldsetLegend variant="label">Add-ons</FieldsetLegend>
-                  <FieldDescription>
-                    Select additional features you&apos;d like to include.
-                  </FieldDescription>
+                  <FieldDescription>Pick up to two to add to your plan.</FieldDescription>
                   <FieldGroup gap={3}>
                     {addons.map((addon) => {
                       const checked = field.value.includes(addon.id)
@@ -153,9 +151,9 @@ export default function FormRhfComplex() {
                     onCheckedChange={field.onChange}
                   />
                   <FieldContent>
-                    <FieldLabel>Accept the terms</FieldLabel>
+                    <FieldLabel>Agree to the usage policy</FieldLabel>
                     <FieldDescription>
-                      You agree to the terms of service and the privacy policy.
+                      The policy covers how lab data is stored and shared.
                     </FieldDescription>
                     <FieldError errors={[fieldState.error]} />
                   </FieldContent>

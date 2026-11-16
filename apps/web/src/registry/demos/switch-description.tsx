@@ -11,9 +11,9 @@ export default function SwitchDescription() {
   return (
     <Field orientation="horizontal" xstyle={styles.field}>
       <FieldContent>
-        <FieldLabel>Share across devices</FieldLabel>
+        <FieldLabel>Sync across devices</FieldLabel>
         <FieldDescription>
-          Focus is shared across devices, and turns off when you leave the app.
+          Focus mode follows you to every device you are signed in on.
         </FieldDescription>
       </FieldContent>
       <Switch id="switch-focus-mode" />

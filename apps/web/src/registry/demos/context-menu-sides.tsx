@@ -37,9 +37,9 @@ export default function ContextMenuSides() {
         <ContextMenu key={side}>
           <ContextMenuTrigger xstyle={styles.dropzone}>{side}</ContextMenuTrigger>
           <ContextMenuContent side={side}>
-            <ContextMenuItem>Back</ContextMenuItem>
-            <ContextMenuItem>Forward</ContextMenuItem>
-            <ContextMenuItem>Reload</ContextMenuItem>
+            <ContextMenuItem>Duplicate</ContextMenuItem>
+            <ContextMenuItem>Rename</ContextMenuItem>
+            <ContextMenuItem>Lock</ContextMenuItem>
           </ContextMenuContent>
         </ContextMenu>
       ))}

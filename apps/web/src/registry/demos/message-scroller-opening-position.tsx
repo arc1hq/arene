@@ -32,23 +32,23 @@ const positions: { value: MessageScrollerDefaultScrollPosition; label: string }[
 ]
 
 const transcript: ChatMessage[] = [
-  { id: "user-1", role: "user", text: "Can you summarize the incident channel?" },
+  { id: "user-1", role: "user", text: "What did the reviewers say about the draft?" },
   {
     id: "assistant-1",
     role: "assistant",
-    text: "The export queue started backing up around 09:42 UTC and crossed the warning threshold ten minutes later.\n\nNo checkout paths were affected. Exports for large workspaces ran about twelve minutes behind.",
+    text: "Both reviewers accept the main result. The first wants the proof of the second lemma written out in full instead of cited.\n\nThe second asks for a comparison with the earlier bound in section four.",
   },
-  { id: "user-2", role: "user", text: "What changed in the last deploy?" },
+  { id: "user-2", role: "user", text: "Which change takes the most work?" },
   {
     id: "assistant-2",
     role: "assistant",
-    text: "Only the export worker. Large CSV jobs moved onto the shared retry policy, so each failed attempt held a worker slot for longer than before.",
+    text: "The comparison. The earlier bound is stated with a different constant, so every table has to be recomputed before the two can be read side by side.",
   },
-  { id: "user-3", role: "user", text: "Do we need to roll back?" },
+  { id: "user-3", role: "user", text: "Can we still send the revision this week?" },
   {
     id: "assistant-3",
     role: "assistant",
-    text: "Not yet. Queue depth has been falling since retry concurrency was reduced, and the oldest pending job is now under five minutes old.\n\nKeep the rollback ready if the queue climbs again. The worker image from Tuesday is tagged and the runbook is linked in the channel topic.\n\nI will post an update every fifteen minutes until the queue is empty, and close the incident once two batch windows pass without a delayed export.\n\nIf support sees reports of missing downloads before then, page the on-call engineer directly rather than waiting for the next update.\n\nOnce it closes, I will draft the review: the timeline, why the retry policy change was not caught in staging, and two follow-ups. The first is a queue depth alert that fires before the warning threshold. The second is a load test for large exports, run before any change to the worker.\n\nThe review should be ready for Thursday's meeting. Reply here if you want anything else covered in it.",
+    text: "Yes, if the tables are done by Wednesday. The lemma proof is already in the appendix of the preprint and only needs to move into the main text.\n\nThe tables are the risk. Each one takes about an hour to recompute, and the two largest cases should be checked by hand against the earlier paper.\n\nI will open a branch for the revision and copy both reviews into the tracking issue, so every comment has an owner and a status.\n\nIf a recomputed value disagrees with the earlier bound by more than rounding, stop and flag it in the issue rather than adjusting the text around it.\n\nOnce the tables are in, I will draft the response letter: a short summary, then each comment quoted with the change it led to. The letter should also say why the lemma was cited before, since the first reviewer will ask.\n\nThe draft should be ready for Thursday's meeting. Reply here if you want anything else covered in it.",
   },
 ]
 

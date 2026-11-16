@@ -15,26 +15,26 @@ export default function DropdownMenuSubmenu() {
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem>Team</DropdownMenuItem>
+        <DropdownMenuItem>Projects</DropdownMenuItem>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>Invite people</DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
-            <DropdownMenuItem>Email</DropdownMenuItem>
-            <DropdownMenuItem>Message</DropdownMenuItem>
+            <DropdownMenuItem>By email</DropdownMenuItem>
+            <DropdownMenuItem>By link</DropdownMenuItem>
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>More options</DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger>Import</DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
-                <DropdownMenuItem>Calendly</DropdownMenuItem>
-                <DropdownMenuItem>Slack</DropdownMenuItem>
+                <DropdownMenuItem>From CSV</DropdownMenuItem>
+                <DropdownMenuItem>From directory</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>Webhook</DropdownMenuItem>
+                <DropdownMenuItem>From API</DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Advanced...</DropdownMenuItem>
+            <DropdownMenuItem>Manage access...</DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
-        <DropdownMenuItem>New Team</DropdownMenuItem>
+        <DropdownMenuItem>New Project</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -5,16 +5,16 @@ import { toast } from "@ui/base/toast"
 import { widths } from "@ui/theme/widths"
 
 const replies = [
-  "I forgot my password",
-  "I need help with my subscription",
-  "Something else. Talk to a human.",
+  "I can't sign in",
+  "I have a question about billing",
+  "None of these. Contact support.",
 ]
 
 export default function BubbleLinkButton() {
   return (
     <VStack gap={8} xstyle={widths.sm}>
       <Bubble variant="secondary">
-        <BubbleContent>How can I help you today?</BubbleContent>
+        <BubbleContent>What do you need help with?</BubbleContent>
       </Bubble>
       <BubbleGroup>
         {replies.map((reply) => (

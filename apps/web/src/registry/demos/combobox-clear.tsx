@@ -7,12 +7,12 @@ import {
   ComboboxList,
 } from "@ui/base/combobox"
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const
+const typefaces = ["Geist", "Inter", "Manrope", "Source Serif", "JetBrains Mono"] as const
 
 export default function ComboboxClear() {
   return (
-    <Combobox items={frameworks} defaultValue={frameworks[0]}>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" showClear />
+    <Combobox items={typefaces} defaultValue={typefaces[0]}>
+      <ComboboxInput placeholder="Select a typeface" aria-label="Typeface" showClear />
       <ComboboxContent>
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>

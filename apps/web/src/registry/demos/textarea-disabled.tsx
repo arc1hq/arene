@@ -6,7 +6,7 @@ export default function TextareaDisabled() {
   return (
     <Field disabled xstyle={widths.sm}>
       <FieldLabel>Message</FieldLabel>
-      <Textarea id="textarea-disabled-message" placeholder="Type your message here." />
+      <Textarea id="textarea-disabled-message" placeholder="Write a message to the lab." />
     </Field>
   )
 }

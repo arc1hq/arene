@@ -6,8 +6,8 @@ export default function TextareaField() {
   return (
     <Field xstyle={widths.sm}>
       <FieldLabel>Message</FieldLabel>
-      <FieldDescription>Enter your message below.</FieldDescription>
-      <Textarea id="textarea-field-message" placeholder="Type your message here." />
+      <FieldDescription>Everyone in the lab can read it.</FieldDescription>
+      <Textarea id="textarea-field-message" placeholder="Write a message to the lab." />
     </Field>
   )
 }

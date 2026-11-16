@@ -40,36 +40,32 @@ const components: { title: string; href: string; description: string }[] = [
   {
     title: "Alert Dialog",
     href: "/docs/components/alert-dialog",
-    description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
+    description: "Asks the user to confirm or cancel an action before it runs.",
   },
   {
     title: "Hover Card",
     href: "/docs/components/hover-card",
-    description: "For sighted users to preview content available behind a link.",
+    description: "Previews the page behind a link while the pointer rests on it.",
   },
   {
     title: "Progress",
     href: "/docs/components/progress",
-    description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+    description: "Shows how much of a task is done, as a bar that fills from the start.",
   },
   {
     title: "Scroll Area",
     href: "/docs/components/scroll-area",
-    description: "Visually or semantically separates content.",
+    description: "A scrolling region with a scrollbar that looks the same in every browser.",
   },
   {
     title: "Tabs",
     href: "/docs/components/tabs",
-    description:
-      "A set of layered sections of content, known as tab panels, that are displayed one at a time.",
+    description: "Switches between panels of content that share one place on the page.",
   },
   {
     title: "Tooltip",
     href: "/docs/components/tooltip",
-    description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+    description: "A short label that appears beside an element on hover or keyboard focus.",
   },
 ]
 
@@ -78,14 +74,14 @@ export default function NavigationMenuDemo() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul {...stylex.props(styles.list)}>
-              <ListItem href="/docs/installation" title="Introduction">
-                Re-usable components built with Base UI and StyleX.
-              </ListItem>
               <ListItem href="/docs/installation" title="Installation">
-                How to install dependencies and structure your app.
+                Add the theme, the tokens and the StyleX compiler to a Vite app.
+              </ListItem>
+              <ListItem href="/docs/styling" title="Styling">
+                Override a component through xstyle and retheme it through tokens.
               </ListItem>
               <ListItem href="/docs/components/stack" title="Stack">
                 Direction, gap, padding and alignment on one closed scale.
@@ -106,21 +102,21 @@ export default function NavigationMenuDemo() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Status</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul {...stylex.props(styles.narrow)}>
               <li>
                 <NavigationMenuLink href="#">
                   <WarningCircleIcon aria-hidden="true" />
-                  Backlog
+                  Needs review
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#">
                   <CircleDashedIcon aria-hidden="true" />
-                  To Do
+                  Draft
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#">
                   <CheckCircleIcon aria-hidden="true" />
-                  Done
+                  Shipped
                 </NavigationMenuLink>
               </li>
             </ul>

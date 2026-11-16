@@ -5,7 +5,7 @@ import { visibility } from "@ui/theme/visibility"
 import type { ElementType } from "react"
 import { useState } from "react"
 import * as stylex from "@stylexjs/stylex"
-import { Avatar, AvatarFallback, AvatarImage } from "@ui/base/avatar"
+import { Avatar, AvatarFallback } from "@ui/base/avatar"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -76,7 +76,7 @@ import { ChartPieIcon } from "@phosphor-icons/react/dist/csr/ChartPie"
 import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
 import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/csr/SlidersHorizontal"
 import { SparkleIcon } from "@phosphor-icons/react/dist/csr/Sparkle"
-import { TerminalWindowIcon } from "@phosphor-icons/react/dist/csr/TerminalWindow"
+import { NotebookIcon } from "@phosphor-icons/react/dist/csr/Notebook"
 import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
 
 const sidebarPrimary = "light-dark(oklch(0.205 0 0), oklch(0.922 0 0))"
@@ -131,22 +131,25 @@ const styles = stylex.create({
 })
 
 const data = {
-  user: { name: "shadcn", email: "m@example.com", avatar: "https://github.com/shadcn.png" },
+  user: {
+    name: "Leonhard Euler",
+    email: "euler@example.com",
+  },
   teams: [
-    { name: "Acme Inc", logo: CardsIcon, plan: "Enterprise" },
-    { name: "Acme Corp.", logo: WaveformIcon, plan: "Startup" },
-    { name: "Evil Corp.", logo: CommandIcon, plan: "Free" },
+    { name: "Euler Labs", logo: CardsIcon, plan: "Research" },
+    { name: "Noether Group", logo: WaveformIcon, plan: "Teaching" },
+    { name: "Curie Studio", logo: CommandIcon, plan: "Personal" },
   ],
   navMain: [
     {
-      title: "Playground",
+      title: "Notebooks",
       url: "#",
-      icon: TerminalWindowIcon,
+      icon: NotebookIcon,
       isActive: true,
       items: [
-        { title: "History", url: "#", isActive: true },
-        { title: "Starred", url: "#" },
-        { title: "Settings", url: "#" },
+        { title: "Recent", url: "#", isActive: true },
+        { title: "Pinned", url: "#" },
+        { title: "Shared", url: "#" },
       ],
     },
     {
@@ -154,9 +157,9 @@ const data = {
       url: "#",
       icon: RobotIcon,
       items: [
-        { title: "Genesis", url: "#" },
-        { title: "Explorer", url: "#" },
-        { title: "Quantum", url: "#" },
+        { title: "Fast", url: "#" },
+        { title: "Balanced", url: "#" },
+        { title: "Thorough", url: "#" },
       ],
     },
     {
@@ -165,9 +168,9 @@ const data = {
       icon: BookOpenIcon,
       items: [
         { title: "Introduction", url: "#" },
-        { title: "Get Started", url: "#" },
-        { title: "Tutorials", url: "#" },
-        { title: "Changelog", url: "#" },
+        { title: "Quick start", url: "#" },
+        { title: "Guides", url: "#" },
+        { title: "Release notes", url: "#" },
       ],
     },
     {
@@ -176,16 +179,16 @@ const data = {
       icon: SlidersHorizontalIcon,
       items: [
         { title: "General", url: "#" },
-        { title: "Team", url: "#" },
+        { title: "Members", url: "#" },
         { title: "Billing", url: "#" },
-        { title: "Limits", url: "#" },
+        { title: "Usage", url: "#" },
       ],
     },
   ],
   projects: [
-    { name: "Design Engineering", url: "#", icon: FrameCornersIcon },
-    { name: "Sales & Marketing", url: "#", icon: ChartPieIcon },
-    { name: "Travel", url: "#", icon: MapTrifoldIcon },
+    { name: "Image archive", url: "#", icon: FrameCornersIcon },
+    { name: "Usage metrics", url: "#", icon: ChartPieIcon },
+    { name: "Roadmap", url: "#", icon: MapTrifoldIcon },
   ],
 }
 
@@ -262,7 +265,7 @@ function NavMain({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>Workspace</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible key={item.title} defaultOpen={item.isActive}>
@@ -324,16 +327,16 @@ function NavProjects({
               >
                 <DropdownMenuItem>
                   <FolderIcon aria-hidden="true" {...stylex.props(styles.muted)} />
-                  <span>View Project</span>
+                  <span>Open project</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <ArrowBendUpRightIcon aria-hidden="true" {...stylex.props(styles.muted)} />
-                  <span>Share Project</span>
+                  <span>Share with team</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <TrashIcon aria-hidden="true" {...stylex.props(styles.muted)} />
-                  <span>Delete Project</span>
+                  <span>Move to trash</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -350,7 +353,7 @@ function NavProjects({
   )
 }
 
-function NavUser({ user }: { user: { name: string; email: string; avatar: string } }) {
+function NavUser({ user }: { user: { name: string; email: string } }) {
   const { isMobile } = useSidebar()
 
   return (
@@ -359,8 +362,7 @@ function NavUser({ user }: { user: { name: string; email: string; avatar: string
         <DropdownMenu>
           <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
             <Avatar>
-              <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarFallback>LE</AvatarFallback>
             </Avatar>
             <div {...stylex.props(styles.lines)}>
               <Text weight="medium" xstyle={sidebarStyles.truncate}>
@@ -382,8 +384,7 @@ function NavUser({ user }: { user: { name: string; email: string; avatar: string
               <DropdownMenuLabel>
                 <HStack gap={2} align="center">
                   <Avatar>
-                    <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback>CN</AvatarFallback>
+                    <AvatarFallback>LE</AvatarFallback>
                   </Avatar>
                   <div {...stylex.props(styles.lines)}>
                     <Text weight="medium" xstyle={sidebarStyles.truncate}>
@@ -400,7 +401,7 @@ function NavUser({ user }: { user: { name: string; email: string; avatar: string
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <SparkleIcon aria-hidden="true" />
-                Upgrade to Pro
+                What&apos;s new
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
@@ -455,11 +456,11 @@ export default function SidebarDemo() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem xstyle={visibility.inlineFlexFromMd}>
-                <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
+                <BreadcrumbLink href="#">Notebooks</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator xstyle={visibility.inlineFlexFromMd} />
               <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+                <BreadcrumbPage>Recent</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

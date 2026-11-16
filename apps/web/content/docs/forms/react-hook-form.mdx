@@ -11,7 +11,7 @@ order: 4
 
 ## Demo
 
-The form is a bug report with a title and a description. Submit it to see the
+The form records a lab observation with a summary and details. Submit it to see the
 schema's errors or the values it accepted.
 
 <ComponentPreview name="form-rhf-demo" />
@@ -45,9 +45,9 @@ to the form and gives you that control's state. `Field` displays it.
   control={form.control}
   render={({ field, fieldState }) => (
     <Field invalid={fieldState.invalid}>
-      <FieldLabel>Bug Title</FieldLabel>
-      <Input {...field} placeholder="Login button not working on mobile" autoComplete="off" />
-      <FieldDescription>Provide a concise title for your bug report.</FieldDescription>
+      <FieldLabel>Summary</FieldLabel>
+      <Input {...field} placeholder="Pendulum period drifts upward" autoComplete="off" />
+      <FieldDescription>Describe the observation in a few words.</FieldDescription>
       <FieldError errors={[fieldState.error]} />
     </Field>
   )}
@@ -71,12 +71,12 @@ import * as z from "zod"
 const formSchema = z.object({
   title: z
     .string()
-    .min(5, "Bug title must be at least 5 characters.")
-    .max(32, "Bug title must be at most 32 characters."),
+    .min(5, "Use at least 5 characters for the summary.")
+    .max(32, "Keep the summary to 32 characters or fewer."),
   description: z
     .string()
-    .min(20, "Description must be at least 20 characters.")
-    .max(100, "Description must be at most 100 characters."),
+    .min(20, "Write at least 20 characters of detail.")
+    .max(100, "Keep the details to 100 characters or fewer."),
 })
 ```
 
@@ -93,7 +93,7 @@ import * as z from "zod"
 
 type FormValues = z.infer<typeof formSchema>
 
-export function BugReportForm() {
+export function ObservationForm() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: { title: "", description: "" },
@@ -166,8 +166,8 @@ adds or removes its own id.
   control={form.control}
   render={({ field, fieldState }) => (
     <Fieldset>
-      <FieldsetLegend variant="label">Tasks</FieldsetLegend>
-      <FieldDescription>Get notified when tasks you've created have updates.</FieldDescription>
+      <FieldsetLegend variant="label">Comments</FieldsetLegend>
+      <FieldDescription>Get notified when someone replies to an entry you wrote.</FieldDescription>
       <FieldGroup gap={3}>
         {tasks.map((task) => (
           <Field key={task.id} orientation="horizontal" invalid={fieldState.invalid}>
@@ -260,7 +260,7 @@ removing a row leaves its state on the row that takes its place.
                 {...field}
                 id={`form-rhf-array-email-${index}`}
                 aria-label={`Email ${index + 1}`}
-                placeholder="name@example.com"
+                placeholder="noether@example.com"
                 type="email"
                 autoComplete="email"
               />
@@ -322,8 +322,8 @@ length.
 const formSchema = z.object({
   emails: z
     .array(z.object({ address: z.email("Enter a valid email address.") }))
-    .min(1, "Add at least one email address.")
-    .max(5, "You can add up to 5 email addresses."),
+    .min(1, "Invite at least one person.")
+    .max(5, "Send no more than 5 invitations at once."),
 })
 ```
 

@@ -9,14 +9,14 @@ import {
   ComboboxList,
 } from "@ui/base/combobox"
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const
+const typefaces = ["Geist", "Inter", "Manrope", "Source Serif", "JetBrains Mono"] as const
 
 function BareControl({ bare = false }: { bare?: boolean }) {
   return (
-    <Combobox items={frameworks}>
+    <Combobox items={typefaces}>
       <ComboboxInput
-        placeholder="Select a framework"
-        aria-label="Framework"
+        placeholder="Select a typeface"
+        aria-label="Typeface"
         aria-invalid={bare || undefined}
       />
       <ComboboxContent>
@@ -38,7 +38,7 @@ export default function InvalidExample() {
     <VStack gap={5}>
       <BareControl bare />
       <Field invalid>
-        <FieldLabel>Framework</FieldLabel>
+        <FieldLabel>Typeface</FieldLabel>
         <BareControl />
       </Field>
     </VStack>

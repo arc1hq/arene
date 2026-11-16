@@ -11,9 +11,9 @@ export default function AlertBasic() {
   return (
     <Alert xstyle={styles.alert}>
       <CheckCircleIcon aria-hidden="true" />
-      <AlertTitle>Account updated successfully</AlertTitle>
+      <AlertTitle>Preferences saved</AlertTitle>
       <AlertDescription>
-        Your profile information has been saved. Changes will be reflected immediately.
+        Your notification settings now apply to every project in this workspace.
       </AlertDescription>
     </Alert>
   )

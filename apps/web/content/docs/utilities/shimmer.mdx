@@ -14,7 +14,7 @@ group: Utilities
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @stylexjs/stylex
@@ -31,7 +31,7 @@ Set up the StyleX compiler, if you have not already. See
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource file="src/lib/shimmer.ts" title="lib/shimmer.ts" />
 
@@ -39,7 +39,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -56,7 +56,7 @@ import { shimmerStyles } from "@ui/lib/shimmer"
 Merge `shimmerStyles.base` into the `stylex.props()` call of a text element.
 
 ```tsx
-<p {...stylex.props(styles.text, shimmerStyles.base)}>Generating response…</p>
+<p {...stylex.props(styles.text, shimmerStyles.base)}>Drafting a reply…</p>
 ```
 
 On a carbon component, pass it through `xstyle`, which the component merges
@@ -80,8 +80,8 @@ The gradient is built from `currentColor`, so the shimmer takes the element's
 text colour, from `mutedForeground` to a status colour, with nothing to set.
 The highlight is a `light-dark()` pair: a faded copy of the text colour in the
 light scheme, and a brighter one in the dark scheme, so it stays visible on a
-dark background. The text is painted with `background-clip: text`, and the
-highlight moves by animating `background-position`.
+dark background. The gradient fills the glyphs through `background-clip: text`,
+and an animation on `background-position` moves the highlight across them.
 
 `once`, `reverse` and `none` change `base`, so merge them after it.
 
@@ -137,8 +137,8 @@ Set `--carbon-shimmer-duration` to the length of one sweep. The default is
 ## Spread
 
 Set `--carbon-shimmer-spread` to the width of the highlight band. The default
-is `calc(3ch + 40px)`: a fixed base plus a `3ch` term that grows with the font
-size.
+is `calc(3ch + 40px)`. The `40px` part is fixed, and the `3ch` part scales with
+the font size.
 
 <ComponentPreview name="shimmer-spread" />
 
@@ -174,8 +174,7 @@ response finishes streaming.
 ## Reduced motion
 
 When the user prefers reduced motion, `base` drops the gradient and the
-animation, and the text renders in its own colour. There is nothing to
-configure.
+animation, and the text renders in its own colour. This needs no setup.
 
 ## API reference
 

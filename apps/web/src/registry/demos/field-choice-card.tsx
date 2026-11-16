@@ -19,18 +19,18 @@ const styles = stylex.create({
 })
 
 const environments = [
-  { id: "kubernetes", title: "Kubernetes", description: "Run GPU workloads on a K8s cluster." },
-  { id: "vm", title: "Virtual Machine", description: "Access a cluster to run GPU workloads." },
+  { id: "cluster", title: "Shared cluster", description: "Queue jobs on the lab's GPU nodes." },
+  { id: "workstation", title: "Workstation", description: "Run jobs on the machine at your desk." },
 ]
 
 export default function FieldChoiceCard() {
-  const [selected, setSelected] = useState(["kubernetes"])
+  const [selected, setSelected] = useState(["cluster"])
 
   return (
     <FieldGroup xstyle={styles.group}>
       <Fieldset>
-        <FieldsetLegend variant="label">Compute Environment</FieldsetLegend>
-        <FieldDescription>Select the compute environments for your cluster.</FieldDescription>
+        <FieldsetLegend variant="label">Run Location</FieldsetLegend>
+        <FieldDescription>Choose where your simulations can run.</FieldDescription>
         <FieldGroup gap={3}>
           {environments.map((environment) => {
             const checked = selected.includes(environment.id)

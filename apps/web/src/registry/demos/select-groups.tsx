@@ -10,30 +10,30 @@ import {
 } from "@ui/base/select"
 import { widths } from "@ui/theme/widths"
 
-const fruits = [
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
+const metals = [
+  { label: "Lithium", value: "lithium" },
+  { label: "Sodium", value: "sodium" },
+  { label: "Iron", value: "iron" },
 ]
 
-const vegetables = [
-  { label: "Carrot", value: "carrot" },
-  { label: "Broccoli", value: "broccoli" },
-  { label: "Spinach", value: "spinach" },
+const nonmetals = [
+  { label: "Carbon", value: "carbon" },
+  { label: "Nitrogen", value: "nitrogen" },
+  { label: "Oxygen", value: "oxygen" },
 ]
 
-const items = [{ label: "Select a fruit", value: null }, ...fruits, ...vegetables]
+const items = [{ label: "Select an element", value: null }, ...metals, ...nonmetals]
 
 export default function SelectGroups() {
   return (
     <Select items={items}>
-      <SelectTrigger xstyle={widths.narrow} aria-label="Produce">
+      <SelectTrigger xstyle={widths.narrow} aria-label="Element">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
-          {fruits.map((item) => (
+          <SelectLabel>Metals</SelectLabel>
+          {metals.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
             </SelectItem>
@@ -41,8 +41,8 @@ export default function SelectGroups() {
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>Vegetables</SelectLabel>
-          {vegetables.map((item) => (
+          <SelectLabel>Nonmetals</SelectLabel>
+          {nonmetals.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
             </SelectItem>

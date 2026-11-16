@@ -22,8 +22,8 @@ export default function AttachmentSizes() {
           <FileTextIcon aria-hidden="true" />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>Default attachment</AttachmentTitle>
-          <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+          <AttachmentTitle>default · field-notes.pdf</AttachmentTitle>
+          <AttachmentDescription>PDF · 1.6 MB</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
       <Attachment size="sm" xstyle={styles.full}>
@@ -31,8 +31,8 @@ export default function AttachmentSizes() {
           <FileTextIcon aria-hidden="true" />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>Small attachment</AttachmentTitle>
-          <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+          <AttachmentTitle>sm · field-notes.pdf</AttachmentTitle>
+          <AttachmentDescription>PDF · 1.6 MB</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
       <Attachment size="xs" xstyle={styles.full}>
@@ -40,7 +40,7 @@ export default function AttachmentSizes() {
           <FileTextIcon aria-hidden="true" />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>Extra small attachment</AttachmentTitle>
+          <AttachmentTitle>xs · field-notes.pdf</AttachmentTitle>
         </AttachmentContent>
       </Attachment>
     </VStack>

@@ -15,21 +15,21 @@ export default function SpinnerInputGroup() {
   return (
     <VStack gap={4} xstyle={widths.sm}>
       <InputGroup disabled>
-        <Input placeholder="Send a message" aria-label="Message" />
+        <Input placeholder="Write a reply" aria-label="Message" />
         <InputGroupAddon align="inline-end">
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup disabled>
         <Textarea
-          placeholder="Send a message"
+          placeholder="Write a reply"
           aria-label="Message"
           data-slot="input-group-control"
           xstyle={textareaStyles.inGroup}
         />
         <InputGroupAddon align="block-end">
           <Spinner aria-hidden="true" />
-          <InputGroupText>Validating...</InputGroupText>
+          <InputGroupText>Sending…</InputGroupText>
           <InputGroupButton variant="default" size="icon-xs" aria-label="Send" xstyle={styles.send}>
             <ArrowUpIcon aria-hidden="true" />
           </InputGroupButton>

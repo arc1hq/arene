@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: A set of two-state buttons that can be toggled on or off.
+description: A row of toggles where one item, or several, can be pressed.
 group: Components
 ---
 
@@ -13,7 +13,7 @@ group: Components
 <Steps>
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex
@@ -30,14 +30,14 @@ provides the items and the shared group contexts.
 </Step>
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="toggle-group" title="components/ui/toggle-group.tsx" />
 
 </Step>
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 </Steps>
@@ -73,7 +73,7 @@ ToggleGroup
 
 ## Outline
 
-Use `variant="outline"` for an outline style.
+`variant="outline"` draws a border around each item.
 
 <ComponentPreview name="toggle-group-outline" />
 

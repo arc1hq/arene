@@ -26,7 +26,7 @@ export default function ShimmerOnce() {
           styles.reveal,
         )}
       >
-        Response generated.
+        Reply ready.
       </p>
       <Button variant="outline" size="sm" onClick={() => setRun((value) => value + 1)}>
         Replay

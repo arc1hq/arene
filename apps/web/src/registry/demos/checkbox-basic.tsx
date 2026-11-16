@@ -6,7 +6,7 @@ export default function CheckboxBasic() {
   return (
     <HStack gap={2} align="center">
       <Checkbox id="terms-checkbox-basic" name="terms-checkbox-basic" />
-      <Label htmlFor="terms-checkbox-basic">Accept terms and conditions</Label>
+      <Label htmlFor="terms-checkbox-basic">Agree to the usage policy</Label>
     </HStack>
   )
 }

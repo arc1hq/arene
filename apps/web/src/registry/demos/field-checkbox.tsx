@@ -16,22 +16,22 @@ const styles = stylex.create({
 })
 
 const items = [
-  { id: "hard-disks", label: "Hard disks" },
-  { id: "external-disks", label: "External disks" },
-  { id: "cds-dvds", label: "CDs, DVDs, and iPods" },
-  { id: "connected-servers", label: "Connected servers" },
+  { id: "raw-data", label: "Raw data" },
+  { id: "plots", label: "Plots" },
+  { id: "lab-notes", label: "Lab notes" },
+  { id: "instrument-logs", label: "Instrument logs" },
 ]
 
 export default function FieldCheckbox() {
   return (
     <FieldGroup xstyle={styles.group}>
       <Fieldset>
-        <FieldsetLegend variant="label">Show these items on the desktop</FieldsetLegend>
-        <FieldDescription>Select the items you want to show on the desktop.</FieldDescription>
+        <FieldsetLegend variant="label">Include in the export</FieldsetLegend>
+        <FieldDescription>Choose what goes into the exported notebook.</FieldDescription>
         <FieldGroup gap={3}>
           {items.map((item) => (
             <Field key={item.id} orientation="horizontal">
-              <Checkbox id={`finder-pref-${item.id}`} />
+              <Checkbox id={`export-${item.id}`} />
               <FieldLabel>{item.label}</FieldLabel>
             </Field>
           ))}
@@ -39,12 +39,11 @@ export default function FieldCheckbox() {
       </Fieldset>
       <FieldSeparator />
       <Field orientation="horizontal">
-        <Checkbox id="finder-pref-sync-folders" defaultChecked />
+        <Checkbox id="export-archive" defaultChecked />
         <FieldContent>
-          <FieldLabel>Sync Desktop & Documents folders</FieldLabel>
+          <FieldLabel>Keep a copy in the archive</FieldLabel>
           <FieldDescription>
-            Your Desktop & Documents folders are being synced with iCloud Drive. You can access them
-            from other devices.
+            Each export is also saved to the lab archive, where the whole team can open it later.
           </FieldDescription>
         </FieldContent>
       </Field>

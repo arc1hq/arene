@@ -6,10 +6,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@ui/base/dropdown-menu"
-import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
+import { ChartBarIcon } from "@phosphor-icons/react/dist/csr/ChartBar"
 import { SignOutIcon } from "@phosphor-icons/react/dist/csr/SignOut"
 import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
-import { UserIcon } from "@phosphor-icons/react/dist/csr/User"
+import { UsersIcon } from "@phosphor-icons/react/dist/csr/Users"
 
 export default function DropdownMenuIcons() {
   return (
@@ -17,21 +17,21 @@ export default function DropdownMenuIcons() {
       <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>
-          <UserIcon aria-hidden="true" />
-          Profile
+          <UsersIcon aria-hidden="true" />
+          Members
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <CreditCardIcon aria-hidden="true" />
-          Billing
+          <ChartBarIcon aria-hidden="true" />
+          Usage
         </DropdownMenuItem>
         <DropdownMenuItem>
           <GearIcon aria-hidden="true" />
-          Settings
+          Preferences
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
           <SignOutIcon aria-hidden="true" />
-          Log out
+          Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

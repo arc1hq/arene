@@ -5,7 +5,7 @@ export default function TooltipDemo() {
   return (
     <Tooltip>
       <TooltipTrigger render={<Button variant="outline" />}>Hover</TooltipTrigger>
-      <TooltipContent>Add to library</TooltipContent>
+      <TooltipContent>Pin to sidebar</TooltipContent>
     </Tooltip>
   )
 }

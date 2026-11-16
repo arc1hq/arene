@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -36,7 +36,7 @@ duration driven by swipe strength.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="drawer" title="components/ui/drawer.tsx" />
 
@@ -58,7 +58,7 @@ body {
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -86,8 +86,8 @@ import {
   <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
-      <DrawerTitle>Move goal</DrawerTitle>
-      <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+      <DrawerTitle>Writing goal</DrawerTitle>
+      <DrawerDescription>Set how many words you want to write each day.</DrawerDescription>
     </DrawerHeader>
     <VStack padding={4}>{/* Content */}</VStack>
     <DrawerFooter>

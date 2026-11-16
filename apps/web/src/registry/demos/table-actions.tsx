@@ -14,9 +14,9 @@ import { DotsThreeIcon } from "@phosphor-icons/react/dist/csr/DotsThree"
 import { Text } from "@ui/base/text"
 
 const members = [
-  { name: "Olivia Martin", email: "olivia@example.com", initials: "OM", role: "Owner" },
-  { name: "Jackson Lee", email: "jackson@example.com", initials: "JL", role: "Admin" },
-  { name: "Isabella Nguyen", email: "isabella@example.com", initials: "IN", role: "Member" },
+  { name: "Ada Lovelace", email: "ada@example.com", initials: "AL", role: "Owner" },
+  { name: "Alan Turing", email: "alan@example.com", initials: "AT", role: "Admin" },
+  { name: "Emmy Noether", email: "emmy@example.com", initials: "EN", role: "Member" },
 ]
 
 const styles = stylex.create({

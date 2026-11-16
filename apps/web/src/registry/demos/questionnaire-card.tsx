@@ -30,12 +30,12 @@ const items = [
   {
     name: "task",
     required: true,
-    choices: [{ value: "fix" }, { value: "refactor" }, { value: "docs" }],
+    choices: [{ value: "crash" }, { value: "timeout" }, { value: "links" }],
   },
   {
     name: "output",
     required: true,
-    choices: [{ value: "summary" }, { value: "files" }, { value: "review" }],
+    choices: [{ value: "notes" }, { value: "patch" }, { value: "pr" }],
   },
 ] as const
 
@@ -44,8 +44,8 @@ export default function QuestionnaireCard() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Agent task created",
-      description: `Task: ${answers.get("task")} · Handoff: ${answers.get("output")}`,
+      title: "Task assigned",
+      description: `Issue: ${answers.get("task")} · Hand back: ${answers.get("output")}`,
     })
   }
 
@@ -53,28 +53,28 @@ export default function QuestionnaireCard() {
     <Questionnaire items={items} shortcuts="numbers" onSubmit={handleSubmit} xstyle={widths.md}>
       <Card>
         <CardHeader>
-          <CardTitle>New agent task</CardTitle>
-          <CardDescription>Two answers before the agent starts.</CardDescription>
+          <CardTitle>Assign a task</CardTitle>
+          <CardDescription>Answer two questions to brief the agent.</CardDescription>
           <CardAction>
             <QuestionnaireProgress />
           </CardAction>
         </CardHeader>
         <CardContent>
           <QuestionnaireItem name="task" required>
-            <QuestionnaireTitle>What should the agent work on?</QuestionnaireTitle>
+            <QuestionnaireTitle>Which issue should the agent pick up?</QuestionnaireTitle>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="fix">Fix the failing tests</QuestionnaireChoice>
-              <QuestionnaireChoice value="refactor">Refactor the data layer</QuestionnaireChoice>
-              <QuestionnaireChoice value="docs">Update the integration guide</QuestionnaireChoice>
+              <QuestionnaireChoice value="crash">The crash on sign-out</QuestionnaireChoice>
+              <QuestionnaireChoice value="timeout">The CSV export timeout</QuestionnaireChoice>
+              <QuestionnaireChoice value="links">The broken links in the docs</QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
           </QuestionnaireItem>
           <QuestionnaireItem name="output" required>
-            <QuestionnaireTitle>What should the final handoff include?</QuestionnaireTitle>
+            <QuestionnaireTitle>What should it hand back?</QuestionnaireTitle>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="summary">Summary only</QuestionnaireChoice>
-              <QuestionnaireChoice value="files">Summary and changed files</QuestionnaireChoice>
-              <QuestionnaireChoice value="review">Full review handoff</QuestionnaireChoice>
+              <QuestionnaireChoice value="notes">Written findings</QuestionnaireChoice>
+              <QuestionnaireChoice value="patch">A patch with tests</QuestionnaireChoice>
+              <QuestionnaireChoice value="pr">A pull request</QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
           </QuestionnaireItem>
@@ -83,7 +83,7 @@ export default function QuestionnaireCard() {
           <QuestionnaireActions>
             <QuestionnairePrevious />
             <QuestionnaireNext />
-            <QuestionnaireSubmit>Create task</QuestionnaireSubmit>
+            <QuestionnaireSubmit>Assign task</QuestionnaireSubmit>
           </QuestionnaireActions>
         </CardFooter>
       </Card>

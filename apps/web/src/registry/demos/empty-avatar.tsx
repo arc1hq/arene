@@ -20,18 +20,18 @@ export default function EmptyAvatar() {
       <EmptyHeader>
         <EmptyMedia>
           <Avatar size="lg">
-            <AvatarImage src="https://github.com/shadcn.png" alt="" />
-            <AvatarFallback>CN</AvatarFallback>
+            <AvatarImage src="https://github.com/sachigoyal.png" alt="" />
+            <AvatarFallback>SG</AvatarFallback>
           </Avatar>
         </EmptyMedia>
-        <EmptyTitle>User offline</EmptyTitle>
+        <EmptyTitle>Away for now</EmptyTitle>
         <EmptyDescription>
-          This user is currently offline. You can leave a message to notify them or try again later.
+          Messages you send now are delivered when they next sign in, usually within a day.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button size="sm" variant="outline">
-          Leave message
+          Send a note
         </Button>
       </EmptyContent>
     </Empty>

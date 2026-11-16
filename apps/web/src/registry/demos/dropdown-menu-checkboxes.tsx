@@ -19,10 +19,10 @@ export default function DropdownMenuCheckboxes() {
       <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
       <DropdownMenuContent xstyle={styles.menu}>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem defaultChecked>Status Bar</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem disabled>Activity Bar</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem>Panel</DropdownMenuCheckboxItem>
+          <DropdownMenuLabel>View</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem defaultChecked>Ruler</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem disabled>Outline</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem>Word Count</DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

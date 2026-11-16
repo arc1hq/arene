@@ -11,22 +11,22 @@ export default function TraceDescriptionDemo() {
         <TraceIcon>
           <PencilSimpleIcon />
         </TraceIcon>
-        <TraceTitle>Edited components/settings/notification-preferences-form.tsx</TraceTitle>
-        <TraceDescription>+48 −12</TraceDescription>
+        <TraceTitle>Edited apps/web/src/features/events/format-event-date.ts</TraceTitle>
+        <TraceDescription>+9 −3</TraceDescription>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Ran pnpm test</TraceTitle>
-        <TraceDescription>14s</TraceDescription>
+        <TraceTitle>Ran npx vitest run</TraceTitle>
+        <TraceDescription>6s</TraceDescription>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <MagnifyingGlassIcon />
         </TraceIcon>
-        <TraceTitle>Searched for useChat</TraceTitle>
-        <TraceDescription>8 results</TraceDescription>
+        <TraceTitle>Searched for toLocaleDateString</TraceTitle>
+        <TraceDescription>5 results</TraceDescription>
       </TraceLine>
     </Trace>
   )

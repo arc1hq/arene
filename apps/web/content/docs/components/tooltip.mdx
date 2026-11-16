@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+description: A short label that appears beside an element on hover or keyboard focus.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex
@@ -33,7 +33,7 @@ from the same page. `states.ts` provides the positioner's layer, and
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="tooltip" title="components/ui/tooltip.tsx" />
 
@@ -41,7 +41,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -81,7 +81,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/base/tooltip"
 ```tsx
 <Tooltip>
   <TooltipTrigger>Hover</TooltipTrigger>
-  <TooltipContent>Add to library</TooltipContent>
+  <TooltipContent>Pin to sidebar</TooltipContent>
 </Tooltip>
 ```
 

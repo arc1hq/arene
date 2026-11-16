@@ -22,9 +22,9 @@ import { widths } from "@ui/theme/widths"
 const formSchema = z.object({
   username: z
     .string()
-    .min(3, "Username must be at least 3 characters.")
-    .max(10, "Username must be at most 10 characters.")
-    .regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores."),
+    .min(3, "Use at least 3 characters.")
+    .max(10, "Use 10 characters or fewer.")
+    .regex(/^[a-zA-Z0-9_]+$/, "Use only letters, numbers and underscores."),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -52,8 +52,8 @@ export default function FormRhfInput() {
   return (
     <Card xstyle={widths.md}>
       <CardHeader>
-        <CardTitle>Profile Settings</CardTitle>
-        <CardDescription>Update your profile information below.</CardDescription>
+        <CardTitle>Account</CardTitle>
+        <CardDescription>Choose the name other researchers see.</CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-input" onSubmit={form.handleSubmit((data) => setSubmitted(data))}>
@@ -67,12 +67,11 @@ export default function FormRhfInput() {
                   <Input
                     {...field}
                     id="form-rhf-input-username"
-                    placeholder="shadcn"
+                    placeholder="lovelace"
                     autoComplete="username"
                   />
                   <FieldDescription>
-                    This is your public display name. Must be between 3 and 10 characters. Must only
-                    contain letters, numbers, and underscores.
+                    Shown on your notebook entries. Use 3 to 10 letters, numbers or underscores.
                   </FieldDescription>
                   <FieldError errors={[fieldState.error]} />
                 </Field>

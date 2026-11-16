@@ -27,7 +27,7 @@ import {
 import { toast } from "@ui/base/toast"
 
 const items = [
-  { name: "scope", required: true },
+  { name: "reach", required: true },
   { name: "tests", required: true },
 ]
 
@@ -39,38 +39,36 @@ export default function QuestionnaireDialog() {
     const answers = new FormData(event.currentTarget)
     setOpen(false)
     toast.add({
-      title: "Clarification sent",
-      description: `Scope: ${answers.get("scope")} · Verification: ${answers.get("tests")}`,
+      title: "Answers sent",
+      description: `Packages: ${answers.get("reach")} · Tests: ${answers.get("tests")}`,
     })
   }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="outline" />}>Open clarification</DialogTrigger>
+      <DialogTrigger render={<Button variant="outline" />}>Answer the agent</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Before the agent starts</DialogTitle>
-          <DialogDescription>Answer two questions to set the scope of the run.</DialogDescription>
+          <DialogTitle>The agent has two questions</DialogTitle>
+          <DialogDescription>Your answers decide how far the run can reach.</DialogDescription>
         </DialogHeader>
         <Questionnaire items={items} onSubmit={handleSubmit}>
           <QuestionnaireProgress />
-          <QuestionnaireItem name="scope" required>
-            <QuestionnaireTitle>Which files are in scope?</QuestionnaireTitle>
+          <QuestionnaireItem name="reach" required>
+            <QuestionnaireTitle>May the agent edit other packages?</QuestionnaireTitle>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="component">Component only</QuestionnaireChoice>
-              <QuestionnaireChoice value="feature">Complete feature directory</QuestionnaireChoice>
-              <QuestionnaireChoice value="workspace">
-                Any related workspace file
-              </QuestionnaireChoice>
+              <QuestionnaireChoice value="none">No, stay in this package</QuestionnaireChoice>
+              <QuestionnaireChoice value="shared">Only the shared utilities</QuestionnaireChoice>
+              <QuestionnaireChoice value="any">Yes, any package</QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
           </QuestionnaireItem>
           <QuestionnaireItem name="tests" required>
-            <QuestionnaireTitle>How much verification is needed?</QuestionnaireTitle>
+            <QuestionnaireTitle>Should the agent write new tests?</QuestionnaireTitle>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
-              <QuestionnaireChoice value="package">Package tests</QuestionnaireChoice>
-              <QuestionnaireChoice value="full">Full workspace verification</QuestionnaireChoice>
+              <QuestionnaireChoice value="none">No new tests</QuestionnaireChoice>
+              <QuestionnaireChoice value="unit">Unit tests</QuestionnaireChoice>
+              <QuestionnaireChoice value="both">Unit and integration tests</QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
           </QuestionnaireItem>

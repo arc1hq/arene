@@ -31,24 +31,29 @@ const styles = stylex.create({
 })
 
 const reasoning =
-  "CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree. I should check what the last commit changed, then reproduce the install."
+  "The date test passes on my machine and fails in CI. CI runs in UTC, so the formatter may depend on the local time zone. I should check the last change to the formatter, then run the test in UTC."
 
 const tick = 50
 const charMs = 15
 const thought = reasoning.length * charMs
 
 const commands = [
-  { command: "pnpm --version", output: "10.18.0", start: thought + 200, end: thought + 900 },
   {
-    command: "git diff --stat HEAD~1 -- package.json pnpm-lock.yaml",
-    output: " package.json | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+    command: "git log --oneline -1 -- src/lib/format-date.ts",
+    output: "3f2c1ab Show event times in the local zone",
+    start: thought + 200,
+    end: thought + 900,
+  },
+  {
+    command: "npx vitest run src/lib/format-date.test.ts",
+    output: " ✓ src/lib/format-date.test.ts (4 tests) 9ms\n Test Files  1 passed (1)",
     start: thought + 1000,
     end: thought + 1900,
   },
   {
-    command: "pnpm install --frozen-lockfile",
+    command: "TZ=UTC npx vitest run src/lib/format-date.test.ts",
     output:
-      'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date with package.json',
+      " FAIL  src/lib/format-date.test.ts > formatDate > keeps the day of an evening event\nAssertionError: expected 'Mar 4' to be 'Mar 3'",
     failed: true,
     start: thought + 2000,
     end: thought + 3200,
@@ -56,8 +61,11 @@ const commands = [
 ]
 
 const sources = [
-  { title: "pnpm install | pnpm.io", url: "https://pnpm.io/cli/install#--frozen-lockfile" },
-  { title: "Continuous Integration | pnpm.io", url: "https://pnpm.io/continuous-integration" },
+  {
+    title: "Intl.DateTimeFormat | MDN",
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat",
+  },
+  { title: "Getting Started | vitest.dev", url: "https://vitest.dev/guide/" },
 ]
 
 const sourcesAt = thought + 3300
@@ -111,7 +119,7 @@ function CommandRow({
         <TraceLine status={failed ? "error" : undefined}>
           <TraceIcon>{failed ? <WarningCircleIcon /> : <CheckCircleIcon />}</TraceIcon>
           <TraceTitle>
-            {failed ? "Failed to run" : "Ran"} {command}
+            {failed ? "Error running" : "Ran"} {command}
           </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
@@ -196,8 +204,8 @@ export default function TraceDemo() {
         </Trace>
         {!busy && (
           <Text render={<p />} size="sm">
-            The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the
-            frozen install fails. Run pnpm install locally and commit the lockfile.
+            The formatter uses the machine's time zone, so in UTC an evening event moves to the next
+            day. Pass the event's time zone to Intl.DateTimeFormat and the test passes in CI too.
           </Text>
         )}
       </VStack>

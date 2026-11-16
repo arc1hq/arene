@@ -20,7 +20,7 @@ export default function ShimmerNone() {
           done && shimmerStyles.none,
         )}
       >
-        {done ? "Response generated." : "Generating response…"}
+        {done ? "Reply ready." : "Drafting a reply…"}
       </p>
       <Button variant="outline" size="sm" onClick={() => setDone((value) => !value)}>
         {done ? "Restart" : "Finish"}

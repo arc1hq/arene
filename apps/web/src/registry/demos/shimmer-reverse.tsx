@@ -33,7 +33,7 @@ export default function ShimmerReverse() {
               tuning,
             )}
           >
-            Generating response…
+            Drafting a reply…
           </p>
           <p {...stylex.props(styles.label)}>{label}</p>
         </VStack>

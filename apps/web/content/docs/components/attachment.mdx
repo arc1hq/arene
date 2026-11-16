@@ -18,7 +18,7 @@ and an upload state.
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -46,7 +46,7 @@ Add the [Button](/docs/components/button). `AttachmentAction` renders it.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="attachment" title="components/ui/attachment.tsx" />
 
@@ -54,7 +54,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -82,11 +82,11 @@ import {
     <FileTextIcon aria-hidden="true" />
   </AttachmentMedia>
   <AttachmentContent>
-    <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+    <AttachmentTitle>lecture-notes.pdf</AttachmentTitle>
+    <AttachmentDescription>PDF · 1.2 MB</AttachmentDescription>
   </AttachmentContent>
   <AttachmentActions>
-    <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+    <AttachmentAction aria-label="Remove lecture-notes.pdf">
       <XIcon aria-hidden="true" />
     </AttachmentAction>
   </AttachmentActions>
@@ -121,7 +121,7 @@ description restyle themselves for an upload or an error.
 ## Image
 
 Set `variant="image"` on `AttachmentMedia` and put an `img` inside it. The image
-covers the slot. Use `orientation="vertical"` to stack the media above the
+covers the slot. Set `orientation="vertical"` to put the media above the
 content.
 
 <ComponentPreview name="attachment-image" />
@@ -132,9 +132,9 @@ actions sit over the image's top corner, and `AttachmentAction` defaults to the
 
 ## States
 
-Set `state` to follow the upload. `idle` dashes the edge, `uploading` and
-`processing` shimmer the title, and `error` turns the edge, the fill, the media
-and the description destructive. An image dims while it is not `idle` or `done`. For a percentage, put a
+Set `state` to follow the upload. With `idle` the edge is dashed. `uploading`
+and `processing` shimmer the title. `error` gives the edge, fill, media and
+description the destructive colour. An image dims while it is not `idle` or `done`. For a percentage, put a
 [Progress](/docs/components/progress) in the content, as the uploading example
 does.
 
@@ -144,7 +144,7 @@ The shimmer stops under reduced motion, and the title shows in its plain colour.
 
 ## Sizes
 
-Use `size` to switch between `default`, `sm` and `xs`.
+`size` takes `default`, `sm` or `xs`.
 
 <ComponentPreview name="attachment-sizes" />
 
@@ -158,7 +158,7 @@ each attachment and fades at the edge that has more to show.
 ## Trigger
 
 Add an `AttachmentTrigger` to make the whole attachment open a link or a dialog.
-It covers the attachment behind the actions, so the actions stay clickable. The
+It spans the attachment underneath the actions, so each action can still be clicked. The
 trigger highlights the attachment on hover and draws the focus ring around it.
 While the pointer is on an action, only the action highlights.
 
@@ -168,7 +168,7 @@ While the pointer is on an action, only the action highlights.
 <Dialog>
   <Attachment>
     {/* media, content, actions */}
-    <AttachmentTrigger aria-label="Preview research-summary.pdf" render={<DialogTrigger />} />
+    <AttachmentTrigger aria-label="Preview literature-review.pdf" render={<DialogTrigger />} />
   </Attachment>
   <DialogContent>{/* … */}</DialogContent>
 </Dialog>
@@ -183,13 +183,13 @@ it renders, which would replace the attachment trigger's own slot.
 `AttachmentAction` renders a [Button](/docs/components/button), and
 `AttachmentTrigger` renders a `button`, or your element through `render`.
 
-### Label icon-only actions
+### Icon-only actions
 
-An `AttachmentAction` usually holds only an icon. Give each one an `aria-label`
-that names the action and the file.
+An `AttachmentAction` usually shows only an icon. Its `aria-label` should name
+both the action and the file.
 
 ```tsx
-<AttachmentAction aria-label="Remove sales-dashboard.pdf">
+<AttachmentAction aria-label="Remove lecture-notes.pdf">
   <XIcon aria-hidden="true" />
 </AttachmentAction>
 ```
@@ -201,7 +201,7 @@ what activating it does.
 
 ```tsx
 <AttachmentTrigger
-  render={<a href={url} target="_blank" rel="noreferrer" aria-label="Open workspace.png" />}
+  render={<a href={url} target="_blank" rel="noreferrer" aria-label="Open office-corridor.png" />}
 />
 ```
 
@@ -256,7 +256,7 @@ Renders a `div`. Holds the title and description and takes the remaining width.
 
 ### AttachmentTitle
 
-Renders a `span`, truncated to one line. Shimmers while the attachment is
+Renders a `span`, truncated to one line. It shimmers when `state` is
 `uploading` or `processing`.
 
 ### AttachmentDescription

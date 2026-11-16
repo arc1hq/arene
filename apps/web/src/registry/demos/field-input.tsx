@@ -9,12 +9,12 @@ export default function FieldInput() {
       <FieldGroup>
         <Field>
           <FieldLabel>Username</FieldLabel>
-          <Input id="field-input-username" type="text" placeholder="Max Leiter" />
-          <FieldDescription>Choose a unique username for your account.</FieldDescription>
+          <Input id="field-input-username" type="text" placeholder="turing" />
+          <FieldDescription>Other researchers find you by this name.</FieldDescription>
         </Field>
         <Field>
           <FieldLabel>Password</FieldLabel>
-          <FieldDescription>Must be at least 8 characters long.</FieldDescription>
+          <FieldDescription>Use 8 characters or more.</FieldDescription>
           <Input id="field-input-password" type="password" placeholder="••••••••" />
         </Field>
       </FieldGroup>

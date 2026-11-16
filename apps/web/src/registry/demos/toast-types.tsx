@@ -7,20 +7,20 @@ export default function ToastTypes() {
     <HStack gap={2} wrap="wrap">
       <Button
         variant="outline"
-        onClick={() => toast.add({ description: "Event has been created." })}
+        onClick={() => toast.add({ description: "Page has been published." })}
       >
         Default
       </Button>
       <Button
         variant="outline"
-        onClick={() => toast.add({ type: "success", description: "Event has been created." })}
+        onClick={() => toast.add({ type: "success", description: "Page has been published." })}
       >
         Success
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast.add({ type: "info", description: "Arrive 10 minutes before the event." })
+          toast.add({ type: "info", description: "Readers see the update within a minute." })
         }
       >
         Info
@@ -28,7 +28,7 @@ export default function ToastTypes() {
       <Button
         variant="outline"
         onClick={() =>
-          toast.add({ type: "warning", description: "The event cannot start before 8:00 AM." })
+          toast.add({ type: "warning", description: "Pages cannot be scheduled before 8:00 AM." })
         }
       >
         Warning
@@ -38,7 +38,7 @@ export default function ToastTypes() {
         onClick={() =>
           toast.add({
             type: "error",
-            description: "The event could not be created.",
+            description: "The page could not be published.",
             priority: "high",
           })
         }

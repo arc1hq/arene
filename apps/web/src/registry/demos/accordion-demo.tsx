@@ -8,25 +8,25 @@ const styles = stylex.create({
 
 export default function AccordionDemo() {
   return (
-    <Accordion defaultValue={["shipping"]} xstyle={styles.accordion}>
-      <AccordionItem value="shipping">
-        <AccordionTrigger>What are your shipping options?</AccordionTrigger>
+    <Accordion defaultValue={["drafts"]} xstyle={styles.accordion}>
+      <AccordionItem value="drafts">
+        <AccordionTrigger>Where are my drafts saved?</AccordionTrigger>
         <AccordionContent>
-          We offer standard (5-7 days), express (2-3 days), and overnight shipping. Free shipping on
-          international orders.
+          Drafts save to your workspace every few seconds. A deleted draft stays in the trash for 30
+          days before it is removed.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="returns">
-        <AccordionTrigger>What is your return policy?</AccordionTrigger>
+      <AccordionItem value="sharing">
+        <AccordionTrigger>Who can see a shared notebook?</AccordionTrigger>
         <AccordionContent>
-          Returns accepted within 30 days. Items must be unused and in original packaging. Refunds
-          processed within 5-7 business days.
+          Only the people you invite. A link can be view-only or editable, and you can turn it off
+          in the notebook&apos;s settings.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="support">
-        <AccordionTrigger>How can I contact customer support?</AccordionTrigger>
+      <AccordionItem value="offline">
+        <AccordionTrigger>Can I work without a connection?</AccordionTrigger>
         <AccordionContent>
-          Reach us via email, live chat, or phone. We respond within 24 hours during business days.
+          Yes. Edits you make offline stay on the device and sync the next time you connect.
         </AccordionContent>
       </AccordionItem>
     </Accordion>

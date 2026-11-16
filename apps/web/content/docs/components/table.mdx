@@ -1,6 +1,6 @@
 ---
 title: Table
-description: A responsive table component.
+description: Rows and columns of data, with a header, a body and a footer.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -31,7 +31,7 @@ Set up the token layer and the StyleX compiler, if you have not already. See
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="table" title="components/ui/table.tsx" />
 
@@ -39,7 +39,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -64,19 +64,19 @@ import {
 
 ```tsx
 <Table>
-  <TableCaption>A list of your recent invoices.</TableCaption>
+  <TableCaption>Builds from the last 24 hours.</TableCaption>
   <TableHeader>
     <TableRow>
-      <TableHead>Invoice</TableHead>
+      <TableHead>Build</TableHead>
       <TableHead>Status</TableHead>
-      <TableHead align="end">Amount</TableHead>
+      <TableHead align="end">Duration</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell>INV001</TableCell>
-      <TableCell>Paid</TableCell>
-      <TableCell align="end">$250.00</TableCell>
+      <TableCell>b-4821</TableCell>
+      <TableCell>Ready</TableCell>
+      <TableCell align="end">1m 42s</TableCell>
     </TableRow>
   </TableBody>
 </Table>
@@ -111,7 +111,7 @@ table uses tabular figures, so the digits line up.
 ## Actions
 
 Put a menu in the last column. A `TableHead` in a body row heads that row, as
-`INV001` does in the example above.
+`b-4821` does in the example above.
 
 <ComponentPreview name="table-actions" />
 

@@ -25,8 +25,8 @@ import { widths } from "@ui/theme/widths"
 const formSchema = z.object({
   emails: z
     .array(z.object({ address: z.email("Enter a valid email address.") }))
-    .min(1, "Add at least one email address.")
-    .max(5, "You can add up to 5 email addresses."),
+    .min(1, "Invite at least one person.")
+    .max(5, "Send no more than 5 invitations at once."),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -55,16 +55,14 @@ export default function FormRhfArray() {
   return (
     <Card xstyle={widths.md}>
       <CardHeader>
-        <CardTitle>Contact Emails</CardTitle>
-        <CardDescription>Manage your contact email addresses.</CardDescription>
+        <CardTitle>Collaborators</CardTitle>
+        <CardDescription>Invite people to edit this notebook.</CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-array" onSubmit={form.handleSubmit((data) => setSubmitted(data))}>
           <Fieldset>
-            <FieldsetLegend variant="label">Email Addresses</FieldsetLegend>
-            <FieldDescription>
-              Add up to 5 email addresses where we can contact you.
-            </FieldDescription>
+            <FieldsetLegend variant="label">Invite by email</FieldsetLegend>
+            <FieldDescription>Send up to 5 invitations at once.</FieldDescription>
             <FieldGroup gap={4}>
               {fields.map((item, index) => (
                 <Controller
@@ -79,7 +77,7 @@ export default function FormRhfArray() {
                             {...field}
                             id={`form-rhf-array-email-${index}`}
                             aria-label={`Email ${index + 1}`}
-                            placeholder="name@example.com"
+                            placeholder="noether@example.com"
                             type="email"
                             autoComplete="email"
                           />

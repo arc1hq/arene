@@ -12,19 +12,19 @@ export default function MarkerBorder() {
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>Switched to release-candidate</MarkerContent>
+        <MarkerContent>Checked out fix/leap-years</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
           <MagnifyingGlassIcon />
         </MarkerIcon>
-        <MarkerContent>Reviewed 8 related files</MarkerContent>
+        <MarkerContent>Searched 12 calendar modules</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
           <FileTextIcon />
         </MarkerIcon>
-        <MarkerContent>Opened implementation notes</MarkerContent>
+        <MarkerContent>Opened the design notes</MarkerContent>
       </Marker>
     </VStack>
   )

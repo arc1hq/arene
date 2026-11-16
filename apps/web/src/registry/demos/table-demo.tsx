@@ -10,44 +10,44 @@ import {
   TableRow,
 } from "@ui/base/table"
 
-const invoices = [
-  { invoice: "INV001", status: "Paid", method: "Credit card", amount: "$250.00" },
-  { invoice: "INV002", status: "Pending", method: "PayPal", amount: "$150.00" },
-  { invoice: "INV003", status: "Unpaid", method: "Bank transfer", amount: "$350.00" },
-  { invoice: "INV004", status: "Paid", method: "Credit card", amount: "$450.00" },
-  { invoice: "INV005", status: "Paid", method: "PayPal", amount: "$550.00" },
+const builds = [
+  { build: "b-4821", status: "Ready", branch: "main", duration: "1m 42s" },
+  { build: "b-4820", status: "Building", branch: "fix/focus-ring", duration: "2m 05s" },
+  { build: "b-4819", status: "Failed", branch: "feat/calendar", duration: "0m 38s" },
+  { build: "b-4818", status: "Ready", branch: "main", duration: "1m 57s" },
+  { build: "b-4817", status: "Ready", branch: "docs/theming", duration: "2m 29s" },
 ]
 
 export default function TableDemo() {
   return (
     <Table>
-      <TableCaption>A list of your recent invoices.</TableCaption>
+      <TableCaption>Builds from the last 24 hours.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead>Invoice</TableHead>
+          <TableHead>Build</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>Method</TableHead>
-          <TableHead align="end">Amount</TableHead>
+          <TableHead>Branch</TableHead>
+          <TableHead align="end">Duration</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {invoices.map((row) => (
-          <TableRow key={row.invoice}>
-            <TableHead>{row.invoice}</TableHead>
+        {builds.map((row) => (
+          <TableRow key={row.build}>
+            <TableHead>{row.build}</TableHead>
             <TableCell>
-              <Badge variant={row.status === "Unpaid" ? "outline" : "secondary"}>
+              <Badge variant={row.status === "Failed" ? "outline" : "secondary"}>
                 {row.status}
               </Badge>
             </TableCell>
-            <TableCell>{row.method}</TableCell>
-            <TableCell align="end">{row.amount}</TableCell>
+            <TableCell>{row.branch}</TableCell>
+            <TableCell align="end">{row.duration}</TableCell>
           </TableRow>
         ))}
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total</TableCell>
-          <TableCell align="end">$1,750.00</TableCell>
+          <TableCell align="end">8m 51s</TableCell>
         </TableRow>
       </TableFooter>
     </Table>

@@ -15,13 +15,13 @@ export default function TabsLine() {
         <TabsTrigger value="reports">Reports</TabsTrigger>
       </TabsList>
       <TabsContent value="overview" xstyle={textStyles.tones.muted}>
-        12 active projects and 3 pending tasks.
+        12 builds today, and 2 waiting for review.
       </TabsContent>
       <TabsContent value="analytics" xstyle={textStyles.tones.muted}>
-        Page views are up 25% compared to last month.
+        The median build fell from 94 to 71 seconds.
       </TabsContent>
       <TabsContent value="reports" xstyle={textStyles.tones.muted}>
-        5 reports ready to export.
+        5 reports ready to download.
       </TabsContent>
     </Tabs>
   )

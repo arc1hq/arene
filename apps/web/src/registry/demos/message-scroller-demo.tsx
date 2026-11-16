@@ -31,12 +31,12 @@ type ChatMessage = { id: string; role: "user" | "assistant"; text: string }
 const script = [
   {
     prompt:
-      "Every time the assistant streams a reply, the whole thread jumps around. How do I stop that?",
+      "The transcript keeps shifting while a reply streams in. What should own the scroll position?",
     reply:
       "Wrap the list in MessageScroller. It owns the scroll position, so the rows you render stay presentational.\n\nMark the user's message with scrollAnchor. When a new turn arrives, the scroller settles that message near the top and lets the reply grow into the space below it.",
   },
   {
-    prompt: "And if someone scrolls up to re-read an older answer?",
+    prompt: "What happens if I scroll up while a reply is still arriving?",
     reply:
       "Then nothing moves. A wheel, a touch drag, a scroll key or the scrollbar all release the view, and new text keeps arriving out of sight.\n\nThe button at the bottom appears once there is something below. Pressing it brings the reader back to the latest message.",
   },
@@ -46,7 +46,7 @@ const script = [
       "No. A slice of the turn above stays in view, 64 pixels by default, so the new question reads as part of the same thread rather than a fresh page.",
   },
   {
-    prompt: "Last one: does this work with a screen reader?",
+    prompt: "How does a screen reader hear the new messages?",
     reply:
       'The content is a log with aria-relevant="additions", so new rows are announced and token-by-token edits are not. The viewport is a labelled region you can focus and scroll with the keyboard.',
   },
@@ -183,7 +183,7 @@ export default function MessageScrollerDemo() {
       </CardContent>
       <CardFooter xstyle={styles.footer}>
         <p {...stylex.props(styles.prompt)}>
-          {next ? next.prompt : "No messages queued. Reset the conversation."}
+          {next ? next.prompt : "Nothing left to send. Reset the conversation."}
         </p>
         <Button size="icon" aria-label="Send" disabled={!next || streaming} onClick={send}>
           <ArrowUpIcon />

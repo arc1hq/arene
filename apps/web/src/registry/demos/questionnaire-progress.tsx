@@ -52,7 +52,7 @@ export default function QuestionnaireProgressDemo() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Pull request plan ready",
+      title: "Plan ready",
       description: items.map(({ name }) => answers.get(name)).join(" · "),
     })
   }
@@ -72,51 +72,51 @@ export default function QuestionnaireProgressDemo() {
               ))}
             </HStack>
             <span>
-              Checkpoint {state.current} of {state.total}
+              Step {state.current} of {state.total}
             </span>
           </div>
         )}
       />
       <QuestionnaireItem name="scope" required>
-        <QuestionnaireTitle>How large is the change?</QuestionnaireTitle>
+        <QuestionnaireTitle>How big is the task?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="small">Small patch</QuestionnaireChoice>
-          <QuestionnaireChoice value="medium">Feature-sized change</QuestionnaireChoice>
-          <QuestionnaireChoice value="large">Cross-package change</QuestionnaireChoice>
+          <QuestionnaireChoice value="hours">A few hours</QuestionnaireChoice>
+          <QuestionnaireChoice value="days">A few days</QuestionnaireChoice>
+          <QuestionnaireChoice value="weeks">Several weeks</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="strategy" required>
-        <QuestionnaireTitle>How should commits be organized?</QuestionnaireTitle>
+        <QuestionnaireTitle>How should the history look?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="single">Single commit</QuestionnaireChoice>
-          <QuestionnaireChoice value="logical">Logical commits</QuestionnaireChoice>
-          <QuestionnaireChoice value="squash">Squash before review</QuestionnaireChoice>
+          <QuestionnaireChoice value="single">One commit</QuestionnaireChoice>
+          <QuestionnaireChoice value="steps">One commit per step</QuestionnaireChoice>
+          <QuestionnaireChoice value="squash">Squashed when it merges</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="tests" required>
-        <QuestionnaireTitle>Which tests should run?</QuestionnaireTitle>
+        <QuestionnaireTitle>What should the agent test?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
-          <QuestionnaireChoice value="package">Package suite</QuestionnaireChoice>
-          <QuestionnaireChoice value="workspace">Full workspace</QuestionnaireChoice>
+          <QuestionnaireChoice value="changed">The changed code</QuestionnaireChoice>
+          <QuestionnaireChoice value="package">The affected package</QuestionnaireChoice>
+          <QuestionnaireChoice value="everything">Everything</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="delivery" required>
-        <QuestionnaireTitle>How should the work be delivered?</QuestionnaireTitle>
+        <QuestionnaireTitle>How should it ship?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="patch">Patch only</QuestionnaireChoice>
-          <QuestionnaireChoice value="commit">Committed locally</QuestionnaireChoice>
-          <QuestionnaireChoice value="branch">Push a review branch</QuestionnaireChoice>
+          <QuestionnaireChoice value="diff">As a diff to review</QuestionnaireChoice>
+          <QuestionnaireChoice value="commits">As local commits</QuestionnaireChoice>
+          <QuestionnaireChoice value="branch">As a pushed branch</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Finish plan</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Finish</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

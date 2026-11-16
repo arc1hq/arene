@@ -25,7 +25,7 @@ answers as carbon's choice cards and its actions as carbon buttons.
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @shadcn/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -57,7 +57,7 @@ or dot, the field's choice card and error text, and the keycap of the shortcut.
 
 <Step>
 
-Copy and paste the focus-visible helper and the component into your project.
+Paste the focus-visible helper and the component into your project.
 
 <ComponentSource file="src/lib/focus-visible.ts" title="lib/focus-visible.ts" />
 
@@ -67,7 +67,7 @@ Copy and paste the focus-visible helper and the component into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -99,20 +99,20 @@ import {
 ```tsx
 const items = [
   {
-    name: "direction",
+    name: "area",
     required: true,
-    title: "What should we prototype next?",
+    title: "Which part of the app needs work?",
     choices: [
-      { value: "delegation", label: "Delegation" },
-      { value: "questions", label: "Question prompts" },
+      { value: "search", label: "Search" },
+      { value: "checkout", label: "Checkout" },
     ],
   },
   {
-    name: "detail",
-    title: "How much detail should it include?",
+    name: "depth",
+    title: "How closely should the agent look?",
     choices: [
-      { value: "focused", label: "Focused" },
-      { value: "complete", label: "Complete flow" },
+      { value: "skim", label: "A quick pass" },
+      { value: "thorough", label: "Line by line" },
     ],
   },
 ] as const
@@ -150,7 +150,7 @@ Each item's `name` is the field name of its answers.
 function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
   event.preventDefault()
   const answers = new FormData(event.currentTarget)
-  answers.get("direction")
+  answers.get("area")
 }
 ```
 
@@ -180,8 +180,8 @@ optional item, Next before the last item and Submit on it.
 `QuestionnaireActions` lays them out with Previous at the start and the rest at
 the end.
 
-Pass the same `items` collection to `Questionnaire` that you render as items
-and choices. With it, the item order, progress, the visible actions and the
+Give `Questionnaire` the same `items` array that you render as items and
+choices. With it, the item order, progress, the visible actions and the
 answer shortcuts are in the server-rendered HTML. Without it, the questionnaire
 reads them from the rendered parts after hydration.
 
@@ -355,7 +355,7 @@ Pass `render` to replace a part's element, except on `Questionnaire` and
 | `noValidate`   | `boolean`                                | `true`             |
 
 `noValidate` keeps the browser's own validation bubbles away, so errors come
-from `QuestionnaireError`. Do not nest a questionnaire inside another form.
+from `QuestionnaireError`. A questionnaire cannot sit inside another form.
 
 ### QuestionnaireItem
 

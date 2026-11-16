@@ -30,7 +30,7 @@ type ChatMessage = { id: string; role: "user" | "assistant"; text: string }
 
 const script = [
   {
-    prompt: "Can a sent message slide in without breaking the anchor?",
+    prompt: "Can my message animate in while the scroller keeps its place?",
     reply:
       "Yes. Animate transform and opacity on the message inside the row, and leave the row itself alone. The scroller measures the row, so its position stays exact while the bubble moves.",
   },
@@ -178,7 +178,7 @@ export default function MessageScrollerAnimation() {
       </CardContent>
       <CardFooter xstyle={styles.footer}>
         <Text render={<p />} tone="muted" xstyle={styles.prompt}>
-          {next ? next.prompt : "No messages queued. Reset the conversation."}
+          {next ? next.prompt : "Nothing left to send. Reset the conversation."}
         </Text>
         <Button size="icon" aria-label="Send" disabled={!next || streaming} onClick={send}>
           <ArrowUpIcon />

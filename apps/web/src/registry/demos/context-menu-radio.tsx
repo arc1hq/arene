@@ -33,7 +33,7 @@ const styles = stylex.create({
 })
 
 export default function ContextMenuRadio() {
-  const [person, setPerson] = useState("pedro")
+  const [person, setPerson] = useState("ada")
   const [theme, setTheme] = useState("light")
 
   return (
@@ -46,8 +46,8 @@ export default function ContextMenuRadio() {
         <ContextMenuGroup>
           <ContextMenuLabel>People</ContextMenuLabel>
           <ContextMenuRadioGroup value={person} onValueChange={setPerson}>
-            <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="ada">Ada Lovelace</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="alan">Alan Turing</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
         <ContextMenuSeparator />

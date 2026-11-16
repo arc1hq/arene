@@ -179,7 +179,7 @@ export default function MessageScrollerStreaming() {
         </CardContent>
         <CardFooter xstyle={styles.footer}>
           <p {...stylex.props(styles.prompt)}>
-            {next ? next.prompt : "No messages queued. Reset the stream."}
+            {next ? next.prompt : "Nothing left to send. Reset the stream."}
           </p>
           <Button size="icon" aria-label="Send" disabled={!next || streaming} onClick={send}>
             <ArrowUpIcon />

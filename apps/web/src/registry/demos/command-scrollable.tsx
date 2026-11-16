@@ -13,29 +13,29 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@ui/base/command"
+import { ArchiveIcon } from "@phosphor-icons/react/dist/csr/Archive"
 import { BellIcon } from "@phosphor-icons/react/dist/csr/Bell"
-import { CalculatorIcon } from "@phosphor-icons/react/dist/csr/Calculator"
 import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank"
-import { ClipboardTextIcon } from "@phosphor-icons/react/dist/csr/ClipboardText"
+import { ChartBarIcon } from "@phosphor-icons/react/dist/csr/ChartBar"
+import { ClockIcon } from "@phosphor-icons/react/dist/csr/Clock"
 import { CodeIcon } from "@phosphor-icons/react/dist/csr/Code"
 import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
-import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
-import { FileTextIcon } from "@phosphor-icons/react/dist/csr/FileText"
-import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
+import { FilePlusIcon } from "@phosphor-icons/react/dist/csr/FilePlus"
 import { FolderPlusIcon } from "@phosphor-icons/react/dist/csr/FolderPlus"
-import { QuestionIcon } from "@phosphor-icons/react/dist/csr/Question"
-import { HouseIcon } from "@phosphor-icons/react/dist/csr/House"
-import { ImageIcon } from "@phosphor-icons/react/dist/csr/Image"
-import { TrayIcon } from "@phosphor-icons/react/dist/csr/Tray"
-import { SquaresFourIcon } from "@phosphor-icons/react/dist/csr/SquaresFour"
-import { ListIcon } from "@phosphor-icons/react/dist/csr/List"
-import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
-import { ScissorsIcon } from "@phosphor-icons/react/dist/csr/Scissors"
 import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
+import { ImageIcon } from "@phosphor-icons/react/dist/csr/Image"
+import { MathOperationsIcon } from "@phosphor-icons/react/dist/csr/MathOperations"
+import { MinusIcon } from "@phosphor-icons/react/dist/csr/Minus"
+import { QuestionIcon } from "@phosphor-icons/react/dist/csr/Question"
+import { StarIcon } from "@phosphor-icons/react/dist/csr/Star"
+import { TableIcon } from "@phosphor-icons/react/dist/csr/Table"
+import { TextBIcon } from "@phosphor-icons/react/dist/csr/TextB"
+import { TextHIcon } from "@phosphor-icons/react/dist/csr/TextH"
+import { TextItalicIcon } from "@phosphor-icons/react/dist/csr/TextItalic"
 import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash"
-import { UserIcon } from "@phosphor-icons/react/dist/csr/User"
-import { MagnifyingGlassPlusIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlassPlus"
-import { MagnifyingGlassMinusIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlassMinus"
+import { UploadSimpleIcon } from "@phosphor-icons/react/dist/csr/UploadSimple"
+import { UsersIcon } from "@phosphor-icons/react/dist/csr/Users"
+import { UsersThreeIcon } from "@phosphor-icons/react/dist/csr/UsersThree"
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 
 type Action = { value: string; label: string; icon: PhosphorIcon; shortcut?: string }
@@ -43,51 +43,51 @@ type Group = { value: string; items: Action[] }
 
 const groups: Group[] = [
   {
-    value: "Navigation",
+    value: "Go to",
     items: [
-      { value: "home", label: "Home", icon: HouseIcon, shortcut: "⌘H" },
-      { value: "inbox", label: "Inbox", icon: TrayIcon, shortcut: "⌘I" },
-      { value: "documents", label: "Documents", icon: FileTextIcon, shortcut: "⌘D" },
-      { value: "folders", label: "Folders", icon: FolderIcon, shortcut: "⌘F" },
+      { value: "recent", label: "Recent", icon: ClockIcon, shortcut: "⌘1" },
+      { value: "starred", label: "Starred", icon: StarIcon, shortcut: "⌘2" },
+      { value: "shared", label: "Shared with Me", icon: UsersIcon, shortcut: "⌘3" },
+      { value: "archive", label: "Archive", icon: ArchiveIcon, shortcut: "⌘4" },
     ],
   },
   {
-    value: "Actions",
+    value: "Create",
     items: [
-      { value: "new-file", label: "New File", icon: PlusIcon, shortcut: "⌘N" },
+      { value: "new-document", label: "New Document", icon: FilePlusIcon, shortcut: "⌘N" },
       { value: "new-folder", label: "New Folder", icon: FolderPlusIcon, shortcut: "⇧⌘N" },
-      { value: "copy", label: "Copy", icon: CopyIcon, shortcut: "⌘C" },
-      { value: "cut", label: "Cut", icon: ScissorsIcon, shortcut: "⌘X" },
-      { value: "paste", label: "Paste", icon: ClipboardTextIcon, shortcut: "⌘V" },
+      { value: "new-table", label: "New Table", icon: TableIcon },
+      { value: "upload", label: "Upload File", icon: UploadSimpleIcon, shortcut: "⌘U" },
+      { value: "duplicate", label: "Duplicate", icon: CopyIcon, shortcut: "⌘D" },
       { value: "delete", label: "Delete", icon: TrashIcon, shortcut: "⌫" },
     ],
   },
   {
-    value: "View",
+    value: "Format",
     items: [
-      { value: "grid", label: "Grid View", icon: SquaresFourIcon },
-      { value: "list", label: "List View", icon: ListIcon },
-      { value: "zoom-in", label: "Zoom In", icon: MagnifyingGlassPlusIcon, shortcut: "⌘+" },
-      { value: "zoom-out", label: "Zoom Out", icon: MagnifyingGlassMinusIcon, shortcut: "⌘-" },
+      { value: "bold", label: "Bold", icon: TextBIcon, shortcut: "⌘B" },
+      { value: "italic", label: "Italic", icon: TextItalicIcon, shortcut: "⌘I" },
+      { value: "heading", label: "Heading", icon: TextHIcon, shortcut: "⌥⌘1" },
+      { value: "code-block", label: "Code Block", icon: CodeIcon, shortcut: "⌥⌘C" },
     ],
   },
   {
-    value: "Account",
+    value: "Workspace",
     items: [
-      { value: "profile", label: "Profile", icon: UserIcon, shortcut: "⌘P" },
-      { value: "billing", label: "Billing", icon: CreditCardIcon, shortcut: "⌘B" },
-      { value: "settings", label: "Settings", icon: GearIcon, shortcut: "⌘S" },
+      { value: "members", label: "Members", icon: UsersThreeIcon },
       { value: "notifications", label: "Notifications", icon: BellIcon },
-      { value: "help", label: "Help & Support", icon: QuestionIcon },
+      { value: "preferences", label: "Preferences", icon: GearIcon, shortcut: "⌘," },
+      { value: "usage", label: "Usage", icon: ChartBarIcon },
+      { value: "help", label: "Help", icon: QuestionIcon },
     ],
   },
   {
-    value: "Tools",
+    value: "Insert",
     items: [
-      { value: "calculator", label: "Calculator", icon: CalculatorIcon },
-      { value: "calendar", label: "Calendar", icon: CalendarBlankIcon },
-      { value: "image-editor", label: "Image Editor", icon: ImageIcon },
-      { value: "code-editor", label: "Code Editor", icon: CodeIcon },
+      { value: "image", label: "Image", icon: ImageIcon },
+      { value: "date", label: "Date", icon: CalendarBlankIcon },
+      { value: "equation", label: "Equation", icon: MathOperationsIcon },
+      { value: "divider", label: "Divider", icon: MinusIcon },
     ],
   },
 ]
@@ -98,7 +98,7 @@ export default function CommandScrollable() {
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        Open Menu
+        Open palette
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command items={groups}>

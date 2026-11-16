@@ -7,21 +7,21 @@ const styles = stylex.create({
   group: { maxWidth: width.sm },
 })
 
-const densities = [
-  { id: "default", title: "Default", description: "Standard spacing for most use cases." },
-  { id: "comfortable", title: "Comfortable", description: "More space between elements." },
-  { id: "compact", title: "Compact", description: "Minimal spacing for dense layouts." },
+const scales = [
+  { id: "celsius", title: "Celsius", description: "Water freezes at 0 and boils at 100." },
+  { id: "kelvin", title: "Kelvin", description: "Starts at absolute zero, so never negative." },
+  { id: "fahrenheit", title: "Fahrenheit", description: "Water freezes at 32 and boils at 212." },
 ]
 
 export default function RadioGroupDescription() {
   return (
-    <RadioGroup defaultValue="comfortable" xstyle={styles.group}>
-      {densities.map((density) => (
-        <Field key={density.id} orientation="horizontal">
-          <RadioGroupItem value={density.id} id={`desc-${density.id}`} />
+    <RadioGroup defaultValue="kelvin" xstyle={styles.group}>
+      {scales.map((scale) => (
+        <Field key={scale.id} orientation="horizontal">
+          <RadioGroupItem value={scale.id} id={`desc-${scale.id}`} />
           <FieldContent>
-            <FieldLabel>{density.title}</FieldLabel>
-            <FieldDescription>{density.description}</FieldDescription>
+            <FieldLabel>{scale.title}</FieldLabel>
+            <FieldDescription>{scale.description}</FieldDescription>
           </FieldContent>
         </Field>
       ))}

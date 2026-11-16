@@ -47,19 +47,19 @@ export default function ContextMenuSubmenu() {
           <ContextMenuShortcut>⌘X</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuSub>
-          <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+          <ContextMenuSubTrigger>Export</ContextMenuSubTrigger>
           <ContextMenuSubContent>
-            <ContextMenuItem>Save Page...</ContextMenuItem>
-            <ContextMenuItem>Create Shortcut...</ContextMenuItem>
+            <ContextMenuItem>Export as PNG...</ContextMenuItem>
+            <ContextMenuItem>Export as SVG...</ContextMenuItem>
             <ContextMenuSub>
               <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>
               <ContextMenuSubContent>
-                <ContextMenuItem>Email Link</ContextMenuItem>
+                <ContextMenuItem>Copy Embed Code</ContextMenuItem>
                 <ContextMenuItem>Copy Link</ContextMenuItem>
               </ContextMenuSubContent>
             </ContextMenuSub>
             <ContextMenuSeparator />
-            <ContextMenuItem>Developer Tools</ContextMenuItem>
+            <ContextMenuItem>Copy as CSS</ContextMenuItem>
           </ContextMenuSubContent>
         </ContextMenuSub>
       </ContextMenuContent>

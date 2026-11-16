@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -36,7 +36,7 @@ Paste `field-state.ts` from the same installation page.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="radio-group" title="components/ui/radio-group.tsx" />
 
@@ -44,7 +44,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -60,10 +60,10 @@ import { RadioGroup, RadioGroupItem } from "@ui/base/radio-group"
 ```
 
 ```tsx
-<RadioGroup defaultValue="comfortable">
+<RadioGroup defaultValue="kelvin">
   <HStack gap={3} align="center">
-    <RadioGroupItem value="comfortable" id="r1" />
-    <Label htmlFor="r1">Comfortable</Label>
+    <RadioGroupItem value="kelvin" id="r1" />
+    <Label htmlFor="r1">Kelvin</Label>
   </HStack>
 </RadioGroup>
 ```
@@ -84,10 +84,10 @@ control it. `value` is the `value` of the selected `RadioGroupItem`, which can
 be any type.
 
 ```tsx
-const [density, setDensity] = useState("comfortable")
+const [scale, setScale] = useState("kelvin")
 
 return (
-  <RadioGroup value={density} onValueChange={setDensity}>
+  <RadioGroup value={scale} onValueChange={setScale}>
     …
   </RadioGroup>
 )

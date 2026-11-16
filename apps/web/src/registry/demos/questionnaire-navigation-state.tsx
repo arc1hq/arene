@@ -38,8 +38,8 @@ export default function QuestionnaireNavigationState() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Permissions saved",
-      description: `Permission: ${answers.get("permission")} · Verification: ${answers.get("verification")}`,
+      title: "Limits saved",
+      description: `May change: ${answers.get("permission")} · Must pass: ${answers.get("verification")}`,
     })
   }
 
@@ -53,30 +53,32 @@ export default function QuestionnaireNavigationState() {
     >
       <QuestionnaireProgress />
       <QuestionnaireItem name="permission" required onStatusChange={track("permission")}>
-        <QuestionnaireTitle>What may the agent modify?</QuestionnaireTitle>
+        <QuestionnaireTitle>How much may the agent change?</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Next stays disabled until an answer is selected.
+          Next is disabled until you pick an answer.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="files">Project files</QuestionnaireChoice>
-          <QuestionnaireChoice value="tests">Project files and tests</QuestionnaireChoice>
-          <QuestionnaireChoice value="config">Files, tests, and configuration</QuestionnaireChoice>
+          <QuestionnaireChoice value="source">Source files</QuestionnaireChoice>
+          <QuestionnaireChoice value="tests">Source and test files</QuestionnaireChoice>
+          <QuestionnaireChoice value="config">Source, tests and config</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="verification" required onStatusChange={track("verification")}>
-        <QuestionnaireTitle>What must pass before completion?</QuestionnaireTitle>
+        <QuestionnaireTitle>What has to pass before the agent stops?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="tests">Tests</QuestionnaireChoice>
-          <QuestionnaireChoice value="types">Tests and types</QuestionnaireChoice>
-          <QuestionnaireChoice value="all">Tests, types, and visual QA</QuestionnaireChoice>
+          <QuestionnaireChoice value="tests">Unit tests</QuestionnaireChoice>
+          <QuestionnaireChoice value="types">Unit tests and types</QuestionnaireChoice>
+          <QuestionnaireChoice value="visual">
+            Unit tests, types and a visual check
+          </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext disabled={unanswered} />
-        <QuestionnaireSubmit disabled={unanswered}>Save permissions</QuestionnaireSubmit>
+        <QuestionnaireSubmit disabled={unanswered}>Save limits</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

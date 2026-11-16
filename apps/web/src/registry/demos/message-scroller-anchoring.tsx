@@ -45,7 +45,7 @@ const script: ChatMessage[] = [
   {
     id: "user-2",
     role: "user",
-    text: "What changes when the assistant's reply is the anchor?",
+    text: "And if I pick Assistant as the anchor instead?",
   },
   {
     id: "assistant-2",

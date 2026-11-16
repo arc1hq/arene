@@ -10,17 +10,17 @@ import { HStack } from "@ui/base/stack"
 import { widths } from "@ui/theme/widths"
 
 const items = [
-  { label: "Select a fruit", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
+  { label: "Select an element", value: null },
+  { label: "Hydrogen", value: "hydrogen" },
+  { label: "Helium", value: "helium" },
+  { label: "Carbon", value: "carbon" },
 ]
 
 export default function SelectSize() {
   return (
     <HStack gap={4} align="center" wrap="wrap">
       <Select items={items}>
-        <SelectTrigger size="sm" xstyle={widths.narrow} aria-label="Fruit">
+        <SelectTrigger size="sm" xstyle={widths.narrow} aria-label="Element">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -34,7 +34,7 @@ export default function SelectSize() {
         </SelectContent>
       </Select>
       <Select items={items}>
-        <SelectTrigger size="default" xstyle={widths.narrow} aria-label="Fruit">
+        <SelectTrigger size="default" xstyle={widths.narrow} aria-label="Element">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

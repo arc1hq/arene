@@ -16,10 +16,10 @@ export default function BubblePopover() {
   return (
     <VStack gap={4} xstyle={widths.sm}>
       <Bubble align="end">
-        <BubbleContent>Run the build script.</BubbleContent>
+        <BubbleContent>Run the migration script.</BubbleContent>
       </Bubble>
       <Bubble variant="destructive">
-        <BubbleContent>Failed to run the command.</BubbleContent>
+        <BubbleContent>The migration stopped with an error.</BubbleContent>
         <BubbleReactions>
           <Popover>
             <PopoverTrigger
@@ -29,9 +29,9 @@ export default function BubblePopover() {
             </PopoverTrigger>
             <PopoverContent>
               <PopoverHeader>
-                <PopoverTitle>Command failed with exit code 1</PopoverTitle>
+                <PopoverTitle>Migration failed with exit code 1</PopoverTitle>
                 <PopoverDescription>
-                  ENOENT: no such file or directory, open pnpm-lock.yaml
+                  error: relation &quot;measurements&quot; does not exist
                 </PopoverDescription>
               </PopoverHeader>
             </PopoverContent>

@@ -9,10 +9,10 @@ export default function MarkerSeparator() {
         <MarkerContent>Today</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>Worked for 42s</MarkerContent>
+        <MarkerContent>Took 1m 12s</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>Conversation compacted</MarkerContent>
+        <MarkerContent>Earlier messages summarised</MarkerContent>
       </Marker>
     </VStack>
   )

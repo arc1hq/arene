@@ -12,15 +12,15 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
   },
-  amount: { marginInlineStart: "auto", fontVariantNumeric: "tabular-nums" },
+  size: { marginInlineStart: "auto", fontVariantNumeric: "tabular-nums" },
 })
 
 export default function SpinnerDemo() {
   return (
     <HStack align="center" gap={3} padding={4} xstyle={styles.row}>
       <Spinner />
-      <span>Processing payment...</span>
-      <span {...stylex.props(styles.amount)}>$100.00</span>
+      <span>Uploading dataset…</span>
+      <span {...stylex.props(styles.size)}>24 MB</span>
     </HStack>
   )
 }

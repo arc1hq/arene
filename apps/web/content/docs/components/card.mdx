@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Displays a card with header, content, and footer.
+description: A surface that groups a header, a body and a footer.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -33,7 +33,7 @@ image to the top edge.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="card" title="components/ui/card.tsx" />
 
@@ -41,7 +41,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -66,15 +66,15 @@ import {
 ```tsx
 <Card>
   <CardHeader>
-    <CardTitle>Card Title</CardTitle>
-    <CardDescription>Card Description</CardDescription>
-    <CardAction>Card Action</CardAction>
+    <CardTitle>Weekly digest</CardTitle>
+    <CardDescription>A summary of the week's changes.</CardDescription>
+    <CardAction>Edit</CardAction>
   </CardHeader>
   <CardContent>
-    <p>Card Content</p>
+    <p>Sent every Monday at 09:00.</p>
   </CardContent>
   <CardFooter>
-    <p>Card Footer</p>
+    <p>Last sent 3 days ago.</p>
   </CardFooter>
 </Card>
 ```

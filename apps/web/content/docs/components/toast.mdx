@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: A succinct message that is displayed temporarily.
+description: A short message that appears for a few seconds and then goes away.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -37,7 +37,7 @@ column.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="toast" title="components/ui/toast.tsx" />
 
@@ -45,7 +45,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -84,8 +84,8 @@ import { toast } from "@ui/base/toast"
 
 ```tsx
 toast.add({
-  title: "Event created",
-  description: "Sunday, December 3 at 9:00 AM",
+  title: "Page published",
+  description: "Monday, March 9 at 9:41 AM",
 })
 ```
 
@@ -140,7 +140,7 @@ Pass button props with `actionProps` to render an action.
 
 ```tsx
 const id = toast.add({
-  title: "Event created",
+  title: "Page published",
   actionProps: {
     children: "Undo",
     onClick() {

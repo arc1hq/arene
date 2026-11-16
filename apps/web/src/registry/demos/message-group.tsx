@@ -10,20 +10,20 @@ export default function MessageGroupDemo() {
         <MessageAvatar />
         <MessageContent>
           <Bubble variant="secondary">
-            <BubbleContent>I checked the registry addresses.</BubbleContent>
+            <BubbleContent>I reran the benchmark on both machines.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarFallback>CN</AvatarFallback>
+            <AvatarFallback>AL</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="secondary">
             <BubbleContent>
-              The component and example JSON now live under the UI registry.
+              The numbers agree within two percent, so the speedup holds.
             </BubbleContent>
           </Bubble>
         </MessageContent>

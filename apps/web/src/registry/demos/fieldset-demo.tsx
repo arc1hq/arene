@@ -11,11 +11,11 @@ export default function FieldsetDemo() {
       <FieldsetLegend>Personal information</FieldsetLegend>
       <Field>
         <FieldLabel>First name</FieldLabel>
-        <Input placeholder="Jane" />
+        <Input placeholder="Emmy" />
       </Field>
       <Field>
         <FieldLabel>Last name</FieldLabel>
-        <Input placeholder="Doe" />
+        <Input placeholder="Noether" />
       </Field>
     </Fieldset>
   )

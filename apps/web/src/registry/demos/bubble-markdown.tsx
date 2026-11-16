@@ -20,18 +20,18 @@ export default function BubbleMarkdown() {
     <VStack gap={8} xstyle={widths.sm}>
       <Bubble align="end" variant="secondary">
         <BubbleContent>
-          Hello! Are you actually <strong>thinking</strong>?
+          What is a <strong>ghost</strong> bubble for?
         </BubbleContent>
       </Bubble>
       <Bubble variant="ghost">
         <BubbleContent>
           <VStack gap={3}>
             <p>
-              Ghost bubbles work for assistant text, <strong>rich content</strong> and anything else
-              that should not be framed.
+              A ghost bubble has no frame, which suits assistant text, <strong>rich content</strong>{" "}
+              and anything else that reads better unboxed.
             </p>
             <p>
-              They take the full width of the container, and inline{" "}
+              It takes the full width of the container, and inline{" "}
               <code {...stylex.props(styles.code)}>code</code> sits in the text the way it would in
               a document.
             </p>

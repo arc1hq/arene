@@ -21,22 +21,22 @@ export default function CardSpacing() {
     <HStack align="start" gap={4} wrap="wrap" justify="center">
       <Card xstyle={styles.card}>
         <CardHeader>
-          <CardTitle>Terms of Service</CardTitle>
-          <CardDescription>Review the terms before accepting.</CardDescription>
+          <CardTitle>Default spacing</CardTitle>
+          <CardDescription>Every part sits on the same inset.</CardDescription>
         </CardHeader>
         <CardContent>The default inset is 16px.</CardContent>
         <CardFooter>
-          <Button>Accept</Button>
+          <Button>Apply</Button>
         </CardFooter>
       </Card>
       <Card xstyle={styles.roomy}>
         <CardHeader>
-          <CardTitle>Terms of Service</CardTitle>
-          <CardDescription>Review the terms before accepting.</CardDescription>
+          <CardTitle>Roomy spacing</CardTitle>
+          <CardDescription>Every part sits on the same inset.</CardDescription>
         </CardHeader>
         <CardContent>This one sets 32px.</CardContent>
         <CardFooter>
-          <Button>Accept</Button>
+          <Button>Apply</Button>
         </CardFooter>
       </Card>
     </HStack>

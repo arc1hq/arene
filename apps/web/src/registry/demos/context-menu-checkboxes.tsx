@@ -37,10 +37,10 @@ export default function ContextMenuCheckboxes() {
       </ContextMenuTrigger>
       <ContextMenuContent xstyle={styles.menu}>
         <ContextMenuGroup>
-          <ContextMenuLabel>Appearance</ContextMenuLabel>
-          <ContextMenuCheckboxItem defaultChecked>Show Bookmarks Bar</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem disabled>Show Developer Tools</ContextMenuCheckboxItem>
+          <ContextMenuLabel>View</ContextMenuLabel>
+          <ContextMenuCheckboxItem defaultChecked>Show Rulers</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem>Snap to Grid</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem disabled>Show Pixel Grid</ContextMenuCheckboxItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>

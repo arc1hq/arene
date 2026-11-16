@@ -9,24 +9,24 @@ const styles = stylex.create({
 export default function AccordionDisabled() {
   return (
     <Accordion xstyle={styles.accordion}>
-      <AccordionItem value="history">
-        <AccordionTrigger>Can I access my account history?</AccordionTrigger>
+      <AccordionItem value="members">
+        <AccordionTrigger>How many people can join a workspace?</AccordionTrigger>
         <AccordionContent>
-          Yes. Your transactions, plan changes, and support tickets are in the Account History
-          section of your dashboard.
+          Up to 50 on the standard plan. Owners add and remove members from the Members page in the
+          workspace settings.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="premium" disabled>
-        <AccordionTrigger>Premium feature information</AccordionTrigger>
+      <AccordionItem value="archive" disabled>
+        <AccordionTrigger>Archived notebooks</AccordionTrigger>
         <AccordionContent>
-          This section covers premium features. Upgrade your plan to read it.
+          Archived notebooks are read-only. Restore the workspace to open this section.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="email">
-        <AccordionTrigger>How do I update my email address?</AccordionTrigger>
+        <AccordionTrigger>How do I change my sign-in email?</AccordionTrigger>
         <AccordionContent>
-          Change it in your account settings. A verification email goes to the new address to
-          confirm the change.
+          Change it under Account. We send a code to the new address, and the change applies once
+          you enter it.
         </AccordionContent>
       </AccordionItem>
     </Accordion>

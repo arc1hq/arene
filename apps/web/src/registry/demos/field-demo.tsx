@@ -16,17 +16,17 @@ export default function FieldDemo() {
     <form {...stylex.props(widths.md)} onSubmit={(event) => event.preventDefault()}>
       <FieldGroup>
         <Fieldset>
-          <FieldsetLegend>Payment Method</FieldsetLegend>
-          <FieldDescription>All transactions are secure and encrypted</FieldDescription>
+          <FieldsetLegend>Card Details</FieldsetLegend>
+          <FieldDescription>We charge this card on the first of each month</FieldDescription>
           <FieldGroup>
             <Field>
-              <FieldLabel>Name on Card</FieldLabel>
-              <Input id="checkout-card-name" placeholder="Evil Rabbit" required />
+              <FieldLabel>Cardholder Name</FieldLabel>
+              <Input id="checkout-card-name" placeholder="Ada Lovelace" required />
             </Field>
             <Field>
               <FieldLabel>Card Number</FieldLabel>
-              <Input id="checkout-card-number" placeholder="1234 5678 9012 3456" required />
-              <FieldDescription>Enter your 16-digit card number</FieldDescription>
+              <Input id="checkout-card-number" placeholder="0000 0000 0000 0000" required />
+              <FieldDescription>The 16 digits on the front of the card</FieldDescription>
             </Field>
             <div {...stylex.props(styles.columns)}>
               <Field>
@@ -46,14 +46,12 @@ export default function FieldDemo() {
         </Fieldset>
         <FieldSeparator />
         <Fieldset>
-          <FieldsetLegend>Billing Address</FieldsetLegend>
-          <FieldDescription>
-            The billing address associated with your payment method
-          </FieldDescription>
+          <FieldsetLegend>Invoice Address</FieldsetLegend>
+          <FieldDescription>Where we send the monthly invoice for your lab</FieldDescription>
           <FieldGroup>
             <Field orientation="horizontal">
-              <Checkbox id="checkout-same-as-shipping" defaultChecked />
-              <FieldLabel>Same as shipping address</FieldLabel>
+              <Checkbox id="checkout-use-lab-address" defaultChecked />
+              <FieldLabel>Use the lab&apos;s address</FieldLabel>
             </Field>
           </FieldGroup>
         </Fieldset>

@@ -9,10 +9,10 @@ export default function BubbleTooltip() {
   return (
     <VStack gap={4} xstyle={widths.sm}>
       <Bubble variant="secondary">
-        <BubbleContent>Did you remove the stale route?</BubbleContent>
+        <BubbleContent>Did you rename the config key?</BubbleContent>
       </Bubble>
       <Bubble align="end">
-        <BubbleContent>Yes, removed it from the registry.</BubbleContent>
+        <BubbleContent>Yes, and I updated both files that read it.</BubbleContent>
         <BubbleReactions>
           <Tooltip>
             <TooltipTrigger
@@ -20,7 +20,7 @@ export default function BubbleTooltip() {
             >
               <ChecksIcon aria-hidden="true" />
             </TooltipTrigger>
-            <TooltipContent>Read on Jan 5, 2026 at 4:32 PM</TooltipContent>
+            <TooltipContent>Read on Mar 14, 2026 at 3:15 PM</TooltipContent>
           </Tooltip>
         </BubbleReactions>
       </Bubble>

@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -37,7 +37,7 @@ open-menu states and the `no-scrollbar` hook, the `sidebarMenuItem` marker from
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="sidebar" title="components/ui/sidebar.tsx" />
 
@@ -45,7 +45,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -139,21 +139,21 @@ offset and the rail use LTR physical properties.
 
 ## Structure
 
-- **SidebarProvider** handles collapsible state and provides sidebar context to
-  child components.
-- **Sidebar** is the main collapsible sidebar panel.
+- **SidebarProvider** holds the open state and shares it with every part
+  inside it.
+- **Sidebar** is the panel itself.
 - **SidebarHeader** is sticky at the top. Use it for branding, titles, or
   workspace switchers.
 - **SidebarFooter** is sticky at the bottom. Use it for user menus, settings,
   or actions.
-- **SidebarContent** is the scrollable region between the header and footer.
-- **SidebarGroup** groups related navigation with optional label, action, and
-  content areas.
-- **SidebarMenu** and **SidebarMenuItem** hold links, badges, actions, and
-  nested submenus.
+- **SidebarContent** scrolls. It sits between the header and the footer.
+- **SidebarGroup** is one section of the content, with a label, its own content
+  and an optional action.
+- **SidebarMenu** is a list of **SidebarMenuItem** rows. A row holds a link or
+  button and can add a badge, an action or a submenu.
 - **SidebarRail** is a strip along the sidebar's edge that toggles it.
-- **SidebarInset** wraps the main content when using the `inset` variant.
-- **SidebarTrigger** toggles the sidebar open or collapsed.
+- **SidebarInset** holds the main content in the `inset` variant.
+- **SidebarTrigger** is a button that opens and collapses the sidebar.
 
 ## SidebarProvider
 
@@ -200,11 +200,11 @@ const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 | `side`        | `"left" \| "right"`               | `"left"`      |
 | `collapsible` | `"offcanvas" \| "icon" \| "none"` | `"offcanvas"` |
 
-| `collapsible` | Description                                                  |
-| ------------- | ------------------------------------------------------------ |
-| `offcanvas`   | A collapsible sidebar that slides in from the left or right. |
-| `icon`        | A sidebar that collapses to icons.                           |
-| `none`        | A non-collapsible sidebar.                                   |
+| `collapsible` | Description                     |
+| ------------- | ------------------------------- |
+| `offcanvas`   | Slides out of view to its side. |
+| `icon`        | Shrinks to a column of icons.   |
+| `none`        | Stays open and cannot collapse. |
 
 :::note
 With `variant="inset"` on the provider, wrap the main content in a
@@ -223,7 +223,8 @@ sidebar sits on, and moves over when the sidebar collapses.
 
 ## useSidebar
 
-Use the `useSidebar` hook to control the sidebar.
+`useSidebar` reads and changes the sidebar's state from any component inside
+the provider.
 
 ```tsx
 import { useSidebar } from "@ui/base/sidebar"
@@ -233,19 +234,19 @@ export function AppSidebar() {
 }
 ```
 
-| Property        | Type                        | Description                                   |
-| --------------- | --------------------------- | --------------------------------------------- |
-| `state`         | `"expanded" \| "collapsed"` | The current state of the sidebar.             |
-| `open`          | `boolean`                   | Whether the sidebar is open.                  |
-| `setOpen`       | `(open: boolean) => void`   | Sets the open state of the sidebar.           |
-| `openMobile`    | `boolean`                   | Whether the sidebar is open on mobile.        |
-| `setOpenMobile` | `(open: boolean) => void`   | Sets the open state of the sidebar on mobile. |
-| `isMobile`      | `boolean`                   | Whether the sidebar is on mobile.             |
-| `toggleSidebar` | `() => void`                | Toggles the sidebar on desktop and mobile.    |
+| Property        | Type                        | Description                                             |
+| --------------- | --------------------------- | ------------------------------------------------------- |
+| `state`         | `"expanded" \| "collapsed"` | `"expanded"` when `open` is `true`, else `"collapsed"`. |
+| `open`          | `boolean`                   | `true` while the desktop panel is open.                 |
+| `setOpen`       | `(open: boolean) => void`   | Opens or closes the desktop panel.                      |
+| `openMobile`    | `boolean`                   | `true` while the mobile sheet is open.                  |
+| `setOpenMobile` | `(open: boolean) => void`   | Opens or closes the mobile sheet.                       |
+| `isMobile`      | `boolean`                   | `true` when the viewport is narrower than `48rem`.      |
+| `toggleSidebar` | `() => void`                | Toggles the panel on desktop and the sheet on mobile.   |
 
 ## SidebarHeader
 
-Use the `SidebarHeader` component to add a sticky header to the sidebar.
+`SidebarHeader` stays at the top of the sidebar while the content scrolls.
 
 ```tsx title="components/app-sidebar.tsx"
 <Sidebar>
@@ -254,11 +255,12 @@ Use the `SidebarHeader` component to add a sticky header to the sidebar.
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger render={<SidebarMenuButton />}>
-            Select Workspace
-            <ChevronDown {...stylex.props(styles.trailing)} />
+            Euler Labs
+            <CaretDownIcon {...stylex.props(styles.trailing)} />
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem>Acme Inc</DropdownMenuItem>
+            <DropdownMenuItem>Euler Labs</DropdownMenuItem>
+            <DropdownMenuItem>Noether Group</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
@@ -272,7 +274,7 @@ menu is open. The `aria-expanded` rule in `interop.css` does this.
 
 ## SidebarFooter
 
-Use the `SidebarFooter` component to add a sticky footer to the sidebar.
+`SidebarFooter` stays at the bottom of the sidebar while the content scrolls.
 
 ```tsx
 <Sidebar>
@@ -280,7 +282,7 @@ Use the `SidebarFooter` component to add a sticky footer to the sidebar.
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton>
-          <User2 /> Username
+          <UserIcon /> Leonhard Euler
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>
@@ -290,8 +292,8 @@ Use the `SidebarFooter` component to add a sticky footer to the sidebar.
 
 ## SidebarContent
 
-`SidebarContent` wraps the content of the sidebar and scrolls. Put your
-`SidebarGroup` components in it.
+`SidebarContent` is the scrolling area between the header and the footer. Put
+your `SidebarGroup` components in it.
 
 ```tsx
 <Sidebar>
@@ -304,32 +306,32 @@ Use the `SidebarFooter` component to add a sticky footer to the sidebar.
 
 ## SidebarGroup
 
-Use the `SidebarGroup` component to create a section within the sidebar.
+`SidebarGroup` is one section of the sidebar's content.
 
-A `SidebarGroup` has a `SidebarGroupLabel`, a `SidebarGroupContent` and an
-optional `SidebarGroupAction`. Give the action an `aria-label`. It is an
+It holds a `SidebarGroupLabel`, a `SidebarGroupContent` and, when the section
+needs one, a `SidebarGroupAction`. Give the action an `aria-label`. It is an
 icon-only button, so there is no text for a screen reader to announce.
 
 ```tsx
 <SidebarGroup>
-  <SidebarGroupLabel>Application</SidebarGroupLabel>
+  <SidebarGroupLabel>Projects</SidebarGroupLabel>
   <SidebarGroupAction aria-label="Add project">
-    <Plus />
+    <PlusIcon />
   </SidebarGroupAction>
   <SidebarGroupContent></SidebarGroupContent>
 </SidebarGroup>
 ```
 
-To make a `SidebarGroup` collapsible, wrap it in a `Collapsible` and render the
-label as the trigger. `collapsibleStyles.chevron` turns the chevron with the
+A group collapses when you wrap it in a `Collapsible` and render its label as
+the trigger. `collapsibleStyles.chevron` turns the chevron with the
 panel.
 
 ```tsx
 <Collapsible defaultOpen>
   <SidebarGroup>
     <SidebarGroupLabel render={<CollapsibleTrigger />}>
-      Help
-      <ChevronDown {...stylex.props(collapsibleStyles.chevron, styles.trailing)} />
+      Documentation
+      <CaretDownIcon {...stylex.props(collapsibleStyles.chevron, styles.trailing)} />
     </SidebarGroupLabel>
     <CollapsibleContent>
       <SidebarGroupContent />
@@ -340,7 +342,7 @@ panel.
 
 ## SidebarMenu
 
-Use `SidebarMenu` to build a menu within a `SidebarGroup`.
+`SidebarMenu` is the list of rows inside a `SidebarGroup`.
 
 ```tsx
 <SidebarMenu>
@@ -357,12 +359,12 @@ Use `SidebarMenu` to build a menu within a `SidebarGroup`.
 
 ## SidebarMenuButton
 
-`SidebarMenuButton` renders a menu button within a `SidebarMenuItem`.
+`SidebarMenuButton` is the clickable part of a `SidebarMenuItem`.
 
-It renders a button by default. Use the `render` prop to render a different
-component, such as a `Link` or an `a` tag.
+It is a `button` unless you pass `render`, for example `render={<a href="#" />}`
+or your router's `Link`.
 
-Use the `isActive` prop to mark a menu item as active.
+`isActive` marks the row for the current page.
 
 ```tsx
 <SidebarMenuButton render={<a href="#" />} isActive>
@@ -379,25 +381,25 @@ is the label; an object is `TooltipContent`'s props. The tooltip renders only in
 that state.
 
 ```tsx
-<SidebarMenuButton tooltip="Playground">
-  <SquareTerminal />
-  <span>Playground</span>
+<SidebarMenuButton tooltip="Notebooks">
+  <NotebookIcon />
+  <span>Notebooks</span>
 </SidebarMenuButton>
 ```
 
 ## SidebarMenuAction
 
-`SidebarMenuAction` renders a menu action within a `SidebarMenuItem`. Give it
-an `aria-label`.
+`SidebarMenuAction` is an icon button at the end of a `SidebarMenuItem`. Give
+it an `aria-label`.
 
 ```tsx
 <SidebarMenuItem>
   <SidebarMenuButton render={<a href="#" />}>
-    <Home />
+    <HouseIcon />
     <span>Home</span>
   </SidebarMenuButton>
   <SidebarMenuAction aria-label="Add project">
-    <Plus />
+    <PlusIcon />
   </SidebarMenuAction>
 </SidebarMenuItem>
 ```
@@ -414,7 +416,7 @@ on hydration.
 
 ## SidebarMenuSub
 
-`SidebarMenuSub` renders a submenu within a `SidebarMenu`.
+`SidebarMenuSub` is a nested list inside a `SidebarMenuItem`.
 
 ```tsx
 <SidebarMenuItem>
@@ -429,7 +431,8 @@ on hydration.
 
 ## SidebarMenuBadge
 
-`SidebarMenuBadge` renders a badge within a `SidebarMenuItem`.
+`SidebarMenuBadge` shows a count or a short label at the end of a
+`SidebarMenuItem`.
 
 ```tsx
 <SidebarMenuItem>
@@ -444,7 +447,8 @@ prerendered HTML ships without that padding.
 
 ## SidebarMenuSkeleton
 
-`SidebarMenuSkeleton` renders a skeleton for a `SidebarMenu`. The text bar is between 50% and 90% wide, chosen from the
+`SidebarMenuSkeleton` is a placeholder row for a menu that is still loading.
+The text bar is between 50% and 90% wide, chosen from the
 element's id so the server and the client agree.
 
 ```tsx
@@ -459,7 +463,7 @@ element's id so the server and the client agree.
 
 ## SidebarTrigger
 
-Use the `SidebarTrigger` component to render a button that toggles the sidebar.
+`SidebarTrigger` is a button that opens and collapses the sidebar.
 It is a ghost `icon-sm` [Button](/docs/components/button) and takes every prop
 one does.
 
@@ -469,13 +473,13 @@ import { useSidebar } from "@ui/base/sidebar"
 export function CustomTrigger() {
   const { toggleSidebar } = useSidebar()
 
-  return <button onClick={toggleSidebar}>Toggle Sidebar</button>
+  return <button onClick={toggleSidebar}>Toggle sidebar</button>
 }
 ```
 
 ## SidebarRail
 
-`SidebarRail` renders a rail within a `Sidebar` that toggles the sidebar. It is
+`SidebarRail` is a thin strip along the sidebar's edge that toggles it. It is
 out of the tab order, so keyboard users toggle the sidebar with the trigger.
 
 ```tsx
@@ -491,7 +495,8 @@ out of the tab order, so keyboard users toggle the sidebar with the trigger.
 
 ## Controlled sidebar
 
-Use the `open` and `onOpenChange` props to control the sidebar.
+Pass `open` and `onOpenChange` to `SidebarProvider` to keep the open state in
+your own component.
 
 ```tsx
 export function AppSidebar() {

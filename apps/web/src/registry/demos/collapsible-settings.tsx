@@ -22,8 +22,8 @@ export default function CollapsibleSettings() {
   return (
     <Card size="sm" xstyle={widths.xs}>
       <CardHeader>
-        <CardTitle>Radius</CardTitle>
-        <CardDescription>Set the corner radius of the element.</CardDescription>
+        <CardTitle>Corner radius</CardTitle>
+        <CardDescription>Give each corner its own value in pixels.</CardDescription>
       </CardHeader>
       <CardContent>
         <Collapsible open={open} onOpenChange={setOpen}>

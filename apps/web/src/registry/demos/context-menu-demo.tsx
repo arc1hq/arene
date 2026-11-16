@@ -46,25 +46,25 @@ export default function ContextMenuDemo() {
       <ContextMenuContent xstyle={styles.menu}>
         <ContextMenuGroup>
           <ContextMenuItem>
-            Back
-            <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem disabled>
-            Forward
-            <ContextMenuShortcut>⌘]</ContextMenuShortcut>
+            Duplicate
+            <ContextMenuShortcut>⌘D</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
-            Reload
-            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+            Group
+            <ContextMenuShortcut>⌘G</ContextMenuShortcut>
+          </ContextMenuItem>
+          <ContextMenuItem disabled>
+            Ungroup
+            <ContextMenuShortcut>⇧⌘G</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuSub>
-            <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+            <ContextMenuSubTrigger>More Actions</ContextMenuSubTrigger>
             <ContextMenuSubContent>
-              <ContextMenuItem>Save Page...</ContextMenuItem>
-              <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-              <ContextMenuItem>Name Window...</ContextMenuItem>
+              <ContextMenuItem>Rename Layer...</ContextMenuItem>
+              <ContextMenuItem>Export as PNG...</ContextMenuItem>
+              <ContextMenuItem>Copy as SVG</ContextMenuItem>
               <ContextMenuSeparator />
-              <ContextMenuItem>Developer Tools</ContextMenuItem>
+              <ContextMenuItem>Lock Layer</ContextMenuItem>
               <ContextMenuSeparator />
               <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
             </ContextMenuSubContent>
@@ -72,15 +72,15 @@ export default function ContextMenuDemo() {
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuCheckboxItem defaultChecked>Show Bookmarks</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem defaultChecked>Show Rulers</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem>Snap to Grid</ContextMenuCheckboxItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuLabel>People</ContextMenuLabel>
-          <ContextMenuRadioGroup defaultValue="pedro">
-            <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
+          <ContextMenuRadioGroup defaultValue="ada">
+            <ContextMenuRadioItem value="ada">Ada Lovelace</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="alan">Alan Turing</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
       </ContextMenuContent>

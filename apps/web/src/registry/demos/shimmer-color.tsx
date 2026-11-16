@@ -20,7 +20,7 @@ export default function ShimmerColor() {
           styles.info,
         )}
       >
-        Generating response…
+        Drafting a reply…
       </p>
       <p
         {...stylex.props(
@@ -30,7 +30,7 @@ export default function ShimmerColor() {
           styles.success,
         )}
       >
-        Generating response…
+        Drafting a reply…
       </p>
     </VStack>
   )

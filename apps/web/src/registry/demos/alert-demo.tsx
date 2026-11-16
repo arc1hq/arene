@@ -9,16 +9,16 @@ export default function AlertDemo() {
     <VStack gap={4} xstyle={widths.md}>
       <Alert variant="success">
         <CheckCircleIcon aria-hidden="true" />
-        <AlertTitle>Payment successful</AlertTitle>
+        <AlertTitle>Invoice paid</AlertTitle>
         <AlertDescription>
-          Your payment of $29.99 has been processed. A receipt has been sent to your email address.
+          We charged $29.99 to your card and sent the receipt to your billing email.
         </AlertDescription>
       </Alert>
       <Alert variant="info">
         <InfoIcon aria-hidden="true" />
-        <AlertTitle>New feature available</AlertTitle>
+        <AlertTitle>Version history is here</AlertTitle>
         <AlertDescription>
-          We&apos;ve added dark mode support. You can enable it in your account settings.
+          Open any document and choose History to restore an earlier draft.
         </AlertDescription>
       </Alert>
     </VStack>

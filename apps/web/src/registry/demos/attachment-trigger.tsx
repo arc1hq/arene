@@ -28,19 +28,19 @@ export default function AttachmentTriggerDemo() {
           <FileMagnifyingGlassIcon aria-hidden="true" />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>research-summary.pdf</AttachmentTitle>
-          <AttachmentDescription>Open preview dialog</AttachmentDescription>
+          <AttachmentTitle>literature-review.pdf</AttachmentTitle>
+          <AttachmentDescription>Opens a preview</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove research-summary.pdf">
+          <AttachmentAction aria-label="Remove literature-review.pdf">
             <XIcon aria-hidden="true" />
           </AttachmentAction>
         </AttachmentActions>
-        <AttachmentTrigger aria-label="Preview research-summary.pdf" render={<DialogTrigger />} />
+        <AttachmentTrigger aria-label="Preview literature-review.pdf" render={<DialogTrigger />} />
       </Attachment>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>research-summary.pdf</DialogTitle>
+          <DialogTitle>literature-review.pdf</DialogTitle>
           <DialogDescription>
             The trigger fills the attachment and opens this dialog. The actions sit above it and
             stay clickable on their own.

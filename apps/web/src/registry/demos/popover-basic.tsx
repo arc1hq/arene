@@ -15,7 +15,7 @@ export default function PopoverBasic() {
       <PopoverContent align="start">
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
-          <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+          <PopoverDescription>Set the size of the selected frame.</PopoverDescription>
         </PopoverHeader>
       </PopoverContent>
     </Popover>

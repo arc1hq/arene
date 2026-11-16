@@ -17,16 +17,16 @@ const styles = stylex.create({
 })
 
 const items = [
-  { label: "Select a fruit", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
+  { label: "Select an element", value: null },
+  { label: "Hydrogen", value: "hydrogen" },
+  { label: "Helium", value: "helium" },
+  { label: "Carbon", value: "carbon" },
 ]
 
 function BareControl({ bare = false }: { bare?: boolean }) {
   return (
     <VStack gap={2} xstyle={widths.narrow}>
-      {bare && <Label htmlFor={bare ? "select-invalid" : undefined}>Fruit</Label>}
+      {bare && <Label htmlFor={bare ? "select-invalid" : undefined}>Element</Label>}
       <Select items={items}>
         <SelectTrigger
           id={bare ? "select-invalid" : undefined}
@@ -46,7 +46,7 @@ function BareControl({ bare = false }: { bare?: boolean }) {
           </SelectGroup>
         </SelectContent>
       </Select>
-      <FieldError id={bare ? "select-invalid-error" : undefined}>Please select a fruit.</FieldError>
+      <FieldError id={bare ? "select-invalid-error" : undefined}>Choose an element.</FieldError>
     </VStack>
   )
 }
@@ -56,7 +56,7 @@ export default function InvalidExample() {
     <VStack gap={5}>
       <BareControl bare />
       <Field invalid>
-        <FieldLabel>Fruit</FieldLabel>
+        <FieldLabel>Element</FieldLabel>
         <BareControl />
       </Field>
     </VStack>

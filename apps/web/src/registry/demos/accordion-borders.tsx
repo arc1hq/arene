@@ -14,28 +14,28 @@ const styles = stylex.create({
 
 const items = [
   {
-    value: "billing",
-    trigger: "How does billing work?",
+    value: "exports",
+    trigger: "Which formats can I export?",
     content:
-      "Monthly and annual plans are charged at the start of each cycle. Cancel any time. Every plan includes automatic backups and unlimited team members.",
+      "Markdown, PDF and LaTeX. Exports keep equations, figures and citations, and a notebook with data can include its CSV files.",
   },
   {
-    value: "security",
-    trigger: "Is my data secure?",
+    value: "versions",
+    trigger: "Can I restore an earlier version?",
     content:
-      "We use end-to-end encryption, SOC 2 Type II compliance, and third-party security audits. Data is encrypted at rest and in transit.",
+      "Yes. Every save is kept in the notebook's history. Open a version to compare it with the current one, then restore it.",
   },
   {
-    value: "integration",
-    trigger: "What integrations do you support?",
+    value: "citations",
+    trigger: "How do citations work?",
     content:
-      "We integrate with 500+ tools including Slack, Zapier, Salesforce, and HubSpot. Build your own with the REST API and webhooks.",
+      "Paste a DOI or an arXiv ID and the reference fills itself in. The bibliography at the end of the notebook updates as you cite.",
   },
 ]
 
 export default function AccordionBorders() {
   return (
-    <Accordion defaultValue={["billing"]} xstyle={styles.accordion}>
+    <Accordion defaultValue={["exports"]} xstyle={styles.accordion}>
       {items.map((item) => (
         <AccordionItem key={item.value} value={item.value} xstyle={styles.item}>
           <AccordionTrigger>{item.trigger}</AccordionTrigger>

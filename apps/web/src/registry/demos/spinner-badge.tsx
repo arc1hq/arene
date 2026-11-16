@@ -7,14 +7,14 @@ export default function SpinnerBadge() {
     <HStack align="center" gap={2} wrap="wrap">
       <Badge iconPosition="start">
         <Spinner aria-hidden="true" />
-        Syncing
+        Building
       </Badge>
       <Badge variant="secondary" iconPosition="start">
         <Spinner aria-hidden="true" />
-        Updating
+        Deploying
       </Badge>
       <Badge variant="outline" iconPosition="end">
-        Processing
+        Indexing
         <Spinner aria-hidden="true" />
       </Badge>
     </HStack>

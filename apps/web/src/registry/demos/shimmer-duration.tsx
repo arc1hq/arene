@@ -34,7 +34,7 @@ export default function ShimmerDuration() {
               tuning,
             )}
           >
-            Generating response…
+            Drafting a reply…
           </p>
           <p {...stylex.props(styles.label)}>{label}</p>
         </VStack>

@@ -33,9 +33,9 @@ export default function ContextMenuBasic() {
         <span {...stylex.props(styles.coarse)}>Long press here</span>
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuItem>Back</ContextMenuItem>
-        <ContextMenuItem disabled>Forward</ContextMenuItem>
-        <ContextMenuItem>Reload</ContextMenuItem>
+        <ContextMenuItem>Duplicate</ContextMenuItem>
+        <ContextMenuItem disabled>Ungroup</ContextMenuItem>
+        <ContextMenuItem>Bring to Front</ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
   )

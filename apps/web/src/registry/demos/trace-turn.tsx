@@ -30,7 +30,7 @@ export default function TraceTurn() {
     <TraceCollapsible defaultOpen xstyle={widths.sm}>
       <TraceCollapsibleTrigger>
         <TraceLine status="error">
-          <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
+          <TraceTitle>Finished in 1m 38s with 1 error</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
@@ -47,7 +47,7 @@ export default function TraceTurn() {
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent xstyle={styles.reasoning}>
-                I should check which package managers are installed before I scaffold anything.
+                I should run the tests and the type checker before I touch the formatter.
               </TraceCollapsibleContent>
             </TraceCollapsible>
             <TraceCollapsible defaultOpen>
@@ -56,7 +56,7 @@ export default function TraceTurn() {
                   <TraceIcon>
                     <TerminalIcon />
                   </TraceIcon>
-                  <TraceTitle>Ran 2 commands, 1 failed</TraceTitle>
+                  <TraceTitle>Ran 2 checks, 1 with errors</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent keepMounted>
@@ -65,7 +65,7 @@ export default function TraceTurn() {
                     <TraceIcon>
                       <TerminalIcon />
                     </TraceIcon>
-                    <TraceTitle>Ran node --version</TraceTitle>
+                    <TraceTitle>Ran npx vitest run</TraceTitle>
                   </TraceLine>
                   <TraceCollapsible>
                     <TraceCollapsibleTrigger>
@@ -73,13 +73,17 @@ export default function TraceTurn() {
                         <TraceIcon>
                           <TerminalIcon />
                         </TraceIcon>
-                        <TraceTitle>Failed to run pnpm --version</TraceTitle>
+                        <TraceTitle>Error running npx tsc --noEmit</TraceTitle>
                       </TraceLine>
                     </TraceCollapsibleTrigger>
                     <TraceCollapsibleContent>
                       <CodeBlock defaultWrap>
                         <Pre xstyle={styles.error}>
-                          <code>command not found: pnpm</code>
+                          <code>
+                            {
+                              "src/lib/format-date.ts(14,5): error TS2322: Type 'string | undefined' is not assignable to type 'string'."
+                            }
+                          </code>
                         </Pre>
                       </CodeBlock>
                     </TraceCollapsibleContent>
@@ -88,13 +92,13 @@ export default function TraceTurn() {
               </TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-          <Text render={<p />}>Node is installed and pnpm is not. Reading the docs config.</Text>
+          <Text render={<p />}>The tests pass and the types do not. Reading the formatter.</Text>
           <Trace>
             <TraceLine render={<a href="#turn" />}>
               <TraceIcon>
                 <FileTextIcon />
               </TraceIcon>
-              <TraceTitle>Read apps/web/src/lib/docs.ts</TraceTitle>
+              <TraceTitle>Read src/lib/format-date.ts</TraceTitle>
               <TraceIcon>
                 <CaretRightIcon />
               </TraceIcon>

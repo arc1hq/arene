@@ -1,6 +1,6 @@
 ---
 title: Message Scroller
-description: A chat scroll container that anchors turns, opens saved transcripts, follows streamed replies, loads history without jumping, and jumps to any message.
+description: The scroll container for a chat transcript. It anchors each turn, opens a saved thread where you choose, follows a streaming reply, keeps your place while history loads and scrolls to any message.
 group: Components
 ---
 
@@ -25,7 +25,7 @@ scrollbar, edge fade and jump button on top.
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @shadcn/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -51,7 +51,7 @@ Add [Button](/docs/components/button). The jump button renders it.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="message-scroller" title="components/ui/message-scroller.tsx" />
 
@@ -59,7 +59,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -140,8 +140,8 @@ MessageScrollerProvider
 ## Anchoring turns
 
 An anchor is the row a new turn starts from. Give it `scrollAnchor`. When an
-anchored row is appended, the viewport moves it near the top and the reply
-grows into the space below, instead of the view snapping to the bottom.
+anchored row is appended, the viewport scrolls it to near the top and the
+reply fills in underneath it. The view does not snap to the bottom.
 
 An appended row without `scrollAnchor` moves nothing. Switch the anchor to the
 assistant below and send: the question arrives without moving the view, and
@@ -151,22 +151,22 @@ the reply is what settles at the top.
 
 ## Group chat
 
-Anchoring is not tied to a role. Mark whichever row starts a turn in your
-product: the message that asks the model to respond, a "Marcus joined" marker,
+Anchoring is not tied to a role. Put it on the row that starts a turn in your
+product. That can be the message the model answers, an "Emmy joined" marker or
 a handoff to a person. Typing indicators and history controls should not
 anchor.
 
 ```tsx
-<MessageScrollerItem messageId="marcus-joined" scrollAnchor>
+<MessageScrollerItem messageId="emmy-joined" scrollAnchor>
   <Marker variant="separator">
-    <MarkerContent>Marcus joined the chat</MarkerContent>
+    <MarkerContent>Emmy joined the chat</MarkerContent>
   </Marker>
 </MessageScrollerItem>
 ```
 
 <ComponentPreview name="message-scroller-group-chat" />
 
-## Keeping context visible
+## Showing the previous turn
 
 `scrollPreviousItemPeek` keeps a slice of the previous row in view above a new
 anchor, so the question still reads as part of the same thread. The default is
@@ -249,7 +249,7 @@ only for `"end"`: it scrolls to the bottom, so with `"last-anchor"` the view
 would show the end and then jump to the anchor. Leave it out when the rows
 load on the client. Under a Content Security Policy, give the script a `nonce`.
 
-## Loading earlier messages
+## Loading history
 
 When rows are prepended, the viewport keeps the first visible message where it
 was, so the reader stays on the same line while history loads above. Give rows
@@ -265,7 +265,7 @@ moving down. A control that stays first while history is inserted after it
 hides the prepend, and the view jumps.
 :::
 
-## Animating new messages
+## Entrance animations
 
 A row can animate in. Put the entrance on the message inside
 `MessageScrollerItem`, not on the item: the scroller places a row by its
@@ -321,7 +321,7 @@ the scroll ran or was queued, not when the row is in view. Called before the
 rows mount, it queues the target, which covers a permalink resolved on the
 client. Once rows have mounted, an unknown id returns `false`.
 
-## Tracking the reader's position
+## Tracking what is on screen
 
 `useMessageScrollerVisibility` returns `currentAnchorId`, the anchored turn the
 reader is in, and `visibleMessageIds`, the rows on screen in document order.
@@ -426,9 +426,9 @@ only the viewport and the content's size. Jump to a row with the virtualizer's `
 
 ## Accessibility
 
-`MessageScrollerViewport` is a focusable region named "Messages", so keyboard
-users can focus the transcript and scroll it with the arrow, page, home and end
-keys. While it has keyboard focus, the frame draws an inset ring. Pass `aria-label` to name it after the conversation.
+`MessageScrollerViewport` is a region named "Messages" that takes focus, so a
+keyboard user can move to the transcript and scroll it with the arrow keys,
+Page Up, Page Down, Home and End. While it has keyboard focus, the frame draws an inset ring. Pass `aria-label` to name it after the conversation.
 
 `MessageScrollerContent` is a `role="log"` live region with
 `aria-relevant="additions"`. New rows are announced; edits to a row as it

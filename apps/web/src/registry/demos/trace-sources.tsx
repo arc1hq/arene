@@ -16,16 +16,16 @@ import { GlobeIcon } from "@phosphor-icons/react/dist/csr/Globe"
 
 const sources = [
   {
-    title: "Install Astro | docs.astro.build",
-    href: "https://docs.astro.build/en/install-and-setup/",
+    title: "Intl.DateTimeFormat | MDN",
+    href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat",
   },
   {
-    title: "create-astro | npmjs.com",
-    href: "https://www.npmjs.com/package/create-astro",
+    title: "Getting Started | vitest.dev",
+    href: "https://vitest.dev/guide/",
   },
   {
-    title: "Settings: minimumReleaseAge | pnpm.io",
-    href: "https://pnpm.io/settings#minimumreleaseage",
+    title: "Command-line API | nodejs.org",
+    href: "https://nodejs.org/api/cli.html",
   },
 ]
 

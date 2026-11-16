@@ -14,21 +14,21 @@ export default function CardImage() {
   return (
     <Card xstyle={widths.sm}>
       <img
-        src="https://avatar.vercel.sh/carbon"
-        alt="Event cover"
+        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&auto=format&fit=crop&q=80"
+        alt="A corridor lined with glass-walled offices"
         {...stylex.props(styles.cover)}
       />
       <CardHeader>
         <CardAction>
           <Badge variant="secondary">Featured</Badge>
         </CardAction>
-        <CardTitle>Design systems meetup</CardTitle>
+        <CardTitle>Open lab day</CardTitle>
         <CardDescription>
-          A practical talk on component APIs, accessibility, and shipping faster.
+          Tour the new building, meet the research groups and see work in progress.
         </CardDescription>
       </CardHeader>
       <CardFooter xstyle={styles.footer}>
-        <Button>View event</Button>
+        <Button>See the schedule</Button>
         <Button variant="outline">Add to calendar</Button>
       </CardFooter>
     </Card>

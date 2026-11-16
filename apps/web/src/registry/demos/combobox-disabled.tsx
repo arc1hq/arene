@@ -8,14 +8,14 @@ import {
   ComboboxList,
 } from "@ui/base/combobox"
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const
+const typefaces = ["Geist", "Inter", "Manrope", "Source Serif", "JetBrains Mono"] as const
 
 export default function ComboboxDisabled() {
   return (
     <Field disabled>
-      <FieldLabel>Framework</FieldLabel>
-      <Combobox items={frameworks}>
-        <ComboboxInput placeholder="Select a framework" />
+      <FieldLabel>Typeface</FieldLabel>
+      <Combobox items={typefaces}>
+        <ComboboxInput placeholder="Select a typeface" />
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>

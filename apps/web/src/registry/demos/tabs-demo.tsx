@@ -20,12 +20,10 @@ export default function TabsDemo() {
         <Card>
           <CardHeader>
             <CardTitle>Overview</CardTitle>
-            <CardDescription>
-              Your key metrics and recent project activity, in one place.
-            </CardDescription>
+            <CardDescription>Builds and reviews across the workspace today.</CardDescription>
           </CardHeader>
           <CardContent xstyle={textStyles.tones.muted}>
-            You have 12 active projects and 3 pending tasks.
+            12 builds ran today, and 2 are waiting for review.
           </CardContent>
         </Card>
       </TabsContent>
@@ -33,10 +31,10 @@ export default function TabsDemo() {
         <Card>
           <CardHeader>
             <CardTitle>Analytics</CardTitle>
-            <CardDescription>Performance and engagement over the last 30 days.</CardDescription>
+            <CardDescription>Build times on the main branch over 30 days.</CardDescription>
           </CardHeader>
           <CardContent xstyle={textStyles.tones.muted}>
-            Page views are up 25% compared to last month.
+            The median build fell from 94 to 71 seconds.
           </CardContent>
         </Card>
       </TabsContent>
@@ -44,10 +42,10 @@ export default function TabsDemo() {
         <Card>
           <CardHeader>
             <CardTitle>Reports</CardTitle>
-            <CardDescription>Generate and download your detailed reports.</CardDescription>
+            <CardDescription>Weekly summaries, ready as CSV or PDF.</CardDescription>
           </CardHeader>
           <CardContent xstyle={textStyles.tones.muted}>
-            You have 5 reports ready to export.
+            5 reports are ready to download.
           </CardContent>
         </Card>
       </TabsContent>
@@ -55,10 +53,10 @@ export default function TabsDemo() {
         <Card>
           <CardHeader>
             <CardTitle>Settings</CardTitle>
-            <CardDescription>Account preferences for this workspace.</CardDescription>
+            <CardDescription>Preferences for this workspace.</CardDescription>
           </CardHeader>
           <CardContent xstyle={textStyles.tones.muted}>
-            Configure notifications, security, and themes.
+            Change notifications, sign-in and the color theme.
           </CardContent>
         </Card>
       </TabsContent>

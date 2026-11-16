@@ -18,19 +18,19 @@ export default function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>Deploying to prod real quick.</BubbleContent>
+            <BubbleContent>I&apos;m merging the parser fix now.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarFallback>OL</AvatarFallback>
+            <AvatarFallback>GH</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="secondary">
-            <BubbleContent>It&apos;s 4:55 PM. On a Friday.</BubbleContent>
+            <BubbleContent>Did the fuzz tests run on it?</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -42,7 +42,7 @@ export default function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>It&apos;s a one-line change.</BubbleContent>
+            <BubbleContent>For an hour, with no failures.</BubbleContent>
           </Bubble>
         </MessageContent>
         <MessageFooter>Delivered</MessageFooter>
@@ -50,16 +50,16 @@ export default function MessageDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarFallback>OL</AvatarFallback>
+            <AvatarFallback>GH</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <BubbleGroup>
             <Bubble variant="secondary">
-              <BubbleContent>It&apos;s always a one-line change.</BubbleContent>
+              <BubbleContent>Good. An hour is enough for this one.</BubbleContent>
             </Bubble>
             <Bubble variant="secondary">
-              <BubbleContent>Alright, let me take a look.</BubbleContent>
+              <BubbleContent>Merge it, and I&apos;ll watch the nightly run.</BubbleContent>
               <BubbleReactions role="img" aria-label="Reaction: thumbs up">
                 <span>👍</span>
               </BubbleReactions>
@@ -68,7 +68,7 @@ export default function MessageDemo() {
         </MessageContent>
       </Message>
       <Marker role="status">
-        <MarkerContent xstyle={shimmerStyles.base}>Oliver is typing...</MarkerContent>
+        <MarkerContent xstyle={shimmerStyles.base}>Grace is typing...</MarkerContent>
       </Marker>
     </VStack>
   )

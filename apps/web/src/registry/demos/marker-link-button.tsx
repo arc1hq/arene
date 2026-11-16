@@ -17,13 +17,13 @@ export default function MarkerLinkButton() {
         <MarkerIcon>
           <GitPullRequestIcon />
         </MarkerIcon>
-        <MarkerContent>View the pull request</MarkerContent>
+        <MarkerContent>Open pull request #128</MarkerContent>
       </Marker>
       <Marker render={<button type="button" onClick={() => setReverted((value) => !value)} />}>
         <MarkerIcon>
           <ArrowCounterClockwiseIcon />
         </MarkerIcon>
-        <MarkerContent>{reverted ? "Change reverted. Undo" : "Revert this change"}</MarkerContent>
+        <MarkerContent>{reverted ? "Edit undone. Redo" : "Undo this edit"}</MarkerContent>
       </Marker>
     </VStack>
   )

@@ -23,7 +23,7 @@ export default function MessageMarkdown() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>How do I render markdown in a message?</BubbleContent>
+            <BubbleContent>Can a reply include formatting?</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -32,15 +32,15 @@ export default function MessageMarkdown() {
           <Bubble variant="ghost">
             <BubbleContent>
               <VStack gap={2}>
-                <p>Here&apos;s how to render markdown in a message:</p>
+                <p>Yes. Three things make it work:</p>
                 <ol {...stylex.props(styles.list)}>
                   <li>
-                    Render assistant text through <strong>your markdown renderer</strong>.
+                    Pass assistant text through <strong>a Markdown renderer</strong>.
                   </li>
-                  <li>Keep user messages as plain text.</li>
+                  <li>Show user messages exactly as they were typed.</li>
                   <li>
-                    Use a <code {...stylex.props(styles.code)}>ghost</code> bubble so the response
-                    is unframed.
+                    Put the reply in a <code {...stylex.props(styles.code)}>ghost</code> bubble so
+                    it has no frame.
                   </li>
                 </ol>
               </VStack>

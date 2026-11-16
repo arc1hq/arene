@@ -21,9 +21,9 @@ import { toast } from "@ui/base/toast"
 import { widths } from "@ui/theme/widths"
 
 const items = [
-  { name: "scope", required: true, label: "Change scope" },
-  { name: "checks", required: true, label: "Verification" },
-  { name: "output", required: true, label: "Final output" },
+  { name: "scope", required: true, label: "Files" },
+  { name: "checks", required: true, label: "Checks" },
+  { name: "output", required: true, label: "Report" },
 ]
 
 export default function QuestionnaireControlled() {
@@ -33,8 +33,8 @@ export default function QuestionnaireControlled() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Agent workflow configured",
-      description: `Scope: ${answers.get("scope")} · Verification: ${answers.get("checks")} · Output: ${answers.get("output")}`,
+      title: "Agent settings saved",
+      description: `Files: ${answers.get("scope")} · Checks: ${answers.get("checks")} · Report: ${answers.get("output")}`,
     })
   }
 
@@ -53,39 +53,41 @@ export default function QuestionnaireControlled() {
         </Text>
       </HStack>
       <QuestionnaireItem name="scope" required>
-        <QuestionnaireTitle>What may the agent change?</QuestionnaireTitle>
+        <QuestionnaireTitle>Which files can the agent edit?</QuestionnaireTitle>
         <QuestionnaireDescription>
-          The host stores the active item while the questionnaire navigates.
+          The active question lives in the host's state, shown above.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="component">Only the target component</QuestionnaireChoice>
-          <QuestionnaireChoice value="tests">Component and related tests</QuestionnaireChoice>
-          <QuestionnaireChoice value="feature">The complete feature area</QuestionnaireChoice>
+          <QuestionnaireChoice value="file">The one file named in the issue</QuestionnaireChoice>
+          <QuestionnaireChoice value="folder">Every file in its folder</QuestionnaireChoice>
+          <QuestionnaireChoice value="package">Anything in the package</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="checks" required>
-        <QuestionnaireTitle>Which verification level should it use?</QuestionnaireTitle>
+        <QuestionnaireTitle>Which checks have to pass?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
-          <QuestionnaireChoice value="package">Package tests and typecheck</QuestionnaireChoice>
-          <QuestionnaireChoice value="full">Full workspace verification</QuestionnaireChoice>
+          <QuestionnaireChoice value="lint">Lint</QuestionnaireChoice>
+          <QuestionnaireChoice value="tests">Lint and tests</QuestionnaireChoice>
+          <QuestionnaireChoice value="build">Lint, tests and a build</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="output" required>
-        <QuestionnaireTitle>What should the agent return when finished?</QuestionnaireTitle>
+        <QuestionnaireTitle>How should the agent report back?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
-          <QuestionnaireChoice value="diff">Summary with changed files</QuestionnaireChoice>
-          <QuestionnaireChoice value="handoff">Detailed implementation handoff</QuestionnaireChoice>
+          <QuestionnaireChoice value="note">A short note</QuestionnaireChoice>
+          <QuestionnaireChoice value="list">A list of the changes</QuestionnaireChoice>
+          <QuestionnaireChoice value="walkthrough">
+            A walkthrough of each change
+          </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Apply settings</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

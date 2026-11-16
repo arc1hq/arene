@@ -30,20 +30,20 @@ const fileTree: FileTreeItem[] = [
         name: "ui",
         items: [{ name: "button.tsx" }, { name: "card.tsx" }, { name: "input.tsx" }],
       },
-      { name: "login-form.tsx" },
-      { name: "register-form.tsx" },
+      { name: "site-header.tsx" },
+      { name: "docs-sidebar.tsx" },
     ],
   },
   {
     name: "lib",
-    items: [{ name: "utils.ts" }, { name: "api.ts" }],
+    items: [{ name: "state-styles.ts" }, { name: "field-state.ts" }],
   },
   {
-    name: "hooks",
-    items: [{ name: "use-media-query.ts" }, { name: "use-debounce.ts" }],
+    name: "theme",
+    items: [{ name: "tokens.stylex.ts" }, { name: "markers.stylex.ts" }],
   },
   { name: "app.tsx" },
-  { name: "layout.tsx" },
+  { name: "router.tsx" },
   { name: "package.json" },
 ]
 

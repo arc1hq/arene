@@ -34,7 +34,7 @@ const tasks = [
 
 const formSchema = z.object({
   responses: z.boolean(),
-  tasks: z.array(z.string()).min(1, "Please select at least one notification type."),
+  tasks: z.array(z.string()).min(1, "Choose at least one way to hear about comments."),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -63,7 +63,7 @@ export default function FormRhfCheckbox() {
     <Card xstyle={widths.md}>
       <CardHeader>
         <CardTitle>Notifications</CardTitle>
-        <CardDescription>Manage your notification preferences.</CardDescription>
+        <CardDescription>Choose how the lab notebook reaches you.</CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-checkbox" onSubmit={form.handleSubmit((data) => setSubmitted(data))}>
@@ -73,9 +73,9 @@ export default function FormRhfCheckbox() {
               control={form.control}
               render={({ field }) => (
                 <Fieldset>
-                  <FieldsetLegend variant="label">Responses</FieldsetLegend>
+                  <FieldsetLegend variant="label">Experiments</FieldsetLegend>
                   <FieldDescription>
-                    Get notified for requests that take time, like research or image generation.
+                    Get notified when a long run finishes, such as a simulation or a sweep.
                   </FieldDescription>
                   <FieldGroup gap={3}>
                     <Field orientation="horizontal" disabled>
@@ -97,9 +97,9 @@ export default function FormRhfCheckbox() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Fieldset>
-                  <FieldsetLegend variant="label">Tasks</FieldsetLegend>
+                  <FieldsetLegend variant="label">Comments</FieldsetLegend>
                   <FieldDescription>
-                    Get notified when tasks you&apos;ve created have updates.
+                    Get notified when someone replies to an entry you wrote.
                   </FieldDescription>
                   <FieldGroup gap={3}>
                     {tasks.map((task) => (

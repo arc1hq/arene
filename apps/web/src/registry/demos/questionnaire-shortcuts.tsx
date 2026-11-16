@@ -22,7 +22,7 @@ const items = [
   {
     name: "action",
     required: true,
-    choices: [{ value: "inspect" }, { value: "tests" }, { value: "patch" }],
+    choices: [{ value: "trace" }, { value: "rerun" }, { value: "fix" }],
   },
 ] as const
 
@@ -34,13 +34,13 @@ export default function QuestionnaireShortcuts() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const action = new FormData(event.currentTarget).get("action")
-    toast.add({ title: "Next action selected", description: String(action ?? "None") })
+    toast.add({ title: "Step chosen", description: String(action ?? "None") })
   }
 
   return (
     <VStack gap={6} align="start" xstyle={widths.md}>
       <ToggleGroup
-        aria-label="Shortcut style"
+        aria-label="Key hints"
         size="sm"
         spacing={0}
         value={[mode]}
@@ -56,19 +56,19 @@ export default function QuestionnaireShortcuts() {
         onSubmit={handleSubmit}
       >
         <QuestionnaireItem name="action" required>
-          <QuestionnaireTitle>What should the agent do next?</QuestionnaireTitle>
+          <QuestionnaireTitle>Which step should come next?</QuestionnaireTitle>
           <QuestionnaireDescription>
-            Press the key shown on an answer, or move between answers with the arrow keys.
+            Press an answer's key, or use the arrow keys to move between answers.
           </QuestionnaireDescription>
           <QuestionnaireChoices>
-            <QuestionnaireChoice value="inspect">Inspect the implementation</QuestionnaireChoice>
-            <QuestionnaireChoice value="tests">Run the relevant tests</QuestionnaireChoice>
-            <QuestionnaireChoice value="patch">Prepare the patch</QuestionnaireChoice>
+            <QuestionnaireChoice value="trace">Read the stack trace</QuestionnaireChoice>
+            <QuestionnaireChoice value="rerun">Rerun the failing test</QuestionnaireChoice>
+            <QuestionnaireChoice value="fix">Write a fix</QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
         <QuestionnaireActions>
-          <QuestionnaireSubmit>Confirm action</QuestionnaireSubmit>
+          <QuestionnaireSubmit>Choose step</QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
     </VStack>

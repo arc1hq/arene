@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex
@@ -37,7 +37,7 @@ from the keyboard.
 
 <Step>
 
-Copy and paste the focus-visible helper and the component into your project.
+Paste the focus-visible helper and the component into your project.
 
 <ComponentSource file="src/lib/focus-visible.ts" title="lib/focus-visible.ts" />
 
@@ -47,7 +47,7 @@ Copy and paste the focus-visible helper and the component into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -89,7 +89,7 @@ label's `htmlFor` cannot reach an input the slider renders itself.
 
 ## Range
 
-Use an array with two values for a range slider.
+Pass two values to select a range.
 
 <ComponentPreview name="slider-range" />
 
@@ -103,7 +103,7 @@ change that.
 
 ## Vertical
 
-Use `orientation="vertical"` for a vertical slider. It takes the height of its
+Set `orientation="vertical"` to stand the slider upright. It takes the height of its
 parent, with a minimum of `10rem` when the parent has no height.
 
 <ComponentPreview name="slider-vertical" />

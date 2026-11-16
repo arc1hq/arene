@@ -31,10 +31,10 @@ export default function QuestionnaireResume() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Draft updated",
-      description: `Migration: ${answers.get("change") ?? "None"} · Verification: ${
+      title: "Draft saved",
+      description: `Rollout: ${answers.get("change") ?? "None"} · Checks: ${
         answers.getAll("verification").join(", ") || "None"
-      } · Notes: ${answers.get("notes") || "None"}`,
+      } · Note: ${answers.get("notes") || "None"}`,
     })
   }
 
@@ -42,46 +42,42 @@ export default function QuestionnaireResume() {
     <Questionnaire
       defaultItem="verification"
       items={items}
-      onReset={() => toast.add({ title: "Saved answers restored" })}
+      onReset={() => toast.add({ title: "Back to the saved draft" })}
       onSubmit={handleSubmit}
       xstyle={widths.md}
     >
       <QuestionnaireProgress />
       <QuestionnaireItem name="change" required>
-        <QuestionnaireTitle>What kind of migration is this?</QuestionnaireTitle>
-        <QuestionnaireDescription>
-          This answer was saved during the previous session.
-        </QuestionnaireDescription>
+        <QuestionnaireTitle>How should the rename roll out?</QuestionnaireTitle>
+        <QuestionnaireDescription>You gave this answer last time.</QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="incremental" defaultChecked>
-            Incremental migration
+          <QuestionnaireChoice value="gradual" defaultChecked>
+            Over several releases
           </QuestionnaireChoice>
-          <QuestionnaireChoice value="cutover">Single cutover</QuestionnaireChoice>
+          <QuestionnaireChoice value="once">All in one release</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="verification" multiple required>
-        <QuestionnaireTitle>How should the migration be verified?</QuestionnaireTitle>
-        <QuestionnaireDescription>
-          These checks were selected during the previous session.
-        </QuestionnaireDescription>
+        <QuestionnaireTitle>How should the agent confirm the rename works?</QuestionnaireTitle>
+        <QuestionnaireDescription>You picked these checks last time.</QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="tests" defaultChecked>
-            Run migration tests
+            Run the unit tests
           </QuestionnaireChoice>
           <QuestionnaireChoice value="typecheck" defaultChecked>
-            Run the typecheck
+            Run tsc --noEmit
           </QuestionnaireChoice>
-          <QuestionnaireChoice value="manual">Perform a manual smoke test</QuestionnaireChoice>
+          <QuestionnaireChoice value="manual">Click through the app by hand</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="notes">
-        <QuestionnaireTitle>Anything else the agent should remember?</QuestionnaireTitle>
-        <QuestionnaireDescription>This note was saved with the draft.</QuestionnaireDescription>
+        <QuestionnaireTitle>Anything else the agent should know?</QuestionnaireTitle>
+        <QuestionnaireDescription>This note came from the saved draft.</QuestionnaireDescription>
         <QuestionnaireInput
-          aria-label="Saved migration note"
-          defaultValue="Keep the existing public API stable."
+          aria-label="Note from the draft"
+          defaultValue="Leave the exported type names as they are."
         />
       </QuestionnaireItem>
       <QuestionnaireActions>
@@ -90,7 +86,7 @@ export default function QuestionnaireResume() {
           Reset
         </Button>
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Update draft</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Save draft</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

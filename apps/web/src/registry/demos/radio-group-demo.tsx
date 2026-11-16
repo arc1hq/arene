@@ -9,18 +9,18 @@ const styles = stylex.create({
 
 export default function RadioGroupDemo() {
   return (
-    <RadioGroup defaultValue="comfortable" xstyle={styles.group}>
+    <RadioGroup defaultValue="kelvin" xstyle={styles.group}>
       <HStack gap={3} align="center">
-        <RadioGroupItem value="default" id="density-default" />
-        <Label htmlFor="density-default">Default</Label>
+        <RadioGroupItem value="celsius" id="scale-celsius" />
+        <Label htmlFor="scale-celsius">Celsius</Label>
       </HStack>
       <HStack gap={3} align="center">
-        <RadioGroupItem value="comfortable" id="density-comfortable" />
-        <Label htmlFor="density-comfortable">Comfortable</Label>
+        <RadioGroupItem value="kelvin" id="scale-kelvin" />
+        <Label htmlFor="scale-kelvin">Kelvin</Label>
       </HStack>
       <HStack gap={3} align="center">
-        <RadioGroupItem value="compact" id="density-compact" />
-        <Label htmlFor="density-compact">Compact</Label>
+        <RadioGroupItem value="fahrenheit" id="scale-fahrenheit" />
+        <Label htmlFor="scale-fahrenheit">Fahrenheit</Label>
       </HStack>
     </RadioGroup>
   )

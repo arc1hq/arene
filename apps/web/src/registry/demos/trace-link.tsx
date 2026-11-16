@@ -15,25 +15,17 @@ export default function TraceLink() {
         <TraceIcon>
           <FileTextIcon />
         </TraceIcon>
-        <TraceTitle>Read apps/web/src/lib/docs.ts</TraceTitle>
+        <TraceTitle>Read src/lib/format-date.test.ts</TraceTitle>
         <TraceIcon>
           <CaretRightIcon />
         </TraceIcon>
       </TraceLine>
-      <TraceLine
-        render={
-          <a
-            href="https://docs.astro.build/en/install-and-setup/"
-            target="_blank"
-            rel="noreferrer"
-          />
-        }
-      >
+      <TraceLine render={<a href="https://vitest.dev/guide/" target="_blank" rel="noreferrer" />}>
         <TraceIcon>
           <GlobeIcon />
         </TraceIcon>
         <TraceTitle>
-          Install Astro | docs.astro.build
+          Getting Started | vitest.dev
           <span {...stylex.props(states.srOnly)}> (opens in a new tab)</span>
         </TraceTitle>
         <TraceIcon>

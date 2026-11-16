@@ -4,7 +4,7 @@ import { widths } from "@ui/theme/widths"
 export default function ProgressLabelDemo() {
   return (
     <Progress value={56} xstyle={widths.sm}>
-      <ProgressLabel>Upload progress</ProgressLabel>
+      <ProgressLabel>Uploading dataset</ProgressLabel>
       <ProgressValue />
     </Progress>
   )

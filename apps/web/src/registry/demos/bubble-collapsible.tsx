@@ -20,10 +20,10 @@ const styles = stylex.create({
 })
 
 const [summary, ...details] = [
-  "The accessibility review found two focus states that were visually too subtle in dark mode.",
-  "I checked the dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface.",
-  "The dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.",
-  "I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.",
+  "The contrast check found two text colours that fall below 4.5:1 on the muted background.",
+  "I measured every token pair the docs use for body text, captions and placeholders, in both the light and the dark scheme.",
+  "Body text and captions pass. Placeholder text fails in the light scheme, and the disabled label fails in both, each by a small margin.",
+  "I suggest raising the lightness of those two tokens only, so the rest of the palette and every component built on it stays the same.",
 ]
 
 export default function BubbleCollapsible() {
@@ -32,7 +32,7 @@ export default function BubbleCollapsible() {
   return (
     <VStack gap={8} xstyle={widths.sm}>
       <Bubble variant="secondary">
-        <BubbleContent>How can I help you today?</BubbleContent>
+        <BubbleContent>Did the contrast review find anything?</BubbleContent>
       </Bubble>
       <Bubble variant="secondary" align="end">
         <BubbleContent>

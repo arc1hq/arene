@@ -27,14 +27,14 @@ const styles = stylex.create({
 })
 
 const commits = [
-  { message: "Fix the drawer bleed at fractional zoom", author: "sarah", sha: "9f3a12c" },
-  { message: "Pin the scrim to the layout viewport on iOS", author: "mike", sha: "4b81ef0" },
-  { message: "Derive the stack scale from the nesting count", author: "lisa", sha: "2c7d445" },
-  { message: "Drop the duration while a swipe is live", author: "james", sha: "e10b93a" },
-  { message: "Move the swipe handle to the leaving edge", author: "sarah", sha: "77c5d21" },
-  { message: "Clamp a vertical drawer to the viewport", author: "mike", sha: "0ab34f9" },
-  { message: "Read the snap offset off the popup", author: "lisa", sha: "5de70b6" },
-  { message: "Give the handle a full-strip grab target", author: "james", sha: "c92f108" },
+  { message: "Fix the drawer bleed at fractional zoom", author: "ada", sha: "9f3a12c" },
+  { message: "Pin the scrim to the layout viewport on iOS", author: "alan", sha: "4b81ef0" },
+  { message: "Derive the stack scale from the nesting count", author: "emmy", sha: "2c7d445" },
+  { message: "Drop the duration while a swipe is live", author: "grace", sha: "e10b93a" },
+  { message: "Move the swipe handle to the leaving edge", author: "ada", sha: "77c5d21" },
+  { message: "Clamp a vertical drawer to the viewport", author: "alan", sha: "0ab34f9" },
+  { message: "Read the snap offset off the popup", author: "emmy", sha: "5de70b6" },
+  { message: "Give the handle a full-strip grab target", author: "grace", sha: "c92f108" },
 ]
 
 export default function DrawerSnapPoints() {

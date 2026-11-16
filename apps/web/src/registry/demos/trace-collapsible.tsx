@@ -18,13 +18,13 @@ export default function TraceCollapsibleDemo() {
           <TraceIcon>
             <TerminalIcon />
           </TraceIcon>
-          <TraceTitle>Ran node --version</TraceTitle>
+          <TraceTitle>Ran npx tsc --version</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <CodeBlock defaultWrap>
           <Pre>
-            <code>{"$ node --version\nv24.18.0"}</code>
+            <code>{"$ npx tsc --version\nVersion 7.0.2"}</code>
           </Pre>
         </CodeBlock>
       </TraceCollapsibleContent>

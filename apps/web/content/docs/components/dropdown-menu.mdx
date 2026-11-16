@@ -1,6 +1,6 @@
 ---
 title: Dropdown Menu
-description: Displays a menu of actions or functions, opened from a button.
+description: A list of actions and options that opens from a button.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
@@ -35,7 +35,7 @@ background on button triggers.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="dropdown-menu" title="components/ui/dropdown-menu.tsx" />
 
@@ -43,7 +43,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -71,12 +71,12 @@ import {
   <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuGroup>
-      <DropdownMenuLabel>My Account</DropdownMenuLabel>
-      <DropdownMenuItem>Profile</DropdownMenuItem>
-      <DropdownMenuItem>Billing</DropdownMenuItem>
+      <DropdownMenuLabel>Workspace</DropdownMenuLabel>
+      <DropdownMenuItem>Members</DropdownMenuItem>
+      <DropdownMenuItem>Usage</DropdownMenuItem>
     </DropdownMenuGroup>
     <DropdownMenuSeparator />
-    <DropdownMenuItem>Log out</DropdownMenuItem>
+    <DropdownMenuItem>Sign out</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>
 ```

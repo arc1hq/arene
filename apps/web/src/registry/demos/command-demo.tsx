@@ -11,12 +11,12 @@ import {
   CommandShortcut,
 } from "@ui/base/command"
 import { radius, width } from "@ui/theme/tokens.stylex"
-import { CalculatorIcon } from "@phosphor-icons/react/dist/csr/Calculator"
-import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank"
-import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
+import { BellIcon } from "@phosphor-icons/react/dist/csr/Bell"
+import { FilePlusIcon } from "@phosphor-icons/react/dist/csr/FilePlus"
 import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
-import { SmileyIcon } from "@phosphor-icons/react/dist/csr/Smiley"
-import { UserIcon } from "@phosphor-icons/react/dist/csr/User"
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/csr/MagnifyingGlass"
+import { MoonIcon } from "@phosphor-icons/react/dist/csr/Moon"
+import { UsersIcon } from "@phosphor-icons/react/dist/csr/Users"
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 
 type Action = {
@@ -32,17 +32,17 @@ const groups: Group[] = [
   {
     value: "Suggestions",
     items: [
-      { value: "calendar", label: "Calendar", icon: CalendarBlankIcon },
-      { value: "emoji", label: "Search Emoji", icon: SmileyIcon },
-      { value: "calculator", label: "Calculator", icon: CalculatorIcon, disabled: true },
+      { value: "new-document", label: "New Document", icon: FilePlusIcon },
+      { value: "search-files", label: "Search Files", icon: MagnifyingGlassIcon },
+      { value: "toggle-theme", label: "Toggle Theme", icon: MoonIcon, disabled: true },
     ],
   },
   {
     value: "Settings",
     items: [
-      { value: "profile", label: "Profile", icon: UserIcon, shortcut: "⌘P" },
-      { value: "billing", label: "Billing", icon: CreditCardIcon, shortcut: "⌘B" },
-      { value: "settings", label: "Settings", icon: GearIcon, shortcut: "⌘S" },
+      { value: "members", label: "Members", icon: UsersIcon, shortcut: "⌘M" },
+      { value: "notifications", label: "Notifications", icon: BellIcon, shortcut: "⇧⌘N" },
+      { value: "preferences", label: "Preferences", icon: GearIcon, shortcut: "⌘," },
     ],
   },
 ]

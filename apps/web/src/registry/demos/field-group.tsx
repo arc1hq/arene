@@ -12,10 +12,9 @@ export default function FieldGroupDemo() {
   return (
     <FieldGroup xstyle={styles.group}>
       <Fieldset>
-        <FieldsetLegend variant="label">Responses</FieldsetLegend>
+        <FieldsetLegend variant="label">Experiments</FieldsetLegend>
         <FieldDescription>
-          Get notified when ChatGPT responds to requests that take time, like research or image
-          generation.
+          Get notified when a long run finishes, such as a simulation or a parameter sweep.
         </FieldDescription>
         <FieldGroup gap={3}>
           <Field orientation="horizontal" disabled>
@@ -26,10 +25,10 @@ export default function FieldGroupDemo() {
       </Fieldset>
       <FieldSeparator />
       <Fieldset>
-        <FieldsetLegend variant="label">Tasks</FieldsetLegend>
+        <FieldsetLegend variant="label">Comments</FieldsetLegend>
         <FieldDescription>
-          Get notified when tasks you&apos;ve created have updates.{" "}
-          <a href="https://example.com/tasks">Manage tasks</a>
+          Get notified when someone replies to an entry you wrote.{" "}
+          <a href="https://example.com/comments">Manage comments</a>
         </FieldDescription>
         <FieldGroup gap={3}>
           <Field orientation="horizontal">

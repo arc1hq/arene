@@ -24,7 +24,7 @@ export default function PopoverForm() {
       <PopoverContent align="start">
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
-          <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+          <PopoverDescription>Set the size of the selected frame.</PopoverDescription>
         </PopoverHeader>
         <FieldGroup gap={2}>
           <Field orientation="horizontal">
@@ -33,7 +33,7 @@ export default function PopoverForm() {
           </Field>
           <Field orientation="horizontal">
             <FieldLabel xstyle={styles.label}>Height</FieldLabel>
-            <Input id="popover-form-height" defaultValue="25px" />
+            <Input id="popover-form-height" defaultValue="auto" />
           </Field>
           <HStack gap={2} justify="end">
             <PopoverClose render={<Button variant="ghost" size="sm" />}>Cancel</PopoverClose>

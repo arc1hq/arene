@@ -8,19 +8,19 @@ export default function HoverCardDemo() {
   return (
     <HoverCard>
       <HoverCardTrigger delay={200} closeDelay={100} render={<Button variant="link" />}>
-        @nextjs
+        @arc1hq
       </HoverCardTrigger>
       <HoverCardContent>
         <HStack gap={3}>
           <Avatar>
-            <AvatarImage src="https://github.com/vercel.png" alt="@nextjs" />
-            <AvatarFallback>NX</AvatarFallback>
+            <AvatarImage src="https://github.com/arc1hq.png" alt="@arc1hq" />
+            <AvatarFallback>A1</AvatarFallback>
           </Avatar>
           <VStack gap={0.5}>
-            <Text weight="semibold">@nextjs</Text>
-            <span>The React framework, created and maintained by @vercel.</span>
+            <Text weight="semibold">@arc1hq</Text>
+            <span>The team behind carbon, a React design system on Base UI and StyleX.</span>
             <Text size="xs" tone="muted">
-              Joined December 2021
+              github.com/arc1hq
             </Text>
           </VStack>
         </HStack>

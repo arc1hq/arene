@@ -1,6 +1,6 @@
 ---
 title: Marker
-description: Displays an inline status, system note, bordered row or labelled separator in a conversation.
+description: A status line, system note, bordered row or labelled divider inside a conversation.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -39,7 +39,7 @@ the `separator` variant.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="marker" title="components/ui/marker.tsx" />
 
@@ -47,7 +47,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -66,7 +66,7 @@ import { Marker, MarkerContent, MarkerIcon } from "@ui/base/marker"
   <MarkerIcon>
     <CheckIcon />
   </MarkerIcon>
-  <MarkerContent>Explored 4 files</MarkerContent>
+  <MarkerContent>Searched 3 files</MarkerContent>
 </Marker>
 ```
 
@@ -80,8 +80,8 @@ Marker
 
 ## Variants
 
-Use `variant` to switch between an inline marker, a bordered row and a
-labelled separator.
+`variant` picks one of three shapes: inline, a bordered row or a labelled
+separator.
 
 <ComponentPreview name="marker-variants" />
 
@@ -115,8 +115,8 @@ section break, in a conversation.
 
 ## Border
 
-Use the `border` variant for status rows that keep the default alignment and
-separate themselves from the next row.
+The `border` variant keeps the default layout and draws a hairline under the
+row, which sets it apart from the row that follows.
 
 <ComponentPreview name="marker-border" />
 
@@ -137,8 +137,8 @@ foreground colour on hover and shows a ring on keyboard focus. A link inside
 <ComponentPreview name="marker-link-button" />
 
 ```tsx
-<Marker render={<a href="/pulls/42" />}>
-  <MarkerContent>View the pull request</MarkerContent>
+<Marker render={<a href="/pulls/128" />}>
+  <MarkerContent>Open pull request #128</MarkerContent>
 </Marker>
 ```
 
@@ -162,9 +162,9 @@ on what the marker is for.
   role. Its accessible name comes from the marker text.
 
 :::warn
-Don't put `role="separator"` on a labelled divider. A separator takes its
-accessible name from `aria-label`, not from its text, and its contents are
-treated as presentational, so the visible label would not be announced.
+Don't put `role="separator"` on a labelled divider. That role is named only by
+`aria-label` and treats its children as presentational, so a screen reader
+would skip the visible label.
 :::
 
 ## API reference

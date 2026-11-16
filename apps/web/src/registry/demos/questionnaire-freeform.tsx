@@ -18,43 +18,40 @@ import { widths } from "@ui/theme/widths"
 
 const items = [
   {
-    name: "approach",
+    name: "plan",
     required: true,
-    choices: [{ value: "incremental" }, { value: "module" }, { value: "rewrite" }],
+    choices: [{ value: "deprecate" }, { value: "codemod" }, { value: "remove" }],
   },
 ] as const
 
 export default function QuestionnaireFreeform() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const approach = new FormData(event.currentTarget).get("approach")
-    toast.add({ title: "Approach selected", description: String(approach ?? "None") })
+    const plan = new FormData(event.currentTarget).get("plan")
+    toast.add({ title: "Plan chosen", description: String(plan ?? "None") })
   }
 
   return (
     <Questionnaire items={items} shortcuts="letters" onSubmit={handleSubmit} xstyle={widths.md}>
-      <QuestionnaireItem name="approach" required>
-        <QuestionnaireTitle>How should the agent approach this refactor?</QuestionnaireTitle>
+      <QuestionnaireItem name="plan" required>
+        <QuestionnaireTitle>How should the agent remove the old API?</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose a strategy or write a more specific instruction.
+          Pick a plan, or write the steps you want.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="incremental">
-            Make the smallest safe change
+          <QuestionnaireChoice value="deprecate">
+            Deprecate it now, remove it later
           </QuestionnaireChoice>
-          <QuestionnaireChoice value="module">Refactor one module at a time</QuestionnaireChoice>
-          <QuestionnaireChoice value="rewrite">
-            Replace the implementation completely
+          <QuestionnaireChoice value="codemod">
+            Move every caller with a codemod
           </QuestionnaireChoice>
-          <QuestionnaireInput
-            aria-label="Another refactoring approach"
-            placeholder="Describe another approach…"
-          />
+          <QuestionnaireChoice value="remove">Remove it in one change</QuestionnaireChoice>
+          <QuestionnaireInput aria-label="Another plan" placeholder="Describe a different plan…" />
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireActions>
-        <QuestionnaireSubmit>Use this approach</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Go with this plan</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

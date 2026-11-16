@@ -25,7 +25,7 @@ export default function AlertVariants() {
       <Alert variant="success">
         <CheckCircleIcon aria-hidden="true" />
         <AlertTitle>Domain verified</AlertTitle>
-        <AlertDescription>Email from acme.com will now be delivered.</AlertDescription>
+        <AlertDescription>Email from example.com will now be delivered.</AlertDescription>
       </Alert>
       <Alert variant="warning">
         <WarningIcon aria-hidden="true" />

@@ -1,14 +1,14 @@
 ---
 title: Bubble
-description: Displays conversational content in a message bubble, with variants, alignment, grouping, reactions and collapsible content.
+description: The surface for one piece of a conversation, with variants, alignment, groups, reactions and collapsible content.
 group: Components
 ---
 
 <ComponentPreview name="bubble-demo" />
 
 `Bubble` is the surface of one piece of conversation: chat text, short
-structured output, a quoted reply, a suggestion. Avatars, names, timestamps
-and message actions belong to the turn around it, which is
+structured output, a quoted reply, a suggestion. The avatar, the sender's
+name, the time and the message actions belong to the turn around it, which is
 [Message](/docs/components/message).
 
 ## Installation
@@ -19,7 +19,7 @@ and message actions belong to the turn around it, which is
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -38,7 +38,7 @@ a [Stack](/docs/components/stack), so paste that first.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="bubble" title="components/ui/bubble.tsx" />
 
@@ -46,7 +46,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -62,7 +62,7 @@ import { Bubble, BubbleContent, BubbleReactions } from "@ui/base/bubble"
 
 ```tsx
 <Bubble>
-  <BubbleContent>I checked the registry output and removed the stale route.</BubbleContent>
+  <BubbleContent>I renamed the config key and updated the two files that read it.</BubbleContent>
   <BubbleReactions role="img" aria-label="Reaction: thumbs up">
     <span>👍</span>
   </BubbleReactions>
@@ -138,9 +138,7 @@ then takes a hover step and shows a focus ring.
 
 ```tsx
 <Bubble variant="outline" align="end">
-  <BubbleContent render={<button type="button" onClick={onReply} />}>
-    I forgot my password
-  </BubbleContent>
+  <BubbleContent render={<button type="button" onClick={onReply} />}>I can't sign in</BubbleContent>
 </Bubble>
 ```
 
@@ -163,8 +161,8 @@ first paragraph, put the rest in `CollapsibleContent`, and follow it with a
 
 ## Tooltip
 
-Put a [Tooltip](/docs/components/tooltip) in the reactions to show metadata on
-hover, such as when a message was read.
+Place a [Tooltip](/docs/components/tooltip) in the reactions for details that
+appear on hover, such as the time a message was read.
 
 <ComponentPreview name="bubble-tooltip" />
 

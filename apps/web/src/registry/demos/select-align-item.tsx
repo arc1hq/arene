@@ -15,12 +15,12 @@ import { HStack, VStack } from "@ui/base/stack"
 import { widths } from "@ui/theme/widths"
 
 const items = [
-  { label: "Select a fruit", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-  { label: "Grapes", value: "grapes" },
-  { label: "Pineapple", value: "pineapple" },
+  { label: "Select an element", value: null },
+  { label: "Hydrogen", value: "hydrogen" },
+  { label: "Helium", value: "helium" },
+  { label: "Carbon", value: "carbon" },
+  { label: "Nitrogen", value: "nitrogen" },
+  { label: "Oxygen", value: "oxygen" },
 ]
 
 export default function SelectAlignItem() {
@@ -36,8 +36,8 @@ export default function SelectAlignItem() {
         />
         <Label htmlFor="select-align-item">Align item with trigger</Label>
       </HStack>
-      <Select items={items} defaultValue="banana">
-        <SelectTrigger xstyle={widths.narrow} aria-label="Fruit">
+      <Select items={items} defaultValue="helium">
+        <SelectTrigger xstyle={widths.narrow} aria-label="Element">
           <SelectValue />
         </SelectTrigger>
         <SelectContent alignItemWithTrigger={alignItemWithTrigger}>

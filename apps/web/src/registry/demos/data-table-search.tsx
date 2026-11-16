@@ -8,11 +8,11 @@ import { widths } from "@ui/theme/widths"
 type Member = { name: string; role: string; team: string }
 
 const members: Member[] = [
-  { name: "Ada Okafor", role: "Engineer", team: "Platform" },
-  { name: "Bruno Silva", role: "Designer", team: "Growth" },
-  { name: "Chen Wei", role: "Engineer", team: "Growth" },
-  { name: "Dana Fischer", role: "Manager", team: "Platform" },
-  { name: "Elif Yilmaz", role: "Researcher", team: "Design" },
+  { name: "Ada Lovelace", role: "Engineer", team: "Platform" },
+  { name: "Grace Hopper", role: "Engineer", team: "Compilers" },
+  { name: "Alan Turing", role: "Researcher", team: "Compilers" },
+  { name: "Emmy Noether", role: "Manager", team: "Platform" },
+  { name: "Marie Curie", role: "Researcher", team: "Imaging" },
 ]
 
 const helper = createDataTableColumnHelper<Member>()

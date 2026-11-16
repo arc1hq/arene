@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: A two-state button that can be either on or off.
+description: A button that stays pressed until it is clicked again.
 group: Components
 ---
 
@@ -13,7 +13,7 @@ group: Components
 <Steps>
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex
@@ -29,14 +29,14 @@ Install [Button](/docs/components/button) for `buttonStyles` and `ButtonGroupCon
 </Step>
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="toggle" title="components/ui/toggle.tsx" />
 
 </Step>
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 </Steps>
@@ -58,7 +58,7 @@ RTL support is not included.
 
 ## Outline
 
-Use `variant="outline"` for an outline style.
+`variant="outline"` draws a border around the toggle.
 
 <ComponentPreview name="toggle-outline" />
 

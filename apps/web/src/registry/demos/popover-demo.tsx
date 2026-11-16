@@ -18,8 +18,8 @@ const styles = stylex.create({
 
 const dimensions = [
   { id: "popover-demo-width", label: "Width", value: "100%" },
-  { id: "popover-demo-max-width", label: "Max. width", value: "300px" },
-  { id: "popover-demo-height", label: "Height", value: "25px" },
+  { id: "popover-demo-max-width", label: "Max. width", value: "640px" },
+  { id: "popover-demo-height", label: "Height", value: "auto" },
   { id: "popover-demo-max-height", label: "Max. height", value: "none" },
 ]
 
@@ -30,7 +30,7 @@ export default function PopoverDemo() {
       <PopoverContent xstyle={styles.content}>
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
-          <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+          <PopoverDescription>Set the size of the selected frame.</PopoverDescription>
         </PopoverHeader>
         <FieldGroup gap={2}>
           {dimensions.map((dimension) => (

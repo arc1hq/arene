@@ -35,34 +35,34 @@ const initialItems: ChatItem[] = [
     kind: "message",
     id: "grace-1",
     sender: "Grace",
-    text: "@atlas, can you pull yesterday's error rate for the export worker?",
+    text: "@atlas, how long did last night's simulation run take?",
   },
   {
     kind: "message",
     id: "atlas-1",
     sender: "Atlas",
     agent: true,
-    text: "Errors peaked at 4.2% around 09:50 UTC and were back under 0.5% by 10:30. Most of them were retries on large CSV jobs. Marcus owns that worker, if you want a second opinion.",
+    text: "It finished in 6 h 12 min, about 40 minutes slower than last week. Most of the extra time went into mesh refinement. Emmy wrote that step, if you want a second opinion.",
   },
   {
     kind: "message",
     id: "grace-2",
     sender: "Grace",
-    text: "Good idea. Adding him now.",
+    text: "Good idea. Adding her now.",
   },
 ]
 
 const arrivals: ChatItem[] = [
-  { kind: "marker", id: "marcus-joined", text: "Marcus joined the chat" },
+  { kind: "marker", id: "emmy-joined", text: "Emmy joined the chat" },
   {
     kind: "message",
-    id: "marcus-1",
-    sender: "Marcus",
-    text: "Those retries come from the shared policy we moved to on Tuesday. I'll lower the concurrency for large jobs and post the numbers here within the hour.",
+    id: "emmy-1",
+    sender: "Emmy",
+    text: "The refinement threshold changed on Monday, so the mesh has more cells near the boundary. I'll rerun it with the old threshold and post both timings here within the hour.",
   },
 ]
 
-const actions = ["Add Marcus", "Send as Marcus"]
+const actions = ["Add Emmy", "Send as Emmy"]
 
 const styles = stylex.create({
   card: { height: "32rem" },
@@ -150,7 +150,7 @@ export default function MessageScrollerGroupChat() {
           onClick={() => setArrived((current) => current + 1)}
           xstyle={styles.send}
         >
-          {action ?? "Marcus replied"}
+          {action ?? "Emmy replied"}
         </Button>
       </CardFooter>
     </Card>

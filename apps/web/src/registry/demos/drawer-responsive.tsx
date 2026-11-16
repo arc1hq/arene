@@ -45,11 +45,11 @@ function ProfileFields() {
     <VStack gap={4}>
       <VStack gap={2}>
         <Label htmlFor="responsive-email">Email</Label>
-        <Input id="responsive-email" type="email" defaultValue="rudro@arc1.io" />
+        <Input id="responsive-email" type="email" defaultValue="lovelace@example.com" />
       </VStack>
       <VStack gap={2}>
         <Label htmlFor="responsive-username">Username</Label>
-        <Input id="responsive-username" defaultValue="@rudro" />
+        <Input id="responsive-username" defaultValue="@lovelace" />
       </VStack>
     </VStack>
   )
@@ -61,10 +61,10 @@ export default function DrawerResponsive() {
   if (isDesktop) {
     return (
       <Dialog>
-        <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+        <DialogTrigger render={<Button variant="outline" />}>Account details</DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
+            <DialogTitle>Account details</DialogTitle>
             <DialogDescription>Narrow the window to get the drawer instead.</DialogDescription>
           </DialogHeader>
           <ProfileFields />
@@ -78,10 +78,10 @@ export default function DrawerResponsive() {
 
   return (
     <Drawer showSwipeHandle>
-      <DrawerTrigger render={<Button variant="outline" />}>Edit profile</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="outline" />}>Account details</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Edit profile</DrawerTitle>
+          <DrawerTitle>Account details</DrawerTitle>
           <DrawerDescription>Widen the window to get the dialog instead.</DrawerDescription>
         </DrawerHeader>
         <VStack padding={4}>

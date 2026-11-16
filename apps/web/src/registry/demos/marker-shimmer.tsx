@@ -11,7 +11,7 @@ export default function MarkerShimmer() {
         <MarkerContent xstyle={shimmerStyles.base}>Thinking…</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
-        <MarkerContent xstyle={shimmerStyles.base}>Reading 4 files</MarkerContent>
+        <MarkerContent xstyle={shimmerStyles.base}>Searching the docs</MarkerContent>
       </Marker>
     </VStack>
   )

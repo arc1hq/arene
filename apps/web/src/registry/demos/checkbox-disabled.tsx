@@ -4,7 +4,7 @@ export default function CheckboxDisabled() {
   return (
     <Field orientation="horizontal" disabled>
       <Checkbox name="notifications" />
-      <FieldLabel>Enable notifications</FieldLabel>
+      <FieldLabel>Send weekly summaries</FieldLabel>
     </Field>
   )
 }

@@ -30,14 +30,14 @@ const styles = stylex.create({
 })
 
 const items = [
-  { title: "Update the Q4 revenue projection", owner: "Sarah", due: "20 Feb" },
-  { title: "Schedule the vendor review", owner: "Mike", due: "22 Feb" },
-  { title: "Draft the headcount proposal", owner: "Lisa", due: "25 Feb" },
-  { title: "Review the marketing allocation", owner: "James", due: "28 Feb" },
-  { title: "Write the customer success playbook", owner: "Sarah", due: "1 Mar" },
-  { title: "Segment the NPS survey by account size", owner: "James", due: "3 Mar" },
-  { title: "Kick off the retention task force", owner: "Mike", due: "5 Mar" },
-  { title: "Finalise the Q4 content calendar", owner: "Lisa", due: "7 Mar" },
+  { title: "Update the Q4 revenue projection", owner: "Ada", due: "20 Feb" },
+  { title: "Schedule the vendor review", owner: "Alan", due: "22 Feb" },
+  { title: "Draft the headcount proposal", owner: "Emmy", due: "25 Feb" },
+  { title: "Review the marketing allocation", owner: "Grace", due: "28 Feb" },
+  { title: "Write the customer success playbook", owner: "Ada", due: "1 Mar" },
+  { title: "Segment the NPS survey by account size", owner: "Grace", due: "3 Mar" },
+  { title: "Kick off the retention task force", owner: "Alan", due: "5 Mar" },
+  { title: "Finalise the Q4 content calendar", owner: "Emmy", due: "7 Mar" },
 ]
 
 export default function DialogStickyFooterDemo() {

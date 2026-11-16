@@ -8,7 +8,7 @@ export default function TextareaDemo() {
   return (
     <VStack gap={2} xstyle={widths.sm}>
       <Label htmlFor="textarea-demo-message">Message</Label>
-      <Textarea id="textarea-demo-message" placeholder="Type your message here." />
+      <Textarea id="textarea-demo-message" placeholder="Write a message to the lab." />
       <Text size="sm" tone="muted">
         The box grows as you type.
       </Text>

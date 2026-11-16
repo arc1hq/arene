@@ -5,11 +5,11 @@ import { DataTable, createDataTableColumnHelper, useDataTable } from "@ui/base/d
 type Invoice = { id: string; customer: string; status: string; total: number }
 
 const invoices: Invoice[] = [
-  { id: "INV-1042", customer: "Northwind", status: "Paid", total: 1250 },
-  { id: "INV-1043", customer: "Globex", status: "Pending", total: 480 },
-  { id: "INV-1044", customer: "Initech", status: "Overdue", total: 2100 },
-  { id: "INV-1045", customer: "Umbrella", status: "Paid", total: 760 },
-  { id: "INV-1046", customer: "Hooli", status: "Pending", total: 95 },
+  { id: "INV-1042", customer: "Euler Labs", status: "Paid", total: 1250 },
+  { id: "INV-1043", customer: "Kepler Optics", status: "Pending", total: 480 },
+  { id: "INV-1044", customer: "Gauss & Co", status: "Overdue", total: 2100 },
+  { id: "INV-1045", customer: "Curie Studio", status: "Paid", total: 760 },
+  { id: "INV-1046", customer: "Noether Group", status: "Pending", total: 95 },
 ]
 
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })

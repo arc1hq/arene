@@ -19,7 +19,7 @@ reply, a reasoning step or a tool call can sit in the same place.
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -39,7 +39,7 @@ the avatar slot.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="message" title="components/ui/message.tsx" />
 
@@ -47,7 +47,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -67,12 +67,12 @@ import { Message, MessageAvatar, MessageContent } from "@ui/base/message"
 <Message>
   <MessageAvatar>
     <Avatar>
-      <AvatarFallback>CN</AvatarFallback>
+      <AvatarFallback>AL</AvatarFallback>
     </Avatar>
   </MessageAvatar>
   <MessageContent>
     <Bubble variant="secondary">
-      <BubbleContent>How can I help you today?</BubbleContent>
+      <BubbleContent>I reran the benchmark on both machines.</BubbleContent>
     </Bubble>
   </MessageContent>
 </Message>
@@ -89,7 +89,7 @@ Message
 └── MessageFooter
 ```
 
-Use `MessageGroup` to stack consecutive messages from the same sender:
+`MessageGroup` stacks back-to-back messages from one sender:
 
 ```text
 MessageGroup
@@ -118,7 +118,7 @@ down. With `align="end"` it moves to the end.
 
 ## Group
 
-Use `MessageGroup` to stack consecutive messages from the same sender. Put an
+`MessageGroup` stacks back-to-back messages from one sender. Put an
 empty `MessageAvatar` on the earlier messages so they line up with the avatar
 on the last one. `gap` takes a step on the spacing scale and defaults to `1`.
 
@@ -126,8 +126,8 @@ on the last one. `gap` takes a step on the spacing scale and defaults to `1`.
 
 ## Header and footer
 
-Use `MessageHeader` for a sender name and `MessageFooter` for metadata such as
-a delivery or read status. Both are indented to line up with the text inside a
+`MessageHeader` holds the sender's name, and `MessageFooter` holds details such
+as whether the message was delivered or read. Both are indented to line up with the text inside a
 bubble, `ghost` included.
 
 <ComponentPreview name="message-header-footer" />
@@ -161,9 +161,9 @@ does.
 `Message` is a presentational layout. Accessibility comes from what you put
 in it.
 
-### Label icon-only actions
+### Icon-only actions
 
-Footer actions are usually icon-only, so give each one an `aria-label`.
+Most footer actions show only an icon. Each one needs an `aria-label`.
 
 ```tsx
 <MessageFooter>
@@ -181,7 +181,7 @@ appears.
 
 ```tsx
 <Marker role="status">
-  <MarkerContent>Checking the logs...</MarkerContent>
+  <MarkerContent>Rerunning the benchmark...</MarkerContent>
 </Marker>
 ```
 

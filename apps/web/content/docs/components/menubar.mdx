@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: Provides a persistent set of application commands.
+description: A row of menus that stays on screen and holds an application's commands.
 group: Components
 ---
 
@@ -13,7 +13,7 @@ group: Components
 <Steps>
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex
@@ -27,14 +27,14 @@ Set up the token layer and the StyleX compiler from [Installation](/docs/install
 </Step>
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="menubar" title="components/ui/menubar.tsx" />
 
 </Step>
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 </Steps>
@@ -63,13 +63,13 @@ import {
     <MenubarContent>
       <MenubarGroup>
         <MenubarItem>
-          New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+          New Document <MenubarShortcut>⌘N</MenubarShortcut>
         </MenubarItem>
-        <MenubarItem>New Window</MenubarItem>
+        <MenubarItem>Open...</MenubarItem>
       </MenubarGroup>
       <MenubarSeparator />
       <MenubarGroup>
-        <MenubarItem>Share</MenubarItem>
+        <MenubarItem>Export</MenubarItem>
         <MenubarItem>Print</MenubarItem>
       </MenubarGroup>
     </MenubarContent>
@@ -77,11 +77,11 @@ import {
 </Menubar>
 ```
 
-RTL support is not included.
+The menubar supports left-to-right layouts only.
 
 ## Composition
 
-Use the following composition to build a `Menubar`:
+A `Menubar` is built from these parts.
 
 ```text
 Menubar
@@ -121,25 +121,27 @@ Menubar
 
 ## Checkbox
 
-Use `MenubarCheckboxItem` for toggleable options.
+`MenubarCheckboxItem` turns an option on or off and shows a check while it is on.
 
 <ComponentPreview name="menubar-checkbox" />
 
 ## Radio
 
-Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.
+Put `MenubarRadioItem`s in a `MenubarRadioGroup` when only one option can be on
+at a time.
 
 <ComponentPreview name="menubar-radio" />
 
 ## Submenu
 
-Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.
+Nest a menu in a `MenubarSub`. `MenubarSubTrigger` is the row that opens it,
+and `MenubarSubContent` holds its items.
 
 <ComponentPreview name="menubar-submenu" />
 
 ## With icons
 
-Add icons to `MenubarItem`.
+Place an icon before an item's label. The item sizes it.
 
 <ComponentPreview name="menubar-icons" />
 

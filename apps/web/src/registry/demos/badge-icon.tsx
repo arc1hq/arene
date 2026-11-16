@@ -8,10 +8,10 @@ export default function BadgeWithIcon() {
     <HStack align="center" gap={2} wrap="wrap">
       <Badge variant="secondary" iconPosition="start">
         <SealCheckIcon aria-hidden="true" />
-        Verified
+        Peer reviewed
       </Badge>
       <Badge variant="outline" iconPosition="end">
-        Bookmark
+        Saved
         <BookmarkSimpleIcon aria-hidden="true" />
       </Badge>
     </HStack>

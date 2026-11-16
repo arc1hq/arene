@@ -12,23 +12,23 @@ export default function SeparatorList() {
   return (
     <VStack gap={2} xstyle={styles.root}>
       <HStack render={<dl />} justify="between" align="center">
-        <dt>Item 1</dt>
+        <dt>Version</dt>
         <Text render={<dd />} tone="muted">
-          Value 1
+          2.4.0
         </Text>
       </HStack>
       <Separator />
       <HStack render={<dl />} justify="between" align="center">
-        <dt>Item 2</dt>
+        <dt>Released</dt>
         <Text render={<dd />} tone="muted">
-          Value 2
+          May 12, 2025
         </Text>
       </HStack>
       <Separator />
       <HStack render={<dl />} justify="between" align="center">
-        <dt>Item 3</dt>
+        <dt>License</dt>
         <Text render={<dd />} tone="muted">
-          Value 3
+          MIT
         </Text>
       </HStack>
     </VStack>

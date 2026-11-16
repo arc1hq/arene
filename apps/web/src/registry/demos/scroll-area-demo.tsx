@@ -21,13 +21,13 @@ const styles = stylex.create({
   },
 })
 
-const tags = Array.from({ length: 50 }).map((_, i, a) => `v1.2.0-beta.${a.length - i}`)
+const tags = Array.from({ length: 50 }).map((_, i, a) => `v0.${a.length - i}.0`)
 
 export default function ScrollAreaDemo() {
   return (
     <ScrollArea xstyle={styles.area}>
       <VStack padding={4} gap={4}>
-        <h4 {...stylex.props(styles.heading)}>Tags</h4>
+        <h4 {...stylex.props(styles.heading)}>Releases</h4>
         <VStack gap={2}>
           {tags.map((tag) => (
             <div key={tag} {...stylex.props(styles.tag)}>

@@ -47,7 +47,7 @@ export default function QuestionnaireAnimated() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Agent workflow saved",
+      title: "Run settings saved",
       description: items.map(({ name }) => answers.get(name)).join(" · "),
     })
   }
@@ -56,41 +56,39 @@ export default function QuestionnaireAnimated() {
     <Questionnaire items={items} onSubmit={handleSubmit} xstyle={widths.md}>
       <QuestionnaireProgress />
       <QuestionnaireItem name="task" required xstyle={styles.item}>
-        <QuestionnaireTitle>What should the agent do?</QuestionnaireTitle>
-        <QuestionnaireDescription>Choose the task for this run.</QuestionnaireDescription>
+        <QuestionnaireTitle>Which job is this run for?</QuestionnaireTitle>
+        <QuestionnaireDescription>Pick one job per run.</QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="implement">
-            Implement the requested change
-          </QuestionnaireChoice>
-          <QuestionnaireChoice value="debug">Debug the current behavior</QuestionnaireChoice>
-          <QuestionnaireChoice value="review">Review the implementation</QuestionnaireChoice>
+          <QuestionnaireChoice value="investigate">Investigate a bug report</QuestionnaireChoice>
+          <QuestionnaireChoice value="upgrade">Upgrade a dependency</QuestionnaireChoice>
+          <QuestionnaireChoice value="document">Write the missing docs</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="review" required xstyle={styles.item}>
-        <QuestionnaireTitle>How should the work be reviewed?</QuestionnaireTitle>
-        <QuestionnaireDescription>Select the verification depth.</QuestionnaireDescription>
+        <QuestionnaireTitle>How should the agent check its work?</QuestionnaireTitle>
+        <QuestionnaireDescription>Pick how far the checks go.</QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="targeted">Targeted checks</QuestionnaireChoice>
-          <QuestionnaireChoice value="complete">Complete test suite</QuestionnaireChoice>
-          <QuestionnaireChoice value="manual">Tests and manual QA</QuestionnaireChoice>
+          <QuestionnaireChoice value="types">Type check only</QuestionnaireChoice>
+          <QuestionnaireChoice value="unit">Type check and unit tests</QuestionnaireChoice>
+          <QuestionnaireChoice value="e2e">Every test, end to end</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="delivery" required xstyle={styles.item}>
-        <QuestionnaireTitle>How should the result be delivered?</QuestionnaireTitle>
-        <QuestionnaireDescription>Choose the final handoff format.</QuestionnaireDescription>
+        <QuestionnaireTitle>Where should the result go?</QuestionnaireTitle>
+        <QuestionnaireDescription>Pick where the agent hands off.</QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
-          <QuestionnaireChoice value="diff">Summary and changed files</QuestionnaireChoice>
-          <QuestionnaireChoice value="handoff">Detailed review handoff</QuestionnaireChoice>
+          <QuestionnaireChoice value="comment">A comment on the issue</QuestionnaireChoice>
+          <QuestionnaireChoice value="branch">A pushed branch</QuestionnaireChoice>
+          <QuestionnaireChoice value="draft">A draft pull request</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Save settings</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

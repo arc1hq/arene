@@ -33,18 +33,18 @@ type Payment = {
 }
 
 const payments: Payment[] = [
-  { id: "pay_7f3k", amount: 316, status: "succeeded", email: "ken99@example.com" },
-  { id: "pay_2m8q", amount: 242, status: "succeeded", email: "abe45@example.com" },
-  { id: "pay_9x1d", amount: 837, status: "processing", email: "monserrat44@example.com" },
-  { id: "pay_4c6v", amount: 874, status: "succeeded", email: "silas22@example.com" },
-  { id: "pay_8b2n", amount: 721, status: "failed", email: "carmella@example.com" },
-  { id: "pay_1h5t", amount: 128.5, status: "pending", email: "orin.k@example.com" },
-  { id: "pay_6r9w", amount: 64, status: "succeeded", email: "lena.m@example.com" },
-  { id: "pay_3j7p", amount: 1250, status: "processing", email: "devon@example.com" },
-  { id: "pay_5s4z", amount: 19.99, status: "failed", email: "priya.r@example.com" },
-  { id: "pay_0y8e", amount: 432, status: "pending", email: "tomas@example.com" },
-  { id: "pay_7u2a", amount: 590, status: "succeeded", email: "noor.a@example.com" },
-  { id: "pay_2g6l", amount: 77.25, status: "succeeded", email: "jules@example.com" },
+  { id: "pay_7f3k", amount: 316, status: "succeeded", email: "euler@example.com" },
+  { id: "pay_2m8q", amount: 242, status: "succeeded", email: "gauss@example.com" },
+  { id: "pay_9x1d", amount: 837, status: "processing", email: "noether@example.com" },
+  { id: "pay_4c6v", amount: 874, status: "succeeded", email: "curie@example.com" },
+  { id: "pay_8b2n", amount: 721, status: "failed", email: "turing@example.com" },
+  { id: "pay_1h5t", amount: 128.5, status: "pending", email: "riemann@example.com" },
+  { id: "pay_6r9w", amount: 64, status: "succeeded", email: "hopper@example.com" },
+  { id: "pay_3j7p", amount: 1250, status: "processing", email: "ramanujan@example.com" },
+  { id: "pay_5s4z", amount: 19.99, status: "failed", email: "fermat@example.com" },
+  { id: "pay_0y8e", amount: 432, status: "pending", email: "kepler@example.com" },
+  { id: "pay_7u2a", amount: 590, status: "succeeded", email: "newton@example.com" },
+  { id: "pay_2g6l", amount: 77.25, status: "succeeded", email: "galois@example.com" },
 ]
 
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
@@ -61,13 +61,13 @@ function PaymentActions({ payment }: { payment: Payment }) {
         <DropdownMenuGroup>
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => navigator.clipboard.writeText(payment.id)}>
-            Copy payment ID
+            Copy ID
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>View customer</DropdownMenuItem>
-          <DropdownMenuItem>View payment details</DropdownMenuItem>
+          <DropdownMenuItem>Open payer</DropdownMenuItem>
+          <DropdownMenuItem>Download receipt</DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

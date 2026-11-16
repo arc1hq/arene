@@ -23,14 +23,14 @@ const styles = stylex.create({
 type Upload = { name: string; meta: string } & ({ icon: Icon } | { src: string })
 
 const uploads: Upload[] = [
-  { name: "briefing-notes.pdf", meta: "PDF · 1.4 MB", icon: FileTextIcon },
+  { name: "lecture-notes.pdf", meta: "PDF · 1.2 MB", icon: FileTextIcon },
   {
-    name: "workspace.png",
-    meta: "PNG · 820 KB",
+    name: "office-corridor.png",
+    meta: "PNG · 760 KB",
     src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=120&auto=format&fit=crop&q=80",
   },
-  { name: "customers.csv", meta: "CSV · 18 KB", icon: TableIcon },
-  { name: "renderer.tsx", meta: "TSX · 12 KB", icon: FileCodeIcon },
+  { name: "measurements.csv", meta: "CSV · 24 KB", icon: TableIcon },
+  { name: "solver.tsx", meta: "TSX · 14 KB", icon: FileCodeIcon },
 ]
 
 export default function AttachmentGroupDemo() {

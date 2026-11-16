@@ -22,7 +22,7 @@ export default function ToggleGroupFontWeightSelector() {
   const [fontWeight, setFontWeight] = useState<keyof typeof weights>("normal")
   return (
     <Field>
-      <FieldTitle id={id}>Font Weight</FieldTitle>
+      <FieldTitle id={id}>Font weight</FieldTitle>
       <ToggleGroup
         aria-labelledby={id}
         value={[fontWeight]}
@@ -44,9 +44,7 @@ export default function ToggleGroupFontWeightSelector() {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <FieldDescription>
-        Use <code>font-{fontWeight}</code> to set the font weight.
-      </FieldDescription>
+      <FieldDescription>Body text is set in the {fontWeight} weight.</FieldDescription>
     </Field>
   )
 }

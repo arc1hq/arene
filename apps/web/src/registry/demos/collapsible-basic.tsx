@@ -23,13 +23,13 @@ export default function CollapsibleBasic() {
       <CardContent>
         <Collapsible>
           <CollapsibleTrigger render={<Button variant="ghost" xstyle={styles.trigger} />}>
-            Product details
+            Release notes
             <CaretDownIcon aria-hidden="true" {...stylex.props(collapsibleStyles.chevron)} />
           </CollapsibleTrigger>
           <CollapsibleContent xstyle={styles.content}>
             <VStack gap={2} align="start">
-              <p>This panel can be expanded or collapsed to reveal additional content.</p>
-              <Button size="xs">Learn More</Button>
+              <p>Version 2.4 adds offline editing and fixes sync on slow networks.</p>
+              <Button size="xs">Learn more</Button>
             </VStack>
           </CollapsibleContent>
         </Collapsible>

@@ -17,16 +17,16 @@ export default function FieldResponsive() {
     <form {...stylex.props(widths.lg)} onSubmit={(event) => event.preventDefault()}>
       <Fieldset>
         <FieldsetLegend>Profile</FieldsetLegend>
-        <FieldDescription>Fill in your profile information.</FieldDescription>
+        <FieldDescription>This is how other researchers see you.</FieldDescription>
         <FieldGroup>
           <Field orientation="responsive">
             <FieldContent>
               <FieldLabel>Name</FieldLabel>
-              <FieldDescription>Provide your full name for identification</FieldDescription>
+              <FieldDescription>Your name as it appears on your papers</FieldDescription>
             </FieldContent>
             <Input
               id="profile-name"
-              placeholder="Evil Rabbit"
+              placeholder="Ada Lovelace"
               required
               xstyle={fieldStyles.control}
             />

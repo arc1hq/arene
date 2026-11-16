@@ -12,17 +12,17 @@ import {
   CommandList,
   CommandShortcut,
 } from "@ui/base/command"
-import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard"
+import { BellIcon } from "@phosphor-icons/react/dist/csr/Bell"
 import { GearIcon } from "@phosphor-icons/react/dist/csr/Gear"
-import { UserIcon } from "@phosphor-icons/react/dist/csr/User"
+import { UsersIcon } from "@phosphor-icons/react/dist/csr/Users"
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 
 type Action = { value: string; label: string; icon: PhosphorIcon; shortcut: string }
 
 const settings: Action[] = [
-  { value: "profile", label: "Profile", icon: UserIcon, shortcut: "⌘P" },
-  { value: "billing", label: "Billing", icon: CreditCardIcon, shortcut: "⌘B" },
-  { value: "settings", label: "Settings", icon: GearIcon, shortcut: "⌘S" },
+  { value: "members", label: "Members", icon: UsersIcon, shortcut: "⌘M" },
+  { value: "notifications", label: "Notifications", icon: BellIcon, shortcut: "⇧⌘N" },
+  { value: "preferences", label: "Preferences", icon: GearIcon, shortcut: "⌘," },
 ]
 
 export default function CommandShortcuts() {
@@ -31,7 +31,7 @@ export default function CommandShortcuts() {
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        Open Menu
+        Open palette
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command items={settings}>

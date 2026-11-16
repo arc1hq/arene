@@ -11,13 +11,13 @@ export default function MarkerStatus() {
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>Compacting conversation</MarkerContent>
+        <MarkerContent>Summarising earlier messages</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>Running tests</MarkerContent>
+        <MarkerContent>Running 48 tests</MarkerContent>
       </Marker>
     </VStack>
   )

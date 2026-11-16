@@ -20,7 +20,7 @@ const styles = stylex.create({
   failed: { color: color.destructive },
 })
 
-const reply = "The install failure is coming from the workspace package."
+const reply = "The checksum fails because the cached copy of the archive is stale."
 
 function MessageAction({ label, ...props }: ComponentProps<typeof Button> & { label: string }) {
   return (
@@ -83,7 +83,7 @@ export default function MessageActions() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>Okay, drop me a link. Taking a look...</BubbleContent>
+            <BubbleContent>I&apos;ll clear the cache and run it again.</BubbleContent>
           </Bubble>
         </MessageContent>
         <MessageFooter>

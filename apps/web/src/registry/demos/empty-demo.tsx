@@ -22,15 +22,15 @@ export default function EmptyDemo() {
         <EmptyMedia variant="icon">
           <FolderSimpleIcon aria-hidden="true" />
         </EmptyMedia>
-        <EmptyTitle>No projects yet</EmptyTitle>
+        <EmptyTitle>No notebooks yet</EmptyTitle>
         <EmptyDescription>
-          You haven&apos;t created any projects yet. Get started by creating your first project.
+          Notebooks you write or import show up here. Start from a blank page or a template.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <HStack gap={2}>
-          <Button>Create project</Button>
-          <Button variant="outline">Import project</Button>
+          <Button>New notebook</Button>
+          <Button variant="outline">Import notebook</Button>
         </HStack>
       </EmptyContent>
     </Empty>

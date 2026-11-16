@@ -18,7 +18,7 @@ export default function InputRequired() {
           *
         </span>
       </Label>
-      <Input id="input-required-name" placeholder="Acme" required />
+      <Input id="input-required-name" placeholder="Euler Labs" required />
     </VStack>
   )
 }

@@ -42,8 +42,8 @@ export default function DrawerDemo() {
       <DrawerTrigger render={<Button variant="outline" />}>Open drawer</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Move goal</DrawerTitle>
-          <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+          <DrawerTitle>Writing goal</DrawerTitle>
+          <DrawerDescription>Set how many words you want to write each day.</DrawerDescription>
         </DrawerHeader>
         <VStack gap={6} padding={4} xstyle={styles.body}>
           <HStack align="center" justify="between" gap={4}>
@@ -59,7 +59,7 @@ export default function DrawerDemo() {
             <VStack align="center" gap={0.5}>
               <span {...stylex.props(styles.goal)}>{goal}</span>
               <Text size="xs" tone="muted">
-                calories / day
+                words / day
               </Text>
             </VStack>
             <Button

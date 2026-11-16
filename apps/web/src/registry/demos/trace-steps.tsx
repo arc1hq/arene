@@ -21,7 +21,7 @@ export default function TraceSteps() {
     <TraceCollapsible defaultOpen xstyle={widths.sm}>
       <TraceCollapsibleTrigger>
         <TraceLine status="running">
-          <TraceTitle>Looking into the slow deploy</TraceTitle>
+          <TraceTitle>Looking into the flaky date test</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
@@ -32,13 +32,13 @@ export default function TraceSteps() {
                 <TraceIcon>
                   <MagnifyingGlassIcon />
                 </TraceIcon>
-                <TraceTitle>Searched for the checkout build log</TraceTitle>
+                <TraceTitle>Searched for the failing test name</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent>
               <HStack gap={1.5} wrap="wrap">
-                <Badge variant="secondary">vercel.com</Badge>
-                <Badge variant="secondary">github.com</Badge>
+                <Badge variant="secondary">vitest.dev</Badge>
+                <Badge variant="secondary">developer.mozilla.org</Badge>
               </HStack>
             </TraceCollapsibleContent>
           </TraceCollapsible>
@@ -46,7 +46,7 @@ export default function TraceSteps() {
             <TraceIcon>
               <FileTextIcon />
             </TraceIcon>
-            <TraceTitle>Read the last twelve deploys</TraceTitle>
+            <TraceTitle>Read the last ten CI runs</TraceTitle>
             <TraceIcon>
               <CaretRightIcon />
             </TraceIcon>
@@ -57,13 +57,13 @@ export default function TraceSteps() {
                 <TraceIcon>
                   <MagnifyingGlassIcon />
                 </TraceIcon>
-                <TraceTitle>Searching for the cache key</TraceTitle>
+                <TraceTitle>Searching for timeZone</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent>
               <CodeBlock defaultWrap>
                 <Pre>
-                  <code>cache key image optimization</code>
+                  <code>timeZone toLocaleDateString</code>
                 </Pre>
               </CodeBlock>
             </TraceCollapsibleContent>

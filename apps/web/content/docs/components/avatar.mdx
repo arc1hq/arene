@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: An image element with a fallback for representing the user.
+description: A person's picture, with initials shown while it loads or if it fails.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -32,7 +32,7 @@ sizes the icon inside a badge or a count.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="avatar" title="components/ui/avatar.tsx" />
 
@@ -40,7 +40,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -134,7 +134,7 @@ An icon works in the count too.
 
 ## Sizes
 
-Use the `size` prop to change the size of the avatar. `AvatarGroup` takes the
+`size` picks one of three diameters. `AvatarGroup` takes the
 same prop and sizes every member that does not name its own.
 
 <ComponentPreview name="avatar-size" />

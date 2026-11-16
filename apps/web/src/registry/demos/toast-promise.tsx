@@ -5,19 +5,19 @@ export default function ToastPromise() {
   function showToast() {
     toast.promise(
       new Promise<{ name: string }>((resolve) => {
-        window.setTimeout(() => resolve({ name: "Event" }), 2000)
+        window.setTimeout(() => resolve({ name: "Page" }), 2000)
       }),
       {
-        loading: "Creating event…",
-        success: (data) => `${data.name} created.`,
-        error: "Could not create event.",
+        loading: "Publishing page…",
+        success: (data) => `${data.name} published.`,
+        error: "Could not publish page.",
       },
     )
   }
 
   return (
     <Button variant="outline" onClick={showToast}>
-      Create event
+      Publish page
     </Button>
   )
 }

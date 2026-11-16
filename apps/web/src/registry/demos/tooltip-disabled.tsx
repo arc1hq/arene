@@ -14,7 +14,7 @@ export default function TooltipDisabled() {
           Disabled
         </Button>
       </TooltipTrigger>
-      <TooltipContent>This feature is currently unavailable</TooltipContent>
+      <TooltipContent>Ask a workspace admin to turn this on</TooltipContent>
     </Tooltip>
   )
 }

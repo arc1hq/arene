@@ -23,7 +23,7 @@ export default function QuestionnaireConditional() {
   const items = useMemo(
     () => [
       { name: "runtime", required: true },
-      { name: "environment", required: true, disabled: runtime !== "cloud" },
+      { name: "size", required: true, disabled: runtime !== "remote" },
       { name: "approval", required: true },
     ],
     [runtime],
@@ -33,10 +33,10 @@ export default function QuestionnaireConditional() {
     event.preventDefault()
     const answers = new FormData(event.currentTarget)
     toast.add({
-      title: "Execution plan saved",
-      description: `Runtime: ${answers.get("runtime")} · Environment: ${
-        answers.get("environment") ?? "Not applicable"
-      } · Approval: ${answers.get("approval")}`,
+      title: "Run setup saved",
+      description: `Machine: ${answers.get("runtime")} · Size: ${
+        answers.get("size") ?? "Not applicable"
+      } · Pause: ${answers.get("approval")}`,
     })
   }
 
@@ -44,9 +44,9 @@ export default function QuestionnaireConditional() {
     <Questionnaire items={items} onSubmit={handleSubmit} xstyle={widths.md}>
       <QuestionnaireProgress />
       <QuestionnaireItem name="runtime" required>
-        <QuestionnaireTitle>Where should the agent run?</QuestionnaireTitle>
+        <QuestionnaireTitle>Which machine should the agent use?</QuestionnaireTitle>
         <QuestionnaireDescription>
-          A cloud run adds an environment question to this flow.
+          Picking a remote machine adds a question about its size.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice
@@ -54,40 +54,40 @@ export default function QuestionnaireConditional() {
             checked={runtime === "local"}
             onChange={() => setRuntime("local")}
           >
-            Local workspace
+            This computer
           </QuestionnaireChoice>
           <QuestionnaireChoice
-            value="cloud"
-            checked={runtime === "cloud"}
-            onChange={() => setRuntime("cloud")}
+            value="remote"
+            checked={runtime === "remote"}
+            onChange={() => setRuntime("remote")}
           >
-            Cloud workspace
+            A remote machine
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
-      <QuestionnaireItem name="environment" required disabled={runtime !== "cloud"}>
-        <QuestionnaireTitle>Which cloud environment should it use?</QuestionnaireTitle>
+      <QuestionnaireItem name="size" required disabled={runtime !== "remote"}>
+        <QuestionnaireTitle>How large should the machine be?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="preview">Preview</QuestionnaireChoice>
-          <QuestionnaireChoice value="staging">Staging</QuestionnaireChoice>
-          <QuestionnaireChoice value="isolated">Isolated sandbox</QuestionnaireChoice>
+          <QuestionnaireChoice value="small">2 cores, 4 GB</QuestionnaireChoice>
+          <QuestionnaireChoice value="medium">4 cores, 16 GB</QuestionnaireChoice>
+          <QuestionnaireChoice value="large">16 cores, 64 GB</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireItem name="approval" required>
-        <QuestionnaireTitle>When should the agent ask for approval?</QuestionnaireTitle>
+        <QuestionnaireTitle>When should the agent stop and check with you?</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="writes">Before writing files</QuestionnaireChoice>
-          <QuestionnaireChoice value="commands">Before running commands</QuestionnaireChoice>
-          <QuestionnaireChoice value="sensitive">Only for sensitive actions</QuestionnaireChoice>
+          <QuestionnaireChoice value="install">Before installing packages</QuestionnaireChoice>
+          <QuestionnaireChoice value="push">Before pushing commits</QuestionnaireChoice>
+          <QuestionnaireChoice value="never">Never, run to the end</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext />
-        <QuestionnaireSubmit>Save execution plan</QuestionnaireSubmit>
+        <QuestionnaireSubmit>Save setup</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

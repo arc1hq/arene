@@ -19,20 +19,18 @@ export default function SheetDemo() {
       <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Edit profile</SheetTitle>
-          <SheetDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </SheetDescription>
+          <SheetTitle>Profile</SheetTitle>
+          <SheetDescription>Update your name and username, then save.</SheetDescription>
         </SheetHeader>
         <VStack grow paddingInline={4}>
           <FieldGroup gap={6}>
             <Field>
               <FieldLabel>Name</FieldLabel>
-              <Input id="sheet-demo-name" defaultValue="Pedro Duarte" />
+              <Input id="sheet-demo-name" defaultValue="Ada Lovelace" />
             </Field>
             <Field>
               <FieldLabel>Username</FieldLabel>
-              <Input id="sheet-demo-username" defaultValue="@peduarte" />
+              <Input id="sheet-demo-username" defaultValue="@lovelace" />
             </Field>
           </FieldGroup>
         </VStack>

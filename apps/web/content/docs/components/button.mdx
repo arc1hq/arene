@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Displays a button or a component that looks like a button.
+description: A button for actions, with styles that a link can reuse.
 group: Components
 ---
 
@@ -14,7 +14,7 @@ group: Components
 
 <Step>
 
-Install the following dependencies:
+Install the packages it imports:
 
 ```bash
 npm install @base-ui/react @stylexjs/stylex clsx
@@ -34,7 +34,7 @@ while its menu is open.
 
 <Step>
 
-Copy and paste the following code into your project.
+Paste this source into the file named in its title.
 
 <ComponentSource name="button" title="components/ui/button.tsx" />
 
@@ -42,7 +42,7 @@ Copy and paste the following code into your project.
 
 <Step>
 
-Update the import paths to match your project setup.
+Change the `@/` imports if your project uses different aliases.
 
 </Step>
 
@@ -62,7 +62,7 @@ import { Button } from "@ui/base/button"
 
 ## Variants
 
-Use the `variant` prop to change the visual style. `default` is the primary
+Pick a style with `variant`. `default` is the primary
 action. `outline` is the raised neutral key for everyday actions, Cancel and
 Close among them. `secondary` is a flat grey fill for actions that should stay
 quiet, and `ghost` has no fill until it is hovered.
@@ -71,7 +71,7 @@ quiet, and `ghost` has no fill until it is hovered.
 
 ## Size
 
-Use the `size` prop to change the size of the button.
+`size` sets the button's height and padding.
 
 <ComponentPreview name="button-size" />
 
