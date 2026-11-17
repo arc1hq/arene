@@ -4,22 +4,15 @@ import { CURSOR_COLOR, CURSORS, type Vec } from "@/components/assembly/contract"
 import { CURSOR_SHAPE, piecePath, poseTransform } from "@/components/assembly/geometry"
 
 const PATH = piecePath(CURSOR_SHAPE)
-const SIZE = 13
-const SPEED = 360
-const MARGIN = 32
-const BANK = 0.3
+const SIZE = 12
+const SPEED = 200
+const SLOW = 0.45
+const ORBIT = 20
+const MARGIN = 24
+const STEP = 2
+const BANK = 0.35
 const FIRST: [number, number] = [5000, 9000]
 const EVERY: [number, number] = [30000, 60000]
-
-type Flight = {
-  start: number
-  dir: 1 | -1
-  width: number
-  y: number
-  amp: number
-  wave: number
-  phase: number
-}
 
 const styles = stylex.create({
   sky: {
@@ -33,28 +26,44 @@ const styles = stylex.create({
 })
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a)
+const heading = (a: DOMPoint, b: DOMPoint) => Math.atan2(b.y - a.y, b.x - a.x)
+const wrap = (r: number) => Math.atan2(Math.sin(r), Math.cos(r))
 
-function pose(f: Flight, s: number) {
-  const k = (2 * Math.PI) / f.wave
-  const arg = k * s + f.phase
-  const hx = f.dir
-  const hy = f.amp * k * Math.cos(arg)
-  return {
-    x: f.dir > 0 ? s - MARGIN : f.width + MARGIN - s,
-    y: f.y + f.amp * Math.sin(arg),
-    angle: (Math.atan2(hy, hx) * 180) / Math.PI + 90,
-    breadth: 1 - BANK * Math.abs(Math.sin(arg)),
-  }
+function route(sky: DOMRect, mark: DOMRect) {
+  const fx = mark.left - sky.left + mark.width / 2
+  const fy = mark.top - sky.top + mark.height / 2
+  const over = Math.random() < 0.5
+  const py = over ? fy - ORBIT : fy + ORBIT
+  const sweep = over ? 0 : 1
+  const arc = (y: number) => `A${ORBIT} ${ORBIT} 0 0 ${sweep} ${fx} ${y}`
+  const enter = sky.height * rnd(0.25, 0.75)
+  const leave = sky.height * rnd(0.25, 0.75)
+  return [
+    `M${sky.width + MARGIN} ${enter}`,
+    `C${Math.max(sky.width * 0.6, fx + ORBIT * 2.5)} ${enter} ${fx + ORBIT * 2.5} ${py} ${fx} ${py}`,
+    arc(2 * fy - py),
+    arc(py),
+    `C${fx - ORBIT * 1.5} ${py} ${-MARGIN / 2} ${leave} ${-MARGIN} ${leave}`,
+  ].join("")
 }
 
-export function PaperPlane({ watch }: { watch?: RefObject<Vec | null> }) {
+export function PaperPlane({
+  around,
+  watch,
+}: {
+  around: RefObject<Element | null>
+  watch?: RefObject<Vec | null>
+}) {
   const svgRef = useRef<SVGSVGElement>(null)
+  const trackRef = useRef<SVGPathElement>(null)
   const planeRef = useRef<SVGPathElement>(null)
 
   useEffect(() => {
     const svg = svgRef.current
+    const track = trackRef.current
     const plane = planeRef.current
-    if (!svg || !plane || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!svg || !track || !plane) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     let timer: ReturnType<typeof setTimeout> | undefined
     let raf = 0
@@ -69,38 +78,41 @@ export function PaperPlane({ watch }: { watch?: RefObject<Vec | null> }) {
       schedule(EVERY)
     }
 
-    const fly = (f: Flight) => (now: number) => {
-      const s = ((now - f.start) / 1000) * SPEED
-      if (s > f.width + MARGIN * 2) return land()
-      const { x, y, angle, breadth } = pose(f, s)
-      plane.setAttribute(
-        "transform",
-        `${poseTransform({ x, y, angle, size: SIZE })} scale(${breadth.toFixed(3)} 1)`,
-      )
-      if (watch) {
-        const box = svg.getBoundingClientRect()
-        watch.current = { x: box.left + x, y: box.top + y }
-      }
-      raf = requestAnimationFrame(fly(f))
-    }
-
     const launch = () => {
-      if (document.hidden) return schedule(EVERY)
-      const { width, height } = svg.getBoundingClientRect()
+      const mark = around.current?.getBoundingClientRect()
+      if (document.hidden || !mark || mark.width === 0) return schedule(EVERY)
+      track.setAttribute("d", route(svg.getBoundingClientRect(), mark))
       const pilot = CURSORS[Math.floor(Math.random() * CURSORS.length)] ?? CURSORS[0]
       plane.setAttribute("fill", CURSOR_COLOR[pilot])
       plane.setAttribute("opacity", "1")
-      raf = requestAnimationFrame(
-        fly({
-          start: performance.now(),
-          dir: Math.random() < 0.5 ? 1 : -1,
-          width,
-          y: height * rnd(0.4, 0.6),
-          amp: rnd(3, 7),
-          wave: rnd(260, 480),
-          phase: rnd(0, Math.PI * 2),
-        }),
-      )
+      const length = track.getTotalLength()
+      const dir = Math.random() < 0.5 ? 1 : -1
+      let run = 0
+      let turn = 0
+      let last = performance.now()
+
+      const frame = (now: number) => {
+        run += (Math.min(now - last, 50) / 1000) * SPEED * (1 - SLOW * turn)
+        last = now
+        if (run > length) return land()
+        const s = dir > 0 ? run : length - run
+        const at = track.getPointAtLength(s)
+        const behind = track.getPointAtLength(s - dir * STEP)
+        const ahead = track.getPointAtLength(s + dir * STEP)
+        const bend = Math.abs(wrap(heading(at, ahead) - heading(behind, at)))
+        turn = Math.min(1, (bend * ORBIT) / STEP)
+        const angle = (heading(behind, ahead) * 180) / Math.PI + 90
+        plane.setAttribute(
+          "transform",
+          `${poseTransform({ x: at.x, y: at.y, angle, size: SIZE })} scale(${(1 - BANK * turn).toFixed(3)} 1)`,
+        )
+        if (watch) {
+          const box = svg.getBoundingClientRect()
+          watch.current = { x: box.left + at.x, y: box.top + at.y }
+        }
+        raf = requestAnimationFrame(frame)
+      }
+      raf = requestAnimationFrame(frame)
     }
 
     schedule(FIRST)
@@ -109,10 +121,11 @@ export function PaperPlane({ watch }: { watch?: RefObject<Vec | null> }) {
       cancelAnimationFrame(raf)
       if (watch) watch.current = null
     }
-  }, [watch])
+  }, [around, watch])
 
   return (
     <svg ref={svgRef} aria-hidden {...stylex.props(styles.sky)}>
+      <path ref={trackRef} fill="none" />
       <path ref={planeRef} d={PATH} opacity={0} />
     </svg>
   )

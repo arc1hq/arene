@@ -38,8 +38,8 @@ const styles = stylex.create({
     transitionTimingFunction: ease.spring,
   },
   hidden: { transform: "translateY(-100%)" },
-  row: { position: "relative" },
   brand: {
+    position: "relative",
     height: "100%",
     flexShrink: 0,
     paddingInlineStart: space.s6,
@@ -53,7 +53,8 @@ const styles = stylex.create({
   },
   brandCollapsed: { paddingInlineEnd: { default: space.s4, [breakpoints.md]: 0 } },
   barCollapsed: { paddingInlineStart: { default: space.s4, [breakpoints.md]: space.s2 } },
-  home: { display: "flex" },
+  home: { position: "relative", display: "flex" },
+  lifted: { position: "relative" },
   triggerEnd: { marginInlineStart: { default: null, [breakpoints.md]: "auto" } },
   mark: { width: space.s6, height: space.s6 },
   githubIcon: { width: space.s4, height: space.s4 },
@@ -72,13 +73,13 @@ export function SiteHeader() {
   const hidden = useHeaderHidden()
   const railed = state === "expanded"
   const peeks = !railed && !isMobile
+  const mark = useRef<HTMLAnchorElement>(null)
   const plane = useRef<Vec | null>(null)
   const triggerLabel = isMobile ? "Open sidebar" : railed ? "Collapse sidebar" : "Expand sidebar"
 
   return (
     <header {...stylex.props(styles.header, hidden && styles.hidden)}>
-      <PaperPlane watch={plane} />
-      <HStack align="center" height="100%" xstyle={styles.row}>
+      <HStack align="center" height="100%">
         <HStack
           render={<div />}
           data-slot="brand-cell"
@@ -88,10 +89,14 @@ export function SiteHeader() {
           onPointerEnter={() => peeks && setPeeking(true)}
           onPointerLeave={() => peeks && setPeeking(false)}
         >
-          <Link to="/" aria-label="carbon home" {...stylex.props(styles.home)}>
+          <PaperPlane around={mark} watch={plane} />
+          <Link ref={mark} to="/" aria-label="carbon home" {...stylex.props(styles.home)}>
             <CarbonFace interactive watch={plane} xstyle={styles.mark} />
           </Link>
-          <SidebarTrigger aria-label={triggerLabel} xstyle={railed && styles.triggerEnd} />
+          <SidebarTrigger
+            aria-label={triggerLabel}
+            xstyle={[styles.lifted, railed && styles.triggerEnd]}
+          />
         </HStack>
 
         <HStack

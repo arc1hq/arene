@@ -140,10 +140,11 @@ export function CarbonFace({
       g.pop = 1.22
       after(130, () => (g.pop = 1))
     }
-    const lookAt = (x: number, y: number) => {
+    const lookAt = (x: number, y: number, near = false) => {
       const r = svg.getBoundingClientRect()
-      g.gx = clamp1((x - (r.left + r.width / 2)) / 240) * 16
-      g.gy = clamp1((y - (r.top + r.height / 2)) / 240) * 11
+      const reach = near ? r.width : 240
+      g.gx = clamp1((x - (r.left + r.width / 2)) / reach) * 16
+      g.gy = clamp1((y - (r.top + r.height / 2)) / reach) * 11
       gazeAt = now + 3200
     }
     const wake = () => {
@@ -266,7 +267,7 @@ export function CarbonFace({
           moodAt = now + 2600
         }
         watching = !!seen
-        if (seen) lookAt(seen.x, seen.y)
+        if (seen) lookAt(seen.x, seen.y, true)
         if (now > gazeAt) wander()
         if (now > moodAt) {
           setMood(MOOD_CYCLE[Math.floor(Math.random() * MOOD_CYCLE.length)] ?? MOOD_CYCLE[0])
