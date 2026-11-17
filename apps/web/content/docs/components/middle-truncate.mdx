@@ -84,24 +84,30 @@ which covers a file extension or the last digits of a hash.
 
 <ComponentPreview name="middle-truncate-end" />
 
-## Narrow containers
+## How it cuts
 
-The browser's layout cuts the string, so the cut is correct before hydration
-and after every resize. No script measures it.
+CSS cuts the string in the prerendered HTML, so it is already short before any
+script runs. The browser draws that ellipsis, and up to one character of space
+can sit after it. Below the width of the end plus `2em`, the end is clipped at
+its own start.
 
-- The start keeps at least `2em`, enough for one character and the ellipsis.
-- Below the width of the end plus `2em`, the end loses characters from its own
-  start, and a gap about one ellipsis wide opens at the cut.
-- Below about `3em` only the start shows. Below `2em` the ellipsis is clipped.
-- The start always takes the first eight characters of the string. A string
-  shorter than `end` plus eight keeps a shorter end, and a string of eight
-  characters or fewer is cut at its end like any ellipsis.
+After hydration, one observer shared by every instance rewrites the visible
+text as the start, an ellipsis and the end, on one line, whenever an instance
+changes width. It measures each string once, on a canvas in the element's font.
+In a container too narrow for the end, an ellipsis and one character, it keeps
+the first character and shortens the end from its start.
+
+The end never takes the first eight characters. A string shorter than `end`
+plus eight keeps a shorter end, and a string of eight characters or fewer is cut
+at its end like any ellipsis.
 
 ## Copying and the title
 
-The whole string is in the document once. Selecting the truncated text and
-copying it gives the original string, with no line break at the cut. A triple
-click selects the whole string.
+Copying a selection gives the whole string. For the copy, the component puts the
+hidden middle back in place of the ellipsis, then restores it before the next
+frame. Dragging the selection elsewhere, or a script that reads it, gets the
+text on screen, ellipsis included. Screen readers read the whole string, and a
+triple click selects all of it.
 
 When the pointer enters a string that is cut, the component sets `title` to the
 full string. Pass your own `title` to replace it.

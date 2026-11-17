@@ -27,7 +27,7 @@ export const releases: Release[] = [
     date: "2026-11-16",
     title: "Middle Truncate",
     summary:
-      "A path, hash or URL that keeps its start and its end. The browser's layout cuts it, so no script measures the text.",
+      "A path, hash or URL that keeps its start and its end. CSS makes the cut before any script runs.",
     changes: [{ kind: "added", text: "Middle Truncate", doc: "components/middle-truncate" }],
   },
   {
