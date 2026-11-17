@@ -13,15 +13,15 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: {
       default: "minmax(0, 1fr)",
-      [shellQuery.toc]: `minmax(0, 1fr) ${COLUMN} minmax(calc(${TOC} + ${space.s12}), 1fr)`,
+      [shellQuery.toc]: `minmax(0, 3fr) ${COLUMN} minmax(calc(${TOC} + ${space.s12}), 4fr)`,
     },
   },
   column: { minWidth: 0, gridColumn: { default: "1", [shellQuery.toc]: "2" } },
   toc: {
     display: { default: "none", [shellQuery.toc]: "block" },
     gridColumn: "3",
-    justifySelf: "end",
     width: TOC,
+    marginInlineStart: `min(${space.s16}, calc(100% - ${TOC}))`,
   },
 })
 
