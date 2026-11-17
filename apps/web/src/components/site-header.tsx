@@ -10,7 +10,6 @@ import { visibility } from "@ui/theme/visibility"
 import GitHubIcon from "@icons/GitHubIcon"
 import { CarbonFace } from "@/components/carbon-face"
 import { DocsSearch } from "@/components/docs-search"
-import { GrapheneLattice } from "@/components/graphene-lattice"
 import { NavItems } from "@/components/nav-items"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { siteConfig } from "@/config/site"
@@ -37,10 +36,8 @@ const styles = stylex.create({
   },
   hidden: { transform: "translateY(-100%)" },
   brand: {
-    position: "relative",
     height: "100%",
     flexShrink: 0,
-    overflow: "hidden",
     paddingInlineStart: space.s6,
     paddingInlineEnd: space.s4,
   },
@@ -52,7 +49,7 @@ const styles = stylex.create({
   },
   brandCollapsed: { paddingInlineEnd: { default: space.s4, [breakpoints.md]: 0 } },
   barCollapsed: { paddingInlineStart: { default: space.s4, [breakpoints.md]: space.s2 } },
-  onTop: { position: "relative", display: "flex" },
+  home: { display: "flex" },
   triggerEnd: { marginInlineStart: { default: null, [breakpoints.md]: "auto" } },
   mark: { width: space.s6, height: space.s6 },
   githubIcon: { width: space.s4, height: space.s4 },
@@ -85,14 +82,10 @@ export function SiteHeader() {
           onPointerEnter={() => peeks && setPeeking(true)}
           onPointerLeave={() => peeks && setPeeking(false)}
         >
-          {railed && <GrapheneLattice />}
-          <Link to="/" aria-label="carbon home" {...stylex.props(styles.onTop)}>
-            <CarbonFace xstyle={styles.mark} />
+          <Link to="/" aria-label="carbon home" {...stylex.props(styles.home)}>
+            <CarbonFace interactive xstyle={styles.mark} />
           </Link>
-          <SidebarTrigger
-            aria-label={triggerLabel}
-            xstyle={[styles.onTop, railed && styles.triggerEnd]}
-          />
+          <SidebarTrigger aria-label={triggerLabel} xstyle={railed && styles.triggerEnd} />
         </HStack>
 
         <HStack

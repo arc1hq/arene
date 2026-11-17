@@ -19,7 +19,6 @@ import { color, leading, space, text } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 import { activeNavItem, navItems, siteConfig } from "@/config/site"
 import { CarbonFace } from "@/components/carbon-face"
-import { GrapheneLattice } from "@/components/graphene-lattice"
 import { docGroups } from "@/lib/docs"
 import { shell } from "@/styles/tokens.stylex"
 
@@ -31,20 +30,13 @@ const styles = stylex.create({
   scope: { display: "contents" },
   panel: { top: { default: 0, [breakpoints.md]: shell.headerHeight } },
   sheetHeader: {
-    position: "relative",
-    overflow: "hidden",
     height: `calc(${shell.headerHeight} * 1.75)`,
     flexShrink: 0,
     justifyContent: "center",
     paddingInlineStart: space.s6,
     paddingInlineEnd: space.s6,
   },
-  sheetLattice: {
-    display: "block",
-    maskImage:
-      "radial-gradient(ellipse 42% 44% at 32% 50%, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.2) 55%, transparent)",
-  },
-  sheetMark: { position: "relative", display: "flex", width: "fit-content" },
+  sheetMark: { display: "flex", width: "fit-content" },
   sheetMarkGlyph: { width: space.s10, height: space.s10 },
   content: { paddingBlock: space.s4, rowGap: space.s1 },
   label: {
@@ -75,9 +67,8 @@ export function DocsSidebar() {
     <div {...stylex.props(pageTheme, styles.scope)}>
       <Sidebar xstyle={styles.panel}>
         <SidebarHeader xstyle={[visibility.flexBelowMd, styles.sheetHeader]}>
-          <GrapheneLattice xstyle={styles.sheetLattice} />
           <Link to="/" aria-label={`${siteConfig.name} home`} {...stylex.props(styles.sheetMark)}>
-            <CarbonFace xstyle={styles.sheetMarkGlyph} />
+            <CarbonFace interactive xstyle={styles.sheetMarkGlyph} />
           </Link>
         </SidebarHeader>
 

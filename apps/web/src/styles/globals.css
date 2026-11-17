@@ -37,9 +37,6 @@
     padding-inline-end: 0 !important;
     border-inline-end-width: 0 !important;
   }
-  [data-sidebar-restore="collapsed"] [data-slot="brand-cell"] > svg {
-    display: none !important;
-  }
   [data-sidebar-restore="collapsed"] [data-slot="brand-cell"] [data-slot="sidebar-trigger"] {
     margin-inline-start: 0 !important;
   }
