@@ -84,6 +84,7 @@ export class Actor {
   readonly id: CursorId
   readonly track: Track
   t: number
+  tempo = 1
   private at: Vec
   private down: number | null = null
   private rng: Rng
@@ -109,7 +110,7 @@ export class Actor {
   }
 
   wait(s: number) {
-    this.t += s
+    this.t += s * this.tempo
     return this
   }
 
@@ -145,16 +146,6 @@ export class Actor {
     return this.path(points, fitts(d) * 1.15)
   }
 
-  wiggle(size: number) {
-    this.cheer()
-    const o = this.at
-    const points = [1, -1, 0.8, -0.6, 0.3, 0].map((k) => ({
-      x: o.x + k * size,
-      y: o.y - Math.abs(k) * 2,
-    }))
-    return this.path(points, 0.42, (u) => u)
-  }
-
   think(radius = 9) {
     const o = this.at
     const points = Array.from({ length: 9 }, (_, k) => {
@@ -172,16 +163,16 @@ export class Actor {
 
   click() {
     this.press()
-    this.t += this.rng.range(0.07, 0.11)
+    this.wait(this.rng.range(0.07, 0.11))
     return this.release()
   }
 
   drag(to: Vec): [number, number] {
     this.press()
     const down = this.t
-    this.t += 0.06
+    this.wait(0.06)
     this.moveTo(to, { pace: 1.35, correct: false, bend: this.rng.range(0.02, 0.06) })
-    this.t += this.rng.range(0.1, 0.16)
+    this.wait(this.rng.range(0.1, 0.16))
     const at = this.t
     this.release()
     return [down, at]
@@ -229,13 +220,14 @@ export class Actor {
   }
 
   private path(points: Vec[], duration: number, ease = glide) {
+    const span = duration * this.tempo
     this.track.moves.push({
       t0: this.t,
-      t1: this.t + duration,
+      t1: this.t + span,
       ease,
       ...sample([this.at, ...points]),
     })
-    this.t += duration
+    this.t += span
     this.at = points.at(-1)!
     return this
   }
@@ -250,22 +242,22 @@ export class Actor {
   }
 
   private press() {
-    this.t += this.rng.range(0.1, 0.16)
+    this.wait(this.rng.range(0.1, 0.16))
     this.down = this.t
   }
 
   private release() {
     if (this.down === null) return this
-    this.t += 0.04
+    this.wait(0.04)
     this.track.downs.push([this.down, this.t])
     this.down = null
-    this.t += 0.06
+    this.wait(0.06)
     return this
   }
 
   private tap(hold: number) {
     this.press()
-    this.t += hold
+    this.wait(hold)
     return this.release()
   }
 

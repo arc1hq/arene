@@ -25,6 +25,7 @@ const LATE_START = 0.15
 const IDLE: Timeline = {
   frames: [],
   bubbles: [],
+  split: NEVER,
   steps: [],
   finale: { gather: NEVER, close: NEVER, land: NEVER },
   end: NEVER,
@@ -57,7 +58,7 @@ function createDirector(board: HTMLElement, landed: boolean) {
   const center = { x: board.clientWidth / 2, y: board.clientHeight / 2 }
   const sim = createSim(center)
   const follow = followMark(board, board.querySelector<HTMLElement>(select("world")))
-  const paint = createPainter(board, sim, follow.drift)
+  const paint = createPainter(board, sim, center, follow.drift)
 
   let hooks: Hooks | null = null
   let release = () => {}
@@ -149,7 +150,7 @@ function createDirector(board: HTMLElement, landed: boolean) {
     mark = anchor
     const next = buildScript(
       { center, mark, ...measure(board) },
-      Math.max(TIMES.live, clock(performance.now()) + LATE_START),
+      Math.max(TIMES.split + TIMES.unfold, clock(performance.now()) + LATE_START),
     )
     sim.attach(next, mark)
     script = next

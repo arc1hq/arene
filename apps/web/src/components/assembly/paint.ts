@@ -4,20 +4,20 @@ import {
   CURSORS,
   HALO,
   SECTIONS,
+  SPARK_COUNT,
   STEPS,
-  TIMES,
   select,
   type Rect,
   type SectionId,
   type Vec,
 } from "./contract"
 import { type Writer, createWriter, rectIn } from "./dom"
-import { clamp, critical, smooth, springProgress } from "./engine"
+import { clamp, critical, seeded, smooth, springProgress } from "./engine"
 import { piecePath, poseTransform } from "./geometry"
-import type { Script } from "./script"
+import { FRAME_FADE, type Script } from "./script"
 import type { Sim } from "./sim"
 
-export type Timeline = Pick<Script, "frames" | "bubbles" | "steps" | "finale" | "end">
+export type Timeline = Pick<Script, "split" | "frames" | "bubbles" | "steps" | "finale" | "end">
 
 const REVEAL = critical(260)
 const FADE = critical(300)
@@ -33,6 +33,20 @@ const SMILE = { bend: 2, lift: 8 }
 const PERK = 0.12
 const KAPPA = 4 / 3
 const QUARTER = 0.5523
+const SPARK_SEED = 0x5ba2c
+const GAPS = [-90, 30, 150]
+
+const SPARKS = (() => {
+  const rng = seeded(SPARK_SEED)
+  return Array.from({ length: SPARK_COUNT }, (_, i) => ({
+    angle: ((GAPS[i % 3]! + rng.range(-26, 26)) * Math.PI) / 180,
+    from: rng.range(4, 8),
+    to: rng.range(22, 38),
+    size: rng.range(0.9, 1.6),
+    delay: rng.range(0, 0.04),
+    life: rng.range(0.32, 0.5),
+  }))
+})()
 
 type Eyes = { root: SVGGElement; head: SVGPathElement; left: SVGPathElement; right: SVGPathElement }
 type Frame = { root: HTMLElement; size: HTMLElement | null }
@@ -103,6 +117,7 @@ function queryParts(board: HTMLElement) {
     one,
     seed: one<SVGPathElement>(select("seed")),
     pieces: all<SVGPathElement>(select("piece")),
+    sparks: all<SVGCircleElement>(select("spark")),
     eyes,
     bubbles,
     frames,
@@ -110,7 +125,7 @@ function queryParts(board: HTMLElement) {
   }
 }
 
-export function createPainter(board: HTMLElement, sim: Sim, drift: () => Vec) {
+export function createPainter(board: HTMLElement, sim: Sim, center: Vec, drift: () => Vec) {
   const parts = queryParts(board)
   const set: Writer = createWriter()
 
@@ -120,10 +135,25 @@ export function createPainter(board: HTMLElement, sim: Sim, drift: () => Vec) {
     set(frame.root, "height", `${fixed(box.h, 1)}px`)
   }
 
-  const paintPieces = (t: number, { finale }: Timeline) => {
-    const split = t >= TIMES.split
+  const paintSparks = (t: number, { split }: Timeline) => {
+    SPARKS.forEach((spark, i) => {
+      const el = parts.sparks[i]
+      if (!el) return
+      const u = (t - split - spark.delay) / spark.life
+      const live = u > 0 && u < 1
+      set(el, "opacity", live ? fixed(1 - u * u) : "0")
+      if (!live) return
+      const r = spark.from + (spark.to - spark.from) * (1 - (1 - u) ** 3)
+      set(el, "cx", fixed(center.x + Math.cos(spark.angle) * r, 2))
+      set(el, "cy", fixed(center.y + Math.sin(spark.angle) * r, 2))
+      set(el, "r", fixed(spark.size * (1 - 0.6 * u), 2))
+    })
+  }
+
+  const paintPieces = (t: number, { split: at, finale }: Timeline) => {
+    const split = t >= at
     if (parts.seed) set(parts.seed, "opacity", split ? "0" : "1")
-    const dawn = 1 - smooth(TIMES.split, TIMES.split + 0.45, t)
+    const dawn = 1 - smooth(at, at + 0.45, t)
     const seal =
       smooth(finale.close - 0.3, finale.close - 0.1, t) *
       (1 - smooth(finale.land + SWAP.settle, finale.land + SWAP.fade, t))
@@ -162,7 +192,7 @@ export function createPainter(board: HTMLElement, sim: Sim, drift: () => Vec) {
       const eyes = parts.eyes.get(buddy.cursor)
       if (!eyes) continue
       const s = Math.max(0, buddy.scale.x)
-      set(eyes.root, "opacity", s > 0.01 ? "1" : "0")
+      set(eyes.root, "opacity", s > 0.01 ? fixed(clamp(s)) : "0")
       if (s <= 0.01) continue
       const k = (BUDDY_SIZE / FACE_VIEWBOX) * s
       const half = FACE_VIEWBOX / 2
@@ -245,7 +275,7 @@ export function createPainter(board: HTMLElement, sim: Sim, drift: () => Vec) {
     for (const step of steps) {
       const frame = parts.frames.get(step.id)
       if (!frame) continue
-      const visible = t < step.select ? 0 : 1 - smooth(step.end, step.end + 0.3, t)
+      const visible = t < step.select ? 0 : 1 - smooth(step.end, step.end + FRAME_FADE, t)
       set(frame.root, "opacity", fixed(visible))
       if (!visible) continue
       const meta = STEP_META.get(step.id)
@@ -262,6 +292,7 @@ export function createPainter(board: HTMLElement, sim: Sim, drift: () => Vec) {
   }
 
   return (t: number, timeline: Timeline) => {
+    paintSparks(t, timeline)
     paintPieces(t, timeline)
     paintBuddies()
     paintBubbles(t, timeline)

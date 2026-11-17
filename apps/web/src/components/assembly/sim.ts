@@ -2,7 +2,6 @@ import { isDown, tipTarget } from "./actor"
 import {
   CURSORS,
   PIECE_OWNERS,
-  TIMES,
   type CursorId,
   type Owner,
   type Pose,
@@ -104,7 +103,7 @@ const SPRINGS = {
   morph: critical(220),
   trail: { stiffness: 620, damping: 40 },
   tilt: { stiffness: 300, damping: 22 },
-  look: { stiffness: 380, damping: 30 },
+  look: critical(170),
   smile: critical(600),
   perk: critical(260),
   lid: critical(1400),
@@ -124,11 +123,13 @@ const LOOK_REACH = 30
 const LOOK_LEAD = 0.12
 const CHEER = 0.55
 const CHEER_LID = 0.86
-const CHEER_POP = 3.4
-const CHEER_SPIN = 160
+const CHEER_POP = 2.2
+const CHEER_SPIN = 90
 const BLINK = 0.11
 const VANISH = -0.3
-const BUDDY_DELAY = 0.12
+const BUDDY_DELAY = 0.2
+const APPEAR = 0.9
+const PRESS_LID = 0.8
 
 const FLIGHT = {
   stagger: 0.06,
@@ -359,9 +360,9 @@ export function createSim(center: Vec) {
   }
 
   const stepPiece = (piece: Piece, now: number, dt: number) => {
-    if (now < TIMES.split) {
+    if (!script || now < script.split) {
       drive(piece, clusterCentroid(piece.owner, 1, 0), SPRINGS.unfold, dt)
-    } else if (!script || now < script.start) {
+    } else if (now < script.start) {
       drive(piece, clusterCentroid(piece.owner, CLUSTER.grown, CLUSTER.spread), SPRINGS.unfold, dt)
       stepSpring(piece.size, CURSOR_SIZE, SPRINGS.unfold, dt)
       morph(piece, SPRINGS.unfold, dt)
@@ -412,11 +413,16 @@ export function createSim(center: Vec) {
     return cheering
   }
 
+  const arrival = (now: number) => {
+    if (!script) return 0
+    const at = script.start + BUDDY_DELAY
+    return smooth(at, at + APPEAR, now)
+  }
+
   const stepBuddy = (buddy: Buddy, now: number, dt: number) => {
     const { piece } = buddy
-    const shown = script && now >= script.start + BUDDY_DELAY && now < script.finale.gather ? 1 : 0
-    const gone = script && now >= script.finale.gather ? VANISH : 0
-    stepSpring(buddy.scale, shown || gone, shown ? SPRINGS.pop : SPRINGS.shrink, dt)
+    const gone = script !== null && now >= script.finale.gather
+    stepSpring(buddy.scale, gone ? VANISH : arrival(now), gone ? SPRINGS.shrink : SPRINGS.pop, dt)
     stepSpring(buddy.x, piece.tip.x + TRAIL.x, SPRINGS.trail, dt)
     stepSpring(buddy.y, piece.tip.y + TRAIL.y, SPRINGS.trail, dt)
     stepSpring(buddy.tilt, clamp(buddy.x.v * 0.025, -16, 16), SPRINGS.tilt, dt)
@@ -424,10 +430,9 @@ export function createSim(center: Vec) {
     gaze(buddy, at, dt)
     stepSpring(buddy.perk, listening ? 1 : 0, SPRINGS.perk, dt)
     const cheering = cheer(buddy, now, dt)
-    const speed = Math.hypot(piece.velocity.x, piece.velocity.y)
     const blinks = script?.blinks[buddy.cursor] ?? []
     const blinking = blinks.some((b) => now >= b && now < b + BLINK)
-    const lid = blinking ? 0.08 : cheering ? CHEER_LID : piece.down ? 0.42 : speed > 1100 ? 1.16 : 1
+    const lid = blinking ? 0.08 : cheering ? CHEER_LID : piece.down ? PRESS_LID : 1
     stepSpring(buddy.lid, lid, SPRINGS.lid, dt)
   }
 

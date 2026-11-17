@@ -9,6 +9,8 @@ export type Owner = 0 | 1 | 2
 
 export const PIECE_OWNERS = [0, 1, 2, 0, 1, 2] as const satisfies readonly Owner[]
 
+export const SPARK_COUNT = 8
+
 export const CURSOR_COLOR: Record<CursorId, string> = {
   ada: "light-dark(oklch(0.64 0.19 12), oklch(0.73 0.16 12))",
   rio: "light-dark(oklch(0.56 0.18 282), oklch(0.73 0.13 282))",
@@ -23,7 +25,7 @@ export const CURSOR_INK: Record<CursorId, string> = {
 
 export const HALO = "oklch(1 0 0)"
 
-export const TIMES = { split: 0.4, live: 1 } as const
+export const TIMES = { split: 0.4, unfold: 0.12 } as const
 
 export const SECTIONS = ["intro", "specimen", "links"] as const
 export type SectionId = (typeof SECTIONS)[number]
@@ -117,6 +119,7 @@ export const ATTR = {
   frameSize: "data-assembly-frame-size",
   bubble: "data-assembly-bubble",
   bubbleText: "data-assembly-bubble-text",
+  spark: "data-assembly-spark",
 } as const
 
 type AttrName = keyof typeof ATTR

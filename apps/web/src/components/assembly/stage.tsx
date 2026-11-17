@@ -14,6 +14,7 @@ import {
   PIECE_OWNERS,
   SECTION_OWNERS,
   SECTIONS,
+  SPARK_COUNT,
   STEPS,
   type StepId,
 } from "./contract"
@@ -160,6 +161,9 @@ export function AssemblyStage() {
           )}
           {!still && (
             <svg aria-hidden {...stylex.props(styles.svg)}>
+              {Array.from({ length: SPARK_COUNT }, (_, i) => (
+                <circle key={i} {...attr("spark", i)} opacity={0} {...stylex.props(styles.seed)} />
+              ))}
               {PIECE_OWNERS.map((owner, i) => (
                 <path
                   key={i}

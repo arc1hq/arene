@@ -2,6 +2,7 @@ import { Actor, type Track } from "./actor"
 import {
   SECTION_OWNERS,
   STEPS,
+  TIMES,
   type CursorId,
   type Gesture,
   type Owner,
@@ -38,6 +39,7 @@ type BubbleCue = { cursor: CursorId; text: string; t0: number; t1: number; chars
 type Finale = { gather: number; close: number; land: number }
 
 export type Script = {
+  split: number
   start: number
   tracks: Record<CursorId, Track>
   frames: FrameCue[]
@@ -54,8 +56,9 @@ const FINALE = { close: 0.85, land: 1.1, end: 1.2 }
 const TARGET_OPENS = 0.2
 const LEAD = 0.8
 const PRESS = 0.12
-const STEP_HOLD = 0.55
-const FRAME_FADE = 0.3
+const STEP_HOLD = 0.35
+const BUILD_TEMPO = 0.6
+export const FRAME_FADE = 0.2
 const TYPING_CPS = 22
 const FROM_EDGE = new Set<Gesture>(["sweep", "hover", "push"])
 
@@ -71,11 +74,11 @@ function typeTimes(rng: Rng, text: string, start: number, cps: number) {
 
 function blinkTimes(rng: Rng, start: number, end: number) {
   const times: number[] = []
-  let t = start + rng.range(0.6, 1.4)
+  let t = start + rng.range(1, 2)
   while (t < end) {
     times.push(t)
-    if (rng.next() < 0.25) times.push(t + 0.2)
-    t += rng.range(1.8, 4.2)
+    if (rng.next() < 0.1) times.push(t + 0.2)
+    t += rng.range(3.2, 5.6)
   }
   return times
 }
@@ -128,7 +131,7 @@ export function buildScript(layout: Layout, start: number): Script {
   const opens = (specimen?.build ?? june.t) + TARGET_OPENS
   const free: Partial<Record<TargetId, number>> = {}
   const pending: Step[] = [...STEPS]
-  const finished = { ada: 0, rio: 0, june: 0 }
+  for (const actor of [ada, rio, june]) actor.tempo = BUILD_TEMPO
   while (pending.length > 0) {
     const { cursor } = pending.reduce((a, b) => (actors[b.cursor].t < actors[a.cursor].t ? b : a))
     const freeAt = (step: Step) => free[step.target] ?? opens
@@ -155,8 +158,8 @@ export function buildScript(layout: Layout, start: number): Script {
     const end = apply + STEP_HOLD
     steps.push({ id: step.id, cursor: step.cursor, select, apply, end })
     free[step.target] = end + FRAME_FADE
-    if (++finished[step.cursor] === 2) actor.wiggle(4)
   }
+  for (const actor of [ada, rio, june]) actor.tempo = 1
   steps.sort((a, b) => a.apply - b.apply)
   const applied = steps.at(-1)?.apply ?? june.t
 
@@ -180,6 +183,7 @@ export function buildScript(layout: Layout, start: number): Script {
   const gather = Math.max(shipped, replied + 0.05, rio.t + 0.3)
 
   return {
+    split: start - TIMES.unfold,
     start,
     tracks: { ada: ada.track, rio: rio.track, june: june.track },
     frames,
