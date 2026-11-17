@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react"
+import { useEffect, useId, useRef, type RefObject } from "react"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 
@@ -43,10 +43,12 @@ export function CarbonFace({
   xstyle,
   delay = 900,
   interactive = false,
+  watch,
 }: {
   xstyle?: StyleXStyles
   delay?: number
   interactive?: boolean
+  watch?: RefObject<{ x: number; y: number } | null>
 }) {
   const maskId = useId()
   const svgRef = useRef<SVGSVGElement>(null)
@@ -99,6 +101,7 @@ export function CarbonFace({
     let boops: number[] = []
     let breath = 0
     let breathDepth = 0.009
+    let watching = false
     const timeouts = new Set<ReturnType<typeof setTimeout>>()
 
     const after = (ms: number, fn: () => void) => {
@@ -257,6 +260,13 @@ export function CarbonFace({
         g.gy = Math.sin(a) * 9
         gazeAt = dizzyUntil + 400
       } else if (phase === 2 && !sleeping) {
+        const seen = watch?.current
+        if (seen && !watching) {
+          setMood("curious")
+          moodAt = now + 2600
+        }
+        watching = !!seen
+        if (seen) lookAt(seen.x, seen.y)
         if (now > gazeAt) wander()
         if (now > moodAt) {
           setMood(MOOD_CYCLE[Math.floor(Math.random() * MOOD_CYCLE.length)] ?? MOOD_CYCLE[0])
@@ -329,7 +339,7 @@ export function CarbonFace({
       for (const remove of listeners) remove()
       for (const id of timeouts) clearTimeout(id)
     }
-  }, [delay, interactive])
+  }, [delay, interactive, watch])
 
   return (
     <svg

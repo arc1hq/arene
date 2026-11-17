@@ -1,3 +1,4 @@
+import { useRef } from "react"
 import { Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { clsx } from "clsx"
@@ -8,9 +9,11 @@ import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, duration, ease, space } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 import GitHubIcon from "@icons/GitHubIcon"
+import type { Vec } from "@/components/assembly/contract"
 import { CarbonFace } from "@/components/carbon-face"
 import { DocsSearch } from "@/components/docs-search"
 import { NavItems } from "@/components/nav-items"
+import { PaperPlane } from "@/components/paper-plane"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { siteConfig } from "@/config/site"
 import { useHeaderHidden } from "@/lib/header-hidden"
@@ -35,6 +38,7 @@ const styles = stylex.create({
     transitionTimingFunction: ease.spring,
   },
   hidden: { transform: "translateY(-100%)" },
+  row: { position: "relative" },
   brand: {
     height: "100%",
     flexShrink: 0,
@@ -68,11 +72,13 @@ export function SiteHeader() {
   const hidden = useHeaderHidden()
   const railed = state === "expanded"
   const peeks = !railed && !isMobile
+  const plane = useRef<Vec | null>(null)
   const triggerLabel = isMobile ? "Open sidebar" : railed ? "Collapse sidebar" : "Expand sidebar"
 
   return (
     <header {...stylex.props(styles.header, hidden && styles.hidden)}>
-      <HStack align="center" height="100%">
+      <PaperPlane watch={plane} />
+      <HStack align="center" height="100%" xstyle={styles.row}>
         <HStack
           render={<div />}
           data-slot="brand-cell"
@@ -83,7 +89,7 @@ export function SiteHeader() {
           onPointerLeave={() => peeks && setPeeking(false)}
         >
           <Link to="/" aria-label="carbon home" {...stylex.props(styles.home)}>
-            <CarbonFace interactive xstyle={styles.mark} />
+            <CarbonFace interactive watch={plane} xstyle={styles.mark} />
           </Link>
           <SidebarTrigger aria-label={triggerLabel} xstyle={railed && styles.triggerEnd} />
         </HStack>
