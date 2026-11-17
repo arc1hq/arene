@@ -52,7 +52,7 @@ export type Script = {
 
 const RNG_SEED = 0xc0ffee
 const BUILD_DELAY = 0.3
-const FINALE = { close: 0.85, land: 1.1, end: 1.2 }
+const FINALE = { close: 0.85, land: 1.15, end: 1.2 }
 const TARGET_OPENS = 0.2
 const LEAD = 0.8
 const PRESS = 0.12

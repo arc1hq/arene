@@ -1,12 +1,13 @@
 import {
   ATTR,
+  BURSTS,
   CURSOR_COLOR,
   CURSORS,
   HALO,
   SECTIONS,
-  SPARK_COUNT,
   STEPS,
   select,
+  type BurstId,
   type Rect,
   type SectionId,
   type Vec,
@@ -33,20 +34,59 @@ const SMILE = { bend: 2, lift: 8 }
 const PERK = 0.12
 const KAPPA = 4 / 3
 const QUARTER = 0.5523
-const SPARK_SEED = 0x5ba2c
-const GAPS = [-90, 30, 150]
+const THUNK = { depth: 0.045, period: 0.2, decay: 0.07 }
 
-const SPARKS = (() => {
-  const rng = seeded(SPARK_SEED)
-  return Array.from({ length: SPARK_COUNT }, (_, i) => ({
-    angle: ((GAPS[i % 3]! + rng.range(-26, 26)) * Math.PI) / 180,
-    from: rng.range(4, 8),
-    to: rng.range(22, 38),
-    size: rng.range(0.9, 1.6),
+type Spark = {
+  angle: number
+  from: number
+  to: number
+  size: number
+  delay: number
+  life: number
+}
+
+type Range = [number, number]
+
+function burst(
+  id: BurstId,
+  seed: number,
+  shape: { rays: number[]; spread: number; from: Range; to: Range; size: Range },
+): Spark[] {
+  const rng = seeded(seed)
+  return Array.from({ length: BURSTS[id] }, (_, i) => ({
+    angle:
+      ((shape.rays[i % shape.rays.length]! + rng.range(-shape.spread, shape.spread)) * Math.PI) /
+      180,
+    from: rng.range(...shape.from),
+    to: rng.range(...shape.to),
+    size: rng.range(...shape.size),
     delay: rng.range(0, 0.04),
     life: rng.range(0.32, 0.5),
   }))
-})()
+}
+
+const SPARKS: Record<BurstId, Spark[]> = {
+  split: burst("split", 0x5ba2c, {
+    rays: [-90, 30, 150],
+    spread: 26,
+    from: [4, 8],
+    to: [22, 38],
+    size: [0.9, 1.7],
+  }),
+  seal: burst("seal", 0x5ea1, {
+    rays: [0, 60, 120, 180, 240, 300],
+    spread: 12,
+    from: [-2, 2],
+    to: [22, 40],
+    size: [1.6, 2.6],
+  }),
+}
+
+const thunk = (since: number) =>
+  since > 0
+    ? 1 +
+      THUNK.depth * Math.exp(-since / THUNK.decay) * Math.sin((since / THUNK.period) * Math.PI * 2)
+    : 1
 
 type Eyes = { root: SVGGElement; head: SVGPathElement; left: SVGPathElement; right: SVGPathElement }
 type Frame = { root: HTMLElement; size: HTMLElement | null }
@@ -117,7 +157,10 @@ function queryParts(board: HTMLElement) {
     one,
     seed: one<SVGPathElement>(select("seed")),
     pieces: all<SVGPathElement>(select("piece")),
-    sparks: all<SVGCircleElement>(select("spark")),
+    sparks: {
+      split: all<SVGCircleElement>(select("spark", "split")),
+      seal: all<SVGCircleElement>(select("spark", "seal")),
+    },
     eyes,
     bubbles,
     frames,
@@ -135,19 +178,26 @@ export function createPainter(board: HTMLElement, sim: Sim, center: Vec, drift: 
     set(frame.root, "height", `${fixed(box.h, 1)}px`)
   }
 
-  const paintSparks = (t: number, { split }: Timeline) => {
-    SPARKS.forEach((spark, i) => {
-      const el = parts.sparks[i]
+  const paintBurst = (id: BurstId, t: number, at: number, origin: Vec, rim: number) => {
+    SPARKS[id].forEach((spark, i) => {
+      const el = parts.sparks[id][i]
       if (!el) return
-      const u = (t - split - spark.delay) / spark.life
+      const u = (t - at - spark.delay) / spark.life
       const live = u > 0 && u < 1
       set(el, "opacity", live ? fixed(1 - u * u) : "0")
       if (!live) return
-      const r = spark.from + (spark.to - spark.from) * (1 - (1 - u) ** 3)
-      set(el, "cx", fixed(center.x + Math.cos(spark.angle) * r, 2))
-      set(el, "cy", fixed(center.y + Math.sin(spark.angle) * r, 2))
+      const r = rim + spark.from + (spark.to - spark.from) * (1 - (1 - u) ** 3)
+      set(el, "cx", fixed(origin.x + Math.cos(spark.angle) * r, 2))
+      set(el, "cy", fixed(origin.y + Math.sin(spark.angle) * r, 2))
       set(el, "r", fixed(spark.size * (1 - 0.6 * u), 2))
+      if (id === "seal") set(el, "fill", CURSOR_COLOR[CURSORS[i % CURSORS.length]!])
     })
+  }
+
+  const paintSparks = (t: number, { split, finale }: Timeline) => {
+    paintBurst("split", t, split, center, 0)
+    const hexagon = sim.hexagon()
+    paintBurst("seal", t, finale.close, hexagon.center, hexagon.radius)
   }
 
   const paintPieces = (t: number, { split: at, finale }: Timeline) => {
@@ -169,7 +219,7 @@ export function createPainter(board: HTMLElement, sim: Sim, center: Vec, drift: 
         x: piece.tip.x,
         y: piece.tip.y,
         angle: piece.angle.x,
-        size: piece.size.x * piece.press.x,
+        size: piece.size.x * piece.press.x * thunk(t - finale.close),
       })
       set(el, "transform", `${pose} scale(${fixed(piece.breadth.x)} 1)`)
       const order = Math.round((((piece.angle.x - 180) % 360) + 360) / 60) % 6

@@ -9,7 +9,8 @@ export type Owner = 0 | 1 | 2
 
 export const PIECE_OWNERS = [0, 1, 2, 0, 1, 2] as const satisfies readonly Owner[]
 
-export const SPARK_COUNT = 8
+export const BURSTS = { split: 8, seal: 12 } as const
+export type BurstId = keyof typeof BURSTS
 
 export const CURSOR_COLOR: Record<CursorId, string> = {
   ada: "light-dark(oklch(0.64 0.19 12), oklch(0.73 0.16 12))",

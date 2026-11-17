@@ -9,12 +9,12 @@ import { HEAD_PATH } from "@/components/carbon-face"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
   attr,
+  BURSTS,
   CURSORS,
   HALO,
   PIECE_OWNERS,
   SECTION_OWNERS,
   SECTIONS,
-  SPARK_COUNT,
   STEPS,
   type StepId,
 } from "./contract"
@@ -161,9 +161,16 @@ export function AssemblyStage() {
           )}
           {!still && (
             <svg aria-hidden {...stylex.props(styles.svg)}>
-              {Array.from({ length: SPARK_COUNT }, (_, i) => (
-                <circle key={i} {...attr("spark", i)} opacity={0} {...stylex.props(styles.seed)} />
-              ))}
+              {Object.entries(BURSTS).flatMap(([id, count]) =>
+                Array.from({ length: count }, (_, i) => (
+                  <circle
+                    key={`${id}-${i}`}
+                    {...attr("spark", id)}
+                    opacity={0}
+                    {...stylex.props(styles.seed)}
+                  />
+                )),
+              )}
               {PIECE_OWNERS.map((owner, i) => (
                 <path
                   key={i}

@@ -44,6 +44,7 @@ type Flight = {
   drift: Vec
   rho0: number
   rho1: number
+  gap: number
   alpha0: number
   sweep: number
   spread: number
@@ -140,6 +141,8 @@ const FLIGHT = {
   sharpen: 0.5,
   grow: 0.9,
   tint: 0.3,
+  hover: 0.1,
+  clack: 0.16,
 }
 
 const PERMUTATIONS: readonly (readonly [Owner, Owner, Owner])[] = [
@@ -161,7 +164,8 @@ function fly(f: Flight, t: number) {
   const swept = 1 - (1 - p) ** FLIGHT.sweep
   const parted = clamp((p - f.split) / (1 - f.split))
   const alpha = f.alpha0 + f.sweep * swept + f.spread * parted * (2 - parted)
-  const rho = f.rho1 + (f.rho0 - f.rho1) * (1 - p)
+  const shut = clamp((u - 1 + FLIGHT.clack) / FLIGHT.clack) ** 3
+  const rho = f.rho1 + (f.rho0 - f.rho1) * (1 - p) + f.gap * minJerk(u / 0.4) * (1 - shut)
   const rad = (alpha * Math.PI) / 180
   const sharp = minJerk(u / FLIGHT.sharpen)
   return {
@@ -280,6 +284,7 @@ export function createSim(center: Vec) {
       drift: { x: at.x - hub.x + Math.sin(rad) * rho0, y: at.y - hub.y - Math.cos(rad) * rho0 },
       rho0,
       rho1: distance(hub, pieceCentroid(slot)),
+      gap: size * FLIGHT.hover,
       alpha0,
       sweep: reach(alpha0, leg.sector),
       angle0: nearestAngle(alpha0, piece.angle.x),
@@ -471,6 +476,7 @@ export function createSim(center: Vec) {
       if (t > next.start) reset()
     },
     pieces: () => pieces,
+    hexagon: () => ({ center: hub, radius: slots[0]?.size ?? 0 }),
     tip: (cursor: CursorId) => pieces[CURSORS.indexOf(cursor)]!.tip,
     buddies: () => buddies,
     advance(to: number) {
