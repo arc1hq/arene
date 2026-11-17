@@ -21,7 +21,7 @@ const styles = stylex.create({
   },
   content: {
     position: "relative",
-    maxWidth: { default: width.xl3, [shellQuery.toc]: "64rem" },
+    maxWidth: { default: width.xl3, [shellQuery.toc]: "none" },
     paddingBlockStart: space.s10,
     paddingBlockEnd: space.s24,
   },

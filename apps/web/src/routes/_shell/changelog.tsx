@@ -29,6 +29,8 @@ const wide = "@container (min-width: 48rem)"
 
 const styles = stylex.create({
   page: {
+    maxWidth: "64rem",
+    marginInline: "auto",
     display: "grid",
     gridTemplateColumns: {
       default: "minmax(0, 1fr)",
