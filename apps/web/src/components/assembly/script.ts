@@ -57,6 +57,7 @@ const TARGET_OPENS = 0.2
 const LEAD = 0.8
 const PRESS = 0.12
 const STEP_HOLD = 0.35
+const SETTLE = 0.2
 const BUILD_TEMPO = 0.6
 export const FRAME_FADE = 0.2
 const TYPING_CPS = 22
@@ -169,7 +170,7 @@ export function buildScript(layout: Layout, start: number): Script {
     x: clamp(card.x + card.w * fx + rng.range(-jitter, jitter), 16, bounds.w - 120),
     y: clamp(card.y + card.h * fy + rng.range(-jitter, jitter), 16, bounds.h - 60),
   })
-  const done = applied + 0.6
+  const done = applied + SETTLE
   ada.until(done)
   ada.moveTo(rest(0.86, -0.12, 18))
   const shipped = say(ada, "ship it?", 1)
