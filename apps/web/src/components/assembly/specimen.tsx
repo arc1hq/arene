@@ -137,7 +137,7 @@ const title = stylex.create({
     lineHeight: rawLeading,
     fontWeight: 700,
   },
-  arene: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 600, ...refocusing },
+  arene: { fontSize: text.base, lineHeight: leading.base, fontWeight: 600, ...refocusing },
 })
 
 const box = stylex.create({
