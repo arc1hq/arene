@@ -3,24 +3,24 @@ name: arene
 description: Add arene components to a React project. arene is a design system built on Base UI and StyleX whose components are source files, added with the shadcn CLI from the @arene registry or copied from arene.style. Use when the user asks to install, add, use or restyle a arene component, or to set up arene's theme tokens.
 license: MIT
 metadata:
-  homepage: https://arene.style
-  index: https://arene.style/llms.txt
+  homepage: https://www.arene.style
+  index: https://www.arene.style/llms.txt
 ---
 
 # arene
 
 arene has no package. A component is a source file in the project, and the
 project owns it. Add components with the shadcn CLI from the `@arene` registry
-at `https://arene.style/r/{name}.json`. Every docs page also lists the
+at `https://www.arene.style/r/{name}.json`. Every docs page also lists the
 dependencies and carries the full source, for copying by hand when the CLI is
 not an option.
 
 ## Read the docs as Markdown
 
-- Index of every page: `https://arene.style/llms.txt`
+- Index of every page: `https://www.arene.style/llms.txt`
 - Any page as Markdown: its URL plus `.md`, e.g.
-  `https://arene.style/docs/components/button.md`
-- Every page in one file: `https://arene.style/llms-full.txt`. It is about
+  `https://www.arene.style/docs/components/button.md`
+- Every page in one file: `https://www.arene.style/llms-full.txt`. It is about
   1.3 MB, so fetch the single page you need instead when you can.
 
 Fetch the Markdown page rather than the HTML one. It holds the same source
@@ -30,15 +30,15 @@ blocks with no markup around them.
 
 The theme layer must exist before any component renders correctly. Check for
 `theme/tokens.stylex.ts` and `styles/theme.css` in the project. If they are
-missing, follow `https://arene.style/docs/installation.md`. For a Vite +
+missing, follow `https://www.arene.style/docs/installation.md`. For a Vite +
 React + TypeScript project, with paths relative to `src/`:
 
-1. Run `npx shadcn@latest add https://arene.style/r/init.json`. It writes
+1. Run `npx shadcn@latest add https://www.arene.style/r/init.json`. It writes
    `components.json`, `styles/theme.css`, `styles/interop.css` and `theme/*`,
    and installs StyleX, the fonts and `@stylexjs/unplugin`. Never run
    `shadcn init`, which requires Tailwind. Adding a component never writes the
    theme; this step does. If `components.json` already exists, run
-   `npx shadcn@latest registry add @arene=https://arene.style/r/{name}.json`,
+   `npx shadcn@latest registry add @arene=https://www.arene.style/r/{name}.json`,
    `npx shadcn@latest add @arene/theme` and
    `npm install -D @stylexjs/unplugin` instead, and set `"rsc": true` in it.
    Never add arene to a project with shadcn/ui components: the file names and
@@ -64,7 +64,7 @@ page.
 
 A missing compiler alias throws. An alias pointing at the wrong existing file
 can leave an undefined hashed `var()` in the CSS. Add the lint and token build
-checks from `https://arene.style/docs/styling.md#lint-and-build-checks`.
+checks from `https://www.arene.style/docs/styling.md#lint-and-build-checks`.
 Render a component to check the setup too. The first `vite` start can show an
 "Invalid empty selector" overlay from the StyleX plugin; reload once.
 The setup is written and tested for Vite. Other bundlers are not documented.
@@ -86,7 +86,7 @@ add arene components too.
 
 Without the CLI:
 
-1. Fetch `https://arene.style/docs/components/<name>.md`.
+1. Fetch `https://www.arene.style/docs/components/<name>.md`.
 2. Run the `npm install` command under **Manual** in its Installation section.
 3. Paste the source block into `components/ui/<name>.tsx`.
 4. Pages that name other files (`mdx.css`, another component) need those too.
@@ -98,9 +98,9 @@ Without the CLI:
 
 Read the guides before styling:
 
-- `https://arene.style/docs/styling.md`
-- `https://arene.style/docs/layout.md`
-- `https://arene.style/docs/theming.md`
+- `https://www.arene.style/docs/styling.md`
+- `https://www.arene.style/docs/layout.md`
+- `https://www.arene.style/docs/theming.md`
 
 Use Stack for one axis, Grid for columns and Container for centered padded
 content. Parents own padding and gaps; children have no margins. Text inherits

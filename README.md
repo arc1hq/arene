@@ -2,7 +2,7 @@
 
 An opinionated React design system built on [Base UI](https://base-ui.com) and [StyleX](https://stylexjs.com).
 
-Every component is documented at [arene.style](https://arene.style) with its dependencies and full source. After the one-time [setup](https://arene.style/docs/installation), add one with `npx shadcn@latest add @arene/<name>` or copy it by hand. Either way the source lives in your project and you own it from there.
+Every component is documented at [arene.style](https://www.arene.style) with its dependencies and full source. After the one-time [setup](https://www.arene.style/docs/installation), add one with `npx shadcn@latest add @arene/<name>` or copy it by hand. Either way the source lives in your project and you own it from there.
 
 ## Structure
 

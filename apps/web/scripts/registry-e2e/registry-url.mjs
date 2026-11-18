@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs"
 
-const PRODUCTION = "https://arene.style/r/{name}.json"
+const PRODUCTION = "https://www.arene.style/r/{name}.json"
 
 const [configFile, baseUrl] = process.argv.slice(2)
 const config = JSON.parse(readFileSync(configFile, "utf8"))

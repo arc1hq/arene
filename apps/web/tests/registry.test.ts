@@ -17,7 +17,7 @@ import { remarkRegistrySource } from "../plugins/remark-registry-source.ts"
 
 type Item = ReturnType<typeof setupItem>
 
-const SITE = "https://arene.style"
+const SITE = "https://www.arene.style"
 const WEB_ROOT = path.resolve(import.meta.dirname, "..")
 
 const registry = await buildRegistry()

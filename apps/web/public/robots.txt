@@ -4,7 +4,7 @@
 # ai-input: use pages as input to an answer (retrieval, grounding)
 # ai-train: train or fine-tune models
 #
-# Agents: start at https://arene.style/llms.txt. Every docs page is also
+# Agents: start at https://www.arene.style/llms.txt. Every docs page is also
 # served as Markdown at its URL plus `.md`.
 
 User-agent: *
@@ -31,4 +31,4 @@ User-agent: CCBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-Sitemap: https://arene.style/sitemap.xml
+Sitemap: https://www.arene.style/sitemap.xml

@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "arene: a react design system on base ui and stylex",
   description:
     "An opinionated React design system built on Base UI and StyleX. Every component is a source file you add to your project and own.",
-  url: "https://arene.style",
+  url: "https://www.arene.style",
   ogImage: {
     path: "/og.png",
     width: 1200,

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
-  echo "usage: $0 <base-url>   e.g. $0 http://localhost:3001 or $0 https://arene.style" >&2
+  echo "usage: $0 <base-url>   e.g. $0 http://localhost:3001 or $0 https://www.arene.style" >&2
   echo "       SHADCN_VERSION=latest $0 <base-url> runs the newest CLI instead of the pinned one" >&2
   exit 2
 fi
