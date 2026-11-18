@@ -13,10 +13,10 @@ import { leading, radius, space } from "@ui/theme/tokens.stylex"
 import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  content: { marginBlockEnd: `calc(${radius.xl} - var(--carbon-card-spacing))` },
+  content: { marginBlockEnd: `calc(${radius.xl} - var(--arene-card-spacing))` },
   panel: {
-    marginInline: "calc(-1 * var(--carbon-card-spacing))",
-    paddingInline: "var(--carbon-card-spacing)",
+    marginInline: "calc(-1 * var(--arene-card-spacing))",
+    paddingInline: "var(--arene-card-spacing)",
     paddingBlock: space.s4,
     maxHeight: "12rem",
     overflowY: "auto",

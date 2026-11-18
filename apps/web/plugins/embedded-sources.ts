@@ -1,6 +1,6 @@
 type Embeds = Map<string, Set<string>>
 
-const key = Symbol.for("carbon.embedded-sources")
+const key = Symbol.for("arene.embedded-sources")
 const store = globalThis as typeof globalThis & { [key]?: Embeds }
 const embeds: Embeds = (store[key] ??= new Map())
 

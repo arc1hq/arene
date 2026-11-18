@@ -134,7 +134,7 @@ The `variant` prop is on `SidebarProvider`, not on `Sidebar` as in shadcn. The
 `inset` variant styles the wrapper and the `SidebarInset` beside the sidebar as
 well, and neither can see a sibling's prop.
 
-There is no RTL section. carbon does not support RTL yet, so the offcanvas
+There is no RTL section. arene does not support RTL yet, so the offcanvas
 offset and the rail use LTR physical properties.
 
 ## Structure
@@ -158,7 +158,7 @@ offset and the rail use LTR physical properties.
 ## SidebarProvider
 
 Wrap the layout in a `SidebarProvider`. It holds the open state for the desktop
-panel and the mobile sheet, persists the desktop one in a `carbon-sidebar`
+panel and the mobile sheet, persists the desktop one in a `arene-sidebar`
 cookie, and binds ⌘B on Mac and Ctrl+B on Windows.
 
 | Prop           | Type                                 | Default     |
@@ -175,7 +175,7 @@ first two are custom properties on the wrapper. Set them with `style` on the
 provider; they are plain custom properties, so every part inside reads them.
 
 ```tsx
-const wide = { "--carbon-sidebar-width": "20rem", "--carbon-sidebar-width-icon": "4rem" }
+const wide = { "--arene-sidebar-width": "20rem", "--arene-sidebar-width-icon": "4rem" }
 
 <SidebarProvider style={wide as CSSProperties}>
   <Sidebar />

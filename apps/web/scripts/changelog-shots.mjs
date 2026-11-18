@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const browser = spawn(chrome, [
   "--headless=new",
   `--remote-debugging-port=${port}`,
-  `--user-data-dir=${await mkdtemp(join(tmpdir(), "carbon-shots-"))}`,
+  `--user-data-dir=${await mkdtemp(join(tmpdir(), "arene-shots-"))}`,
   "--hide-scrollbars",
   "--no-first-run",
   "about:blank",

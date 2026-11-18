@@ -29,7 +29,7 @@ const styles = stylex.create({
     fontWeight: 500,
     whiteSpace: "nowrap",
     userSelect: "none",
-    "--carbon-icon-size": space.s3,
+    "--arene-icon-size": space.s3,
   },
   group: {
     display: "inline-flex",
@@ -57,7 +57,7 @@ function Kbd({ render, ref, style, xstyle, className, ...props }: KbdProps) {
       "data-slot": "kbd",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })

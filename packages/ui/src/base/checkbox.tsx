@@ -27,7 +27,7 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s3_5,
+    "--arene-icon-size": space.s3_5,
     "::after": {
       content: '""',
       position: "absolute",
@@ -86,7 +86,7 @@ function Checkbox({ xstyle, style, className, indeterminate, ...props }: Checkbo
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       <CheckboxPrimitive.Indicator

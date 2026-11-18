@@ -26,7 +26,7 @@ import {
   width,
 } from "@ui/theme/tokens.stylex"
 
-const panelRadius = `calc(var(--carbon-command-radius, ${radius.xl}) - ${space.s1})`
+const panelRadius = `calc(var(--arene-command-radius, ${radius.xl}) - ${space.s1})`
 
 const styles = stylex.create({
   root: {
@@ -35,8 +35,8 @@ const styles = stylex.create({
     height: "100%",
     flexDirection: "column",
     overflow: "hidden",
-    "--carbon-command-radius": radius.xl,
-    borderRadius: "var(--carbon-command-radius)",
+    "--arene-command-radius": radius.xl,
+    borderRadius: "var(--arene-command-radius)",
     padding: space.s1,
     backgroundColor: color.tray,
     color: color.popoverForeground,
@@ -53,7 +53,7 @@ const styles = stylex.create({
   list: {
     flexGrow: 1,
     minHeight: 0,
-    maxHeight: "var(--carbon-command-list-height, 18rem)",
+    maxHeight: "var(--arene-command-list-height, 18rem)",
     overflowX: "hidden",
     overflowY: "auto",
     overscrollBehavior: "contain",
@@ -92,13 +92,13 @@ const styles = stylex.create({
     gap: space.s2,
     cursor: "default",
     userSelect: "none",
-    borderRadius: `max(0px, calc(var(--carbon-command-radius, ${radius.xl}) - 2 * ${space.s1}))`,
+    borderRadius: `max(0px, calc(var(--arene-command-radius, ${radius.xl}) - 2 * ${space.s1}))`,
     paddingInline: space.s2,
     paddingBlock: space.s1_5,
     fontSize: text.sm,
     lineHeight: leading.sm,
     outlineStyle: "none",
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   shortcut: {
     marginInlineStart: "auto",
@@ -121,15 +121,15 @@ const styles = stylex.create({
   dialogContent: {
     overflow: "hidden",
     maxWidth: { default: "none", [breakpoints.md]: width.sm },
-    height: { default: null, [breakpoints.maxMd]: "var(--carbon-visual-viewport-height, 100dvh)" },
+    height: { default: null, [breakpoints.maxMd]: "var(--arene-visual-viewport-height, 100dvh)" },
     insetBlockStart: {
       default: null,
-      [breakpoints.maxMd]: "var(--carbon-visual-viewport-top, 0px)",
+      [breakpoints.maxMd]: "var(--arene-visual-viewport-top, 0px)",
     },
     padding: 0,
     borderRadius: { default: 0, [breakpoints.md]: radius.xl },
     boxShadow: { default: "none", [breakpoints.md]: shadow.popupLifted },
-    "--carbon-command-list-height": { default: null, [breakpoints.maxMd]: "none" },
+    "--arene-command-list-height": { default: null, [breakpoints.maxMd]: "none" },
   },
   dialogViewport: {
     alignItems: "start",
@@ -254,13 +254,13 @@ function CommandDialog({
 
   const viewportStyle:
     | (CSSProperties & {
-        "--carbon-visual-viewport-height": string
-        "--carbon-visual-viewport-top": string
+        "--arene-visual-viewport-height": string
+        "--arene-visual-viewport-top": string
       })
     | undefined = box
     ? {
-        "--carbon-visual-viewport-height": `${box.height}px`,
-        "--carbon-visual-viewport-top": `${box.top}px`,
+        "--arene-visual-viewport-height": `${box.height}px`,
+        "--arene-visual-viewport-top": `${box.top}px`,
       }
     : undefined
 
@@ -408,7 +408,7 @@ function CommandItem({ xstyle, style, className, ...props }: CommandItemProps) {
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )

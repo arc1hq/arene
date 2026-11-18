@@ -20,7 +20,7 @@ const items = [
   { label: "Select an element", value: null },
   { label: "Hydrogen", value: "hydrogen" },
   { label: "Helium", value: "helium" },
-  { label: "Carbon", value: "carbon" },
+  { label: "Arene", value: "arene" },
 ]
 
 function BareControl({ bare = false }: { bare?: boolean }) {

@@ -12,10 +12,10 @@ const styles = stylex.create({
   root: {
     display: "flex",
     flexDirection: "column",
-    "--carbon-card-spacing": space.s4,
-    "--carbon-card-title-size": text.base,
-    rowGap: "var(--carbon-card-spacing)",
-    paddingBlock: "var(--carbon-card-spacing)",
+    "--arene-card-spacing": space.s4,
+    "--arene-card-title-size": text.base,
+    rowGap: "var(--arene-card-spacing)",
+    paddingBlock: "var(--arene-card-spacing)",
     overflow: "hidden",
     borderRadius: radius.xl,
     backgroundColor: color.card,
@@ -30,11 +30,11 @@ const styles = stylex.create({
     gridAutoRows: "min-content",
     alignItems: "start",
     rowGap: space.s1,
-    paddingInline: "var(--carbon-card-spacing)",
+    paddingInline: "var(--arene-card-spacing)",
   },
   title: {
     gridColumnStart: "1",
-    fontSize: "var(--carbon-card-title-size)",
+    fontSize: "var(--arene-card-title-size)",
     lineHeight: leading.base,
     fontWeight: 500,
   },
@@ -46,22 +46,22 @@ const styles = stylex.create({
     alignSelf: "start",
     justifySelf: "end",
   },
-  content: { paddingInline: "var(--carbon-card-spacing)" },
+  content: { paddingInline: "var(--arene-card-spacing)" },
   footer: {
     display: "flex",
     alignItems: "center",
-    "--carbon-tray-spacing": "calc(var(--carbon-card-spacing) * 0.75)",
-    "--carbon-tray-body-bg": color.card,
+    "--arene-tray-spacing": "calc(var(--arene-card-spacing) * 0.75)",
+    "--arene-tray-body-bg": color.card,
     marginBlockStart: `calc(-1 * ${radius.xl})`,
-    marginBlockEnd: "calc(-1 * var(--carbon-card-spacing))",
+    marginBlockEnd: "calc(-1 * var(--arene-card-spacing))",
   },
 })
 
 const sizes = stylex.create({
   default: {},
   sm: {
-    "--carbon-card-spacing": space.s3,
-    "--carbon-card-title-size": text.sm,
+    "--arene-card-spacing": space.s3,
+    "--arene-card-title-size": text.sm,
   },
 })
 

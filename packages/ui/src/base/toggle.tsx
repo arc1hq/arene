@@ -18,25 +18,25 @@ const outlineHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.i
 const styles = stylex.create({
   outline: {
     backgroundClip: "padding-box",
-    "--carbon-border-color": outlineEdge,
+    "--arene-border-color": outlineEdge,
     backgroundColor: { default: outlineBg, ":hover": outlineHoverBg },
     color: { default: null, ":hover": color.foreground },
   },
   pressed: {
     backgroundColor: pressedBg,
     color: color.foreground,
-    "--carbon-button-highlight": color.transparent,
-    "--carbon-button-drop": color.transparent,
+    "--arene-button-highlight": color.transparent,
+    "--arene-button-drop": color.transparent,
   },
   pressedKey: {
     color: color.secondaryForeground,
     backgroundClip: "border-box",
-    "--carbon-button-highlight": color.keyHighlight,
-    "--carbon-button-drop": color.keyDrop,
+    "--arene-button-highlight": color.keyHighlight,
+    "--arene-button-drop": color.keyDrop,
   },
   onWell: { backgroundColor: { default: null, ":hover": color.itemHighlightBg } },
   segment: {
-    "--carbon-button-radius": `calc(var(--carbon-toggle-group-radius, ${radius.lg}) - 3px)`,
+    "--arene-button-radius": `calc(var(--arene-toggle-group-radius, ${radius.lg}) - 3px)`,
   },
 })
 const minimums = stylex.create({
@@ -115,7 +115,7 @@ function Toggle<Value extends string = string>({
           joined && buttonStyles.group[joined.orientation],
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )

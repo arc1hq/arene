@@ -28,15 +28,15 @@ const styles = stylex.create({
     transitionProperty: "color",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   icon: {
     display: "flex",
     flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
-    width: `var(--carbon-icon-size, ${space.s4})`,
-    height: `var(--carbon-icon-size, ${space.s4})`,
+    width: `var(--arene-icon-size, ${space.s4})`,
+    height: `var(--arene-icon-size, ${space.s4})`,
   },
   content: { minWidth: 0, overflowWrap: "break-word" },
   rule: { flexGrow: 1, flexBasis: 0, minWidth: 0 },
@@ -90,7 +90,7 @@ function Marker({
       "data-variant": variant,
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
       children:
         variant === "separator" ? (

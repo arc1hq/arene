@@ -27,7 +27,7 @@ const styles = stylex.create({
   separator: { marginInline: space.s1, marginBlock: space.s1 },
   ghostOnWell: {
     backgroundColor: { default: null, ":hover": color.itemHighlightBg },
-    "--carbon-menu-open-bg": color.itemHighlightBg,
+    "--arene-menu-open-bg": color.itemHighlightBg,
   },
 })
 const toolbarStyles = {
@@ -106,7 +106,7 @@ function ToolbarButton({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )
@@ -141,7 +141,7 @@ function ToolbarLink({
       {...props}
       {...stateStyles(
         () => [buttonStyles.base, buttonStyles.variants[variant], buttonStyles.sizes[size], xstyle],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )

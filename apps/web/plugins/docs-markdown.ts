@@ -133,11 +133,11 @@ const quickSetup = (installationUrl: string, initUrl: string, registryUrl: strin
     "   If the project already has a `components.json`, run",
     `   \`npx shadcn@latest registry add ${registryNamespace}=${registryUrl}\`,`,
     `   \`npx shadcn@latest add ${registryNamespace}/theme\` and \`npm install -D @stylexjs/unplugin\` instead, and`,
-    '   set `"rsc": true` in it. Never add carbon to a project with shadcn/ui components: the file names',
-    "   and `:root` variables are the same, and carbon's overwrite theirs.",
+    '   set `"rsc": true` in it. Never add arene to a project with shadcn/ui components: the file names',
+    "   and `:root` variables are the same, and arene's overwrite theirs.",
     "2. In `vite.config.ts`, put `stylex()` from `@stylexjs/unplugin/vite` first in `plugins`, with",
     '   `aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] }` and',
-    '   `useCSSLayers: { before: ["carbon.base"] }`. Add `resolve: { tsconfigPaths: true }` and',
+    '   `useCSSLayers: { before: ["arene.base"] }`. Add `resolve: { tsconfigPaths: true }` and',
     '   `build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] }`.',
     '3. In `package.json`, set `"browserslist": ["chrome >= 123", "edge >= 123", "firefox >= 120", "safari >= 17.5"]`.',
     '4. In both `tsconfig.json` and `tsconfig.app.json`, set `"paths": { "@/*": ["./src/*"] }`. The',
@@ -146,7 +146,7 @@ const quickSetup = (installationUrl: string, initUrl: string, registryUrl: strin
     '5. Delete `src/index.css` and its import. Import `"./styles/theme.css"`, then',
     '   `"./styles/interop.css"`, at the top of `main.tsx`.',
     `6. Add each component with \`npx shadcn@latest add ${registryNamespace}/<name>\`. The CLI adds the`,
-    "   carbon components and helpers it imports and installs its npm dependencies. To compare with",
+    "   arene components and helpers it imports and installs its npm dependencies. To compare with",
     `   upstream later, run \`npx shadcn@latest add ${registryNamespace}/<name> --diff src/components/ui/<name>.tsx\`.`,
     "",
     "Without the CLI, step 1 becomes",
@@ -215,8 +215,8 @@ export function docsMarkdown(options: Options): Plugin {
         `# ${siteConfig.name}`,
         `> ${siteConfig.description}`,
         [
-          "carbon has no package. Its components are source files that the shadcn CLI writes into",
-          `the project from carbon's registry, as \`${registryNamespace}/<name>\`. Each component page also`,
+          "arene has no package. Its components are source files that the shadcn CLI writes into",
+          `the project from arene's registry, as \`${registryNamespace}/<name>\`. Each component page also`,
           "lists its dependencies and carries its full source, for copying by hand. Either way the",
           "imports point at `@/components/ui/*`, `@/theme/*` and `@/lib/*`. Do the quick setup below",
           "first. It sets up the StyleX compiler and the token layer every component reads, which",
@@ -261,7 +261,7 @@ export function docsMarkdown(options: Options): Plugin {
   }
 
   return {
-    name: "carbon:docs-markdown",
+    name: "arene:docs-markdown",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         try {

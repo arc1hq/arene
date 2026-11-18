@@ -90,7 +90,7 @@ const styles = stylex.create({
   },
   choiceBox: {
     marginBlock: space.s0_5,
-    borderColor: "var(--carbon-border-color)",
+    borderColor: "var(--arene-border-color)",
   },
   label: {
     display: "flex",
@@ -366,7 +366,7 @@ function ChoiceIndicator({ type, checked, invalid }: QuestionnaireChoiceState) {
     checked && control.checked,
   )
   return (
-    <span aria-hidden="true" {...sx} className={clsx("carbon-icons", sx.className)}>
+    <span aria-hidden="true" {...sx} className={clsx("arene-icons", sx.className)}>
       <span {...stylex.props(control.indicator, !checked && control.indicatorHidden)}>{glyph}</span>
     </span>
   )

@@ -13,7 +13,7 @@ const styles = stylex.create({
     fontSize: text.xs,
     lineHeight: leading.xs,
   },
-  fast: { "--carbon-shimmer-duration": "1s" },
+  fast: { "--arene-shimmer-duration": "1s" },
 })
 
 const samples = [

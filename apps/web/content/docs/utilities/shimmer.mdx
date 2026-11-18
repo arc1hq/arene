@@ -59,7 +59,7 @@ Merge `shimmerStyles.base` into the `stylex.props()` call of a text element.
 <p {...stylex.props(styles.text, shimmerStyles.base)}>Drafting a reply…</p>
 ```
 
-On a carbon component, pass it through `xstyle`, which the component merges
+On a arene component, pass it through `xstyle`, which the component merges
 last.
 
 ```tsx
@@ -104,39 +104,39 @@ On an element you style yourself, put them in an entry merged into the same
 
 ```tsx
 const styles = stylex.create({
-  slow: { "--carbon-shimmer-duration": "3s" },
+  slow: { "--arene-shimmer-duration": "3s" },
 })
 
 <p {...stylex.props(styles.text, shimmerStyles.base, styles.slow)}>…</p>
 ```
 
-On a carbon component, set them with `style`, cast to `CSSProperties`. `xstyle`
+On a arene component, set them with `style`, cast to `CSSProperties`. `xstyle`
 rejects a StyleX entry that sets only custom properties, because StyleX types
 it as having nothing in common with CSS properties.
 
 ```tsx
-const slow = { "--carbon-shimmer-duration": "3s" } as CSSProperties
+const slow = { "--arene-shimmer-duration": "3s" } as CSSProperties
 
 <Trace style={slow}>…</Trace>
 ```
 
 ## Color
 
-Set `--carbon-shimmer-color` to pick the highlight colour. The default is
+Set `--arene-shimmer-color` to pick the highlight colour. The default is
 derived from the text colour.
 
 <ComponentPreview name="shimmer-color" />
 
 ## Duration
 
-Set `--carbon-shimmer-duration` to the length of one sweep. The default is
+Set `--arene-shimmer-duration` to the length of one sweep. The default is
 `2s`.
 
 <ComponentPreview name="shimmer-duration" />
 
 ## Spread
 
-Set `--carbon-shimmer-spread` to the width of the highlight band. The default
+Set `--arene-shimmer-spread` to the width of the highlight band. The default
 is `calc(3ch + 40px)`. The `40px` part is fixed, and the `3ch` part scales with
 the font size.
 
@@ -144,14 +144,14 @@ the font size.
 
 ## Angle
 
-Set `--carbon-shimmer-angle` to tilt the band. The default is `20deg`.
+Set `--arene-shimmer-angle` to tilt the band. The default is `20deg`.
 
 <ComponentPreview name="shimmer-angle" />
 
 ## Reverse
 
 The highlight sweeps from left to right. Merge `shimmerStyles.reverse` to sweep
-from right to left. carbon assumes a left-to-right layout, so in a
+from right to left. arene assumes a left-to-right layout, so in a
 right-to-left one, merge `reverse` to make the sweep follow the text.
 
 <ComponentPreview name="shimmer-reverse" />
@@ -159,7 +159,7 @@ right-to-left one, merge `reverse` to make the sweep follow the text.
 ## Play once
 
 Merge `shimmerStyles.once` to play a single sweep, as a reveal when streaming
-finishes. Set `--carbon-shimmer-duration` to control how long it takes. The
+finishes. Set `--arene-shimmer-duration` to control how long it takes. The
 demo remounts the text to replay it.
 
 <ComponentPreview name="shimmer-once" />
@@ -191,9 +191,9 @@ animation, and the text renders in its own colour. This needs no setup.
 
 They inherit. See [Tuning](#tuning) for where to set them.
 
-| Variable                    | Default                                 | Effect                     |
-| --------------------------- | --------------------------------------- | -------------------------- |
-| `--carbon-shimmer-duration` | `2s`                                    | The length of one sweep    |
-| `--carbon-shimmer-spread`   | `calc(3ch + 40px)`                      | The width of the highlight |
-| `--carbon-shimmer-angle`    | `20deg`                                 | The tilt of the band       |
-| `--carbon-shimmer-color`    | A `light-dark()` tint of `currentColor` | The highlight colour       |
+| Variable                   | Default                                 | Effect                     |
+| -------------------------- | --------------------------------------- | -------------------------- |
+| `--arene-shimmer-duration` | `2s`                                    | The length of one sweep    |
+| `--arene-shimmer-spread`   | `calc(3ch + 40px)`                      | The width of the highlight |
+| `--arene-shimmer-angle`    | `20deg`                                 | The tilt of the band       |
+| `--arene-shimmer-color`    | A `light-dark()` tint of `currentColor` | The highlight colour       |

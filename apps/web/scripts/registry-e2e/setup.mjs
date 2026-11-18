@@ -12,7 +12,7 @@ export default defineConfig({
   plugins: [
     stylex({
       aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] },
-      useCSSLayers: { before: ["carbon.base"] },
+      useCSSLayers: { before: ["arene.base"] },
     }),
     react(),
   ],

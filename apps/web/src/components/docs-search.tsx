@@ -58,7 +58,7 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s3_5,
+    "--arene-icon-size": space.s3_5,
   },
   label: { flexGrow: 1, textAlign: "start" },
   shortcut: {
@@ -149,7 +149,7 @@ export function DocsSearch() {
         onPointerEnter={preload}
         onFocus={preload}
         {...fieldSx}
-        className={clsx("carbon-icons", fieldSx.className)}
+        className={clsx("arene-icons", fieldSx.className)}
       >
         <MagnifyingGlassIcon aria-hidden />
         <span {...stylex.props(styles.label)}>Search docs…</span>

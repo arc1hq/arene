@@ -49,7 +49,7 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" } as const
 
 const styles = stylex.create({
   square: { width: space.s7, paddingInline: 0 },
-  menuItem: { gap: space.s2, "--carbon-icon-size": space.s3_5 },
+  menuItem: { gap: space.s2, "--arene-icon-size": space.s3_5 },
 })
 
 const arrowSx = stylex.props(
@@ -154,7 +154,7 @@ function PageArrow({ doc, direction }: { doc?: DocMeta; direction: "previous" | 
       data-slot="button"
       data-variant="outline"
       {...arrowSx}
-      className={clsx("carbon-icons", arrowSx.className)}
+      className={clsx("arene-icons", arrowSx.className)}
     >
       <Icon />
     </Link>

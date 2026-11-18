@@ -8,8 +8,8 @@ import { DocsSidebar } from "@/components/docs-sidebar"
 import { SiteHeader } from "@/components/site-header"
 import { shell, shellQuery } from "@/styles/tokens.stylex"
 
-const railWidth: CSSProperties & { "--carbon-sidebar-width": string } = {
-  "--carbon-sidebar-width": "15rem",
+const railWidth: CSSProperties & { "--arene-sidebar-width": string } = {
+  "--arene-sidebar-width": "15rem",
 }
 
 const styles = stylex.create({

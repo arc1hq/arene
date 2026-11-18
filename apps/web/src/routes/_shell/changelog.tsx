@@ -23,7 +23,7 @@ import {
 import { pageHead } from "@/lib/page-head"
 import { shell } from "@/styles/tokens.stylex"
 
-const description = "New components, changes and fixes in carbon, newest first."
+const description = "New components, changes and fixes in arene, newest first."
 
 const wide = "@container (min-width: 48rem)"
 

@@ -1,8 +1,8 @@
-# carbon
+# arene
 
 An opinionated React design system built on [Base UI](https://base-ui.com) and [StyleX](https://stylexjs.com).
 
-Every component is documented at [carbon.style](https://carbon.style) with its dependencies and full source. After the one-time [setup](https://carbon.style/docs/installation), add one with `npx shadcn@latest add @carbon/<name>` or copy it by hand. Either way the source lives in your project and you own it from there.
+Every component is documented at [arene.style](https://arene.style) with its dependencies and full source. After the one-time [setup](https://arene.style/docs/installation), add one with `npx shadcn@latest add @arene/<name>` or copy it by hand. Either way the source lives in your project and you own it from there.
 
 ## Structure
 
@@ -12,7 +12,7 @@ apps/
 
 packages/
   ui          Design system — base components, layout primitives, theme tokens
-  icons       The carbon logo, wordmark and brand marks the docs site uses
+  icons       The arene logo and brand marks the docs site uses
   typescript-config   Shared tsconfig presets
 ```
 
@@ -48,7 +48,7 @@ import { color, space } from "@ui/theme/tokens.stylex"
 And the token layer through CSS:
 
 ```css
-@import "@carbon/ui/theme.css";
+@import "@arene/ui/theme.css";
 ```
 
 ## Tech Stack

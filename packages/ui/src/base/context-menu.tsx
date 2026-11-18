@@ -32,8 +32,8 @@ const styles = stylex.create({
     minWidth: "9rem",
     overflowX: "hidden",
     overflowY: "auto",
-    "--carbon-popup-radius": radius.lg,
-    borderRadius: "var(--carbon-popup-radius)",
+    "--arene-popup-radius": radius.lg,
+    borderRadius: "var(--arene-popup-radius)",
     padding: space.s1,
     transformOrigin: "var(--transform-origin)",
     transitionProperty: "opacity, transform",
@@ -68,7 +68,7 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
     outlineStyle: "none",
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   inset: { paddingInlineStart: space.s7 },
   destructive: { color: color.destructive },
@@ -218,7 +218,7 @@ function ContextMenuItem({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )
@@ -253,7 +253,7 @@ function ContextMenuCheckboxItem({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       <span data-slot="context-menu-checkbox-item-indicator" {...stylex.props(styles.indicator)}>
@@ -296,7 +296,7 @@ function ContextMenuRadioItem({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       <span data-slot="context-menu-radio-item-indicator" {...stylex.props(styles.indicator)}>
@@ -380,7 +380,7 @@ function ContextMenuSubTrigger({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       {children}

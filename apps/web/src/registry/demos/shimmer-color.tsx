@@ -5,8 +5,8 @@ import { shimmerStyles } from "@ui/lib/shimmer"
 import { color } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  info: { "--carbon-shimmer-color": `color-mix(in oklab, ${color.info} 60%, transparent)` },
-  success: { "--carbon-shimmer-color": color.success },
+  info: { "--arene-shimmer-color": `color-mix(in oklab, ${color.info} 60%, transparent)` },
+  success: { "--arene-shimmer-color": color.success },
 })
 
 export default function ShimmerColor() {

@@ -48,7 +48,7 @@ const styles = stylex.create({
     paddingInline: space.s2_5,
     paddingBlock: space.s1_5,
     backgroundColor: {
-      default: `var(--carbon-nav-current-bg, ${color.transparent})`,
+      default: `var(--arene-nav-current-bg, ${color.transparent})`,
       ":hover": color.itemHighlightBg,
     },
     fontSize: text.sm,
@@ -59,23 +59,23 @@ const styles = stylex.create({
     transitionTimingFunction: ease.standard,
     pointerEvents: { default: null, ":disabled": "none" },
     opacity: { default: 1, ":disabled": 0.5 },
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   surface: {
     boxShadow: {
-      default: `var(--carbon-nav-current-ring, inset 0 0 0 0 ${color.transparent})`,
-      ":focus-visible": `var(--carbon-nav-current-ring, inset 0 0 0 0 ${color.transparent}), ${shadow.ring}`,
+      default: `var(--arene-nav-current-ring, inset 0 0 0 0 ${color.transparent})`,
+      ":focus-visible": `var(--arene-nav-current-ring, inset 0 0 0 0 ${color.transparent}), ${shadow.ring}`,
     },
   },
   current: {
-    "--carbon-nav-current-bg": color.itemHighlightBg,
-    "--carbon-nav-current-ring": `inset 0 0 0 1px ${color.itemHighlightRing}`,
+    "--arene-nav-current-bg": color.itemHighlightBg,
+    "--arene-nav-current-ring": `inset 0 0 0 1px ${color.itemHighlightRing}`,
   },
   chevron: {
     display: "inline-flex",
     position: "relative",
     top: 1,
-    "--carbon-icon-size": space.s3,
+    "--arene-icon-size": space.s3,
     transitionProperty: "transform",
     transitionDuration: { default: duration.move, "@media (prefers-reduced-motion: reduce)": "0s" },
     transitionTimingFunction: ease.standard,
@@ -89,7 +89,7 @@ const styles = stylex.create({
     paddingInline: space.s2,
     paddingBlock: space.s2,
     backgroundColor: {
-      default: `var(--carbon-nav-current-bg, ${color.transparent})`,
+      default: `var(--arene-nav-current-bg, ${color.transparent})`,
       ":hover": color.itemHighlightBg,
     },
     fontSize: text.sm,
@@ -97,7 +97,7 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   content: {
     width: "auto",
@@ -126,8 +126,8 @@ const styles = stylex.create({
     position: "relative",
     width: "var(--popup-width)",
     height: "var(--popup-height)",
-    "--carbon-popup-radius": radius.lg,
-    borderRadius: "var(--carbon-popup-radius)",
+    "--arene-popup-radius": radius.lg,
+    borderRadius: "var(--arene-popup-radius)",
     transformOrigin: "var(--transform-origin)",
     transitionProperty: "opacity, transform, width, height",
     transitionDuration: {
@@ -347,7 +347,7 @@ function NavigationMenuTrigger({
           state.open && styles.current,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       {children}
@@ -413,7 +413,7 @@ function NavigationMenuLink({ xstyle, style, className, ...props }: NavigationMe
           state.active && styles.current,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )

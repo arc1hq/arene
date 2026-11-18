@@ -109,12 +109,12 @@ before it, with a ring that separates the two.
 <ComponentPreview name="avatar-group" />
 
 The ring, and the one around `AvatarBadge`, is drawn in the page colour. On
-another surface, such as a card or a popover, set `--carbon-avatar-cutout` to
+another surface, such as a card or a popover, set `--arene-avatar-cutout` to
 that surface's fill on the group or any ancestor.
 
 ```tsx
 const styles = stylex.create({
-  onCard: { "--carbon-avatar-cutout": color.card },
+  onCard: { "--arene-avatar-cutout": color.card },
 })
 
 <AvatarGroup xstyle={styles.onCard}>…</AvatarGroup>
@@ -233,6 +233,6 @@ in the group does not claim it.
 
 ### CSS variables
 
-| Variable             | On              | Effect                                 |
-| -------------------- | --------------- | -------------------------------------- |
-| `--carbon-icon-size` | badge and tally | The icon's size, read by `interop.css` |
+| Variable            | On              | Effect                                 |
+| ------------------- | --------------- | -------------------------------------- |
+| `--arene-icon-size` | badge and tally | The icon's size, read by `interop.css` |

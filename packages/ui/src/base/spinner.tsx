@@ -19,8 +19,8 @@ const blink = stylex.keyframes({
 
 const styles = stylex.create({
   base: {
-    width: `var(--carbon-icon-size, ${space.s4})`,
-    height: `var(--carbon-icon-size, ${space.s4})`,
+    width: `var(--arene-icon-size, ${space.s4})`,
+    height: `var(--arene-icon-size, ${space.s4})`,
     flexShrink: 0,
     animationName: spin,
     animationDuration: "1s",

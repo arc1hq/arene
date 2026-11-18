@@ -54,7 +54,7 @@ const styles = stylex.create({
     right: 0,
     bottom: 0,
     width: "100%",
-    height: "var(--carbon-toast-height)",
+    height: "var(--arene-toast-height)",
     transformOrigin: "bottom",
     borderRadius: radius.xl,
     boxShadow: {
@@ -64,15 +64,15 @@ const styles = stylex.create({
     userSelect: "none",
     pointerEvents: "auto",
     willChange: "transform",
-    "--carbon-toast-gap": space.s3,
-    "--carbon-toast-peek": space.s3,
-    "--carbon-toast-height": "var(--toast-frontmost-height, var(--toast-height))",
-    "--carbon-toast-scale": "max(0, 1 - var(--toast-index) * 0.1)",
-    "--carbon-toast-shrink": "calc(1 - var(--carbon-toast-scale))",
-    "--carbon-toast-offset-y":
-      "calc(-1 * var(--toast-offset-y) - var(--toast-index) * var(--carbon-toast-gap) + var(--toast-swipe-movement-y))",
+    "--arene-toast-gap": space.s3,
+    "--arene-toast-peek": space.s3,
+    "--arene-toast-height": "var(--toast-frontmost-height, var(--toast-height))",
+    "--arene-toast-scale": "max(0, 1 - var(--toast-index) * 0.1)",
+    "--arene-toast-shrink": "calc(1 - var(--arene-toast-scale))",
+    "--arene-toast-offset-y":
+      "calc(-1 * var(--toast-offset-y) - var(--toast-index) * var(--arene-toast-gap) + var(--toast-swipe-movement-y))",
     transform:
-      "translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) - var(--toast-index) * var(--carbon-toast-peek) - var(--carbon-toast-shrink) * var(--carbon-toast-height))) scale(var(--carbon-toast-scale))",
+      "translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) - var(--toast-index) * var(--arene-toast-peek) - var(--arene-toast-shrink) * var(--arene-toast-height))) scale(var(--arene-toast-scale))",
     transitionProperty: "transform, opacity, height",
     transitionDuration: {
       default: `${duration.stack}, ${duration.stack}, 150ms`,
@@ -85,12 +85,12 @@ const styles = stylex.create({
       top: "100%",
       left: 0,
       width: "100%",
-      height: "calc(var(--carbon-toast-gap) + 1px)",
+      height: "calc(var(--arene-toast-gap) + 1px)",
     },
   },
   expanded: {
     height: "var(--toast-height)",
-    transform: "translateX(var(--toast-swipe-movement-x)) translateY(var(--carbon-toast-offset-y))",
+    transform: "translateX(var(--toast-swipe-movement-x)) translateY(var(--arene-toast-offset-y))",
   },
   starting: { transform: "translateY(150%)" },
   content: {
@@ -115,7 +115,7 @@ const styles = stylex.create({
     flexShrink: 0,
     color: { default: color.mutedForeground, ":hover": color.foreground },
   },
-  icon: { display: "flex", flexShrink: 0, "--carbon-icon-size": space.s4 },
+  icon: { display: "flex", flexShrink: 0, "--arene-icon-size": space.s4 },
   iconError: { color: color.destructive },
 })
 
@@ -125,11 +125,11 @@ const exits = stylex.create({
   up: { transform: "translateY(calc(var(--toast-swipe-movement-y) - 150%))" },
   left: {
     transform:
-      "translateX(calc(var(--toast-swipe-movement-x) - 150%)) translateY(var(--carbon-toast-offset-y))",
+      "translateX(calc(var(--toast-swipe-movement-x) - 150%)) translateY(var(--arene-toast-offset-y))",
   },
   right: {
     transform:
-      "translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(var(--carbon-toast-offset-y))",
+      "translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(var(--arene-toast-offset-y))",
   },
 })
 
@@ -261,7 +261,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
   const sx = stylex.props(styles.icon)
   return (
-    <span data-slot="toast-icon" {...sx} className={clsx("carbon-icons", sx.className)}>
+    <span data-slot="toast-icon" {...sx} className={clsx("arene-icons", sx.className)}>
       {icon}
     </span>
   )

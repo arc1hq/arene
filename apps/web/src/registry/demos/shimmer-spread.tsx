@@ -13,8 +13,8 @@ const styles = stylex.create({
     fontSize: text.xs,
     lineHeight: leading.xs,
   },
-  narrow: { "--carbon-shimmer-spread": space.s4 },
-  wide: { "--carbon-shimmer-spread": space.s24 },
+  narrow: { "--arene-shimmer-spread": space.s4 },
+  wide: { "--arene-shimmer-spread": space.s24 },
 })
 
 const samples = [

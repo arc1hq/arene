@@ -15,7 +15,7 @@ import { states } from "@ui/theme/states"
 import { color, duration, ease, layer, leading, shadow, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  hidden: { transform: "var(--carbon-sheet-closed-transform)" },
+  hidden: { transform: "var(--arene-sheet-closed-transform)" },
   ending: {
     transitionDuration: {
       default: duration.panel,
@@ -68,27 +68,27 @@ const sides = stylex.create({
     top: 0,
     insetInline: 0,
     height: "auto",
-    "--carbon-sheet-closed-transform": "translate3d(0, calc(-100% - 2px), 0)",
+    "--arene-sheet-closed-transform": "translate3d(0, calc(-100% - 2px), 0)",
   },
   right: {
     right: 0,
     insetBlock: 0,
     height: "100%",
     width: { default: "75%", [breakpoints.md]: "24rem" },
-    "--carbon-sheet-closed-transform": "translate3d(calc(100% + 2px), 0, 0)",
+    "--arene-sheet-closed-transform": "translate3d(calc(100% + 2px), 0, 0)",
   },
   bottom: {
     bottom: 0,
     insetInline: 0,
     height: "auto",
-    "--carbon-sheet-closed-transform": "translate3d(0, calc(100% + 2px), 0)",
+    "--arene-sheet-closed-transform": "translate3d(0, calc(100% + 2px), 0)",
   },
   left: {
     left: 0,
     insetBlock: 0,
     height: "100%",
     width: { default: "75%", [breakpoints.md]: "24rem" },
-    "--carbon-sheet-closed-transform": "translate3d(calc(-100% - 2px), 0, 0)",
+    "--arene-sheet-closed-transform": "translate3d(calc(-100% - 2px), 0, 0)",
   },
 })
 

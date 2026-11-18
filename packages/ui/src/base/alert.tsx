@@ -23,7 +23,7 @@ const styles = stylex.create({
     textAlign: "start",
     fontSize: text.sm,
     lineHeight: leading.sm,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   title: { gridColumn: "2", fontWeight: 500 },
   description: {
@@ -44,27 +44,27 @@ const variants = stylex.create({
   default: {
     borderColor: color.border,
     backgroundColor: color.card,
-    "--carbon-alert-accent": color.foreground,
+    "--arene-alert-accent": color.foreground,
   },
   info: {
     borderColor: color.infoBorder,
     backgroundColor: color.infoBg,
-    "--carbon-alert-accent": color.info,
+    "--arene-alert-accent": color.info,
   },
   success: {
     borderColor: color.successBorder,
     backgroundColor: color.successBg,
-    "--carbon-alert-accent": color.success,
+    "--arene-alert-accent": color.success,
   },
   warning: {
     borderColor: color.warningBorder,
     backgroundColor: color.warningBg,
-    "--carbon-alert-accent": color.warning,
+    "--arene-alert-accent": color.warning,
   },
   destructive: {
     borderColor: `color-mix(in oklab, ${color.destructive} 30%, transparent)`,
     backgroundColor: `color-mix(in oklab, ${color.destructive} 6%, transparent)`,
-    "--carbon-alert-accent": color.destructive,
+    "--arene-alert-accent": color.destructive,
   },
 })
 
@@ -96,7 +96,7 @@ function Alert({
       role: "alert",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })

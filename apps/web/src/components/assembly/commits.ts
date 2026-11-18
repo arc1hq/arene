@@ -66,7 +66,7 @@ export const commits: Commit[] = [
   },
   {
     hash: "c1a831d",
-    message: "docs(web): use carbon contributors in the avatar examples",
+    message: "docs(web): use arene contributors in the avatar examples",
     added: 44,
     removed: 44,
     when: "5 days ago",

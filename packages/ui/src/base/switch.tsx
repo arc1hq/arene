@@ -42,8 +42,8 @@ const styles = stylex.create({
   thumb: {
     position: "relative",
     insetInlineStart: 0,
-    width: "var(--carbon-switch-thumb)",
-    height: "var(--carbon-switch-thumb)",
+    width: "var(--arene-switch-thumb)",
+    height: "var(--arene-switch-thumb)",
     borderRadius: radius.full,
     backgroundColor: switchThumbBg,
     backgroundImage: `linear-gradient(to bottom, transparent, ${color.thumbShade})`,
@@ -57,7 +57,7 @@ const styles = stylex.create({
     transitionTimingFunction: ease.spring,
   },
   thumbChecked: {
-    insetInlineStart: "calc(100% - var(--carbon-switch-thumb))",
+    insetInlineStart: "calc(100% - var(--arene-switch-thumb))",
     backgroundColor: switchThumbCheckedBg,
   },
 })
@@ -66,12 +66,12 @@ const sizes = stylex.create({
   default: {
     width: space.s8,
     height: "1.125rem",
-    "--carbon-switch-thumb": space.s4,
+    "--arene-switch-thumb": space.s4,
   },
   sm: {
     width: space.s6,
     height: space.s3_5,
-    "--carbon-switch-thumb": space.s3,
+    "--arene-switch-thumb": space.s3,
   },
 })
 

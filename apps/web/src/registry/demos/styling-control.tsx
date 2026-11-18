@@ -4,7 +4,7 @@ import { color, duration, leading, radius, space, text } from "@ui/theme/tokens.
 
 const styles = stylex.create({
   control: {
-    "--carbon-border-color": color.border,
+    "--arene-border-color": color.border,
     borderWidth: 1,
     borderStyle: "solid",
     borderRadius: radius.lg,

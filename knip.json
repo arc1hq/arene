@@ -14,7 +14,7 @@
         "www/index.ts"
       ],
       "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts", "www/*.ts", "worker/*.ts"],
-      "ignoreDependencies": ["@carbon/ui", "@carbon/icons"]
+      "ignoreDependencies": ["@arene/ui", "@arene/icons"]
     },
     "packages/ui": {
       "entry": ["src/base/*.tsx", "src/lib/*.ts", "src/theme/*.ts"],

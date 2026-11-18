@@ -91,7 +91,7 @@ const variants = stylex.create({
     color: color.secondaryForeground,
   },
   outline: {
-    "--carbon-border-color": color.border,
+    "--arene-border-color": color.border,
     backgroundColor: { default: color.transparent, ":is(a, button):hover": color.itemHighlightBg },
     color: color.foreground,
   },

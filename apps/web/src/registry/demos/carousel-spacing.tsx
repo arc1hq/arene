@@ -10,7 +10,7 @@ import {
 import { leading, space, text, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  carousel: { width: "100%", maxWidth: width.sm, "--carbon-carousel-gap": space.s1 },
+  carousel: { width: "100%", maxWidth: width.sm, "--arene-carousel-gap": space.s1 },
   item: { flexBasis: "33.333%" },
   slide: {
     display: "flex",

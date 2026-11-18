@@ -18,7 +18,7 @@ import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, leading, space, text } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 import { activeNavItem, navItems, siteConfig } from "@/config/site"
-import { CarbonFace } from "@/components/carbon-face"
+import { AreneFace } from "@/components/arene-face"
 import { docGroups } from "@/lib/docs"
 import { shell } from "@/styles/tokens.stylex"
 
@@ -68,7 +68,7 @@ export function DocsSidebar() {
       <Sidebar xstyle={styles.panel}>
         <SidebarHeader xstyle={[visibility.flexBelowMd, styles.sheetHeader]}>
           <Link to="/" aria-label={`${siteConfig.name} home`} {...stylex.props(styles.sheetMark)}>
-            <CarbonFace interactive xstyle={styles.sheetMarkGlyph} />
+            <AreneFace interactive xstyle={styles.sheetMarkGlyph} />
           </Link>
         </SidebarHeader>
 

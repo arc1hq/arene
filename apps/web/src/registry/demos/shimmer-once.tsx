@@ -8,7 +8,7 @@ import { textStyles } from "@ui/base/text"
 import { shimmerStyles } from "@ui/lib/shimmer"
 
 const styles = stylex.create({
-  reveal: { "--carbon-shimmer-duration": "1.1s" },
+  reveal: { "--arene-shimmer-duration": "1.1s" },
 })
 
 export default function ShimmerOnce() {

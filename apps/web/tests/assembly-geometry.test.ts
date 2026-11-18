@@ -112,7 +112,7 @@ test("centroid and tip invert each other", () => {
   }
 })
 
-const head = readFileSync(new URL("../src/components/carbon-face.tsx", import.meta.url), "utf8")
+const head = readFileSync(new URL("../src/components/arene-face.tsx", import.meta.url), "utf8")
 const headPath = head.match(/HEAD_PATH = "([^"]+)"/)![1]!
 const headValues = numbers(headPath)
 const headVertices: Vec[] = Array.from({ length: headValues.length / 2 }, (_, i) => ({

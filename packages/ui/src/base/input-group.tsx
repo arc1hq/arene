@@ -29,7 +29,7 @@ const styles = stylex.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "var(--carbon-border-color)",
+    borderColor: "var(--arene-border-color)",
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
@@ -47,7 +47,7 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
     fontWeight: 500,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   text: {
     display: "flex",
@@ -56,15 +56,15 @@ const styles = stylex.create({
     color: color.mutedForeground,
     fontSize: text.sm,
     lineHeight: leading.sm,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   pullStart: { marginInlineStart: `calc(-1 * ${space.s1})` },
   pullEnd: { marginInlineEnd: `calc(-1 * ${space.s1})` },
 })
 
 const buttons = stylex.create({
-  xs: { boxShadow: "none", "--carbon-button-radius": `calc(${radius.lg} - ${space.s1})` },
-  sm: { boxShadow: "none", "--carbon-button-radius": `calc(${radius.lg} - ${space.s0_5})` },
+  xs: { boxShadow: "none", "--arene-button-radius": `calc(${radius.lg} - ${space.s1})` },
+  sm: { boxShadow: "none", "--arene-button-radius": `calc(${radius.lg} - ${space.s0_5})` },
 })
 
 const aligns = stylex.create({
@@ -210,7 +210,7 @@ function InputGroupAddon({
             }
             onClick?.(event)
           },
-          className: clsx("carbon-icons", sx.className, className),
+          className: clsx("arene-icons", sx.className, className),
           style: { ...sx.style, ...style },
         },
       })}
@@ -265,7 +265,7 @@ function InputGroupText({
       "data-slot": "input-group-text",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })

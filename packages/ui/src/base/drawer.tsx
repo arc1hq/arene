@@ -28,10 +28,10 @@ type SwipeDirection = NonNullable<DrawerPrimitive.Root.Props["swipeDirection"]>
 type SwipeAxis = "x" | "y"
 
 const styles = stylex.create({
-  hidden: { transform: "var(--carbon-drawer-closed-transform)" },
+  hidden: { transform: "var(--arene-drawer-closed-transform)" },
   overlayEnding: { pointerEvents: "none" },
   nested: { overflow: "hidden", filter: "brightness(0.95)" },
-  nestedY: { height: "var(--carbon-drawer-stack-height)" },
+  nestedY: { height: "var(--arene-drawer-stack-height)" },
   overlay: {
     position: { default: "fixed", "@supports (-webkit-touch-callout: none)": "absolute" },
     inset: 0,
@@ -41,7 +41,7 @@ const styles = stylex.create({
     backdropFilter: "blur(2px)",
     userSelect: "none",
     opacity:
-      "max(var(--carbon-drawer-overlay-min-opacity, 0), calc(1 - var(--drawer-swipe-progress)))",
+      "max(var(--arene-drawer-overlay-min-opacity, 0), calc(1 - var(--drawer-swipe-progress)))",
     transitionProperty: "opacity",
     transitionDuration: {
       default: duration.drawer,
@@ -49,7 +49,7 @@ const styles = stylex.create({
     },
     transitionTimingFunction: ease.decelerate,
   },
-  overlaySnapPoints: { "--carbon-drawer-overlay-min-opacity": "0.5" },
+  overlaySnapPoints: { "--arene-drawer-overlay-min-opacity": "0.5" },
 
   viewport: {
     position: "fixed",
@@ -67,10 +67,10 @@ const styles = stylex.create({
     display: "flex",
     minHeight: 0,
     height: "var(--drawer-height, auto)",
-    marginBlockStart: "var(--carbon-drawer-inset, 0px)",
-    marginBlockEnd: "var(--carbon-drawer-inset, 0px)",
-    marginInlineStart: "var(--carbon-drawer-inset, 0px)",
-    marginInlineEnd: "var(--carbon-drawer-inset, 0px)",
+    marginBlockStart: "var(--arene-drawer-inset, 0px)",
+    marginBlockEnd: "var(--arene-drawer-inset, 0px)",
+    marginInlineStart: "var(--arene-drawer-inset, 0px)",
+    marginInlineEnd: "var(--arene-drawer-inset, 0px)",
     boxShadow: shadow.popupLifted,
     fontSize: text.sm,
     lineHeight: leading.sm,
@@ -78,7 +78,7 @@ const styles = stylex.create({
     willChange: "transform",
     interpolateSize: "allow-keywords",
     transform:
-      "translate3d(var(--carbon-drawer-x, 0px), var(--carbon-drawer-y, 0px), 0) scale(var(--carbon-drawer-stack-scale))",
+      "translate3d(var(--arene-drawer-x, 0px), var(--arene-drawer-y, 0px), 0) scale(var(--arene-drawer-stack-scale))",
     transitionProperty: "transform, height, opacity, filter",
     transitionDuration: {
       default: duration.drawer,
@@ -86,23 +86,23 @@ const styles = stylex.create({
     },
     transitionTimingFunction: ease.decelerate,
 
-    "--carbon-drawer-peek": "1rem",
-    "--carbon-drawer-stack-step": "0.05",
-    "--carbon-drawer-stack-height": "var(--drawer-frontmost-height, var(--drawer-height, 0px))",
-    "--carbon-drawer-stack-progress": "clamp(0, var(--drawer-swipe-progress), 1)",
-    "--carbon-drawer-stack-peek-offset":
-      "max(0px, calc((var(--nested-drawers) - var(--carbon-drawer-stack-progress)) * var(--carbon-drawer-peek)))",
-    "--carbon-drawer-stack-scale-base":
-      "max(0, calc(1 - (var(--nested-drawers) * var(--carbon-drawer-stack-step))))",
-    "--carbon-drawer-stack-scale":
-      "clamp(0, calc(var(--carbon-drawer-stack-scale-base) + (var(--carbon-drawer-stack-step) * var(--carbon-drawer-stack-progress))), 1)",
-    "--carbon-drawer-stack-shrink": "calc(1 - var(--carbon-drawer-stack-scale))",
+    "--arene-drawer-peek": "1rem",
+    "--arene-drawer-stack-step": "0.05",
+    "--arene-drawer-stack-height": "var(--drawer-frontmost-height, var(--drawer-height, 0px))",
+    "--arene-drawer-stack-progress": "clamp(0, var(--drawer-swipe-progress), 1)",
+    "--arene-drawer-stack-peek-offset":
+      "max(0px, calc((var(--nested-drawers) - var(--arene-drawer-stack-progress)) * var(--arene-drawer-peek)))",
+    "--arene-drawer-stack-scale-base":
+      "max(0, calc(1 - (var(--nested-drawers) * var(--arene-drawer-stack-step))))",
+    "--arene-drawer-stack-scale":
+      "clamp(0, calc(var(--arene-drawer-stack-scale-base) + (var(--arene-drawer-stack-step) * var(--arene-drawer-stack-progress))), 1)",
+    "--arene-drawer-stack-shrink": "calc(1 - var(--arene-drawer-stack-scale))",
 
     "::after": {
       content: "''",
       position: "absolute",
       pointerEvents: "none",
-      backgroundColor: `var(--carbon-drawer-bleed, ${color.popover})`,
+      backgroundColor: `var(--arene-drawer-bleed, ${color.popover})`,
     },
   },
 
@@ -125,10 +125,10 @@ const styles = stylex.create({
     transformOrigin: "top",
     borderEndStartRadius: radius.xl2,
     borderEndEndRadius: radius.xl2,
-    "--carbon-drawer-closed-transform":
-      "translate3d(0, calc(-100% - var(--carbon-drawer-inset, 0px) - 2px), 0)",
-    "--carbon-drawer-y":
-      "calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) + var(--carbon-drawer-stack-peek-offset) + (var(--carbon-drawer-stack-shrink) * var(--carbon-drawer-stack-height)))",
+    "--arene-drawer-closed-transform":
+      "translate3d(0, calc(-100% - var(--arene-drawer-inset, 0px) - 2px), 0)",
+    "--arene-drawer-y":
+      "calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) + var(--arene-drawer-stack-peek-offset) + (var(--arene-drawer-stack-shrink) * var(--arene-drawer-stack-height)))",
     "::after": { insetBlockEnd: "100%" },
   },
   popupDown: {
@@ -136,10 +136,10 @@ const styles = stylex.create({
     transformOrigin: "bottom",
     borderStartStartRadius: radius.xl2,
     borderStartEndRadius: radius.xl2,
-    "--carbon-drawer-closed-transform":
-      "translate3d(0, calc(100% + var(--carbon-drawer-inset, 0px) + 2px), 0)",
-    "--carbon-drawer-y":
-      "calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) - var(--carbon-drawer-stack-peek-offset) - (var(--carbon-drawer-stack-shrink) * var(--carbon-drawer-stack-height)))",
+    "--arene-drawer-closed-transform":
+      "translate3d(0, calc(100% + var(--arene-drawer-inset, 0px) + 2px), 0)",
+    "--arene-drawer-y":
+      "calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) - var(--arene-drawer-stack-peek-offset) - (var(--arene-drawer-stack-shrink) * var(--arene-drawer-stack-height)))",
     "::after": { insetBlockStart: "100%" },
   },
   popupLeft: {
@@ -147,10 +147,10 @@ const styles = stylex.create({
     transformOrigin: "left",
     borderStartEndRadius: radius.xl2,
     borderEndEndRadius: radius.xl2,
-    "--carbon-drawer-closed-transform":
-      "translate3d(calc(-100% - var(--carbon-drawer-inset, 0px) - 2px), 0, 0)",
-    "--carbon-drawer-x":
-      "calc(var(--drawer-swipe-movement-x, 0px) + var(--carbon-drawer-stack-peek-offset) + (var(--carbon-drawer-stack-shrink) * 100%))",
+    "--arene-drawer-closed-transform":
+      "translate3d(calc(-100% - var(--arene-drawer-inset, 0px) - 2px), 0, 0)",
+    "--arene-drawer-x":
+      "calc(var(--drawer-swipe-movement-x, 0px) + var(--arene-drawer-stack-peek-offset) + (var(--arene-drawer-stack-shrink) * 100%))",
     "::after": { insetInlineEnd: "100%" },
   },
   popupRight: {
@@ -158,10 +158,10 @@ const styles = stylex.create({
     transformOrigin: "right",
     borderStartStartRadius: radius.xl2,
     borderEndStartRadius: radius.xl2,
-    "--carbon-drawer-closed-transform":
-      "translate3d(calc(100% + var(--carbon-drawer-inset, 0px) + 2px), 0, 0)",
-    "--carbon-drawer-x":
-      "calc(var(--drawer-swipe-movement-x, 0px) - var(--carbon-drawer-stack-peek-offset) - (var(--carbon-drawer-stack-shrink) * 100%))",
+    "--arene-drawer-closed-transform":
+      "translate3d(calc(100% + var(--arene-drawer-inset, 0px) + 2px), 0, 0)",
+    "--arene-drawer-x":
+      "calc(var(--drawer-swipe-movement-x, 0px) - var(--arene-drawer-stack-peek-offset) - (var(--arene-drawer-stack-shrink) * 100%))",
     "::after": { insetInlineStart: "100%" },
   },
 

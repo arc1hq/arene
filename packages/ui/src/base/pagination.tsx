@@ -31,7 +31,7 @@ const styles = stylex.create({
     justifyContent: "center",
     width: space.s8,
     height: space.s8,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   text: {
     display: { default: "none", [breakpoints.sm]: "block" },
@@ -151,7 +151,7 @@ function PaginationLink({
       "data-size": size,
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 }
@@ -220,7 +220,7 @@ function PaginationEllipsis({
       "data-slot": "pagination-ellipsis",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
       children: (
         <>

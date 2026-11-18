@@ -17,7 +17,7 @@ import { remarkRegistrySource } from "../plugins/remark-registry-source.ts"
 
 type Item = ReturnType<typeof setupItem>
 
-const SITE = "https://carbon.style"
+const SITE = "https://arene.style"
 const WEB_ROOT = path.resolve(import.meta.dirname, "..")
 
 const registry = await buildRegistry()
@@ -30,7 +30,7 @@ const item = (name: string) => {
   assert.ok(found, `missing item ${name}`)
   return found
 }
-const local = (dependency: string) => dependency.replace(/^@carbon\//, "")
+const local = (dependency: string) => dependency.replace(/^@arene\//, "")
 const unpinned = (dependency: string) => dependency.replace(/(?<=.)@[^@]*$/, "")
 
 const readPackage = async (file: string) =>
@@ -79,7 +79,7 @@ test("no item carries fields the CLI turns into Tailwind", () => {
 test("registry dependencies name existing items and form no cycle", () => {
   for (const value of items) {
     for (const dependency of value.registryDependencies ?? []) {
-      assert.match(dependency, /^@carbon\/[a-z0-9-]+$/, `${value.name}: ${dependency}`)
+      assert.match(dependency, /^@arene\/[a-z0-9-]+$/, `${value.name}: ${dependency}`)
       assert.ok(registry.items.has(local(dependency)), `${value.name}: ${dependency}`)
     }
   }
@@ -100,9 +100,9 @@ test("no component depends on the theme, so add --overwrite never reverts token 
   const components = items.filter((entry) => entry.type === "registry:ui")
   assert.ok(components.length > 0)
   for (const value of components) {
-    assert.ok(!value.registryDependencies?.includes("@carbon/theme"), value.name)
+    assert.ok(!value.registryDependencies?.includes("@arene/theme"), value.name)
   }
-  assert.ok(!init.registryDependencies?.includes("@carbon/theme"))
+  assert.ok(!init.registryDependencies?.includes("@arene/theme"))
 })
 
 test("init ships the theme files byte for byte, so adding the theme after it is a no-op", () => {
@@ -118,11 +118,11 @@ test("init ships the theme files byte for byte, so adding the theme after it is 
   assert.deepEqual(init.dependencies, theme.dependencies)
 })
 
-test("init writes a valid components.json with rsc on and the @carbon registry URL", () => {
+test("init writes a valid components.json with rsc on and the @arene registry URL", () => {
   const config = componentsJson(init)
   parsed("components.json", rawConfigSchema.safeParse(config))
   assert.equal(config.rsc, true)
-  assert.deepEqual(config.registries, { "@carbon": `${SITE}/r/{name}.json` })
+  assert.deepEqual(config.registries, { "@arene": `${SITE}/r/{name}.json` })
 })
 
 test("init's registry URL and docs use the site origin, whatever path the URL carries", () => {
@@ -147,7 +147,7 @@ test("every file is universal or aliased, never a path the CLI has to guess", ()
   }
 })
 
-test("shipped sources reference carbon only through consumer aliases the registry provides", () => {
+test("shipped sources reference arene only through consumer aliases the registry provides", () => {
   const themeTargets = new Set(item("theme").files.map((file) => file.target))
   const aliased = /["'](@\/[^"']+)["']/g
 
@@ -160,7 +160,7 @@ test("shipped sources reference carbon only through consumer aliases the registr
       const shipped = /^@\/(?:lib|components\/ui)\/([a-z0-9-]+)$/.exec(specifier)?.[1]
       const theme = /^@\/theme\/([a-z0-9.-]+)$/.exec(specifier)?.[1]
       if (shipped) {
-        referenced.add(`@carbon/${shipped}`)
+        referenced.add(`@arene/${shipped}`)
       } else if (theme) {
         assert.ok(themeTargets.has(`theme/${theme}.ts`), `${value.name}: ${specifier}`)
       } else {
@@ -288,7 +288,7 @@ test("<ComponentInstall> expands into command and manual install tabs", async ()
 
   const command = panels.get("command")!
   const commands = find(command, (node) => node.type === "code").map((node) => node.value)
-  assert.deepEqual(commands, ["npx shadcn@latest add @carbon/toggle"])
+  assert.deepEqual(commands, ["npx shadcn@latest add @arene/toggle"])
   const links = find(command, (node) => node.type === "link").map((node) => node.url)
   assert.deepEqual(links, ["/docs/installation", "/docs/components/button"])
 
@@ -317,7 +317,7 @@ test("<ComponentInstall> takes a lib and checks its fence against the lib's impo
   const tree = await expand(installPage(`npm install ${dependencies.join(" ")}`, "shimmer"))
 
   const commands = find(tree, (node) => node.type === "code").map((node) => node.value)
-  assert.ok(commands.includes("npx shadcn@latest add @carbon/shimmer"), commands.join(" "))
+  assert.ok(commands.includes("npx shadcn@latest add @arene/shimmer"), commands.join(" "))
 
   await assert.rejects(
     expand(installPage(`npm install ${[...dependencies, "left-pad"].join(" ")}`, "shimmer")),

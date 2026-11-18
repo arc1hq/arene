@@ -17,7 +17,7 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: 1,
     fontWeight: 500,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
 })
 
@@ -41,7 +41,7 @@ function Label({ render, ref, style, disabled, xstyle, className, ...props }: La
       "data-slot": "label",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })

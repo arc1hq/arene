@@ -7,7 +7,7 @@ export default function ContainerDemo() {
   return (
     <Container size="md">
       <VStack gap={2}>
-        <Heading>Welcome to carbon</Heading>
+        <Heading>Welcome to arene</Heading>
         <Text tone="muted">Build consistent interfaces with components you own.</Text>
       </VStack>
     </Container>

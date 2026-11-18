@@ -70,7 +70,7 @@ const styles = stylex.create({
     alignItems: "center",
     alignSelf: "center",
     color: color.mutedForeground,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
 })
 
@@ -188,7 +188,7 @@ function InputOTPSeparator({ xstyle, className, children, ...props }: InputOTPSe
       data-slot="input-otp-separator"
       {...sx}
       {...props}
-      className={clsx("carbon-icons", sx.className, className)}
+      className={clsx("arene-icons", sx.className, className)}
     >
       {children ?? <MinusIcon aria-hidden="true" />}
     </OTPField.Separator>

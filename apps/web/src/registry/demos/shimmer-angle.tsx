@@ -13,7 +13,7 @@ const styles = stylex.create({
     fontSize: text.xs,
     lineHeight: leading.xs,
   },
-  steep: { "--carbon-shimmer-angle": "45deg" },
+  steep: { "--arene-shimmer-angle": "45deg" },
 })
 
 const samples = [

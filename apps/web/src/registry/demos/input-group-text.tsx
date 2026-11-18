@@ -18,7 +18,7 @@ export default function InputGroupTextDemo() {
       <InputGroup>
         <Input placeholder="ada" aria-label="Username" />
         <InputGroupAddon align="inline-end">
-          <InputGroupText>@carbon.style</InputGroupText>
+          <InputGroupText>@arene.style</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
     </VStack>

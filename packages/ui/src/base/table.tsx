@@ -24,13 +24,13 @@ const TableSectionContext = createContext<TableSection>("body")
 
 const styles = stylex.create({
   container: {
-    "--carbon-table-radius": radius.xl,
-    "--carbon-table-panel-radius": `max(0px, calc(var(--carbon-table-radius) - ${space.s1}))`,
+    "--arene-table-radius": radius.xl,
+    "--arene-table-panel-radius": `max(0px, calc(var(--arene-table-radius) - ${space.s1}))`,
     position: "relative",
     width: "100%",
     overflowX: "auto",
     padding: space.s1,
-    borderRadius: "var(--carbon-table-radius)",
+    borderRadius: "var(--arene-table-radius)",
     backgroundColor: color.tray,
   },
   table: {
@@ -51,24 +51,24 @@ const styles = stylex.create({
       position: "absolute",
       inset: 0,
       zIndex: -1,
-      borderRadius: "var(--carbon-table-panel-radius)",
+      borderRadius: "var(--arene-table-panel-radius)",
       backgroundColor: color.card,
       boxShadow: shadow.raised,
       pointerEvents: "none",
     },
   },
   footer: { fontWeight: 500 },
-  selectedRow: { "--carbon-table-row-bg": color.muted },
+  selectedRow: { "--arene-table-row-bg": color.muted },
   bodyRow: {
-    "--carbon-table-row-bg": { default: color.transparent, ":hover": color.itemHighlightBg },
-    "--carbon-table-seam": { default: "1px", ":last-child": "0px" },
-    "--carbon-table-corner-start": {
+    "--arene-table-row-bg": { default: color.transparent, ":hover": color.itemHighlightBg },
+    "--arene-table-seam": { default: "1px", ":last-child": "0px" },
+    "--arene-table-corner-start": {
       default: "0px",
-      ":first-child": "var(--carbon-table-panel-radius)",
+      ":first-child": "var(--arene-table-panel-radius)",
     },
-    "--carbon-table-corner-end": {
+    "--arene-table-corner-end": {
       default: "0px",
-      ":last-child": "var(--carbon-table-panel-radius)",
+      ":last-child": "var(--arene-table-panel-radius)",
     },
   },
   cell: {
@@ -79,14 +79,14 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
   },
   bodyCell: {
-    backgroundColor: "var(--carbon-table-row-bg)",
-    borderBlockEndWidth: "var(--carbon-table-seam)",
+    backgroundColor: "var(--arene-table-row-bg)",
+    borderBlockEndWidth: "var(--arene-table-seam)",
     borderBlockEndStyle: "solid",
     borderBlockEndColor: color.border,
-    borderStartStartRadius: { default: null, ":first-child": "var(--carbon-table-corner-start)" },
-    borderStartEndRadius: { default: null, ":last-child": "var(--carbon-table-corner-start)" },
-    borderEndStartRadius: { default: null, ":first-child": "var(--carbon-table-corner-end)" },
-    borderEndEndRadius: { default: null, ":last-child": "var(--carbon-table-corner-end)" },
+    borderStartStartRadius: { default: null, ":first-child": "var(--arene-table-corner-start)" },
+    borderStartEndRadius: { default: null, ":last-child": "var(--arene-table-corner-start)" },
+    borderEndStartRadius: { default: null, ":first-child": "var(--arene-table-corner-end)" },
+    borderEndEndRadius: { default: null, ":last-child": "var(--arene-table-corner-end)" },
     transitionProperty: "background-color",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,

@@ -1,6 +1,6 @@
 ---
 title: Theming
-description: Change carbon's tokens, scope a theme and control the color scheme.
+description: Change arene's tokens, scope a theme and control the color scheme.
 group: Guides
 order: 3
 ---
@@ -77,7 +77,7 @@ the forced scheme, plus the same rule under
 
 You own the component files and every theme file. The registry does not update
 them automatically. Adding or overwriting a component updates that component
-and its carbon dependencies, including helpers, but never the theme files.
+and its arene dependencies, including helpers, but never the theme files.
 
 If a new component references a missing theme module, add the module. If it
 references a new key in an existing module, merge that entry into your local
@@ -85,5 +85,5 @@ file. This includes `states.ts`, whose shared styles can gain keys as components
 change. Declining a file replacement keeps the whole old file.
 
 Follow [Updating](/docs/installation#updating) for the commands. Review theme
-diffs before overwriting: `add @carbon/theme --overwrite` replaces the theme
+diffs before overwriting: `add @arene/theme --overwrite` replaces the theme
 files, including your token edits, width styles and visibility styles.

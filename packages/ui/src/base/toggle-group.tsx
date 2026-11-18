@@ -21,8 +21,8 @@ const styles = stylex.create({
   root: { display: "flex", width: "fit-content", alignItems: "stretch" },
   vertical: { flexDirection: "column" },
   segmented: {
-    "--carbon-toggle-group-radius": radius.lg,
-    borderRadius: "var(--carbon-toggle-group-radius)",
+    "--arene-toggle-group-radius": radius.lg,
+    borderRadius: "var(--arene-toggle-group-radius)",
     padding: "3px",
     color: color.mutedForeground,
   },

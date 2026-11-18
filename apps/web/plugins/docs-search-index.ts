@@ -53,7 +53,7 @@ async function buildIndex(): Promise<SearchIndex> {
 
 export function docsSearchIndex({ path: url }: { path: string }): Plugin {
   return {
-    name: "carbon:docs-search-index",
+    name: "arene:docs-search-index",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         if (request.url?.split("?")[0] !== url) return next()

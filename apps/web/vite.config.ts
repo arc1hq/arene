@@ -10,7 +10,7 @@ import { docsMarkdown } from "./plugins/docs-markdown"
 import { docsSearchIndex } from "./plugins/docs-search-index"
 import { docsSourceHmr } from "./plugins/docs-source-hmr"
 import { stylexTokenCheck } from "./plugins/stylex-token-check"
-import { carbonRegistry } from "./plugins/registry"
+import { areneRegistry } from "./plugins/registry"
 import {
   docMarkdownPath,
   docsEntryPath,
@@ -40,7 +40,7 @@ export default defineConfig({
         "@icons/*": [path.join(workspaceRoot, "packages/icons/src/icons/*")],
         "@/*": [path.join(workspaceRoot, "apps/web/src/*")],
       },
-      useCSSLayers: { before: ["carbon.base"] },
+      useCSSLayers: { before: ["arene.base"] },
     }),
     stylexTokenCheck(),
     docsSourceHmr(),
@@ -60,7 +60,7 @@ export default defineConfig({
       registryDir,
     }),
     docsSearchIndex({ path: searchIndexPath }),
-    carbonRegistry({ siteUrl: siteConfig.url }),
+    areneRegistry({ siteUrl: siteConfig.url }),
     tanstackStart({
       prerender: {
         enabled: true,

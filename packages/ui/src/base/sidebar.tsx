@@ -46,7 +46,7 @@ const sidebarAccent = "light-dark(oklch(0.95 0 0), oklch(0.269 0 0))"
 const sidebarAccentForeground = "light-dark(oklch(0.205 0 0), oklch(0.985 0 0))"
 const sidebarBorder = "light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%))"
 
-const SIDEBAR_COOKIE_NAME = "carbon-sidebar"
+const SIDEBAR_COOKIE_NAME = "arene-sidebar"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 const SIDEBAR_PEEK_CLOSE_DELAY = 250
@@ -94,8 +94,8 @@ const styles = stylex.create({
     display: "flex",
     minHeight: "100svh",
     width: "100%",
-    "--carbon-sidebar-width": "16rem",
-    "--carbon-sidebar-width-icon": "3rem",
+    "--arene-sidebar-width": "16rem",
+    "--arene-sidebar-width-icon": "3rem",
   },
   wrapperInset: { backgroundColor: color.tray },
   root: {
@@ -104,7 +104,7 @@ const styles = stylex.create({
   },
   gap: {
     position: "relative",
-    width: "var(--carbon-sidebar-width)",
+    width: "var(--arene-sidebar-width)",
     backgroundColor: color.transparent,
     transitionProperty: "width",
     transitionDuration: {
@@ -114,14 +114,14 @@ const styles = stylex.create({
     transitionTimingFunction: ease.spring,
   },
   gapOffcanvas: { width: 0 },
-  gapIcon: { width: "var(--carbon-sidebar-width-icon)" },
-  gapIconPadded: { width: `calc(var(--carbon-sidebar-width-icon) + ${space.s4})` },
+  gapIcon: { width: "var(--arene-sidebar-width-icon)" },
+  gapIconPadded: { width: `calc(var(--arene-sidebar-width-icon) + ${space.s4})` },
   container: {
     position: "fixed",
     insetBlock: 0,
     zIndex: layer.overlay,
     display: "flex",
-    width: "var(--carbon-sidebar-width)",
+    width: "var(--arene-sidebar-width)",
     transitionProperty: "left, right, width",
     transitionDuration: {
       default: duration.panel,
@@ -131,12 +131,12 @@ const styles = stylex.create({
   },
   containerLeft: { left: 0 },
   containerRight: { right: 0 },
-  containerLeftOffcanvas: { left: "calc(-1 * var(--carbon-sidebar-width))" },
-  containerRightOffcanvas: { right: "calc(-1 * var(--carbon-sidebar-width))" },
+  containerLeftOffcanvas: { left: "calc(-1 * var(--arene-sidebar-width))" },
+  containerRightOffcanvas: { right: "calc(-1 * var(--arene-sidebar-width))" },
   containerPeekLeft: { boxShadow: shadow.peekLeft },
   containerPeekRight: { boxShadow: shadow.peekRight },
-  containerIcon: { width: "var(--carbon-sidebar-width-icon)" },
-  containerIconPadded: { width: `calc(var(--carbon-sidebar-width-icon) + ${space.s4} + 2px)` },
+  containerIcon: { width: "var(--arene-sidebar-width-icon)" },
+  containerIconPadded: { width: `calc(var(--arene-sidebar-width-icon) + ${space.s4} + 2px)` },
   containerPadded: { padding: space.s2 },
   containerBorderRight: {
     borderRightWidth: 1,
@@ -163,7 +163,7 @@ const styles = stylex.create({
   none: {
     display: "flex",
     height: "100%",
-    width: "var(--carbon-sidebar-width)",
+    width: "var(--arene-sidebar-width)",
     flexDirection: "column",
     backgroundColor: color.sidebar,
     color: sidebarForeground,
@@ -174,7 +174,7 @@ const styles = stylex.create({
     gap: 0,
     backgroundColor: color.sidebar,
     color: sidebarForeground,
-    "--carbon-sidebar-width": "18rem",
+    "--arene-sidebar-width": "18rem",
   },
   sheetBody: { display: "flex", height: "100%", width: "100%", flexDirection: "column" },
   rail: {
@@ -247,7 +247,7 @@ const styles = stylex.create({
       "@media (prefers-reduced-motion: reduce)": "0s",
     },
     transitionTimingFunction: ease.spring,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   groupLabelIcon: { marginBlockStart: `calc(-1 * ${space.s8})`, opacity: 0 },
   groupAction: {
@@ -266,7 +266,7 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
     "::after": {
       content: "''",
       position: "absolute",
@@ -306,9 +306,9 @@ const styles = stylex.create({
     transitionTimingFunction: ease.standard,
     pointerEvents: { default: null, ":disabled": "none" },
     opacity: { default: 1, ":disabled": 0.5 },
-    "--carbon-icon-size": space.s4,
-    "--carbon-menu-open-bg": color.itemHighlightBg,
-    "--carbon-menu-open-fg": sidebarAccentForeground,
+    "--arene-icon-size": space.s4,
+    "--arene-menu-open-bg": color.itemHighlightBg,
+    "--arene-menu-open-fg": sidebarAccentForeground,
   },
   rowActive: {
     backgroundColor: sidebarAccent,
@@ -320,7 +320,7 @@ const styles = stylex.create({
   },
   menuButtonWithAction: { paddingInlineEnd: space.s8 },
   menuButtonWithBadge: {
-    paddingInlineEnd: `calc(var(--carbon-sidebar-badge-width) + ${space.s1} + ${space.s2})`,
+    paddingInlineEnd: `calc(var(--arene-sidebar-badge-width) + ${space.s1} + ${space.s2})`,
   },
   menuButtonIcon: { width: space.s8, height: space.s8, padding: space.s2 },
   menuButtonIconLg: { padding: 0 },
@@ -343,7 +343,7 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, box-shadow, opacity",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
     "::after": {
       content: "''",
       position: "absolute",
@@ -431,7 +431,7 @@ const styles = stylex.create({
     transitionTimingFunction: ease.standard,
     pointerEvents: { default: null, ":disabled": "none" },
     opacity: { default: 1, ":disabled": 0.5 },
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   truncate: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   hidden: { display: "none" },
@@ -991,7 +991,7 @@ function SidebarGroupLabel({ xstyle, className, render, ...props }: SidebarGroup
       "data-slot": "sidebar-group-label",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 }
@@ -1015,7 +1015,7 @@ function SidebarGroupAction({ xstyle, className, render, ...props }: SidebarGrou
       "data-slot": "sidebar-group-action",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 }
@@ -1073,8 +1073,8 @@ function SidebarMenuItem({
     [size, hasAction, hasBadge],
   )
   const sx = stylex.props(styles.menuItem, sidebarMenuItem, xstyle)
-  const badgeStyle: CSSProperties & { "--carbon-sidebar-badge-width"?: string } = hasBadge
-    ? { "--carbon-sidebar-badge-width": `${badgeWidth}px` }
+  const badgeStyle: CSSProperties & { "--arene-sidebar-badge-width"?: string } = hasBadge
+    ? { "--arene-sidebar-badge-width": `${badgeWidth}px` }
     : {}
 
   return (
@@ -1156,7 +1156,7 @@ function SidebarMenuButton({
       "data-size": size,
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 
@@ -1213,7 +1213,7 @@ function SidebarMenuAction({
       "data-sidebar": "menu-action",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 }
@@ -1390,7 +1390,7 @@ function SidebarMenuSubButton({
       "data-size": size,
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 }

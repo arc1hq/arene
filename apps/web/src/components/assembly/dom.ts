@@ -1,6 +1,6 @@
 import { ATTR, select, type Rect, type Vec } from "./contract"
 
-const SEEN_KEY = "carbon-assembly"
+const SEEN_KEY = "arene-assembly"
 const SEEN = "seen"
 const STILL_QUERY = "(prefers-reduced-motion: reduce), (width < 48rem)"
 

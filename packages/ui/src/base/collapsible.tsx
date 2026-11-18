@@ -11,9 +11,9 @@ import { duration, ease } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   trigger: {
-    "--carbon-collapsible-open": 0,
+    "--arene-collapsible-open": 0,
   },
-  triggerOpen: { "--carbon-collapsible-open": 1 },
+  triggerOpen: { "--arene-collapsible-open": 1 },
   content: {
     overflow: "hidden",
     height: "var(--collapsible-panel-height)",
@@ -29,7 +29,7 @@ const styles = stylex.create({
 
 const chevrons = stylex.create({
   chevron: {
-    transform: "rotate(calc(180deg * var(--carbon-collapsible-open, 0)))",
+    transform: "rotate(calc(180deg * var(--arene-collapsible-open, 0)))",
     transitionProperty: "transform",
     transitionDuration: {
       default: duration.move,
@@ -38,7 +38,7 @@ const chevrons = stylex.create({
     transitionTimingFunction: ease.standard,
   },
   chevronInline: {
-    transform: "rotate(calc(90deg * var(--carbon-collapsible-open, 0)))",
+    transform: "rotate(calc(90deg * var(--arene-collapsible-open, 0)))",
     transitionProperty: "transform",
     transitionDuration: {
       default: duration.move,

@@ -207,7 +207,7 @@ const styles = stylex.create({
     lineHeight: "inherit",
     color: codeCommand,
     userSelect: "text",
-    "--carbon-icon-size": space.s3,
+    "--arene-icon-size": space.s3,
   },
   prefixTriggerWrap: {
     paddingBlock: 0,
@@ -236,7 +236,7 @@ const styles = stylex.create({
   },
   preWrap: { width: "100%", whiteSpace: "pre-wrap", overflowWrap: "anywhere" },
 
-  icon: { flexShrink: 0, "--carbon-icon-size": space.s3_5 },
+  icon: { flexShrink: 0, "--arene-icon-size": space.s3_5 },
   actionIcon: { color: { default: null, ":hover": color.foreground } },
   actionIconPressed: { color: color.foreground, backgroundColor: color.muted },
 
@@ -724,14 +724,14 @@ function CodeBlockIcon({ icon }: { icon?: ReactNode }) {
       <span
         aria-hidden
         {...iconSx}
-        className={clsx("carbon-icons", iconSx.className)}
+        className={clsx("arene-icons", iconSx.className)}
         dangerouslySetInnerHTML={{ __html: icon }}
       />
     )
   }
 
   return (
-    <span {...iconSx} className={clsx("carbon-icons", iconSx.className)}>
+    <span {...iconSx} className={clsx("arene-icons", iconSx.className)}>
       {icon}
     </span>
   )

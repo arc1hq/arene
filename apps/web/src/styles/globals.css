@@ -1,6 +1,6 @@
-@import "@carbon/ui/theme.css";
-@import "@carbon/ui/interop.css";
-@import "@carbon/ui/mdx.css";
+@import "@arene/ui/theme.css";
+@import "@arene/ui/interop.css";
+@import "@arene/ui/mdx.css";
 @import "./typeset.css";
 
 :root {
@@ -29,7 +29,7 @@
     transition: none !important;
   }
   [data-sidebar-restore="collapsed"] [data-slot="sidebar-container"] {
-    left: calc(-1 * var(--carbon-sidebar-width)) !important;
+    left: calc(-1 * var(--arene-sidebar-width)) !important;
     transition: none !important;
   }
   [data-sidebar-restore="collapsed"] [data-slot="brand-cell"] {

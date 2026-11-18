@@ -39,7 +39,7 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     flexShrink: 0,
     userSelect: "none",
-    borderRadius: "var(--carbon-button-radius)",
+    borderRadius: "var(--arene-button-radius)",
     borderWidth: 1,
     borderStyle: "solid",
     fontSize: text.sm,
@@ -50,8 +50,8 @@ const styles = stylex.create({
     transitionTimingFunction: ease.standard,
     pointerEvents: { default: null, ":disabled": "none" },
     opacity: { default: 1, ":disabled": 0.5 },
-    "--carbon-icon-size": space.s4,
-    "--carbon-button-radius": radius.lg,
+    "--arene-icon-size": space.s4,
+    "--arene-button-radius": radius.lg,
   },
   pressable: {
     transform: {
@@ -62,7 +62,7 @@ const styles = stylex.create({
   gloss: {
     position: "relative",
     isolation: "isolate",
-    "--carbon-button-sheen-opacity": { default: 0.5, ":hover": 1 },
+    "--arene-button-sheen-opacity": { default: 0.5, ":hover": 1 },
     "::before": {
       content: "''",
       position: "absolute",
@@ -70,8 +70,8 @@ const styles = stylex.create({
       zIndex: -1,
       borderRadius: "inherit",
       pointerEvents: "none",
-      backgroundImage: "linear-gradient(to bottom, var(--carbon-button-sheen), transparent)",
-      opacity: "var(--carbon-button-sheen-opacity)",
+      backgroundImage: "linear-gradient(to bottom, var(--arene-button-sheen), transparent)",
+      opacity: "var(--arene-button-sheen-opacity)",
       transitionProperty: "opacity",
       transitionDuration: duration.sheen,
       transitionTimingFunction: ease.tactile,
@@ -97,39 +97,39 @@ const variants = stylex.create({
       default: shadow.buttonPrimary,
       ":focus-visible": `${shadow.buttonPrimary}, ${shadow.ring}`,
     },
-    "--carbon-border-color": color.buttonPrimaryEdge,
-    "--carbon-button-sheen": color.buttonPrimarySheen,
-    "--carbon-button-highlight": color.buttonPrimaryHighlight,
-    "--carbon-button-drop": color.buttonDrop,
+    "--arene-border-color": color.buttonPrimaryEdge,
+    "--arene-button-sheen": color.buttonPrimarySheen,
+    "--arene-button-highlight": color.buttonPrimaryHighlight,
+    "--arene-button-drop": color.buttonDrop,
   },
   outline: {
     backgroundColor: { default: color.keyBg, ":hover": keyHoverBg },
     backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, transparent)`,
     backgroundOrigin: "border-box",
-    "--carbon-border-color": color.keyEdge,
-    "--carbon-button-highlight": color.keyHighlight,
-    "--carbon-button-drop": color.keyDrop,
+    "--arene-border-color": color.keyEdge,
+    "--arene-button-highlight": color.keyHighlight,
+    "--arene-button-drop": color.keyDrop,
     color: color.foreground,
     boxShadow: {
       default: shadow.key,
       ":focus-visible": `${shadow.key}, ${shadow.ring}`,
     },
-    "--carbon-menu-open-bg": keyHoverBg,
-    "--carbon-menu-open-fg": color.foreground,
+    "--arene-menu-open-bg": keyHoverBg,
+    "--arene-menu-open-fg": color.foreground,
   },
   secondary: {
-    "--carbon-border-color": color.transparent,
+    "--arene-border-color": color.transparent,
     backgroundColor: { default: color.secondary, ":hover": color.secondaryHoverBg },
     color: color.secondaryForeground,
-    "--carbon-menu-open-bg": color.secondaryHoverBg,
-    "--carbon-menu-open-fg": color.secondaryForeground,
+    "--arene-menu-open-bg": color.secondaryHoverBg,
+    "--arene-menu-open-fg": color.secondaryForeground,
   },
   ghost: {
-    "--carbon-border-color": color.transparent,
+    "--arene-border-color": color.transparent,
     backgroundColor: { default: null, ":hover": buttonGhostHoverBg },
     color: { default: null, ":hover": color.foreground },
-    "--carbon-menu-open-bg": color.itemHighlightBg,
-    "--carbon-menu-open-fg": color.foreground,
+    "--arene-menu-open-bg": color.itemHighlightBg,
+    "--arene-menu-open-fg": color.foreground,
   },
   destructive: {
     backgroundColor: buttonDestructiveFill,
@@ -142,12 +142,12 @@ const variants = stylex.create({
       default: shadow.buttonDestructive,
       ":focus-visible": `${shadow.buttonDestructive}, ${shadow.ringInvalid}`,
     },
-    "--carbon-button-sheen": buttonDestructiveSheen,
-    "--carbon-button-highlight": color.buttonDestructiveHighlight,
-    "--carbon-button-drop": color.buttonDrop,
+    "--arene-button-sheen": buttonDestructiveSheen,
+    "--arene-button-highlight": color.buttonDestructiveHighlight,
+    "--arene-button-drop": color.buttonDrop,
   },
   link: {
-    "--carbon-border-color": color.transparent,
+    "--arene-border-color": color.transparent,
     color: color.primary,
     textUnderlineOffset: "4px",
     textDecorationLine: { default: "none", ":hover": "underline" },
@@ -159,33 +159,33 @@ const sizes = stylex.create({
   xs: {
     height: space.s6,
     gap: space.s1,
-    "--carbon-button-radius": radius.md,
+    "--arene-button-radius": radius.md,
     paddingInline: space.s2,
     fontSize: text.xs,
     lineHeight: leading.xs,
-    "--carbon-icon-size": space.s3,
+    "--arene-icon-size": space.s3,
   },
   sm: {
     height: space.s7,
     gap: space.s1,
-    "--carbon-button-radius": radius.md,
+    "--arene-button-radius": radius.md,
     paddingInline: space.s2_5,
     fontSize: text.compact,
     lineHeight: leading.compact,
-    "--carbon-icon-size": space.s3_5,
+    "--arene-icon-size": space.s3_5,
   },
   lg: { height: space.s9, gap: space.s1_5, paddingInline: space.s2_5 },
   icon: { width: space.s8, height: space.s8 },
   "icon-xs": {
     width: space.s6,
     height: space.s6,
-    "--carbon-button-radius": radius.md,
-    "--carbon-icon-size": space.s3,
+    "--arene-button-radius": radius.md,
+    "--arene-icon-size": space.s3,
   },
   "icon-sm": {
     width: space.s7,
     height: space.s7,
-    "--carbon-button-radius": radius.md,
+    "--arene-button-radius": radius.md,
   },
   "icon-lg": { width: space.s9, height: space.s9 },
 })
@@ -218,24 +218,24 @@ const group = stylex.create({
     zIndex: { default: null, ":focus-visible": layer.raised },
     boxShadow: {
       default:
-        "inset 0 1px 0 var(--carbon-button-highlight, transparent), 0 1px 0 var(--carbon-button-drop, transparent)",
-      ":focus-visible": `inset 0 1px 0 var(--carbon-button-highlight, transparent), 0 1px 0 var(--carbon-button-drop, transparent), ${shadow.ring}`,
+        "inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent)",
+      ":focus-visible": `inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent), ${shadow.ring}`,
     },
     borderStartStartRadius: {
       default: 0,
-      ":nth-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderEndStartRadius: {
       default: 0,
-      ":nth-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderStartEndRadius: {
       default: 0,
-      ":nth-last-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-last-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderEndEndRadius: {
       default: 0,
-      ":nth-last-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-last-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderInlineStartWidth: { default: 0, ":nth-child(1 of [data-slot])": 1 },
   },
@@ -244,24 +244,24 @@ const group = stylex.create({
     zIndex: { default: null, ":focus-visible": layer.raised },
     boxShadow: {
       default:
-        "inset 0 1px 0 var(--carbon-button-highlight, transparent), 0 1px 0 var(--carbon-button-drop, transparent)",
-      ":focus-visible": `inset 0 1px 0 var(--carbon-button-highlight, transparent), 0 1px 0 var(--carbon-button-drop, transparent), ${shadow.ring}`,
+        "inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent)",
+      ":focus-visible": `inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent), ${shadow.ring}`,
     },
     borderStartStartRadius: {
       default: 0,
-      ":nth-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderStartEndRadius: {
       default: 0,
-      ":nth-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderEndStartRadius: {
       default: 0,
-      ":nth-last-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-last-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderEndEndRadius: {
       default: 0,
-      ":nth-last-child(1 of [data-slot])": "var(--carbon-button-radius)",
+      ":nth-last-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderBlockStartWidth: { default: 0, ":nth-child(1 of [data-slot])": 1 },
   },
@@ -324,7 +324,7 @@ function Button({
       data-size={size}
       {...sx}
       {...props}
-      className={clsx("carbon-icons", sx.className, className)}
+      className={clsx("arene-icons", sx.className, className)}
       style={{ ...sx.style, ...style }}
     />
   )

@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex"
 
 export const shell = stylex.defineConsts({
   headerHeight: "var(--header-height)",
-  sidebarWidth: "var(--carbon-sidebar-width)",
+  sidebarWidth: "var(--arene-sidebar-width)",
 })
 
 export const shellLayer = stylex.defineConsts({

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 
 const groups = new Map<string, Set<(value: string) => void>>()
 
-const storageKey = (groupId: string) => `carbon-tabs:${groupId}`
+const storageKey = (groupId: string) => `arene-tabs:${groupId}`
 
 export function useTabGroup(defaultValue: string, groupId?: string, persist = false) {
   const [value, setValue] = useState(defaultValue)

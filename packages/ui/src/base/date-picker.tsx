@@ -76,7 +76,7 @@ function DatePickerTrigger<Payload>({
           state.disabled && selectStyles.triggerDisabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       <span {...stylex.props(styles.icon)}>{icon}</span>

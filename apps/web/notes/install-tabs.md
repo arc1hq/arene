@@ -15,7 +15,7 @@
   `text.sm` for UI panels, and here typeset owns the prose size.
 - The labels live in `installMethods` in `site.ts` because the Markdown export
   writes them too and plugins cannot import `.tsx`.
-- The method switch is `InstallMethodSwitch`, not carbon's `TabsList`. Base UI's `Tabs.Indicator` measures the active tab on every change, and an icon that appeared only on the active tab changed both tabs' widths during the move. The switch keeps Base UI's list and tabs for keyboard and ARIA, and draws its own pill.
+- The method switch is `InstallMethodSwitch`, not arene's `TabsList`. Base UI's `Tabs.Indicator` measures the active tab on every change, and an icon that appeared only on the active tab changed both tabs' widths during the move. The switch keeps Base UI's list and tabs for keyboard and ARIA, and draws its own pill.
 - Every tab reserves its icon's slot, so no tab ever changes width. A hidden icon has opacity 0, and the label of an inactive tab is shifted half a slot to sit centred. Both are transforms, so switching never lays anything out.
 - At rest the pill is an absolutely positioned grid item placed in the active tab's column, so CSS alone sizes it and the prerendered HTML is exact. It needs an explicit `span 1` end: an absolutely positioned item with an `auto` end line stretches to the container's padding edge. Being absolute, it never contributes to the column sizes.
 - A change is a FLIP: the effect reads the old and the new tab's boxes once, starts the pill at the old box with no transition, then lets it transition to the new one. `width` is cleared on `transitionend` so the pill follows its cell again. With reduced motion the effect returns early and the pill jumps.

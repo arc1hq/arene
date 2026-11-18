@@ -18,7 +18,7 @@ export default function ButtonAsLink() {
       rel="noopener noreferrer"
       data-variant="outline"
       {...sx}
-      className={clsx("carbon-icons", sx.className)}
+      className={clsx("arene-icons", sx.className)}
     >
       Base UI
       <ArrowSquareOutIcon aria-hidden="true" />

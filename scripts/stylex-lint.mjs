@@ -2,7 +2,7 @@ const keyName = (property) =>
   property.computed ? undefined : (property.key?.name ?? property.key?.value)
 
 const plugin = {
-  meta: { name: "carbon" },
+  meta: { name: "arene" },
   rules: {
     "font-size-leading": {
       meta: {

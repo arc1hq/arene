@@ -102,16 +102,16 @@ Use `size="sm"` for a tighter inset and a title one step down.
 
 ## Spacing
 
-Set `--carbon-card-spacing` to change the gap between sections and the inset of
+Set `--arene-card-spacing` to change the gap between sections and the inset of
 every part at once.
 
 <ComponentPreview name="card-spacing" />
 
 Bleed content to the card's edges with a negative
-`margin-inline: calc(-1 * var(--carbon-card-spacing))`, then put the same value
+`margin-inline: calc(-1 * var(--arene-card-spacing))`, then put the same value
 back as padding to keep the text on the card's inset. When that content sits
 above a footer, cancel the section gap less the footer's raised strip with
-`margin-block-end: calc(radius.xl - var(--carbon-card-spacing))` on
+`margin-block-end: calc(radius.xl - var(--arene-card-spacing))` on
 `CardContent`.
 
 <ComponentPreview name="card-edge-to-edge" />
@@ -144,7 +144,7 @@ Every part renders a `div` and takes `xstyle` and `className` alongside every
 | `xstyle`    | `StyleXStyles`      | —           |
 | `className` | `string`            | —           |
 
-`size` sets `--carbon-card-spacing` and `--carbon-card-title-size` on the root.
+`size` sets `--arene-card-spacing` and `--arene-card-title-size` on the root.
 Setting either directly overrides it.
 
 ### CardHeader
@@ -154,7 +154,7 @@ nothing without a `CardAction`.
 
 ### CardTitle
 
-Reads `--carbon-card-title-size` at weight 500.
+Reads `--arene-card-title-size` at weight 500.
 
 ### CardDescription
 
@@ -204,7 +204,7 @@ The style maps behind the component. Spread them onto any element.
 
 ### CSS variables
 
-| Variable                   | On       | Effect                                                     |
-| -------------------------- | -------- | ---------------------------------------------------------- |
-| `--carbon-card-spacing`    | the root | The section gap and every part's inset. 16px, 12px at `sm` |
-| `--carbon-card-title-size` | the root | The title's size. 16px, 14px at `sm`                       |
+| Variable                  | On       | Effect                                                     |
+| ------------------------- | -------- | ---------------------------------------------------------- |
+| `--arene-card-spacing`    | the root | The section gap and every part's inset. 16px, 12px at `sm` |
+| `--arene-card-title-size` | the root | The title's size. 16px, 14px at `sm`                       |

@@ -92,10 +92,10 @@ const rows = [
   { label: "File", value: "packages/ui/src/base/navigation-menu.tsx", mono: true },
   { label: "Branch", value: "feat/middle-truncate-without-a-measuring-script" },
   { label: "Commit", value: "6c37f5ec0c866624c17f543c65805bce4a8b67dc", mono: true },
-  { label: "Registry", value: "https://carbon.style/r/middle-truncate.json" },
-  { label: "Preset", value: "@carbon/typescript-config/react-library.json", mono: true },
-  { label: "Docs", value: "carbon.style/docs/components/middle-truncate" },
-  { label: "Stylesheet", value: "node_modules/@carbon/ui/interop.css", mono: true },
+  { label: "Registry", value: "https://arene.style/r/middle-truncate.json" },
+  { label: "Preset", value: "@arene/typescript-config/react-library.json", mono: true },
+  { label: "Docs", value: "arene.style/docs/components/middle-truncate" },
+  { label: "Stylesheet", value: "node_modules/@arene/ui/interop.css", mono: true },
   { label: "Fits", value: "button.tsx", mono: true },
 ]
 

@@ -160,7 +160,7 @@ import { clsx } from "clsx"
 
 const sx = stylex.props(buttonStyles.base, buttonStyles.variants.outline, buttonStyles.sizes.sm)
 
-;<a href="/docs" data-variant="outline" {...sx} className={clsx("carbon-icons", sx.className)} />
+;<a href="/docs" data-variant="outline" {...sx} className={clsx("arene-icons", sx.className)} />
 ```
 
 Merge `className` from the `stylex.props()` result by hand. A second
@@ -178,10 +178,10 @@ Merge `className` from the `stylex.props()` result by hand. A second
 | `group`     | Inner-edge radii and shared borders, keyed by group orientation       |
 
 `base` is two styles, the button's own and the shared `states.focusRing`. Set a
-border of your own through `--carbon-border-color` rather than `borderColor`. A
+border of your own through `--arene-border-color` rather than `borderColor`. A
 flat `borderColor` replaces the property with all of its conditions, so the ring loses its focus colour. That is why the `outline` variant sets the variable.
 
-Keep the `carbon-icons` class and the `data-variant` attribute. `interop.css`
+Keep the `arene-icons` class and the `data-variant` attribute. `interop.css`
 sizes icons off the class and styles an open menu trigger off the attribute.
 
 ### ButtonGroupContext
@@ -198,5 +198,5 @@ from `buttonStyles` can join a group too.
 | `data-variant`       | the button | Picks the background the button holds while its menu is open |
 | `data-size`          | the button | Reflects the size prop, for styling from a parent            |
 
-`interop.css` sizes icons only inside the `carbon-icons` class. Without it a child
+`interop.css` sizes icons only inside the `arene-icons` class. Without it a child
 `<svg>` keeps its own size, which defaults to `1em` for a Phosphor icon.

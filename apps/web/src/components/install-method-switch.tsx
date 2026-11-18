@@ -36,8 +36,8 @@ const styles = stylex.create({
     borderRadius: `calc(${radius.lg} - ${inset})`,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "var(--carbon-border-color)",
-    boxShadow: "var(--carbon-key-surface)",
+    borderColor: "var(--arene-border-color)",
+    boxShadow: "var(--arene-key-surface)",
     pointerEvents: "none",
     transitionProperty: "transform, width",
     transitionDuration: {

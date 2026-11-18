@@ -22,7 +22,7 @@ const styles = stylex.create({
     padding: space.s8,
     borderRadius: radius.lg,
     backgroundColor: color.card,
-    "--carbon-avatar-cutout": color.card,
+    "--arene-avatar-cutout": color.card,
     boxShadow: shadow.raised,
   },
   tall: {

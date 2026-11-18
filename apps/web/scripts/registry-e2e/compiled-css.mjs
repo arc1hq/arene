@@ -60,5 +60,5 @@ if (missing.length) {
     `${missing.length} class names in the bundle have no rule: ${missing.slice(0, 10).join(" ")}`,
   )
 }
-if (!/@layer carbon\.base/.test(css)) fail("theme.css's carbon.base layer is missing")
+if (!/@layer arene\.base/.test(css)) fail("theme.css's arene.base layer is missing")
 console.log(`${themed.length} light-dark tokens, ${referenced.size} class names, all with rules`)

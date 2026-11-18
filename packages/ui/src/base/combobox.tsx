@@ -37,8 +37,8 @@ const styles = stylex.create({
     maxWidth: "var(--available-width)",
     maxHeight: "var(--available-height)",
     overflow: "hidden",
-    "--carbon-popup-radius": radius.lg,
-    borderRadius: "var(--carbon-popup-radius)",
+    "--arene-popup-radius": radius.lg,
+    borderRadius: "var(--arene-popup-radius)",
     transformOrigin: "var(--transform-origin)",
     transitionProperty: "opacity, transform",
     transitionDuration: { default: duration.fade, "@media (prefers-reduced-motion: reduce)": "0s" },
@@ -67,7 +67,7 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
     outlineStyle: "none",
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   indicator: {
     pointerEvents: "none",
@@ -108,13 +108,13 @@ const styles = stylex.create({
   frameInPopup: {
     margin: space.s1,
     marginBlockEnd: 0,
-    borderRadius: `max(0px, calc(var(--carbon-popup-radius, ${radius.lg}) - ${space.s1}))`,
+    borderRadius: `max(0px, calc(var(--arene-popup-radius, ${radius.lg}) - ${space.s1}))`,
     backgroundColor: `color-mix(in oklab, ${color.input} 30%, transparent)`,
   },
   inputTrigger: {
     color: color.mutedForeground,
-    "--carbon-menu-open-bg": color.transparent,
-    "--carbon-menu-open-fg": color.current,
+    "--arene-menu-open-bg": color.transparent,
+    "--arene-menu-open-fg": color.current,
   },
   chips: {
     display: "flex",
@@ -135,7 +135,7 @@ const styles = stylex.create({
   },
   chipsDrop: {
     borderColor: {
-      default: "var(--carbon-border-color)",
+      default: "var(--arene-border-color)",
       ":hover": color.fieldHoverEdge,
       ":focus-within": color.fieldFocusEdge,
     },
@@ -216,7 +216,7 @@ function ComboboxTrigger({ xstyle, className, children, ...props }: ComboboxTrig
       data-slot="combobox-trigger"
       {...sx}
       {...props}
-      className={clsx("carbon-icons", sx.className, className)}
+      className={clsx("arene-icons", sx.className, className)}
     >
       {children}
       <CaretDownIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
@@ -382,7 +382,7 @@ function ComboboxItem({ xstyle, style, className, children, ...props }: Combobox
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       {children}

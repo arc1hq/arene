@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
-  echo "usage: $0 <base-url>   e.g. $0 http://localhost:3001 or $0 https://carbon.style" >&2
+  echo "usage: $0 <base-url>   e.g. $0 http://localhost:3001 or $0 https://arene.style" >&2
   echo "       SHADCN_VERSION=latest $0 <base-url> runs the newest CLI instead of the pinned one" >&2
   exit 2
 fi
@@ -12,7 +12,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HELPERS="$HERE/registry-e2e"
 PINNED="$(node -p 'require(process.argv[1]).devDependencies.shadcn' "$HERE/../package.json")"
 SHADCN="shadcn@${SHADCN_VERSION:-$PINNED}"
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/carbon-registry-e2e.XXXXXX")"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/arene-registry-e2e.XXXXXX")"
 APP="$WORK/app"
 LOGS="$WORK/logs"
 mkdir -p "$LOGS"
@@ -108,7 +108,7 @@ run init shadcn add "$BASE_URL/r/init.json" --yes
 
 check "init wrote components.json" has_file components.json
 cp "$APP/components.json" "$WORK/components.served.json"
-check "components.json has rsc on and @carbon at $BASE_URL or production" \
+check "components.json has rsc on and @arene at $BASE_URL or production" \
   node "$HELPERS/registry-url.mjs" "$APP/components.json" "$BASE_URL"
 for file in "${THEME_FILES[@]}"; do check "init wrote $file" has_file "$file"; done
 check "init wrote every theme file exactly as init.json serves it" \
@@ -124,7 +124,7 @@ node "$HELPERS/setup.mjs" "$APP" >"$LOGS/setup.log" 2>&1
 THEME_DIGEST="$(digest "${THEME_FILES[@]}")"
 
 COMPONENTS=(button combobox sidebar field checkbox toast dialog text grid container)
-run add shadcn add "${COMPONENTS[@]/#/@carbon/}" --yes
+run add shadcn add "${COMPONENTS[@]/#/@arene/}" --yes
 
 for name in "${COMPONENTS[@]}" input input-group sheet tooltip; do
   check "add wrote src/components/ui/$name.tsx" has_file "src/components/ui/$name.tsx"
@@ -141,17 +141,17 @@ check "add wrote no Tailwind config or CSS variables" bash -c \
 check "every component served with \"use client\" was written with it" \
   node "$HELPERS/use-client.mjs" "$APP" "$BASE_URL"
 
-run diff shadcn add @carbon/button --diff src/components/ui/button.tsx
+run diff shadcn add @arene/button --diff src/components/ui/button.tsx
 check "add --diff reports no changes for an untouched button.tsx" bash -c \
   "grep -Fq 'button.tsx (skip)' '$LOGS/diff.log' && grep -Fq 'No changes' '$LOGS/diff.log' && ! grep -Eq '\((create|overwrite|update)\)|Formatting-only|No file matching' '$LOGS/diff.log'"
 
 TOKENS="src/theme/tokens.stylex.ts"
-RETHEME="// carbon-e2e: a retheme add --overwrite must keep"
+RETHEME="// arene-e2e: a retheme add --overwrite must keep"
 cp "$APP/$TOKENS" "$WORK/tokens.before.ts"
 printf '%s\n' "$RETHEME" >>"$APP/$TOKENS"
-run overwrite shadcn add @carbon/button --overwrite --yes
-check "add @carbon/button --overwrite kept the edit to $TOKENS" grep -Fq "$RETHEME" "$APP/$TOKENS"
-check "add @carbon/button --overwrite neither wrote nor mentioned a theme file" \
+run overwrite shadcn add @arene/button --overwrite --yes
+check "add @arene/button --overwrite kept the edit to $TOKENS" grep -Fq "$RETHEME" "$APP/$TOKENS"
+check "add @arene/button --overwrite neither wrote nor mentioned a theme file" \
   log_names_none overwrite "${THEME_FILES[@]}"
 cp "$WORK/tokens.before.ts" "$APP/$TOKENS"
 check "the theme files are back as init wrote them" \
@@ -193,7 +193,7 @@ export default function App() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Hello</DialogTitle>
-            <DialogDescription>From the carbon registry.</DialogDescription>
+            <DialogDescription>From the arene registry.</DialogDescription>
           </DialogHeader>
         </DialogContent>
       </Dialog>

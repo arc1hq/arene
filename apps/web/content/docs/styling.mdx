@@ -1,11 +1,11 @@
 ---
 title: Styling
-description: Write StyleX styles with carbon's tokens, overrides and shared states.
+description: Write StyleX styles with arene's tokens, overrides and shared states.
 group: Guides
 order: 1
 ---
 
-Write your app's styles with `stylex.create()`. Use carbon's tokens for design
+Write your app's styles with `stylex.create()`. Use arene's tokens for design
 values and pass styles to components through `xstyle`.
 
 ## Override props
@@ -118,7 +118,7 @@ or semantics.
 
 <ComponentPreview name="button-as-link" />
 
-On a carbon component, pass a style through `xstyle` so the receiving component
+On a arene component, pass a style through `xstyle` so the receiving component
 merges it correctly. This applies one whole tone entry:
 
 ```tsx
@@ -154,7 +154,7 @@ from `stylex.props()`.
 
 For your own control, merge its entry before `states.focusRing` so the shared
 state owns the border color and focus shadow, including their focus conditions.
-It reads `--carbon-border-color` for the resting border. Set that variable in
+It reads `--arene-border-color` for the resting border. Set that variable in
 the control entry instead of a flat `borderColor`, which would replace the
 focus condition if merged after the state. These two entries do not compete
 for properties, so reversing them currently gives the same result.
@@ -218,7 +218,7 @@ rejects a `fontSize` without `lineHeight` in the same StyleX style object.
 <ComponentSource file="scripts/stylex-lint.mjs" title="scripts/stylex-lint.mjs" />
 
 Copy this config to the root, or merge its `jsPlugins` and `rules` into your
-existing oxlint config. These are the rules carbon runs: `valid-styles` checks
+existing oxlint config. These are the rules arene runs: `valid-styles` checks
 style values, `no-unused` checks unused styles, `valid-shorthands` rejects
 unsupported shorthands, and `enforce-extension` checks token module filenames.
 

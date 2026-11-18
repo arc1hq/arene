@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from "react"
 import * as stylex from "@stylexjs/stylex"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color } from "@ui/theme/tokens.stylex"
-import { HEAD_PATH, MOODS } from "@/components/carbon-face"
+import { HEAD_PATH, MOODS } from "@/components/arene-face"
 
 const SIZE = 44
 const EDGE = 16
@@ -100,7 +100,7 @@ export function SearchBuddy({ query, empty }: { query: string; empty: boolean })
     const ranges = (): [number, number][] => {
       const min = EDGE
       const max = Math.max(min, popup.clientWidth - SIZE - EDGE)
-      const mascot = document.querySelector('[data-slot="carbon-face"]')
+      const mascot = document.querySelector('[data-slot="arene-face"]')
       if (!mascot) return [[min, max]]
       const m = mascot.getBoundingClientRect()
       const p = popup.getBoundingClientRect()

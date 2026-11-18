@@ -1,4 +1,4 @@
-const STORAGE_KEY = "carbon-search-recent"
+const STORAGE_KEY = "arene-search-recent"
 const LIMIT = 5
 const DOC_PREFIX = "/docs/"
 

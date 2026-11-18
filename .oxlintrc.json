@@ -6,7 +6,7 @@
       "specifier": "@stylexjs/eslint-plugin"
     },
     {
-      "name": "carbon",
+      "name": "arene",
       "specifier": "./scripts/stylex-lint.mjs"
     }
   ],
@@ -18,6 +18,6 @@
     "stylex/no-unused": "error",
     "stylex/valid-shorthands": "error",
     "stylex/enforce-extension": "error",
-    "carbon/font-size-leading": "error"
+    "arene/font-size-leading": "error"
   }
 }

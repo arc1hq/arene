@@ -110,17 +110,17 @@ test("unknown, absent and empty languages render escaped plain text", async () =
 })
 
 test("all package managers retain the full copy command and isolate only the prefix token", async () => {
-  const { elements, html } = await compile(fence("bash", "npm install carbon"), true)
+  const { elements, html } = await compile(fence("bash", "npm install arene"), true)
   const lines = elements.filter((node) => hasClass(node, "line"))
   assert.equal(lines.length, 4)
   for (const [index, manager] of ["pnpm", "npm", "yarn", "bun"].entries()) {
     const line = lines[index]!
     assert.equal(text(line.children[0] as Element), manager)
     assert.match(text(line).slice(manager.length), /^ /)
-    assert.equal(text(line), `${manager} ${manager === "npm" ? "install" : "add"} carbon`)
+    assert.equal(text(line), `${manager} ${manager === "npm" ? "install" : "add"} arene`)
   }
   assert.match(html, /<section>/)
-  const script = await compile(fence("bash", "npm install carbon\nnpm run dev"), true)
+  const script = await compile(fence("bash", "npm install arene\nnpm run dev"), true)
   assert.doesNotMatch(script.html, /<section>/)
 })
 
@@ -208,9 +208,9 @@ test("the HTML string a page ships renders the same markup as the token elements
     assert.equal(normalize(string.html), normalize(elements.html))
     assert.doesNotMatch(string.html, /<script>/)
   }
-  const commands = await compile(fence("bash", "npm install carbon"), true, true)
+  const commands = await compile(fence("bash", "npm install arene"), true, true)
   assert.equal(
     normalize(commands.html),
-    normalize((await compile(fence("bash", "npm install carbon"), true)).html),
+    normalize((await compile(fence("bash", "npm install arene"), true)).html),
   )
 })

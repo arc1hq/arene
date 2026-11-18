@@ -1,5 +1,5 @@
 {
-  "name": "@carbon/ui",
+  "name": "@arene/ui",
   "version": "0.0.0",
   "private": true,
   "sideEffects": false,
@@ -32,7 +32,7 @@
     "react-resizable-panels": "^4.12.4"
   },
   "devDependencies": {
-    "@carbon/typescript-config": "workspace:*",
+    "@arene/typescript-config": "workspace:*",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "react": "^19.2.7",

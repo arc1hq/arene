@@ -137,7 +137,7 @@ const title = stylex.create({
     lineHeight: rawLeading,
     fontWeight: 700,
   },
-  carbon: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 600, ...refocusing },
+  arene: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 600, ...refocusing },
 })
 
 const box = stylex.create({
@@ -366,7 +366,7 @@ const empty = stylex.create({
     alignItems: "center",
     rowGap: space.s2,
   },
-  carbon: { rowGap: space.s3 },
+  arene: { rowGap: space.s3 },
   tile: {
     display: "flex",
     alignItems: "center",
@@ -378,7 +378,7 @@ const empty = stylex.create({
     borderColor: color.border,
     borderRadius: radius.lg,
     color: color.mutedForeground,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   note: { color: color.mutedForeground },
 })
@@ -513,7 +513,7 @@ function Commits({ applied }: { applied: ReadonlySet<StepId> }) {
   const tile = stylex.props(empty.tile, swap.fade)
   const emptyState = fielded ? (
     <>
-      <span {...tile} className={clsx("carbon-icons", tile.className)}>
+      <span {...tile} className={clsx("arene-icons", tile.className)}>
         <MagnifyingGlassIcon aria-hidden="true" />
       </span>
       <span {...stylex.props(empty.note, swap.fade)}>no commits match “{query.trim()}”</span>
@@ -538,7 +538,7 @@ function Commits({ applied }: { applied: ReadonlySet<StepId> }) {
     <div {...target("table")} {...stylex.props(sheet.raw, typed && sheet.type)}>
       <div {...stylex.props(bar.base)}>
         <div {...target("title")} {...stylex.props(slot.base, slot.title)}>
-          <span {...stylex.props(title.raw, titled && title.carbon)}>specimen</span>
+          <span {...stylex.props(title.raw, titled && title.arene)}>specimen</span>
         </div>
         <div {...target("filter")} {...stylex.props(slot.base, slot.filter)}>
           {fielded ? (
@@ -598,7 +598,7 @@ function Commits({ applied }: { applied: ReadonlySet<StepId> }) {
             {rows.length === 0 ? (
               <tr {...stylex.props(row.raw)}>
                 <td colSpan={5} {...cellStyle(cell.empty)}>
-                  <span {...stylex.props(empty.raw, fielded && empty.carbon)}>{emptyState}</span>
+                  <span {...stylex.props(empty.raw, fielded && empty.arene)}>{emptyState}</span>
                 </td>
               </tr>
             ) : (

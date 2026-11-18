@@ -17,7 +17,7 @@ export const states = stylex.create({
 
   focusRing: {
     borderColor: {
-      default: `var(--carbon-border-color, ${color.transparent})`,
+      default: `var(--arene-border-color, ${color.transparent})`,
       ":focus-visible": color.ring,
     },
     boxShadow: { default: null, ":focus-visible": shadow.ring },
@@ -26,7 +26,7 @@ export const states = stylex.create({
 
   focusWithinRing: {
     borderColor: {
-      default: `var(--carbon-border-color, ${color.transparent})`,
+      default: `var(--arene-border-color, ${color.transparent})`,
       ":focus-within": color.ring,
     },
     boxShadow: { default: null, ":focus-within": shadow.ring },
@@ -65,35 +65,35 @@ export const states = stylex.create({
   },
 
   key: {
-    "--carbon-border-color": color.keyEdge,
+    "--arene-border-color": color.keyEdge,
     backgroundColor: color.keyBg,
     backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, transparent)`,
     backgroundOrigin: "border-box",
-    "--carbon-key-surface": shadow.key,
+    "--arene-key-surface": shadow.key,
   },
 
   choice: {
-    "--carbon-border-color": color.input,
+    "--arene-border-color": color.input,
     backgroundColor: inputBg,
   },
 
   choiceChecked: {
-    "--carbon-border-color": color.primary,
+    "--arene-border-color": color.primary,
     backgroundColor: color.primary,
     color: color.primaryForeground,
   },
 
   keySurface: {
     boxShadow: {
-      default: "var(--carbon-key-surface)",
-      ":focus-visible": `var(--carbon-key-surface), ${shadow.ring}`,
+      default: "var(--arene-key-surface)",
+      ":focus-visible": `var(--arene-key-surface), ${shadow.ring}`,
     },
   },
 
   fieldSurface: {
-    "--carbon-border-color": fieldEdge,
+    "--arene-border-color": fieldEdge,
     borderColor: {
-      default: "var(--carbon-border-color)",
+      default: "var(--arene-border-color)",
       ":hover": color.fieldHoverEdge,
       ":focus-visible": color.fieldFocusEdge,
     },
@@ -125,14 +125,14 @@ export const states = stylex.create({
   },
 
   wellKey: {
-    "--carbon-border-color": color.wellKeyEdge,
+    "--arene-border-color": color.wellKeyEdge,
     backgroundColor: color.wellKey,
     backgroundImage: "none",
-    "--carbon-key-surface": shadow.wellKey,
+    "--arene-key-surface": shadow.wellKey,
   },
 
   popupItem: {
-    borderRadius: `max(0px, calc(var(--carbon-popup-radius, ${radius.lg}) - ${space.s1}))`,
+    borderRadius: `max(0px, calc(var(--arene-popup-radius, ${radius.lg}) - ${space.s1}))`,
   },
 
   iconTile: {
@@ -148,8 +148,8 @@ export const states = stylex.create({
 
   trayFooter: {
     position: "relative",
-    padding: `var(--carbon-tray-spacing, ${space.s3})`,
-    paddingBlockStart: `calc(${radius.xl} + var(--carbon-tray-spacing, ${space.s3}))`,
+    padding: `var(--arene-tray-spacing, ${space.s3})`,
+    paddingBlockStart: `calc(${radius.xl} + var(--arene-tray-spacing, ${space.s3}))`,
     backgroundColor: color.tray,
     "::before": {
       content: "''",
@@ -159,7 +159,7 @@ export const states = stylex.create({
       height: `calc(${radius.xl} + ${space.s1})`,
       borderEndStartRadius: radius.xl,
       borderEndEndRadius: radius.xl,
-      backgroundColor: `var(--carbon-tray-body-bg, ${color.popover})`,
+      backgroundColor: `var(--arene-tray-body-bg, ${color.popover})`,
       boxShadow: shadow.raised,
       clipPath: `inset(${space.s1} 0 calc(-1 * ${space.s2}) 0)`,
       pointerEvents: "none",

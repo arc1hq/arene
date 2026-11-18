@@ -1,5 +1,5 @@
 {
-  "extends": "@carbon/typescript-config/react-library.json",
+  "extends": "@arene/typescript-config/react-library.json",
   "compilerOptions": {
     "paths": {
       "@ui/*": ["./src/*"]

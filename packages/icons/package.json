@@ -1,5 +1,5 @@
 {
-  "name": "@carbon/icons",
+  "name": "@arene/icons",
   "version": "0.0.0",
   "private": true,
   "sideEffects": false,
@@ -13,7 +13,7 @@
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
-    "@carbon/typescript-config": "workspace:*",
+    "@arene/typescript-config": "workspace:*",
     "@types/react": "^19.2.17",
     "react": "^19.2.7",
     "typescript": "^7.0.2"

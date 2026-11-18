@@ -38,7 +38,7 @@ const styles = stylex.create({
   separator: {
     display: "inline-flex",
     alignItems: "center",
-    "--carbon-icon-size": space.s3_5,
+    "--arene-icon-size": space.s3_5,
   },
   ellipsis: {
     display: "flex",
@@ -46,7 +46,7 @@ const styles = stylex.create({
     justifyContent: "center",
     width: space.s5,
     height: space.s5,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
 })
 
@@ -193,7 +193,7 @@ function BreadcrumbSeparator({
       "aria-hidden": "true",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
       children: <>{children ?? <CaretRightIcon aria-hidden="true" />}</>,
     },
@@ -219,7 +219,7 @@ function BreadcrumbEllipsis({
       "aria-hidden": "true",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
       children: (
         <>

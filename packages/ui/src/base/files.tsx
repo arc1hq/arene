@@ -38,7 +38,7 @@ const styles = stylex.create({
     lineHeight: leading.code,
     transitionProperty: "color, background-color, border-color",
     transitionDuration: duration.color,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   hoverable: {
     backgroundColor: { default: null, ":hover": color.itemHighlightBg },
@@ -124,7 +124,7 @@ function File({
       "data-slot": "file",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
       children: (
         <>
@@ -169,7 +169,7 @@ function Folder({
     >
       <CollapsiblePrimitive.Trigger
         {...triggerSx}
-        className={clsx("carbon-icons", triggerSx.className)}
+        className={clsx("arene-icons", triggerSx.className)}
       >
         <CaretRightIcon
           aria-hidden="true"

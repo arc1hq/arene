@@ -18,7 +18,7 @@ export default function HoverCardDemo() {
           </Avatar>
           <VStack gap={0.5}>
             <Text weight="semibold">@arc1hq</Text>
-            <span>The team behind carbon, a React design system on Base UI and StyleX.</span>
+            <span>The team behind arene, a React design system on Base UI and StyleX.</span>
             <Text size="xs" tone="muted">
               github.com/arc1hq
             </Text>

@@ -1,26 +1,26 @@
 ---
-name: carbon
-description: Add carbon components to a React project. carbon is a design system built on Base UI and StyleX whose components are source files, added with the shadcn CLI from the @carbon registry or copied from carbon.style. Use when the user asks to install, add, use or restyle a carbon component, or to set up carbon's theme tokens.
+name: arene
+description: Add arene components to a React project. arene is a design system built on Base UI and StyleX whose components are source files, added with the shadcn CLI from the @arene registry or copied from arene.style. Use when the user asks to install, add, use or restyle a arene component, or to set up arene's theme tokens.
 license: MIT
 metadata:
-  homepage: https://carbon.style
-  index: https://carbon.style/llms.txt
+  homepage: https://arene.style
+  index: https://arene.style/llms.txt
 ---
 
-# carbon
+# arene
 
-carbon has no package. A component is a source file in the project, and the
-project owns it. Add components with the shadcn CLI from the `@carbon` registry
-at `https://carbon.style/r/{name}.json`. Every docs page also lists the
+arene has no package. A component is a source file in the project, and the
+project owns it. Add components with the shadcn CLI from the `@arene` registry
+at `https://arene.style/r/{name}.json`. Every docs page also lists the
 dependencies and carries the full source, for copying by hand when the CLI is
 not an option.
 
 ## Read the docs as Markdown
 
-- Index of every page: `https://carbon.style/llms.txt`
+- Index of every page: `https://arene.style/llms.txt`
 - Any page as Markdown: its URL plus `.md`, e.g.
-  `https://carbon.style/docs/components/button.md`
-- Every page in one file: `https://carbon.style/llms-full.txt`. It is about
+  `https://arene.style/docs/components/button.md`
+- Every page in one file: `https://arene.style/llms-full.txt`. It is about
   1.3 MB, so fetch the single page you need instead when you can.
 
 Fetch the Markdown page rather than the HTML one. It holds the same source
@@ -30,22 +30,22 @@ blocks with no markup around them.
 
 The theme layer must exist before any component renders correctly. Check for
 `theme/tokens.stylex.ts` and `styles/theme.css` in the project. If they are
-missing, follow `https://carbon.style/docs/installation.md`. For a Vite +
+missing, follow `https://arene.style/docs/installation.md`. For a Vite +
 React + TypeScript project, with paths relative to `src/`:
 
-1. Run `npx shadcn@latest add https://carbon.style/r/init.json`. It writes
+1. Run `npx shadcn@latest add https://arene.style/r/init.json`. It writes
    `components.json`, `styles/theme.css`, `styles/interop.css` and `theme/*`,
    and installs StyleX, the fonts and `@stylexjs/unplugin`. Never run
    `shadcn init`, which requires Tailwind. Adding a component never writes the
    theme; this step does. If `components.json` already exists, run
-   `npx shadcn@latest registry add @carbon=https://carbon.style/r/{name}.json`,
-   `npx shadcn@latest add @carbon/theme` and
+   `npx shadcn@latest registry add @arene=https://arene.style/r/{name}.json`,
+   `npx shadcn@latest add @arene/theme` and
    `npm install -D @stylexjs/unplugin` instead, and set `"rsc": true` in it.
-   Never add carbon to a project with shadcn/ui components: the file names and
-   `:root` variables are the same, and carbon's overwrite theirs.
+   Never add arene to a project with shadcn/ui components: the file names and
+   `:root` variables are the same, and arene's overwrite theirs.
 2. In `vite.config.ts`, put `stylex()` from `@stylexjs/unplugin/vite` first in
    `plugins`, with `aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] }`
-   and `useCSSLayers: { before: ["carbon.base"] }`. Add
+   and `useCSSLayers: { before: ["arene.base"] }`. Add
    `resolve: { tsconfigPaths: true }` and
    `build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5"] }`.
 3. Set `browserslist` in `package.json` to `chrome >= 123`, `edge >= 123`,
@@ -64,33 +64,33 @@ page.
 
 A missing compiler alias throws. An alias pointing at the wrong existing file
 can leave an undefined hashed `var()` in the CSS. Add the lint and token build
-checks from `https://carbon.style/docs/styling.md#lint-and-build-checks`.
+checks from `https://arene.style/docs/styling.md#lint-and-build-checks`.
 Render a component to check the setup too. The first `vite` start can show an
 "Invalid empty selector" overlay from the StyleX plugin; reload once.
 The setup is written and tested for Vite. Other bundlers are not documented.
 
 ## Adding a component
 
-Run `npx shadcn@latest add @carbon/<name>` with the project's package manager.
-The CLI also adds the carbon components and helpers it imports, installs npm
+Run `npx shadcn@latest add @arene/<name>` with the project's package manager.
+The CLI also adds the arene components and helpers it imports, installs npm
 dependencies and rewrites imports to the aliases in `components.json`.
 `--diff <path>` (e.g. `--diff src/components/ui/button.tsx`) shows what changed
 upstream since; without a path it shows only the first five files.
-`--overwrite` replaces the component and the carbon components and helpers it
+`--overwrite` replaces the component and the arene components and helpers it
 pulls in, never the theme files, so local token edits survive. Theme updates
-come from `npx shadcn@latest add @carbon/theme --overwrite`, which replaces
+come from `npx shadcn@latest add @arene/theme --overwrite`, which replaces
 those edits. Merge missing entries in existing theme files before using an
 updated component, or add missing modules without overwriting local files.
-Once `@carbon` is in `components.json`, `npx shadcn@latest mcp` can search and
-add carbon components too.
+Once `@arene` is in `components.json`, `npx shadcn@latest mcp` can search and
+add arene components too.
 
 Without the CLI:
 
-1. Fetch `https://carbon.style/docs/components/<name>.md`.
+1. Fetch `https://arene.style/docs/components/<name>.md`.
 2. Run the `npm install` command under **Manual** in its Installation section.
 3. Paste the source block into `components/ui/<name>.tsx`.
 4. Pages that name other files (`mdx.css`, another component) need those too.
-   Install a component's carbon dependencies before the component itself.
+   Install a component's arene dependencies before the component itself.
 5. Adjust the `@/components/ui/*`, `@/theme/*`, `@/lib/*` and
    `@/components/icons/*` imports if the project keeps those files elsewhere.
 
@@ -98,9 +98,9 @@ Without the CLI:
 
 Read the guides before styling:
 
-- `https://carbon.style/docs/styling.md`
-- `https://carbon.style/docs/layout.md`
-- `https://carbon.style/docs/theming.md`
+- `https://arene.style/docs/styling.md`
+- `https://arene.style/docs/layout.md`
+- `https://arene.style/docs/theming.md`
 
 Use Stack for one axis, Grid for columns and Container for centered padded
 content. Parents own padding and gaps; children have no margins. Text inherits
@@ -123,9 +123,9 @@ supplies full-width capped styles. `visibility` from `theme/visibility.ts`
 names both hidden and visible display states, because a merge replaces the
 whole property and all its conditions. Breakpoints are keys inside property
 values. Reuse `states` for focus, invalid and disabled styles; controls set
-`--carbon-border-color` for their resting border. Keep reduced-motion durations
+`--arene-border-color` for their resting border. Keep reduced-motion durations
 at `0s` and use the tokens' `light-dark()` colors.
 
 The registry does not install lint or build checks. The Styling guide embeds
-the live oxlint config, `carbon/font-size-leading` plugin and unresolved-token
+the live oxlint config, `arene/font-size-leading` plugin and unresolved-token
 Vite plugin. Copy those when setting up enforcement in a consumer project.

@@ -3,7 +3,7 @@ import * as stylex from "@stylexjs/stylex"
 import { Link } from "@tanstack/react-router"
 import { HStack, VStack } from "@ui/base/stack"
 import { color, duration, ease, leading, space, text, width } from "@ui/theme/tokens.stylex"
-import { CarbonFace } from "@/components/carbon-face"
+import { AreneFace } from "@/components/arene-face"
 import { SearchShortcut } from "@/components/search-shortcut"
 import { docsEntrySlug, siteConfig } from "@/config/site"
 import { a11y } from "@/styles/a11y"
@@ -102,10 +102,10 @@ export function AssemblyPage({
     <VStack data-slot="assembly-page" xstyle={styles.page}>
       <div {...stylex.props(styles.above)} />
       <div {...stylex.props(styles.column)}>
-        <h1 {...stylex.props(a11y.srOnly)}>carbon</h1>
+        <h1 {...stylex.props(a11y.srOnly)}>arene</h1>
         <div {...attr("mark")} {...stylex.props(styles.mark)}>
           {face && (
-            <CarbonFace
+            <AreneFace
               delay={face === "landed" ? LANDED_DELAY : undefined}
               interactive
               xstyle={face === "pending" && styles.hidden}
@@ -115,7 +115,7 @@ export function AssemblyPage({
 
         <div {...section("intro", styles.intro)}>
           <p {...stylex.props(styles.lede)}>
-            <strong {...stylex.props(styles.name)}>carbon</strong> is an opinionated design system
+            <strong {...stylex.props(styles.name)}>arene</strong> is an opinionated design system
             for react
           </p>
           <dl {...stylex.props(styles.grid)}>

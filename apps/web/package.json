@@ -1,5 +1,5 @@
 {
-  "name": "@carbon/web",
+  "name": "@arene/web",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -15,9 +15,9 @@
     "deploy": "wrangler deploy && wrangler deploy -c www/wrangler.jsonc"
   },
   "dependencies": {
+    "@arene/icons": "workspace:*",
+    "@arene/ui": "workspace:*",
     "@base-ui/react": "^1.6.0",
-    "@carbon/icons": "workspace:*",
-    "@carbon/ui": "workspace:*",
     "@hookform/resolvers": "^5.9.1",
     "@phosphor-icons/react": "^2.1.10",
     "@pierre/highlights": "^0.3.0",
@@ -34,7 +34,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@carbon/typescript-config": "workspace:*",
+    "@arene/typescript-config": "workspace:*",
     "@mdx-js/mdx": "^3.1.1",
     "@shikijs/core": "^4.5.0",
     "@types/hast": "^3.0.5",

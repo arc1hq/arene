@@ -32,15 +32,15 @@ importers:
 
   apps/web:
     dependencies:
+      '@arene/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
+      '@arene/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@base-ui/react':
         specifier: ^1.6.0
         version: 1.6.0(@date-fns/tz@1.5.0)(@types/react@19.2.17)(date-fns@4.4.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@carbon/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@carbon/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@hookform/resolvers':
         specifier: ^5.9.1
         version: 5.9.1(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.87.0(react@19.2.7))(zod@4.4.3)
@@ -84,7 +84,7 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
     devDependencies:
-      '@carbon/typescript-config':
+      '@arene/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
       '@mdx-js/mdx':
@@ -156,7 +156,7 @@ importers:
 
   packages/icons:
     devDependencies:
-      '@carbon/typescript-config':
+      '@arene/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/react':
@@ -210,7 +210,7 @@ importers:
         specifier: ^4.12.4
         version: 4.12.4(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
     devDependencies:
-      '@carbon/typescript-config':
+      '@arene/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/react':

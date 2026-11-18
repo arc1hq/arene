@@ -161,7 +161,7 @@ async function themeFiles(versions: Versions) {
         throw new Error(`${from} imports "${specifier}", which the theme item does not ship`)
       })
       const file: RegistryFile = {
-        path: `registry/carbon/${target}`,
+        path: `registry/arene/${target}`,
         type: "registry:file",
         target,
         content: withNewline(css ? raw : toConsumerSource(raw)),
@@ -197,7 +197,7 @@ export async function buildRegistry(): Promise<Registry> {
     type: "registry:item",
     title: "Theme",
     description:
-      "The token layer every carbon component reads: theme.css, interop.css, the StyleX token modules and the shared state styles.",
+      "The token layer every arene component reads: theme.css, interop.css, the StyleX token modules and the shared state styles.",
     dependencies: theme.dependencies,
     files: theme.files,
   })
@@ -215,7 +215,7 @@ export async function buildRegistry(): Promise<Registry> {
       ...dependenciesOf(source, relative(file), versions, published),
       files: [
         {
-          path: `registry/carbon/${target.slice(1)}`,
+          path: `registry/arene/${target.slice(1)}`,
           type: meta.type === "registry:lib" ? "registry:lib" : "registry:ui",
           target,
           content: withNewline(toConsumerSource(source)),
@@ -231,7 +231,7 @@ export async function buildRegistry(): Promise<Registry> {
       {
         type: "registry:lib",
         title: name,
-        description: `The ${name}.ts helper that carbon components import from @/lib.`,
+        description: `The ${name}.ts helper that arene components import from @/lib.`,
       },
       `@lib/${name}.ts`,
     )
@@ -257,7 +257,7 @@ const componentsJson = (registryUrl: string) =>
   `${JSON.stringify(
     {
       $schema: CONFIG_SCHEMA,
-      style: "carbon",
+      style: "arene",
       rsc: true,
       tsx: true,
       tailwind: { config: "", css: "", baseColor: "", cssVariables: true },
@@ -285,19 +285,19 @@ export function setupItem({ items, compiler }: Registry, siteUrl: string): Regis
     type: "registry:item",
     title: "Setup",
     description:
-      "Sets up carbon in a Vite + React project: writes components.json with the @carbon registry, installs the StyleX runtime and compiler, and adds the theme.",
+      "Sets up arene in a Vite + React project: writes components.json with the @arene registry, installs the StyleX runtime and compiler, and adds the theme.",
     dependencies: theme.dependencies,
     devDependencies: [compiler],
     files: [
       {
-        path: "registry/carbon/components.json",
+        path: "registry/arene/components.json",
         type: "registry:file",
         target: "~/components.json",
         content: componentsJson(`${origin}${registryDir}/{name}.json`),
       },
       ...theme.files,
     ],
-    docs: `carbon is set up. Finish with the edits under Installation: ${origin}${installationPath}`,
+    docs: `arene is set up. Finish with the edits under Installation: ${origin}${installationPath}`,
   }
 }
 
@@ -347,9 +347,9 @@ async function registryFiles(siteUrl: string) {
   ])
 }
 
-export function carbonRegistry({ siteUrl }: { siteUrl: string }): Plugin {
+export function areneRegistry({ siteUrl }: { siteUrl: string }): Plugin {
   return {
-    name: "carbon:registry",
+    name: "arene:registry",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const pathname = request.url?.split("?")[0] ?? ""

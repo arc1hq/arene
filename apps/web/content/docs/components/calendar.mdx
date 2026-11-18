@@ -62,7 +62,7 @@ const [date, setDate] = useState<Date | undefined>(new Date())
 return <Calendar mode="single" selected={date} onSelect={setDate} />
 ```
 
-Calendar is [React DayPicker](https://daypicker.dev) with carbon's styles on
+Calendar is [React DayPicker](https://daypicker.dev) with arene's styles on
 every part. Selection, keyboard navigation, locales and disabled-date matchers
 all come from DayPicker, and every DayPicker prop works.
 
@@ -123,7 +123,7 @@ except `animate`. It changes one default and adds `xstyle`.
 | `classNames`      | `Partial<ClassNames>`       | —       |
 | `components`      | `Partial<CustomComponents>` | —       |
 
-`classNames` adds to carbon's classes instead of replacing them, so a plain CSS
+`classNames` adds to arene's classes instead of replacing them, so a plain CSS
 hook can sit on any part. Every part keeps DayPicker's own `rdp-*` class too.
 `components` replaces a part outright. `CalendarDayButton` is exported so a
 custom `DayButton` can wrap it rather than rebuild the day states.
@@ -133,7 +133,7 @@ The month dropdown shows short month names. Pass `formatters` with your own
 
 ### Cell size
 
-Every day, weekday and caption is `--carbon-calendar-cell-size` square, `2rem`
+Every day, weekday and caption is `--arene-calendar-cell-size` square, `2rem`
 by default. Set it through `xstyle` to resize the grid.
 
 ### calendarStyles

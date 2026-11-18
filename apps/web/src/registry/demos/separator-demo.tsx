@@ -13,7 +13,7 @@ export default function SeparatorDemo() {
   return (
     <VStack gap={4} xstyle={styles.root}>
       <VStack gap={1.5}>
-        <div {...stylex.props(styles.title)}>carbon</div>
+        <div {...stylex.props(styles.title)}>arene</div>
         <Text render={<div />} tone="muted">
           An opinionated React design system
         </Text>

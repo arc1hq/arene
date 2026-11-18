@@ -10,7 +10,7 @@ import { color, duration, ease, space } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 import GitHubIcon from "@icons/GitHubIcon"
 import type { Vec } from "@/components/assembly/contract"
-import { CarbonFace } from "@/components/carbon-face"
+import { AreneFace } from "@/components/arene-face"
 import { DocsSearch } from "@/components/docs-search"
 import { NavItems } from "@/components/nav-items"
 import { PaperPlane } from "@/components/paper-plane"
@@ -90,8 +90,8 @@ export function SiteHeader() {
           onPointerLeave={() => peeks && setPeeking(false)}
         >
           <PaperPlane around={mark} watch={plane} />
-          <Link ref={mark} to="/" aria-label="carbon home" {...stylex.props(styles.home)}>
-            <CarbonFace interactive watch={plane} xstyle={styles.mark} />
+          <Link ref={mark} to="/" aria-label="arene home" {...stylex.props(styles.home)}>
+            <AreneFace interactive watch={plane} xstyle={styles.mark} />
           </Link>
           <SidebarTrigger
             aria-label={triggerLabel}
@@ -118,7 +118,7 @@ export function SiteHeader() {
               aria-label="GitHub"
               data-variant="ghost"
               {...githubSx}
-              className={clsx("carbon-icons", githubSx.className)}
+              className={clsx("arene-icons", githubSx.className)}
             >
               <GitHubIcon {...stylex.props(styles.githubIcon)} />
             </a>

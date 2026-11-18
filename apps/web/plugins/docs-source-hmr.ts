@@ -32,7 +32,7 @@ export function docsSourceHmr(): Plugin {
   let root = process.cwd()
 
   return {
-    name: "carbon:docs-source-hmr",
+    name: "arene:docs-source-hmr",
     apply: "serve",
     configResolved(config) {
       root = config.root

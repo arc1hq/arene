@@ -171,7 +171,7 @@ async function fixSitemap(file: string) {
 
 export function agentDiscovery(options: Options): Plugin {
   return {
-    name: "carbon:agent-discovery",
+    name: "arene:agent-discovery",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const pathname = request.url?.split("?")[0]
@@ -200,7 +200,7 @@ export function agentDiscovery(options: Options): Plugin {
 
 export function sitemapFix(): Plugin {
   return {
-    name: "carbon:sitemap-fix",
+    name: "arene:sitemap-fix",
     apply: "build",
     enforce: "post",
     buildApp: {

@@ -230,7 +230,7 @@ function expandInstall(node: Node, registry: Registry, file: File) {
     type: "paragraph",
     children: [
       text("Needs the "),
-      link(installationPath, "carbon setup"),
+      link(installationPath, "arene setup"),
       text(" first."),
       ...(links.length > 0 ? [text(" Also adds "), ...listed(links), text(".")] : []),
     ],

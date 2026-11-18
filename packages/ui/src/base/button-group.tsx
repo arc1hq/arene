@@ -17,7 +17,7 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: space.s2,
-    borderRadius: "var(--carbon-button-radius)",
+    borderRadius: "var(--arene-button-radius)",
     borderWidth: 1,
     borderStyle: "solid",
     backgroundColor: color.muted,
@@ -25,8 +25,8 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
     fontWeight: 500,
-    "--carbon-icon-size": space.s4,
-    "--carbon-button-radius": radius.lg,
+    "--arene-icon-size": space.s4,
+    "--arene-button-radius": radius.lg,
   },
   separator: {
     position: "relative",
@@ -91,7 +91,7 @@ function ButtonGroupText({ xstyle, className, render, ...props }: ButtonGroupTex
       "data-slot": "button-group-text",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 }

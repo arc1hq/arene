@@ -24,7 +24,7 @@ const styles = stylex.create({
     gap: space.s2,
     width: "100%",
     minWidth: 0,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   trigger: {
     display: "flex",
@@ -33,7 +33,7 @@ const styles = stylex.create({
     minWidth: 0,
     borderRadius: radius.md,
     cursor: "pointer",
-    "--carbon-trace-line-color": { default: null, ":hover": color.foreground },
+    "--arene-trace-line-color": { default: null, ":hover": color.foreground },
   },
   line: {
     display: "flex",
@@ -47,7 +47,7 @@ const styles = stylex.create({
     lineHeight: leading.sm,
     textAlign: "start",
     color: {
-      default: `var(--carbon-trace-line-color, ${color.mutedForeground})`,
+      default: `var(--arene-trace-line-color, ${color.mutedForeground})`,
       ":is(a, button):hover": color.foreground,
     },
     cursor: { default: null, ":is(a, button)": "pointer" },
@@ -60,8 +60,8 @@ const styles = stylex.create({
     flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
-    width: `var(--carbon-icon-size, ${space.s4})`,
-    height: `var(--carbon-icon-size, ${space.s4})`,
+    width: `var(--arene-icon-size, ${space.s4})`,
+    height: `var(--arene-icon-size, ${space.s4})`,
     marginInlineStart: { default: `calc(-1 * ${space.s1})`, ":first-child": 0 },
   },
   title: {
@@ -82,7 +82,7 @@ const styles = stylex.create({
     minWidth: 0,
     paddingBlockStart: space.s2,
     paddingBlockEnd: space.s1,
-    paddingInlineStart: `calc(var(--carbon-icon-size, ${space.s4}) / 2 - 1px)`,
+    paddingInlineStart: `calc(var(--arene-icon-size, ${space.s4}) / 2 - 1px)`,
   },
   contentInner: {
     minWidth: 0,
@@ -169,7 +169,7 @@ function TraceLine({
       "data-slot": "trace-line",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
       children: (
         <>

@@ -5,7 +5,7 @@ import { ArrowCounterClockwiseIcon } from "@phosphor-icons/react/dist/csr/ArrowC
 import { Button } from "@ui/base/button"
 import { color, space } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
-import { HEAD_PATH } from "@/components/carbon-face"
+import { HEAD_PATH } from "@/components/arene-face"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
   attr,

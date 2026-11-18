@@ -15,7 +15,7 @@ type Release = { version: string; date: string; summary: string }
 const releaseDialog = defineDialog<Release>((release) => (
   <DialogContent>
     <DialogHeader>
-      <DialogTitle>carbon {release.version}</DialogTitle>
+      <DialogTitle>arene {release.version}</DialogTitle>
       <DialogDescription>Released {release.date}.</DialogDescription>
     </DialogHeader>
     <p>{release.summary}</p>

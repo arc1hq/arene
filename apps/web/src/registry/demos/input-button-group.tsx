@@ -20,7 +20,7 @@ export default function InputButtonGroup() {
     <ButtonGroup xstyle={widths.xs} aria-label="Invite link">
       <Input
         readOnly
-        defaultValue="https://carbon.style/invite/8fa2"
+        defaultValue="https://arene.style/invite/8fa2"
         aria-label="Invite link"
         xstyle={styles.input}
       />

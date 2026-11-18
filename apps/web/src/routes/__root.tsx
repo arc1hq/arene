@@ -61,9 +61,9 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 })
 
-const themeScript = `(function(){try{var t=localStorage.getItem("carbon-theme");if(t==="dark"||t==="light")document.documentElement.classList.add(t)}catch(e){}})();`
+const themeScript = `(function(){try{var t=localStorage.getItem("arene-theme");if(t==="dark"||t==="light")document.documentElement.classList.add(t)}catch(e){}})();`
 
-const sidebarScript = `(function(){try{if(/(?:^|; )carbon-sidebar=false/.test(document.cookie))document.documentElement.setAttribute("data-sidebar-restore","collapsed")}catch(e){}})();`
+const sidebarScript = `(function(){try{if(/(?:^|; )arene-sidebar=false/.test(document.cookie))document.documentElement.setAttribute("data-sidebar-restore","collapsed")}catch(e){}})();`
 
 function RootComponent() {
   const hydrates = useMatches({

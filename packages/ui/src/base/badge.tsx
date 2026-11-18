@@ -39,7 +39,7 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s3,
+    "--arene-icon-size": space.s3,
   },
   iconStart: { paddingInlineStart: space.s1_5 },
   iconEnd: { paddingInlineEnd: space.s1_5 },
@@ -60,7 +60,7 @@ const variants = stylex.create({
     boxShadow: { default: null, ":focus-visible": shadow.ringInvalid },
   },
   outline: {
-    "--carbon-border-color": color.border,
+    "--arene-border-color": color.border,
     color: color.foreground,
   },
   ghost: {},
@@ -112,7 +112,7 @@ function Badge({
       "data-variant": variant,
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
     },
   })
 }

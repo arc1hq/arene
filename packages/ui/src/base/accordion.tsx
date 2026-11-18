@@ -34,7 +34,7 @@ const styles = stylex.create({
     transitionProperty: "border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   chevron: {
     marginInlineStart: "auto",
@@ -136,7 +136,7 @@ function AccordionTrigger({
             state.disabled && states.disabled,
             xstyle,
           ],
-          { className, style, hook: "carbon-icons" },
+          { className, style, hook: "arene-icons" },
         )}
       >
         {children}

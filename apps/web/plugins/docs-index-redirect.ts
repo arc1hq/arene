@@ -26,7 +26,7 @@ function stub(to: string) {
 
 export function docsIndexRedirect(redirects: Redirect[]): Plugin {
   return {
-    name: "carbon:docs-index-redirect",
+    name: "arene:docs-index-redirect",
     apply: "build",
     applyToEnvironment: (environment) => environment.name === "client",
     async closeBundle() {

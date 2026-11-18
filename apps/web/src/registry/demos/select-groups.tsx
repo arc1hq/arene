@@ -17,7 +17,7 @@ const metals = [
 ]
 
 const nonmetals = [
-  { label: "Carbon", value: "carbon" },
+  { label: "Arene", value: "arene" },
   { label: "Nitrogen", value: "nitrogen" },
   { label: "Oxygen", value: "oxygen" },
 ]

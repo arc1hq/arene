@@ -1,20 +1,20 @@
 export const siteConfig = {
-  name: "carbon",
-  title: "carbon: a react design system on base ui and stylex",
+  name: "arene",
+  title: "arene: a react design system on base ui and stylex",
   description:
     "An opinionated React design system built on Base UI and StyleX. Every component is a source file you add to your project and own.",
-  url: "https://carbon.style",
+  url: "https://arene.style",
   ogImage: {
     path: "/og.png",
     width: 1200,
     height: 630,
-    alt: "carbon: an opinionated design system on base ui and stylex",
+    alt: "arene: an opinionated design system on base ui and stylex",
   },
   org: { name: "arc1", url: "https://arc1.io" },
   xHandle: "@rds_agi",
-  license: "https://github.com/arc1hq/carbon/blob/main/LICENSE",
+  license: "https://github.com/arc1hq/arene/blob/main/LICENSE",
   socials: {
-    github: "https://github.com/arc1hq/carbon",
+    github: "https://github.com/arc1hq/arene",
     x: "https://x.com/rds_agi",
   },
 }
@@ -55,7 +55,7 @@ export function activeNavItem(pathname: string) {
   return best
 }
 
-export const registryNamespace = "@carbon"
+export const registryNamespace = "@arene"
 export const registryDir = "/r"
 export const registryItemPath = (name: string) => `${registryDir}/${name}.json`
 export const registryInitItem = "init"

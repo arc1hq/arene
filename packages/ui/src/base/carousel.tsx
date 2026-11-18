@@ -44,12 +44,12 @@ function useCarousel() {
   return context
 }
 
-const gap = "var(--carbon-carousel-gap)"
-const bleed = `min(${space.s1}, var(--carbon-carousel-gap))`
+const gap = "var(--arene-carousel-gap)"
+const bleed = `min(${space.s1}, var(--arene-carousel-gap))`
 const buttonOffset = `calc(-1 * (${space.s8} + ${space.s4}))`
 
 const styles = stylex.create({
-  root: { position: "relative", "--carbon-carousel-gap": space.s4 },
+  root: { position: "relative", "--arene-carousel-gap": space.s4 },
   viewport: {
     overflow: "hidden",
     padding: bleed,
@@ -57,7 +57,7 @@ const styles = stylex.create({
   },
   content: { display: "flex" },
   item: { minWidth: 0, flexShrink: 0, flexGrow: 0, flexBasis: "100%" },
-  button: { position: "absolute", "--carbon-button-radius": radius.full },
+  button: { position: "absolute", "--arene-button-radius": radius.full },
 })
 
 const orientations = stylex.create({

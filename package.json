@@ -1,5 +1,5 @@
 {
-  "name": "carbon",
+  "name": "arene",
   "private": true,
   "scripts": {
     "build": "turbo run build",
@@ -9,7 +9,7 @@
     "fmt:check": "turbo run fmt:check",
     "check-types": "turbo run check-types",
     "knip": "knip",
-    "dev:web": "turbo run dev --filter=@carbon/web",
+    "dev:web": "turbo run dev --filter=@arene/web",
     "clean": "turbo run clean && rm -rf node_modules/.cache"
   },
   "devDependencies": {

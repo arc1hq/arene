@@ -7,7 +7,7 @@ import test from "node:test"
 
 test("local lint rule enforces leading inside StyleX creates, including nested selectors", () => {
   const lint = (source: string) => {
-    const dir = mkdtempSync(path.join(tmpdir(), "carbon-lint-"))
+    const dir = mkdtempSync(path.join(tmpdir(), "arene-lint-"))
     const file = path.join(dir, "probe.tsx")
     try {
       writeFileSync(file, source)

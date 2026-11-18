@@ -60,7 +60,7 @@ const styles = stylex.create({
     borderRadius: radius.full,
     backgroundColor: color.primary,
     color: color.primaryForeground,
-    boxShadow: `0 0 0 2px var(--carbon-avatar-cutout, ${color.background})`,
+    boxShadow: `0 0 0 2px var(--arene-avatar-cutout, ${color.background})`,
   },
   group: { display: "flex", alignItems: "center" },
   count: {
@@ -72,8 +72,8 @@ const styles = stylex.create({
     userSelect: "none",
     borderRadius: radius.full,
     backgroundColor: color.muted,
-    "--carbon-avatar-surface": `inset 0 0 0 1px color-mix(in oklab, ${color.foreground} 10%, transparent)`,
-    boxShadow: "var(--carbon-avatar-surface)",
+    "--arene-avatar-surface": `inset 0 0 0 1px color-mix(in oklab, ${color.foreground} 10%, transparent)`,
+    boxShadow: "var(--arene-avatar-surface)",
     color: color.mutedForeground,
   },
   member: {
@@ -81,7 +81,7 @@ const styles = stylex.create({
       default: `calc(-1 * ${space.s2})`,
       ":nth-child(1 of [data-slot])": 0,
     },
-    boxShadow: `var(--carbon-avatar-surface, 0 0 ${color.transparent}), 0 0 0 2px var(--carbon-avatar-cutout, ${color.background})`,
+    boxShadow: `var(--arene-avatar-surface, 0 0 ${color.transparent}), 0 0 0 2px var(--arene-avatar-cutout, ${color.background})`,
   },
 })
 
@@ -98,9 +98,9 @@ const fallbackSizes = stylex.create({
 })
 
 const badgeSizes = stylex.create({
-  sm: { width: space.s2, height: space.s2, "--carbon-icon-size": space.s0 },
-  default: { width: space.s2_5, height: space.s2_5, "--carbon-icon-size": space.s2 },
-  lg: { width: space.s3, height: space.s3, "--carbon-icon-size": space.s2 },
+  sm: { width: space.s2, height: space.s2, "--arene-icon-size": space.s0 },
+  default: { width: space.s2_5, height: space.s2_5, "--arene-icon-size": space.s2 },
+  lg: { width: space.s3, height: space.s3, "--arene-icon-size": space.s2 },
 })
 
 const countSizes = stylex.create({
@@ -109,21 +109,21 @@ const countSizes = stylex.create({
     height: space.s6,
     fontSize: text.xs,
     lineHeight: leading.xs,
-    "--carbon-icon-size": space.s3,
+    "--arene-icon-size": space.s3,
   },
   default: {
     width: space.s8,
     height: space.s8,
     fontSize: text.sm,
     lineHeight: leading.sm,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   lg: {
     width: space.s10,
     height: space.s10,
     fontSize: text.sm,
     lineHeight: leading.sm,
-    "--carbon-icon-size": space.s5,
+    "--arene-icon-size": space.s5,
   },
 })
 
@@ -213,7 +213,7 @@ function AvatarBadge({
       "data-size": size,
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })
@@ -277,7 +277,7 @@ function AvatarGroupCount({
       "data-size": size,
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })

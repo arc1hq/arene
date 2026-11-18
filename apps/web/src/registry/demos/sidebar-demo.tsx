@@ -108,7 +108,7 @@ const styles = stylex.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderStyle: "solid",
-    "--carbon-icon-size": space.s3_5,
+    "--arene-icon-size": space.s3_5,
   },
   muted: { color: color.mutedForeground },
   header: { height: space.s16, flexShrink: 0 },

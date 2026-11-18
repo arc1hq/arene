@@ -13,7 +13,7 @@ import { space } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   card: { width: "100%", maxWidth: "18rem" },
-  roomy: { width: "100%", maxWidth: "18rem", "--carbon-card-spacing": space.s8 },
+  roomy: { width: "100%", maxWidth: "18rem", "--arene-card-spacing": space.s8 },
 })
 
 export default function CardSpacing() {

@@ -134,7 +134,7 @@ import { clsx } from "clsx"
 
 const sx = stylex.props(badgeStyles.base, badgeStyles.variants.outline)
 
-;<span data-variant="outline" {...sx} className={clsx("carbon-icons", sx.className)} />
+;<span data-variant="outline" {...sx} className={clsx("arene-icons", sx.className)} />
 ```
 
 Merge `className` from the `stylex.props()` result by hand. A second
@@ -148,10 +148,10 @@ Merge `className` from the `stylex.props()` result by hand. A second
 | `iconEnd`   | Trailing-icon padding                      |
 
 `base` is two styles, the badge's own and the shared `states.focusRing`. Set a
-border of your own through `--carbon-border-color` rather than `borderColor`. A
+border of your own through `--arene-border-color` rather than `borderColor`. A
 flat `borderColor` replaces the property with all of its conditions, so the ring loses its focus colour.
 
-Keep the `carbon-icons` class. `interop.css` sizes icons off it, and without it
+Keep the `arene-icons` class. `interop.css` sizes icons off it, and without it
 a Phosphor icon keeps its default `1em` size.
 
 ### Data attributes
@@ -163,7 +163,7 @@ a Phosphor icon keeps its default `1em` size.
 
 ### CSS variables
 
-| Variable                | On        | Effect                                                            |
-| ----------------------- | --------- | ----------------------------------------------------------------- |
-| `--carbon-icon-size`    | the badge | The icon's size, read by `interop.css`. Defaults to 12px          |
-| `--carbon-border-color` | the badge | The resting border colour the focus ring reads. `outline` sets it |
+| Variable               | On        | Effect                                                            |
+| ---------------------- | --------- | ----------------------------------------------------------------- |
+| `--arene-icon-size`    | the badge | The icon's size, read by `interop.css`. Defaults to 12px          |
+| `--arene-border-color` | the badge | The resting border colour the focus ring reads. `outline` sets it |

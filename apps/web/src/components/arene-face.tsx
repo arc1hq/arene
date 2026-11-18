@@ -39,7 +39,7 @@ const styles = stylex.create({
   interactive: { cursor: "pointer", touchAction: "manipulation", userSelect: "none" },
 })
 
-export function CarbonFace({
+export function AreneFace({
   xstyle,
   delay = 900,
   interactive = false,
@@ -345,7 +345,7 @@ export function CarbonFace({
   return (
     <svg
       ref={svgRef}
-      data-slot="carbon-face"
+      data-slot="arene-face"
       viewBox="0 0 256 256"
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"

@@ -14,7 +14,7 @@ export function assertResolvedTokens(css: string) {
 
 export function stylexTokenCheck(): Plugin {
   return {
-    name: "carbon:stylex-token-check",
+    name: "arene:stylex-token-check",
     enforce: "post",
     generateBundle(_, bundle) {
       const css = Object.values(bundle)

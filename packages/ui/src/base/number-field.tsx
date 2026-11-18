@@ -29,7 +29,7 @@ const styles = stylex.create({
   },
   verticalScrub: { cursor: "ns-resize" },
   inertScrub: { cursor: "default" },
-  cursor: { "--carbon-icon-size": space.s5 },
+  cursor: { "--arene-icon-size": space.s5 },
 })
 const numberFieldStyles = {
   ...styles,
@@ -214,7 +214,7 @@ function NumberFieldScrubAreaCursor({
     <NumberFieldPrimitive.ScrubAreaCursor
       data-slot="number-field-scrub-area-cursor"
       {...props}
-      {...stateStyles(() => [styles.cursor, xstyle], { className, style, hook: "carbon-icons" })}
+      {...stateStyles(() => [styles.cursor, xstyle], { className, style, hook: "arene-icons" })}
     >
       {children ?? <ArrowsLeftRightIcon aria-hidden="true" />}
     </NumberFieldPrimitive.ScrubAreaCursor>

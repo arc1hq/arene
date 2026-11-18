@@ -66,7 +66,7 @@ const styles = stylex.create({
     outlineColor: { default: null, ":focus-visible": color.ring },
     pointerEvents: { default: null, ":disabled": "none" },
     opacity: { default: 1, ":disabled": 0.5 },
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   triggerVertical: { width: "100%", justifyContent: "flex-start" },
   triggerActive: { color: color.foreground },
@@ -79,8 +79,8 @@ const styles = stylex.create({
     borderRadius: pillRadius,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "var(--carbon-border-color)",
-    boxShadow: "var(--carbon-key-surface)",
+    borderColor: "var(--arene-border-color)",
+    boxShadow: "var(--arene-key-surface)",
     top: "var(--active-tab-top)",
     left: "var(--active-tab-left)",
     height: "var(--active-tab-height)",
@@ -273,7 +273,7 @@ function TabsTrigger({
         data-slot="tabs-indicator-tab"
         data-active=""
         {...sx}
-        className={clsx("carbon-icons", sx.className, className)}
+        className={clsx("arene-icons", sx.className, className)}
         style={{ ...sx.style, ...style }}
       >
         {children}
@@ -291,7 +291,7 @@ function TabsTrigger({
           variant !== "default" && state.active && styles.triggerActive,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       {children}

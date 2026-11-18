@@ -37,7 +37,7 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   triggerFill: {
     backgroundColor: {
@@ -65,8 +65,8 @@ const styles = stylex.create({
     minWidth: "9rem",
     maxHeight: "var(--available-height)",
     overflow: "hidden",
-    "--carbon-popup-radius": radius.lg,
-    borderRadius: "var(--carbon-popup-radius)",
+    "--arene-popup-radius": radius.lg,
+    borderRadius: "var(--arene-popup-radius)",
     transformOrigin: "var(--transform-origin)",
     transitionProperty: "opacity, transform",
     transitionDuration: {
@@ -86,7 +86,7 @@ const styles = stylex.create({
     paddingBlock: space.s1,
     cursor: "default",
     backgroundColor: color.popover,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   scrollUp: { top: 0 },
   scrollDown: { bottom: 0 },
@@ -113,7 +113,7 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
     outlineStyle: "none",
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   itemText: {
     display: "flex",
@@ -235,7 +235,7 @@ function SelectTrigger({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       {children}
@@ -333,7 +333,7 @@ function SelectItem({ xstyle, style, className, children, ...props }: SelectItem
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       <SelectPrimitive.ItemText data-slot="select-item-text" {...stylex.props(styles.itemText)}>
@@ -371,7 +371,7 @@ function SelectScrollUpButton({ xstyle, className, ...props }: SelectScrollUpBut
       data-slot="select-scroll-up-button"
       {...sx}
       {...props}
-      className={clsx("carbon-icons", sx.className, className)}
+      className={clsx("arene-icons", sx.className, className)}
     >
       <CaretUpIcon aria-hidden="true" />
     </SelectPrimitive.ScrollUpArrow>
@@ -388,7 +388,7 @@ function SelectScrollDownButton({ xstyle, className, ...props }: SelectScrollDow
       data-slot="select-scroll-down-button"
       {...sx}
       {...props}
-      className={clsx("carbon-icons", sx.className, className)}
+      className={clsx("arene-icons", sx.className, className)}
     >
       <CaretDownIcon aria-hidden="true" />
     </SelectPrimitive.ScrollDownArrow>

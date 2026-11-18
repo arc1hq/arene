@@ -35,7 +35,7 @@ export const releases: Release[] = [
     date: "2026-11-11",
     title: "Chat components",
     summary:
-      "Seven components for chat interfaces, ported from shadcn and redrawn on carbon's surfaces.",
+      "Seven components for chat interfaces, ported from shadcn and redrawn on arene's surfaces.",
     shot: {
       alt: "Message Scroller holding a chat thread, with a composer below it",
       width: 1400,
@@ -51,7 +51,7 @@ export const releases: Release[] = [
       { kind: "added", text: "Marker", doc: "components/marker" },
       {
         kind: "changed",
-        text: "Avatar examples show carbon's contributors",
+        text: "Avatar examples show arene's contributors",
         doc: "components/avatar",
       },
     ],
@@ -131,7 +131,7 @@ export const releases: Release[] = [
     summary:
       "The base components, theme tokens and icons, published as a shadcn registry with Markdown for agents.",
     shot: {
-      alt: "The Button page in the carbon docs, with its preview, source and install command",
+      alt: "The Button page in the arene docs, with its preview, source and install command",
       width: 2880,
       height: 1800,
     },
@@ -144,7 +144,7 @@ export const releases: Release[] = [
       { kind: "added", text: "Icon package" },
       {
         kind: "added",
-        text: "shadcn registry: npx shadcn add @carbon/<name>",
+        text: "shadcn registry: npx shadcn add @arene/<name>",
         doc: "installation",
       },
       { kind: "added", text: "Every docs page as Markdown, plus llms.txt" },

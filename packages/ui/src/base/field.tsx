@@ -69,17 +69,17 @@ const styles = stylex.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderStyle: "solid",
-    "--carbon-border-color": color.transparent,
-    borderColor: "var(--carbon-border-color)",
+    "--arene-border-color": color.transparent,
+    borderColor: "var(--arene-border-color)",
     backgroundColor: color.card,
-    "--carbon-field-card-surface": shadow.raised,
-    boxShadow: "var(--carbon-field-card-surface)",
+    "--arene-field-card-surface": shadow.raised,
+    boxShadow: "var(--arene-field-card-surface)",
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
   },
-  cardChecked: { "--carbon-border-color": color.foreground },
-  cardFocused: { boxShadow: `var(--carbon-field-card-surface), ${shadow.ring}` },
+  cardChecked: { "--arene-border-color": color.foreground },
+  cardFocused: { boxShadow: `var(--arene-field-card-surface), ${shadow.ring}` },
   title: {
     display: "flex",
     alignItems: "center",
@@ -88,7 +88,7 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: 1,
     fontWeight: 500,
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   dimmed: { opacity: 0.5 },
   description: {
@@ -334,7 +334,7 @@ function FieldLabel({
       ...focusProps,
       "data-slot": "field-label",
       "data-checked": card && checked ? "" : undefined,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
       children,
     },
@@ -350,7 +350,7 @@ function FieldLabel({
       {...stateStyles((state) => resolve(disabled ?? state.disabled), {
         className,
         style,
-        hook: "carbon-icons",
+        hook: "arene-icons",
       })}
     >
       {children}
@@ -377,7 +377,7 @@ function FieldTitle({
       "data-slot": "field-title",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })

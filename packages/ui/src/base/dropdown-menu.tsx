@@ -31,8 +31,8 @@ const styles = stylex.create({
     minWidth: "max(8rem, var(--anchor-width))",
     overflowX: "hidden",
     overflowY: "auto",
-    "--carbon-popup-radius": radius.lg,
-    borderRadius: "var(--carbon-popup-radius)",
+    "--arene-popup-radius": radius.lg,
+    borderRadius: "var(--arene-popup-radius)",
     padding: space.s1,
     transformOrigin: "var(--transform-origin)",
     transitionProperty: "opacity, transform",
@@ -67,7 +67,7 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
     outlineStyle: "none",
-    "--carbon-icon-size": space.s4,
+    "--arene-icon-size": space.s4,
   },
   inset: { paddingInlineStart: space.s7 },
   destructive: { color: color.destructive },
@@ -207,7 +207,7 @@ function DropdownMenuItem({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )
@@ -236,7 +236,7 @@ function DropdownMenuLinkItem({
           state.highlighted && states.itemHighlight,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     />
   )
@@ -268,7 +268,7 @@ function DropdownMenuCheckboxItem({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       <span data-slot="dropdown-menu-checkbox-item-indicator" {...stylex.props(styles.indicator)}>
@@ -311,7 +311,7 @@ function DropdownMenuRadioItem({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       <span data-slot="dropdown-menu-radio-item-indicator" {...stylex.props(styles.indicator)}>
@@ -392,7 +392,7 @@ function DropdownMenuSubTrigger({
           state.disabled && states.disabled,
           xstyle,
         ],
-        { className, style, hook: "carbon-icons" },
+        { className, style, hook: "arene-icons" },
       )}
     >
       {children}

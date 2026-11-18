@@ -39,7 +39,7 @@ const styles = stylex.create({
     color: color.mutedForeground,
     fontSize: text.xs,
     lineHeight: leading.xs,
-    "--carbon-icon-size": space.s3,
+    "--arene-icon-size": space.s3,
   },
   title: {
     maxWidth: "100%",
@@ -56,7 +56,7 @@ export function DocsPager({ prev, next }: { prev?: DocMeta; next?: DocMeta }) {
   if (!prev && !next) return null
   const card = (end: boolean) => {
     const sx = stylex.props(styles.card, end && styles.next)
-    return { ...sx, className: clsx("carbon-icons", sx.className) }
+    return { ...sx, className: clsx("arene-icons", sx.className) }
   }
 
   return (

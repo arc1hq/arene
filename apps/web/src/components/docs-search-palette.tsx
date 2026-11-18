@@ -33,7 +33,7 @@ const styles = stylex.create({
     overflow: "visible",
     isolation: "isolate",
     maxWidth: { default: "none", [breakpoints.md]: width.lg },
-    "--carbon-command-list-height": {
+    "--arene-command-list-height": {
       default: null,
       [breakpoints.maxMd]: "none",
       [breakpoints.md]: "24rem",

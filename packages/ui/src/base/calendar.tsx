@@ -27,7 +27,7 @@ import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, layer, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
-const cellSize = "var(--carbon-calendar-cell-size)"
+const cellSize = "var(--arene-calendar-cell-size)"
 
 const styles = stylex.create({
   root: {
@@ -36,7 +36,7 @@ const styles = stylex.create({
     padding: space.s3,
     fontSize: text.sm,
     lineHeight: leading.sm,
-    "--carbon-calendar-cell-size": space.s8,
+    "--arene-calendar-cell-size": space.s8,
   },
   day: {
     width: cellSize,
@@ -86,7 +86,7 @@ const styles = stylex.create({
   outside: { color: color.mutedForeground },
   today: { backgroundColor: color.muted, fontWeight: 500 },
   rangeMiddleButton: {
-    "--carbon-border-color": color.transparent,
+    "--arene-border-color": color.transparent,
     borderRadius: 0,
     backgroundColor: { default: color.transparent, ":hover": color.itemHighlightBg },
     color: color.foreground,

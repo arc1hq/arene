@@ -76,7 +76,7 @@ const styles = stylex.create({
     width: space.s10,
     height: space.s10,
     marginBlockEnd: space.s2,
-    "--carbon-icon-size": space.s6,
+    "--arene-icon-size": space.s6,
   },
   mediaInline: {
     gridColumnStart: { default: null, [breakpoints.md]: 1 },
@@ -253,7 +253,7 @@ function AlertDialogMedia({
       "data-slot": "alert-dialog-media",
       ...sx,
       ...props,
-      className: clsx("carbon-icons", sx.className, className),
+      className: clsx("arene-icons", sx.className, className),
       style: { ...sx.style, ...style },
     },
   })

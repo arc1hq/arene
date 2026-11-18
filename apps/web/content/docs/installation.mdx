@@ -1,16 +1,16 @@
 ---
 title: Installation
-description: Set up StyleX and the carbon theme in a Vite + React project.
+description: Set up StyleX and the arene theme in a Vite + React project.
 order: 0
 group: Guides
 ---
 
-You don't install carbon from npm. You add each component to your project as a
+You don't install arene from npm. You add each component to your project as a
 source file, with the shadcn CLI or by copying it from these docs, and then edit
 it like any other file.
 
-Before you add the first component, set up StyleX and add carbon's theme files.
-The carbon setup is written and tested for Vite + React + TypeScript. Other
+Before you add the first component, set up StyleX and add arene's theme files.
+The arene setup is written and tested for Vite + React + TypeScript. Other
 bundlers are not documented. File paths are relative to `src/`.
 
 Follow every step, then render a component to check the setup. A successful
@@ -22,12 +22,12 @@ build does not prove that the styles are correct.
 
 <InstallTab value="command">
 
-Run the setup item. It writes `components.json` with the `@carbon` registry,
+Run the setup item. It writes `components.json` with the `@arene` registry,
 `theme.css`, `interop.css` and the theme modules, then installs the StyleX
 runtime, the fonts and the compiler.
 
 ```bash
-npx shadcn@latest add https://carbon.style/r/init.json
+npx shadcn@latest add https://arene.style/r/init.json
 ```
 
 :::note
@@ -173,7 +173,7 @@ export default defineConfig({
   plugins: [
     stylex({
       aliases: { "@/*": [path.join(import.meta.dirname, "src/*")] },
-      useCSSLayers: { before: ["carbon.base"] },
+      useCSSLayers: { before: ["arene.base"] },
     }),
     react(),
   ],
@@ -245,7 +245,7 @@ and `tsc -b` fails with "This expression is not callable".
 <Step>
 
 Delete the template's `src/index.css` and its import. It sets `--border` and
-`color-scheme` on `:root` outside any layer, which overrides carbon's values.
+`color-scheme` on `:root` outside any layer, which overrides arene's values.
 Then import both stylesheets at the top of your entry file, `theme.css` first.
 
 ```tsx title="main.tsx"
@@ -257,11 +257,11 @@ import "./styles/interop.css"
 
 <Step>
 
-Add your first component. The CLI also adds the carbon components and helpers
+Add your first component. The CLI also adds the arene components and helpers
 it imports, and installs its npm dependencies.
 
 ```bash
-npx shadcn@latest add @carbon/button
+npx shadcn@latest add @arene/button
 ```
 
 Without the CLI, follow the **Manual** tab on the component's page.
@@ -288,11 +288,11 @@ overwrite it. Add the registry to your existing file instead, then add the
 theme and the compiler:
 
 ```bash
-npx shadcn@latest registry add @carbon=https://carbon.style/r/{name}.json
+npx shadcn@latest registry add @arene=https://arene.style/r/{name}.json
 ```
 
 ```bash
-npx shadcn@latest add @carbon/theme
+npx shadcn@latest add @arene/theme
 ```
 
 ```bash
@@ -307,9 +307,9 @@ that aren't there. Vite ignores the directive. Leave `tailwind.cssVariables` at
 its default, `true`.
 
 :::warn
-Don't add carbon to a project that uses shadcn/ui components. Both write
+Don't add arene to a project that uses shadcn/ui components. Both write
 `button.tsx`, `input.tsx`, `dialog.tsx`, `label.tsx`, `field.tsx` and more into
-the same `ui` alias, so carbon's files overwrite shadcn/ui's. Both also define
+the same `ui` alias, so arene's files overwrite shadcn/ui's. Both also define
 `--background`, `--foreground`, `--border`, `--card`, `--muted`, `--primary`,
 `--ring`, `--font-sans` and `--font-mono` on `:root`. This path is for a
 `components.json` that pulls from other registries.
@@ -322,14 +322,14 @@ Nothing updates a component after you add it. To see what changed upstream, run
 first five files.
 
 ```bash
-npx shadcn@latest add @carbon/button --diff src/components/ui/button.tsx
+npx shadcn@latest add @arene/button --diff src/components/ui/button.tsx
 ```
 
 To get new theme modules such as `widths.ts` and `visibility.ts`, add the theme
 without `--overwrite` and decline replacement of files you have edited:
 
 ```bash
-npx shadcn@latest add @carbon/theme
+npx shadcn@latest add @arene/theme
 ```
 
 For new entries in existing files, such as `states.ts` or `tokens.stylex.ts`,
@@ -340,13 +340,13 @@ keeps the old file, so it does not add those entries.
 Or copy the missing modules from [Setup](#setup). Adding a component does not
 bring new theme modules because theme imports are skipped as dependencies.
 
-`--overwrite` rewrites the component, along with the carbon components and
+`--overwrite` rewrites the component, along with the arene components and
 helpers it pulls in. It never writes the theme files, so it keeps your edits to
 `tokens.stylex.ts`. To get theme updates, re-run the setup item or add the theme
 with `--overwrite`. Both replace your edits to the token files.
 
 ```bash
-npx shadcn@latest add @carbon/theme --overwrite
+npx shadcn@latest add @arene/theme --overwrite
 ```
 
 ## Writing UI

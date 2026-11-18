@@ -177,13 +177,13 @@
 [data-variant="outline"][aria-haspopup][aria-expanded="true"],
 [data-variant="ghost"][aria-haspopup][aria-expanded="true"],
 [data-variant="secondary"][aria-haspopup][aria-expanded="true"] {
-  background-color: var(--carbon-menu-open-bg);
-  color: var(--carbon-menu-open-fg);
+  background-color: var(--arene-menu-open-bg);
+  color: var(--arene-menu-open-fg);
 }
 
 [data-sidebar="menu-button"][aria-haspopup][aria-expanded="true"] {
-  background-color: var(--carbon-menu-open-bg);
-  color: var(--carbon-menu-open-fg);
+  background-color: var(--arene-menu-open-bg);
+  color: var(--arene-menu-open-fg);
 }
 
 [data-sidebar="menu-action"][aria-expanded="true"] {
@@ -213,7 +213,7 @@
   grid-row: 1 / span 2;
   margin-inline-end: 0.75rem;
   translate: 0 0.125rem;
-  color: var(--carbon-alert-accent);
+  color: var(--arene-alert-accent);
 }
 
 :where([data-slot="alert-title"], [data-slot="alert-description"], [data-slot="marker-content"]) a {
@@ -231,12 +231,12 @@
 }
 
 :where([data-slot="card"]) > img:first-child {
-  margin-block-start: calc(-1 * var(--carbon-card-spacing));
+  margin-block-start: calc(-1 * var(--arene-card-spacing));
 }
 
-:where(.carbon-icons) svg {
-  width: var(--carbon-icon-size, 1rem);
-  height: var(--carbon-icon-size, 1rem);
+:where(.arene-icons) svg {
+  width: var(--arene-icon-size, 1rem);
+  height: var(--arene-icon-size, 1rem);
   flex-shrink: 0;
   pointer-events: none;
 }

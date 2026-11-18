@@ -5,9 +5,9 @@ const sweep = stylex.keyframes({
   to: { backgroundPosition: "0 0" },
 })
 
-const spread = "var(--carbon-shimmer-spread, calc(3ch + 40px))"
+const spread = "var(--arene-shimmer-spread, calc(3ch + 40px))"
 const highlight =
-  "var(--carbon-shimmer-color, light-dark(color-mix(in oklab, currentColor 20%, transparent), color-mix(in oklab, currentColor 40%, white)))"
+  "var(--arene-shimmer-color, light-dark(color-mix(in oklab, currentColor 20%, transparent), color-mix(in oklab, currentColor 40%, white)))"
 const blend = `color-mix(in oklab, ${highlight}, currentColor 50%)`
 
 const band = [
@@ -21,7 +21,7 @@ const band = [
 export const shimmerStyles = stylex.create({
   base: {
     backgroundImage: {
-      default: `linear-gradient(calc(90deg + var(--carbon-shimmer-angle, 20deg)), ${band})`,
+      default: `linear-gradient(calc(90deg + var(--arene-shimmer-angle, 20deg)), ${band})`,
       "@media (prefers-reduced-motion: reduce)": "none",
     },
     backgroundRepeat: "no-repeat",
@@ -34,7 +34,7 @@ export const shimmerStyles = stylex.create({
       "@media (prefers-reduced-motion: reduce)": "currentColor",
     },
     animationName: { default: sweep, "@media (prefers-reduced-motion: reduce)": "none" },
-    animationDuration: "var(--carbon-shimmer-duration, 2s)",
+    animationDuration: "var(--arene-shimmer-duration, 2s)",
     animationTimingFunction: "linear",
     animationIterationCount: "infinite",
   },
