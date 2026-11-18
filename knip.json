@@ -10,10 +10,9 @@
         "src/routes/**/*.tsx",
         "src/registry/demos/*.tsx",
         "plugins/*.ts",
-        "tests/*.test.ts",
-        "www/index.ts"
+        "tests/*.test.ts"
       ],
-      "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts", "www/*.ts", "worker/*.ts"],
+      "project": ["src/**/*.{ts,tsx}", "plugins/*.ts", "tests/*.ts", "worker/*.ts"],
       "ignoreDependencies": ["@arene/ui", "@arene/icons"]
     },
     "packages/ui": {
