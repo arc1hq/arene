@@ -2,7 +2,7 @@
 
 Agent instructions for **arene** — an opinionated React design system built on Base UI and StyleX.
 
-The product is named `arene`; `arc1` is only the org it belongs to. The domain is `arene.style`, and package scope, storage keys and display names are all `arene`. It was called `carbon` until IBM's design system of the same name made the rename necessary. The GitHub repo is `arc1hq/arene`. The old name survives only in the old domain, `carbon.style`, which redirects (see **Deployment**).
+The product is named `arene`; `arc1` is only the org it belongs to. The domain is `arene.style`, and package scope, storage keys and display names are all `arene`. The GitHub repo is `arc1hq/arene`.
 
 ## Commands
 
@@ -269,7 +269,7 @@ In dev, TanStack Router's `HeadContent` removes its SSR stylesheet `<link>` on h
 
 ## Deployment
 
-The site is a Cloudflare Worker named `arene`, configured in `apps/web/wrangler.jsonc`. It serves `dist/client` as built, `_headers` included, and runs a small script, `worker/index.ts`, only on page routes for Markdown negotiation and the 404 (see **SEO and agent discovery**); a script runs on Cloudflare's free plan, where the zone's own Markdown for Agents needs Pro. The custom domain is `arene.style` with `workers_dev` off, so no second copy of the site gets indexed. `www.arene.style`, `carbon.style` and `www.carbon.style` are not in the repo: a wildcard redirect rule on each zone, set in the dashboard, sends every path to the same path on `arene.style` with a 301. The old domain redirects so links and search results that still name it land on the site.
+The site is a Cloudflare Worker named `arene`, configured in `apps/web/wrangler.jsonc`. It serves `dist/client` as built, `_headers` included, and runs a small script, `worker/index.ts`, only on page routes for Markdown negotiation and the 404 (see **SEO and agent discovery**); a script runs on Cloudflare's free plan, where the zone's own Markdown for Agents needs Pro. The custom domain is `arene.style` with `workers_dev` off, so no second copy of the site gets indexed. `www.arene.style` is not in the repo: a wildcard redirect rule on the zone, set in the dashboard, sends every path to the same path on `arene.style` with a 301.
 
 - `.github/workflows/ci.yml` runs lint, `fmt:check`, `check-types`, knip, the web tests and the build on every push and pull request. The checkout uses `fetch-depth: 0` because `sitemapFix()` dates pages from git history, and a shallow clone would date every page by the last commit. The build output becomes an artifact with `include-hidden-files`, which keeps `.well-known/` in it.
 - A push to `main` deploys that artifact with `wrangler deploy` through the `production` GitHub environment. A pull request from this repository gets a Workers Preview named `pr-<number>` and a comment with its URL. `preview-cleanup.yml` deletes the Preview when the pull request closes. Pull requests from forks get the checks but no Preview, because they cannot read the secrets.
