@@ -69,6 +69,7 @@ import {
 } from "@ui/base/table"
 import { Text } from "@ui/base/text"
 import { color, space } from "@ui/theme/tokens.stylex"
+import { visibility } from "@ui/theme/visibility"
 
 const styles = stylex.create({
   empty: { height: space.s24, color: color.mutedForeground },
@@ -334,7 +335,7 @@ function DataTablePagination<TData extends RowData>({
         {selected > 0 ? `${selected} of ${rows(total)} selected` : rows(total)}
       </Text>
       <HStack align="center" gap={6} wrap="wrap">
-        <HStack align="center" gap={2}>
+        <HStack align="center" gap={2} xstyle={visibility.flexFromMd}>
           <Text size="sm" weight="medium">
             Rows per page
           </Text>
@@ -365,6 +366,7 @@ function DataTablePagination<TData extends RowData>({
             variant="outline"
             size="icon-sm"
             aria-label="First page"
+            xstyle={visibility.inlineFlexFromMd}
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.firstPage()}
           >
@@ -392,6 +394,7 @@ function DataTablePagination<TData extends RowData>({
             variant="outline"
             size="icon-sm"
             aria-label="Last page"
+            xstyle={visibility.inlineFlexFromMd}
             disabled={!table.getCanNextPage()}
             onClick={() => table.lastPage()}
           >
