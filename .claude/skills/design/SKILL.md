@@ -5,7 +5,7 @@ description: How to write UI in arene, an opinionated React design system built 
 
 # Writing UI in arene
 
-Architecture, styling mechanics and MDX plumbing are in `AGENTS.md`. What one component's code cannot say is in `packages/ui/notes/<name>.md` when it has one; read it before editing that component. This skill covers what arene looks like and how a component is shaped.
+Architecture, styling mechanics and MDX plumbing are in `AGENTS.md`. What one component's code cannot say is in `packages/ui/notes/<name>.md` when it has one; read it before editing that component. This skill covers what arene looks like and how a component is shaped. The reasoning behind the visual defaults is in the `design-language` skill.
 
 Invariants have a mechanical reason, and breaking one breaks something. Defaults are where to start: leave one when the design asks for it, and write the reason in the component note unless the code already shows it.
 

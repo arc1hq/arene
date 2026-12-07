@@ -38,7 +38,7 @@ packages/
 
 TanStack Start, TypeScript strict, StyleX (compiled atomic CSS, no runtime), oklch theme tokens as `light-dark()` pairs in `packages/ui/src/theme/tokens.stylex.ts`, Base UI as the primitive layer, Geist fonts, oxlint (with `@stylexjs/eslint-plugin` loaded through `jsPlugins`), oxfmt.
 
-What arene looks like and how a component is shaped — the invariants, the visual defaults, component anatomy and the StyleX review checklist — is the `design` skill at `.claude/skills/design/SKILL.md`. Read it before building or reviewing UI or StyleX code.
+What arene looks like and how a component is shaped — the invariants, the visual defaults, component anatomy and the StyleX review checklist — is the `design` skill at `.claude/skills/design/SKILL.md`. Read it before building or reviewing UI or StyleX code. The reasoning behind the visual defaults (insets, nested corners, alignment, page layout, light, hierarchy and motion) is the `design-language` skill at `.claude/skills/design-language/SKILL.md`.
 
 ## Code style
 
