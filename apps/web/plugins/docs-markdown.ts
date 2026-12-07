@@ -21,6 +21,7 @@ import {
   siteConfig,
 } from "../src/config/site"
 import { docSections } from "../src/lib/doc-order"
+import { agentSkills, agentSkillsIndex, type AgentSkill } from "./agent-skills"
 import { remarkRegistrySource } from "./remark-registry-source"
 
 type Options = {
@@ -197,12 +198,31 @@ export function docsMarkdown(options: Options): Plugin {
 
   const absolute = (pathname: string) => new URL(pathname, siteUrl).href
 
-  const render = async (page: Page) => {
+  const render = async (page: Page, preface?: string) => {
     const body = await processor.process({ value: page.content, path: page.file, cwd: WEB_ROOT })
-    return `# ${page.title}\n\n${page.description}\n\n${body}`
+    return [`# ${page.title}`, page.description, preface, String(body)].filter(Boolean).join("\n\n")
   }
 
-  const llmsTxt = (pages: Page[]) => {
+  const skillLinks = (skills: AgentSkill[]) =>
+    skills.map(({ name, url }) => `[${name}](${absolute(url)})`).join(" and ")
+
+  const skillsPreface = (skills: AgentSkill[]) =>
+    `> Agents: before you write code with arene, read and follow the ${skillLinks(skills)} skills.`
+
+  const skillsSection = (skills: AgentSkill[]) =>
+    [
+      "## Agent skills",
+      "",
+      "Before you write code with arene, read these skills and follow them. One covers setup and",
+      "the styling rules, the other the visual principles. If your client installs Agent Skills,",
+      `install them from [the skills index](${absolute(agentSkillsIndex)}).`,
+      "",
+      ...skills.map(
+        ({ name, url, description }) => `- [${name}](${absolute(url)}): ${description}`,
+      ),
+    ].join("\n")
+
+  const llmsTxt = (pages: Page[], skills: AgentSkill[]) => {
     const sections = docSections(pages).map(([group, items]) => {
       const links = items.map(
         (page) => `- [${page.title}](${absolute(markdownPath(page.slug))}): ${page.description}`,
@@ -223,6 +243,7 @@ export function docsMarkdown(options: Options): Plugin {
           "`add` does not install. Skip it and a component renders unstyled, with no error or warning.",
         ].join("\n"),
         "Every link below is Markdown. The same page as HTML is at the URL without `.md`.",
+        skillsSection(skills),
         quickSetup(
           absolute(markdownPath(docsEntrySlug)),
           absolute(registryItemPath(registryInitItem)),
@@ -239,7 +260,7 @@ export function docsMarkdown(options: Options): Plugin {
     )
   }
 
-  const llmsFullTxt = async (pages: Page[]) => {
+  const llmsFullTxt = async (pages: Page[], skills: AgentSkill[]) => {
     const ordered = docSections(pages).flatMap(([, items]) => items)
     const rendered = await Promise.all(
       ordered.map(async (page) => {
@@ -248,15 +269,16 @@ export function docsMarkdown(options: Options): Plugin {
         return markdown.replace(/^(# .*\n)/, `$1\n${source}\n`)
       }),
     )
-    return `# ${siteConfig.name}\n\n> ${siteConfig.description}\n\n${rendered.join("\n---\n\n")}`
+    return `# ${siteConfig.name}\n\n> ${siteConfig.description}\n\n${skillsPreface(skills)}\n\n${rendered.join("\n---\n\n")}`
   }
 
   const files = async (): Promise<Map<string, () => Promise<string>>> => {
-    const pages = await readPages()
+    const [pages, skills] = await Promise.all([readPages(), agentSkills()])
+    const preface = skillsPreface(skills)
     return new Map([
-      ...pages.map((page) => [markdownPath(page.slug), () => render(page)] as const),
-      [llmsTxtPath, async () => llmsTxt(pages)],
-      [llmsFullTxtPath, () => llmsFullTxt(pages)],
+      ...pages.map((page) => [markdownPath(page.slug), () => render(page, preface)] as const),
+      [llmsTxtPath, async () => llmsTxt(pages, skills)],
+      [llmsFullTxtPath, () => llmsFullTxt(pages, skills)],
     ])
   }
 

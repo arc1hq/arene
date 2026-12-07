@@ -1,11 +1,11 @@
 ---
-name: design-language
-description: The visual principles behind arene, covering insets, nested corners, alignment, page layout, surfaces, hierarchy and motion, with the reasoning and the exceptions. Use when designing or reviewing how a component or page looks, or when a value looks wrong and you need to know whether it is.
+name: arene-design-language
+description: The visual principles behind arene, a React design system on Base UI and StyleX, covering insets, nested corners, alignment, page layout, surfaces, hierarchy and motion, with the reasoning and the exceptions. Use when designing or reviewing how a component or page looks, or when a value looks wrong and you need to know whether it is. Read it before building UI with arene components.
 ---
 
 # arene's design language
 
-Tokens, defaults and code rules are in the `design` skill. This skill gives the reasoning behind those defaults, so you can apply it to a part they don't cover. A principle holds until the content argues against it. When you break one, the reason should be visible in the code or written in the component's note.
+The tokens and the code rules are in arene's guides: [Styling](https://www.arene.style/docs/styling.md), [Layout](https://www.arene.style/docs/layout.md) and [Theming](https://www.arene.style/docs/theming.md). Inside the arene repository they are also in the `design` skill. This skill gives the reasoning behind those defaults, so you can apply it to a part they don't cover. A principle holds until the content argues against it. When you break one, the reason should be visible in the code or written down next to it.
 
 ## Restraint
 

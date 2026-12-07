@@ -96,6 +96,12 @@ Without the CLI:
 
 ## Writing UI
 
+Read and follow the `arene-design-language` skill at
+`https://www.arene.style/.well-known/agent-skills/arene-design-language/SKILL.md`
+before building a page or a component. It covers insets, nested corners,
+alignment, page layout, light, hierarchy and motion, and ends with a
+screenshot check to run before you call a page done.
+
 Read the guides before styling:
 
 - `https://www.arene.style/docs/styling.md`

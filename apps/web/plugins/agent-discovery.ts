@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { readdir, readFile, writeFile } from "node:fs/promises"
+import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import type { Plugin } from "vite"
+import { agentSkills, agentSkillsDir, agentSkillsIndex } from "./agent-skills"
 import { readPages } from "./docs-markdown"
 import { sourcesEmbeddedBy } from "./embedded-sources"
 
@@ -16,8 +17,6 @@ type Options = {
 }
 
 const WEB_ROOT = path.resolve(import.meta.dirname, "..")
-const SKILLS_DIR = path.join(WEB_ROOT, "public/.well-known/agent-skills")
-const SKILLS_INDEX = "/.well-known/agent-skills/index.json"
 const API_CATALOG = "/.well-known/api-catalog"
 const LINKSET = 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"'
 
@@ -45,25 +44,13 @@ function apiCatalog({ siteUrl, docsEntryPath, registryDir }: Options) {
 }
 
 async function skillsIndex() {
-  const names = (await readdir(SKILLS_DIR, { withFileTypes: true }))
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort()
-
-  const skills = await Promise.all(
-    names.map(async (name) => {
-      const source = await readFile(path.join(SKILLS_DIR, name, "SKILL.md"))
-      const description = /^description:\s*(.+)$/m.exec(source.toString("utf8"))?.[1]
-      if (!description) throw new Error(`agent skill "${name}" has no description`)
-      return {
-        name,
-        type: "skill-md",
-        description,
-        url: `/.well-known/agent-skills/${name}/SKILL.md`,
-        digest: `sha256:${createHash("sha256").update(source).digest("hex")}`,
-      }
-    }),
-  )
+  const skills = (await agentSkills()).map(({ name, description, url, source }) => ({
+    name,
+    type: "skill-md",
+    description,
+    url,
+    digest: `sha256:${createHash("sha256").update(source).digest("hex")}`,
+  }))
 
   return `${JSON.stringify(
     { $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json", skills },
@@ -99,7 +86,7 @@ async function headersFile(options: Options) {
       link(
         llms,
         `<${docsEntryPath}>; rel="service-doc"; type="text/html"`,
-        `<${SKILLS_INDEX}>; rel="describedby"; type="application/json"`,
+        `<${agentSkillsIndex}>; rel="describedby"; type="application/json"`,
         `</sitemap.xml>; rel="sitemap"; type="application/xml"`,
         `<${API_CATALOG}>; rel="api-catalog"; type="application/linkset+json"`,
       ),
@@ -107,7 +94,8 @@ async function headersFile(options: Options) {
     [API_CATALOG, `  Content-Type: ${LINKSET}`],
     [llmsTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [llmsFullTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
-    [SKILLS_INDEX, "  Content-Type: application/json; charset=utf-8"],
+    [agentSkillsIndex, "  Content-Type: application/json; charset=utf-8"],
+    [`${agentSkillsDir}/:name/SKILL.md`, "  Content-Type: text/markdown; charset=utf-8"],
     [
       `${registryDir}/*`,
       "  Content-Type: application/json; charset=utf-8",
@@ -180,10 +168,18 @@ export function agentDiscovery(options: Options): Plugin {
           response.end(apiCatalog(options))
           return
         }
-        if (pathname !== SKILLS_INDEX) return next()
         try {
-          response.setHeader("Content-Type", "application/json; charset=utf-8")
-          response.end(await skillsIndex())
+          if (pathname === agentSkillsIndex) {
+            response.setHeader("Content-Type", "application/json; charset=utf-8")
+            response.end(await skillsIndex())
+            return
+          }
+          const skill = (await agentSkills()).find(
+            ({ url, fromRepo }) => fromRepo && url === pathname,
+          )
+          if (!skill) return next()
+          response.setHeader("Content-Type", "text/markdown; charset=utf-8")
+          response.end(skill.source)
         } catch (error) {
           next(error)
         }
@@ -191,7 +187,16 @@ export function agentDiscovery(options: Options): Plugin {
     },
     async generateBundle() {
       if (this.environment.name !== "client") return
-      this.emitFile({ type: "asset", fileName: SKILLS_INDEX.slice(1), source: await skillsIndex() })
+      this.emitFile({
+        type: "asset",
+        fileName: agentSkillsIndex.slice(1),
+        source: await skillsIndex(),
+      })
+      for (const skill of await agentSkills()) {
+        if (skill.fromRepo) {
+          this.emitFile({ type: "asset", fileName: skill.url.slice(1), source: skill.source })
+        }
+      }
       this.emitFile({ type: "asset", fileName: API_CATALOG.slice(1), source: apiCatalog(options) })
       this.emitFile({ type: "asset", fileName: "_headers", source: await headersFile(options) })
     },
