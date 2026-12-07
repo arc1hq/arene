@@ -6,3 +6,4 @@
 - The frame's edge is `--arene-border-color`, which inherits. `ghost` and `link` buttons set it to transparent in `button.tsx`; without that an `InputGroupButton` would draw the frame's hairline.
 - `buttons.xs` and `buttons.sm` set `--arene-button-radius` to `radius.lg` less the vertical gap to the frame (4px for a 24px button in a 32px frame, 2px for 28px). The inline gap is a pixel larger, so the corner matches the vertical one. The radius shares a namespace with `boxShadow: "none"` because a style holding only a custom property fails TypeScript's weak-type check against `StyleXStyles`.
 - There is no `InputGroupTextarea`. `Textarea` doesn't read the group context, so it joins with `data-slot="input-group-control"` and `textareaStyles.inGroup` by hand, as any consumer control would.
+- An `Input` in the group is `s8` less the frame's two 1px borders. At a full `s8` it overflowed the frame's `minHeight`, and the frame grew to 34px.

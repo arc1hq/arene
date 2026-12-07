@@ -45,6 +45,7 @@ const styles = stylex.create({
     },
   },
   inGroup: {
+    height: `calc(${space.s8} - 2px)`,
     flexGrow: 1,
     flexBasis: 0,
     borderWidth: 0,
