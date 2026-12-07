@@ -68,7 +68,7 @@ const styles = stylex.create({
     },
     transitionTimingFunction: ease.standard,
   },
-  close: { position: "absolute", insetBlockStart: space.s3, insetInlineEnd: space.s3 },
+  close: { position: "absolute", insetBlockStart: space.s3_5, insetInlineEnd: space.s3_5 },
   header: { display: "grid", rowGap: space.s1 },
   footer: {
     display: "flex",
