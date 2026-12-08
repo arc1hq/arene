@@ -49,11 +49,7 @@ const styles = stylex.create({
   },
   group: { paddingBlockStart: space.s3 },
   menu: { rowGap: space.s0 },
-  row: { paddingInline: space.s3 },
-  rowIdle: {
-    color: { default: color.mutedForeground, ":hover": color.foreground },
-    backgroundColor: { default: null, ":hover": color.itemHighlightBg },
-  },
+  row: { paddingInline: space.s3, color: color.foreground },
 })
 
 export function DocsSidebar() {
@@ -89,7 +85,7 @@ export function DocsSidebar() {
                           )
                         }
                         isActive={active}
-                        xstyle={[styles.row, !active && styles.rowIdle]}
+                        xstyle={styles.row}
                       >
                         {item.label}
                       </SidebarMenuButton>
@@ -112,7 +108,7 @@ export function DocsSidebar() {
                         <SidebarMenuButton
                           render={<Link to="/docs/$" params={{ _splat: doc.slug }} />}
                           isActive={active}
-                          xstyle={[styles.row, !active && styles.rowIdle]}
+                          xstyle={styles.row}
                         >
                           <span {...stylex.props(sidebarStyles.truncate)}>{doc.title}</span>
                         </SidebarMenuButton>
