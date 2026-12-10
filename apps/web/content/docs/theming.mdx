@@ -1,63 +1,60 @@
 ---
 title: Theming
-description: Change arene's tokens, scope a theme and control the color scheme.
+description: Edit the tokens, theme part of a page and set up dark mode.
 group: Guides
 order: 3
 ---
 
-The theme files are source files in your project. Edit
-`theme/tokens.stylex.ts` to change the design values your components read.
-[Installation](/docs/installation) adds these files before the first component.
+Your project has its own copy of the theme files, added by
+[Installation](/docs/installation). Most values live in
+`theme/tokens.stylex.ts`, and every component reads them from there.
 
-## Change tokens
+## Edit tokens
 
-`color` uses `stylex.defineVars()`, so each value becomes a CSS variable.
-Keep theme-dependent colors as `light-dark()` pairs, with the light value
-first. Semantic pairs such as `primary` and `primaryForeground` need enough
-contrast in both schemes.
+Colors are CSS variables, defined with `stylex.defineVars()`. Write each one as a
+`light-dark()` pair with the light value first. When you change `primary`, check
+that `primaryForeground` is still readable on it in both schemes.
 
-`radius` also uses `stylex.defineVars()`. Nested corners are `calc()` from the
-outer radius, so they follow it.
+`radius` is a set of variables too. Inner corners are calculated from the outer
+radius, so they change when it does.
 
-Fixed scales such as `space`, `width`, `text` and `duration` use
-`stylex.defineConsts()`. The compiler substitutes them into styles. Edit the
-source to change them; `createTheme` cannot override constants. Keep each
-`text` size paired with its `leading` ratio when you change the type scale.
+`space`, `width`, `text` and `duration` are constants, defined with
+`stylex.defineConsts()`. The compiler copies their values into each style, so
+the only way to change them is to edit the file. If you change a `text` size,
+change its `leading` ratio as well.
 
-The `interop` group publishes flat custom properties that the reset reads.
-Keep those mappings connected to the color tokens when you retheme, so plain
-CSS and compiled styles use the same values. The font stacks live in
-`styles/theme.css`, which also imports the fonts.
+The `interop` group exposes some colors as plain custom properties, such as
+`--border`, for the CSS in `theme.css`. Each one points at a color token, so it
+follows your edits. The font stacks are in `styles/theme.css`.
 
-## Scope a theme
+## Theme part of a page
 
-Use `stylex.createTheme(color, {…})` to override color variables for a subtree.
-Apply the result with `stylex.props()` on a plain ancestor element. The
-`xstyle` prop accepts styles, but does not accept the theme type. You can
-override a subset of the group; other values keep their existing definitions.
+`stylex.createTheme()` overrides some variables for one element and everything
+inside it. Pass the result to `stylex.props()` on a wrapper element. Variables
+you leave out keep their default values. `xstyle` does not accept a theme, so
+the wrapper has to be a plain element.
 
 <ComponentPreview name="theming-scope" />
 
-`createTheme(radius, {…})` works the same way. The second copy lowers `md`, `lg`
-and `xl`, and the tabs' inner pill follows.
+The same works for `radius`. The second copy below sets smaller `md`, `lg` and
+`xl` values, and the selected tab's corner shrinks with them.
 
 <ComponentPreview name="theming-radius" />
 
-CSS variables inherit through DOM ancestry. A popup portalled outside this
-subtree does not inherit its theme. Apply the theme to an ancestor containing
-the portal destination too, or choose the destination through the part's
-portal API.
+Popups render in a portal at the end of `<body>`, outside the wrapper, so they
+keep the default theme. To theme them as well, apply the theme to `<body>`, or
+pass a `container` to the `Portal` in your copy of the component.
 
 ## Dark mode
 
-`color-scheme` controls dark mode. Every color token is a `light-dark()` pair,
-and `theme.css` sets `color-scheme: light dark` on `:root`, so the page follows
-the OS without JavaScript. A color that differs by theme is written once as a
-pair, in `tokens.stylex.ts` or in the one component that uses it.
+Every color token is a `light-dark()` pair, and `theme.css` sets
+`color-scheme: light dark` on `:root`. With no extra code, the page follows the
+OS setting.
 
-A theme toggle only has to force the scheme. The `.light` and `.dark` classes in
-`theme.css` set `color-scheme`, and every token switches with it. Set the class
-before first paint. Otherwise the page shows the OS theme for a moment first.
+To let people choose, add a `light` or `dark` class to `<html>`. Each class sets
+`color-scheme`, so every token switches with it. Add the class before the page
+paints, or it shows the OS theme for a moment first. This script does that with
+the saved choice:
 
 ```html title="index.html"
 <script>
@@ -71,31 +68,26 @@ before first paint. Otherwise the page shows the OS theme for a moment first.
 ```
 
 :::note
-Use any storage key, as long as your theme switcher writes the same one. If the
-keys differ, this script never finds the saved theme and the page loads in the
-OS theme.
+The script and your theme switcher have to use the same `localStorage` key. If
+they don't, the script never finds the saved theme.
 :::
 
-`light-dark()` only works on colors. A non-color value that differs by theme,
-such as a transform or a `font-style`, needs two rules: a `.dark` override for
-the forced scheme, plus the same rule under
-`@media (prefers-color-scheme: dark) { :root:not(.light) … }` for system mode.
+`light-dark()` only takes colors. Any other value that changes with the theme,
+such as a transform, needs two rules. A `.dark` rule covers the chosen theme,
+and the same rule inside
+`@media (prefers-color-scheme: dark) { :root:not(.light) … }` covers the OS
+setting.
 
-## Keep local changes when updating
+## Update without losing edits
 
-You own the component files and every theme file. The registry does not update
-them automatically. Adding or overwriting a component updates that component
-and its arene dependencies, including helpers, but never the theme files.
+`add` updates a component and the arene helpers it imports. It never touches the
+theme files. If a newer component uses a theme key or module you don't have,
+copy it into your files. `states.ts` gains keys this way as components change.
 
-If a new component references a missing theme module, add the module. If it
-references a new key in an existing module, merge that entry into your local
-file. This includes `states.ts`, whose shared styles can gain keys as components
-change. Declining a file replacement keeps the whole old file.
+`add @arene/theme --overwrite` replaces every theme file and discards your
+edits, so read the diff first. [Updating](/docs/installation#updating) has the
+commands.
 
-Follow [Updating](/docs/installation#updating) for the commands. Review theme
-diffs before overwriting: `add @arene/theme --overwrite` replaces the theme
-files, including your token edits, width styles and visibility styles.
-
-arene publishes its default tokens in the Design Tokens Community Group format
-at `https://www.arene.style/r/tokens.json`, for design tools. The file does not
-include your local edits.
+The default tokens are also published at
+`https://www.arene.style/r/tokens.json` in the Design Tokens Community Group
+format, for design tools. That file does not include your edits.
