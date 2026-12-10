@@ -177,9 +177,9 @@ Pass `render` to replace a part's element or compose it with another component.
 
 Every part wraps the Base UI `Autocomplete` part of the same name and accepts
 its props. See the [Base UI reference](https://base-ui.com/react/components/autocomplete)
-for the full list. Each styled part also takes `xstyle` and `className`.
-`CommandItem` also takes `style`, which is real inline CSS merged over the style
-its Base UI state resolves to.
+for the full list. Each styled part also takes `xstyle` and `className`. Every
+part but `Command` and `CommandInput` also takes `style`, which is real inline
+CSS merged over the style the part resolves to.
 
 ### Command
 
@@ -251,7 +251,7 @@ The style maps behind the component. Spread them onto any element.
 
 | Key               | What it is                          |
 | ----------------- | ----------------------------------- |
-| `root`            | The tray: surface, radius, padding  |
+| `base`            | The tray: surface, radius, padding  |
 | `list`            | The raised, scrolling results panel |
 | `empty`           | The empty message                   |
 | `group`           | A group's padding                   |
@@ -264,7 +264,7 @@ The style maps behind the component. Spread them onto any element.
 | `footer`          | `CommandFooter`, a row on the tray  |
 
 `itemDisabled` is `disabled` from `states` in `theme/states.ts`, the same dim
-every other control uses. `root` keeps its own fill. The tray is inline, so it
+every other control uses. `base` keeps its own fill. The tray is inline, so it
 takes no popup ring or shadow.
 
 ### Data attributes

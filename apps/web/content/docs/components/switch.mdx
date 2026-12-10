@@ -165,9 +165,10 @@ The style maps behind the component. Spread them onto any element.
 
 | Key            | What it is                                         |
 | -------------- | -------------------------------------------------- |
-| `root`         | The track: shape, fill, hit area                   |
+| `base`         | The track: shape, edge, fill, hit area             |
 | `sizes`        | The `sm` and `default` track sizes, keyed by name  |
-| `checked`      | The primary fill and its sheen                     |
+| `hover`        | The unchecked edge one step darker under a pointer |
+| `checked`      | The primary fill, with the edge matching it        |
 | `disabled`     | The dimmed, non-interactive state                  |
 | `invalid`      | The destructive border and ring                    |
 | `thumb`        | The thumb at rest and the transition it travels on |
@@ -177,10 +178,10 @@ A size sets `--arene-switch-thumb`, which the thumb reads for its width,
 height and the distance it moves. Override that property to resize a switch
 without adding a size.
 
-`root` carries no focus ring. The ring, `disabled` and `invalid` all come from
+`base` carries no focus ring. The ring, `disabled` and `invalid` all come from
 `states` in `theme/states.ts`, and the ring reads a resting border colour from
-`--arene-border-color`. The switch leaves that property unset, so the track's
-border stays transparent until focus colours it.
+`--arene-border-color`. The unchecked track sets it to `color.choiceEdge`, the
+3:1 edge the checkbox and radio use, and `checked` sets it to the fill.
 
 ### Data attributes
 

@@ -32,7 +32,9 @@ the dim a disabled trigger or item takes. `state-styles.ts` is how the trigger
 and the items read their Base UI state. Include `interop.css` for icon sizing in the trigger, items and scroll
 arrows.
 
-Paste `field-state.ts` from the same installation page.
+Paste `field-state.ts` from the same installation page, and `lib/menu-styles.ts`
+from [Dropdown Menu](/docs/components/dropdown-menu), which holds the item and
+label styles every menu shares.
 
 </Step>
 
@@ -178,9 +180,8 @@ Pass `render` to replace a part's element or compose it with another component.
 
 Every part wraps the Base UI `Select` part of the same name and accepts its
 props. See the [Base UI reference](https://base-ui.com/react/components/select)
-for the full list. Each styled part also takes `xstyle` and `className`.
-`SelectTrigger` and `SelectItem` take `style` too. It is real inline CSS, merged
-over whatever their Base UI state resolves to.
+for the full list. Each styled part also takes `xstyle`, `className` and
+`style`. `style` is real inline CSS, merged over whatever the part resolves to.
 
 ### Select
 
@@ -209,7 +210,8 @@ over whatever their Base UI state resolves to.
 | `style`        | `CSSProperties`     | —           |
 
 Text inside the trigger clips with an ellipsis once it outgrows the width the
-trigger was given.
+trigger was given. `sm` is 28px tall with the compact type and a 14px icon, the
+same as Button's `sm`. Hover darkens the edge only; the fill stays put.
 
 `icon` replaces the chevron after the value. Pass `null` to remove it.
 
@@ -234,7 +236,10 @@ would otherwise provide.
 | `alignItemWithTrigger` | `boolean`                                                                  | `true`     |
 
 The popup is the trigger's width and never narrower than `9rem`. Its height is
-capped at the space available, and the list inside scrolls.
+capped at the space available, and the list inside scrolls. When it opens over
+the trigger, Base UI lines the selected item's text up with the trigger's text,
+so the items and labels move in by the trigger's 1px border and the popup's
+edges land exactly on the trigger's.
 
 ### SelectItem
 
@@ -252,25 +257,26 @@ text content.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key                  | What it is                                            |
-| -------------------- | ----------------------------------------------------- |
-| `trigger`            | The trigger's frame and type, ring, surface and hover |
-| `triggerPlaceholder` | The muted text while nothing is selected              |
-| `triggerDisabled`    | The dimmed, inert state every control shares          |
-| `invalid`            | The destructive border and ring                       |
-| `sizes`              | `default` and `sm` heights                            |
-| `content`            | The popup: the shared surface and the box over it     |
-| `item`               | An item's row, type and indicator inset               |
-| `itemHighlighted`    | The highlight fill and inset ring                     |
-| `itemDisabled`       | The same dim, on one option                           |
-| `label`              | A group label                                         |
-| `separator`          | The hairline between groups                           |
+| Key                  | What it is                                        |
+| -------------------- | ------------------------------------------------- |
+| `trigger`            | The trigger's frame and type, ring and surface    |
+| `triggerPlaceholder` | The muted text while nothing is selected          |
+| `triggerDisabled`    | The dimmed, inert state every control shares      |
+| `invalid`            | The destructive border and ring                   |
+| `sizes`              | `default` and `sm` heights, type and icon size    |
+| `content`            | The popup: the shared surface and the box over it |
+| `item`               | An item's row, type and indicator inset           |
+| `itemHighlighted`    | The highlight fill and inset ring                 |
+| `itemDisabled`       | The same dim, on one option                       |
+| `label`              | A group label                                     |
+| `separator`          | The hairline between groups                       |
 
-`trigger` is the part's own box, `states.focusRing`, `states.fieldSurface` and
-the fill with its hover, in merge order. `content` merges `states.popupSurface`
+`trigger` is the part's own box, `states.focusRing` and `states.fieldSurface`,
+in merge order. `content` merges `states.popupSurface`
 (the fill and hairline ring) under the popup's own box, which sets
 `--arene-popup-radius`. `item` merges `states.popupItem`, so a row's corner is
-that radius minus the popup's inset. `itemHighlighted` is
+that radius minus the popup's inset. `item` and `label` start from
+`lib/menu-styles.ts`. `itemHighlighted` is
 `states.itemHighlight`.
 `invalid` is `states.invalidRing` and both disabled keys are `states.disabled`.
 Set a trigger border of your own through `--arene-border-color` rather than

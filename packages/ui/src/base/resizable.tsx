@@ -10,6 +10,10 @@ import { color, duration, ease, radius, space } from "@ui/theme/tokens.stylex"
 
 type ResizableOrientation = "horizontal" | "vertical"
 
+type ResizableHandleLabels = { handle: string }
+
+const defaultResizableHandleLabels: ResizableHandleLabels = { handle: "Resize panels" }
+
 const ResizableContext = createContext<ResizableOrientation>("horizontal")
 
 const styles = stylex.create({
@@ -107,10 +111,12 @@ function ResizablePanel({ xstyle, className, style, ...props }: ResizablePanelPr
 type ResizableHandleProps = Omit<ResizablePrimitive.SeparatorProps, "className"> &
   StyleProps & {
     withHandle?: boolean
+    labels?: Partial<ResizableHandleLabels>
   }
 
 function ResizableHandle({
   withHandle = false,
+  labels,
   xstyle,
   className,
   style,
@@ -122,6 +128,7 @@ function ResizableHandle({
   return (
     <ResizablePrimitive.Separator
       data-slot="resizable-handle"
+      aria-label={{ ...defaultResizableHandleLabels, ...labels }.handle}
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
@@ -141,6 +148,11 @@ export {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
+  defaultResizableHandleLabels,
   resizableStyles,
+  type ResizableHandleLabels,
+  type ResizableHandleProps,
   type ResizableOrientation,
+  type ResizablePanelGroupProps,
+  type ResizablePanelProps,
 }

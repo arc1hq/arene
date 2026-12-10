@@ -7,7 +7,7 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
-import { FieldStateContext } from "@ui/lib/field-state"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
@@ -29,8 +29,6 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    opacity: { default: 1, ":disabled": 0.5 },
-    pointerEvents: { default: null, ":disabled": "none" },
     "::placeholder": { color: color.mutedForeground },
   },
   inGroup: {
@@ -41,18 +39,34 @@ const styles = stylex.create({
     borderRadius: 0,
     backgroundColor: { default: color.transparent, ":disabled": color.transparent },
     boxShadow: { default: "none", ":focus-visible": "none" },
-    opacity: { default: 1, ":disabled": 1 },
+    opacity: 1,
     resize: "none",
   },
 })
 
+const sizes = stylex.create({
+  default: { paddingBlock: space.s2 },
+  sm: {
+    paddingBlock: space.s1_5,
+    borderRadius: radius.md,
+    fontSize: { default: text.base, [breakpoints.md]: text.compact },
+    lineHeight: { default: leading.base, [breakpoints.md]: leading.compact },
+  },
+})
+
+type TextareaSize = keyof typeof sizes
+
 const textareaStyles = {
   base: [styles.base, states.focusRing, states.fieldSurface],
+  sizes,
+  readOnly: states.fieldReadOnly,
   invalid: states.invalidRing,
+  disabled: states.disabled,
   inGroup: styles.inGroup,
 }
 
 type TextareaProps = Omit<useRender.ComponentProps<"textarea">, "className"> & {
+  size?: TextareaSize
   xstyle?: StyleXStyles
   className?: string
 }
@@ -61,17 +75,21 @@ function TextareaHost({
   render,
   ref,
   style,
+  size = "default",
   "aria-invalid": ariaInvalid,
   xstyle,
   className,
   ...props
 }: TextareaProps) {
-  const invalid = ariaInvalid != null && ariaInvalid !== false
+  const invalid = isInvalid(ariaInvalid)
   const sx = stylex.props(
     styles.base,
     states.focusRing,
     states.fieldSurface,
+    sizes[size],
+    props.readOnly && states.fieldReadOnly,
     invalid && states.invalidRing,
+    props.disabled && states.disabled,
     xstyle,
   )
 
@@ -81,6 +99,7 @@ function TextareaHost({
     ref,
     props: {
       "data-slot": "textarea",
+      "data-size": size,
       ...sx,
       ...props,
       "aria-invalid": invalid || undefined,
@@ -103,11 +122,11 @@ function Textarea(props: TextareaProps) {
         <TextareaHost
           {...props}
           disabled={field.disabled || props.disabled}
-          aria-invalid={field.valid === false || props["aria-invalid"]}
+          aria-invalid={isInvalid(props["aria-invalid"], field) || undefined}
         />
       }
     />
   )
 }
 
-export { Textarea, textareaStyles }
+export { Textarea, textareaStyles, type TextareaProps, type TextareaSize }

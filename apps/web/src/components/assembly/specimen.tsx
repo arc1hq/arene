@@ -349,8 +349,8 @@ const diff = stylex.create({
     columnGap: space.s2,
     fontVariantNumeric: "tabular-nums",
   },
-  added: { color: color.success },
-  removed: { color: color.destructive },
+  added: { color: color.successInk },
+  removed: { color: color.destructiveInk },
   none: { color: color.mutedForeground },
 })
 

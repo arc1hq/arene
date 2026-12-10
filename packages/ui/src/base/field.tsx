@@ -50,7 +50,7 @@ const styles = stylex.create({
   },
   horizontalWithContent: { alignItems: "flex-start" },
   responsiveWithContent: { alignItems: { default: "stretch", [GROUP_MD]: "flex-start" } },
-  invalid: { color: color.destructive },
+  invalid: { color: color.destructiveInk },
   control: { width: { default: "100%", [GROUP_MD]: "auto" } },
   content: {
     display: "flex",
@@ -86,7 +86,7 @@ const styles = stylex.create({
     gap: space.s2,
     width: "fit-content",
     fontSize: text.sm,
-    lineHeight: 1,
+    lineHeight: leading.sm,
     fontWeight: 500,
     "--arene-icon-size": space.s4,
   },
@@ -120,7 +120,7 @@ const styles = stylex.create({
     color: color.mutedForeground,
   },
   error: {
-    color: color.destructive,
+    color: color.destructiveInk,
     fontSize: text.sm,
     lineHeight: leading.sm,
     fontWeight: 400,
@@ -547,5 +547,9 @@ export {
   FieldTitle,
   FieldValidity,
   fieldStyles,
+  type FieldErrorProps,
+  type FieldGroupProps,
+  type FieldLabelProps,
   type FieldOrientation,
+  type FieldProps,
 }

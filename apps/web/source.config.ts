@@ -3,6 +3,7 @@ import { remarkDirectiveAdmonition, remarkMdxFiles, remarkSteps } from "fumadocs
 import remarkDirective from "remark-directive"
 import { z } from "zod"
 import { rehypeHighlights } from "./plugins/rehype-highlights"
+import { remarkLiteralDirectives } from "./plugins/remark-literal-directives"
 import { remarkPackageManager } from "./plugins/remark-package-manager"
 import { remarkRegistrySource } from "./plugins/remark-registry-source"
 
@@ -21,6 +22,7 @@ export default defineConfig({
   mdxOptions: {
     remarkPlugins: (v) => [
       remarkDirective,
+      remarkLiteralDirectives,
       [
         remarkDirectiveAdmonition,
         {

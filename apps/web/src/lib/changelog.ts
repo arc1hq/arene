@@ -1,6 +1,10 @@
-export type ChangeKind = "added" | "changed" | "fixed"
+export type ChangeKind = "breaking" | "added" | "changed" | "fixed"
 
-export type Change = { kind: ChangeKind; text: string; doc?: string }
+type ChangeBase = { text: string; doc?: string }
+
+export type Change =
+  | (ChangeBase & { kind: Exclude<ChangeKind, "breaking"> })
+  | (ChangeBase & { kind: "breaking"; migration: string })
 
 export type Release = {
   id: string
@@ -16,12 +20,76 @@ export type Scheme = "light" | "dark"
 export const releaseShotPath = (id: string, scheme: Scheme) => `/changelog/${id}-${scheme}.webp`
 
 export const changeKinds: { value: ChangeKind; label: string }[] = [
+  { value: "breaking", label: "Breaking" },
   { value: "added", label: "Added" },
   { value: "changed", label: "Changed" },
   { value: "fixed", label: "Fixed" },
 ]
 
 export const releases: Release[] = [
+  {
+    id: "2026-12-10",
+    date: "2026-12-10",
+    title: "Accessibility and surfaces",
+    summary: "Every component page passes axe at WCAG 2.2 AA in both schemes.",
+    changes: [
+      {
+        kind: "breaking",
+        text: "Components read new tokens and shared states",
+        migration:
+          "Run `npx shadcn@latest add @arene/theme --overwrite`, then re-apply your token edits.",
+        doc: "installation",
+      },
+      {
+        kind: "breaking",
+        text: "Style maps start with `base` instead of `root`, and some keys are renamed",
+        migration: "`npx shadcn@latest add <name> --diff` shows each rename.",
+      },
+      {
+        kind: "breaking",
+        text: "Props or markup changed in Data Table, Image Zoom, Toast, Files and Toggle Group",
+        migration: "Each component's page has the current API.",
+      },
+      {
+        kind: "added",
+        text: "Link, Native Select, Aspect Ratio, Autocomplete and Attachment Dropzone",
+      },
+      { kind: "added", text: "Button `loading` and Dialog `size`", doc: "components/button" },
+      { kind: "added", text: "Themeable `radius`", doc: "theming" },
+      {
+        kind: "changed",
+        text: "Dark surfaces get lighter at each level",
+      },
+      { kind: "changed", text: "Popups close faster than they open" },
+      {
+        kind: "fixed",
+        text: "Text and focus rings meet WCAG contrast, in forced colors too",
+      },
+    ],
+  },
+  {
+    id: "2026-12-07",
+    date: "2026-12-07",
+    title: "Alignment fixes",
+    summary: "Three fixes for parts that sat off their insets or their frame.",
+    changes: [
+      {
+        kind: "fixed",
+        text: "The large button's icon and the dialog close glyph sit on their insets",
+        doc: "components/button",
+      },
+      {
+        kind: "fixed",
+        text: "Data Table pagination collapses below md",
+        doc: "components/data-table",
+      },
+      {
+        kind: "fixed",
+        text: "An input in a group keeps the frame's height",
+        doc: "components/input-group",
+      },
+    ],
+  },
   {
     id: "2026-11-16",
     date: "2026-11-16",

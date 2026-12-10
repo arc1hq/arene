@@ -132,6 +132,10 @@ values. Reuse `states` for focus, invalid and disabled styles; controls set
 `--arene-border-color` for their resting border. Keep reduced-motion durations
 at `0s` and use the tokens' `light-dark()` colors.
 
-The registry does not install lint or build checks. The Styling guide embeds
-the live oxlint config, `arene/font-size-leading` plugin and unresolved-token
-Vite plugin. Copy those when setting up enforcement in a consumer project.
+To enforce the styling rules, run `npx shadcn@latest add @arene/lint`. It
+writes `scripts/stylex-lint.mjs` and an `.oxlintrc.json` that loads it with the
+StyleX rules, and installs oxlint and `@stylexjs/eslint-plugin`. If the project
+already has an `.oxlintrc.json`, decline the overwrite and merge the `jsPlugins`
+and `rules` from the Styling guide instead. Run `npx oxlint` to check. The
+unresolved-token Vite plugin is not in the registry; copy it from the Styling
+guide.

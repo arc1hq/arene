@@ -4,8 +4,11 @@ import {
   createContext,
   use,
   useEffect,
+  useMemo,
+  useRef,
   useState,
   type ComponentProps,
+  type FocusEvent,
   type KeyboardEvent,
 } from "react"
 import { useRender } from "@base-ui/react/use-render"
@@ -19,12 +22,27 @@ import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 import { CaretUpIcon } from "@phosphor-icons/react/dist/csr/CaretUp"
 
 import { Button } from "@ui/base/button"
+import { states } from "@ui/theme/states"
 import { radius, space } from "@ui/theme/tokens.stylex"
 
 type CarouselApi = NonNullable<UseEmblaCarouselType[1]>
 type CarouselOptions = Parameters<typeof useEmblaCarousel>[0]
 type CarouselPlugin = NonNullable<Parameters<typeof useEmblaCarousel>[1]>[number]
 type CarouselOrientation = "horizontal" | "vertical"
+
+type CarouselLabels = {
+  previous: string
+  next: string
+  slide: (index: number, count: number) => string
+  announcement: (index: number, count: number) => string
+}
+
+const defaultCarouselLabels: CarouselLabels = {
+  previous: "Previous slide",
+  next: "Next slide",
+  slide: (index, count) => `${index} of ${count}`,
+  announcement: (index, count) => `Slide ${index} of ${count}`,
+}
 
 type CarouselContextValue = {
   viewportRef: UseEmblaCarouselType[0]
@@ -34,6 +52,9 @@ type CarouselContextValue = {
   canScrollNext: boolean
   scrollPrev: () => void
   scrollNext: () => void
+  slides: ReadonlyArray<HTMLElement>
+  inView: ReadonlySet<number> | undefined
+  labels: CarouselLabels
 }
 
 const CarouselContext = createContext<CarouselContextValue | null>(null)
@@ -74,27 +95,27 @@ const buttonPlacements = stylex.create({
   horizontalPrevious: {
     insetBlockStart: "50%",
     insetInlineStart: buttonOffset,
-    transform: "translateY(-50%)",
+    translate: "0 -50%",
   },
   horizontalNext: {
     insetBlockStart: "50%",
     insetInlineEnd: buttonOffset,
-    transform: "translateY(-50%)",
+    translate: "0 -50%",
   },
   verticalPrevious: {
     insetBlockStart: buttonOffset,
     insetInlineStart: "50%",
-    transform: "translateX(-50%)",
+    translate: "-50% 0",
   },
   verticalNext: {
     insetBlockEnd: buttonOffset,
     insetInlineStart: "50%",
-    transform: "translateX(-50%)",
+    translate: "-50% 0",
   },
 })
 
 const carouselStyles = {
-  root: styles.root,
+  base: styles.root,
   viewport: styles.viewport,
   content: styles.content,
   item: styles.item,
@@ -106,6 +127,36 @@ const carouselStyles = {
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
+function slidesInView(api: CarouselApi, orientation: CarouselOrientation) {
+  const root = api.rootNode()
+  const view = root.getBoundingClientRect()
+  const padding = getComputedStyle(root)
+  const horizontal = orientation === "horizontal"
+  const start = horizontal
+    ? view.left + parseFloat(padding.paddingLeft)
+    : view.top + parseFloat(padding.paddingTop)
+  const end = horizontal
+    ? view.right - parseFloat(padding.paddingRight)
+    : view.bottom - parseFloat(padding.paddingBottom)
+  const visible = new Set<number>()
+  api.slideNodes().forEach((slide, index) => {
+    const box = slide.getBoundingClientRect()
+    const overlap = horizontal
+      ? Math.min(end, box.right) - Math.max(start, box.left)
+      : Math.min(end, box.bottom) - Math.max(start, box.top)
+    if (overlap > 1) visible.add(index)
+  })
+  return visible
+}
+
+function ownsArrowKeys(target: EventTarget | null) {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      target.closest('input, textarea, select, [role="slider"]') !== null)
+  )
+}
+
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
 type CarouselProps = useRender.ComponentProps<"div"> &
@@ -114,6 +165,7 @@ type CarouselProps = useRender.ComponentProps<"div"> &
     opts?: CarouselOptions
     plugins?: ReadonlyArray<CarouselPlugin>
     setApi?: (api: CarouselApi) => void
+    labels?: Partial<CarouselLabels>
   }
 
 function Carousel({
@@ -121,12 +173,14 @@ function Carousel({
   opts,
   plugins,
   setApi,
-  onKeyDownCapture,
+  labels: labelsProp,
+  onKeyDown,
   render,
   ref,
   style,
   xstyle,
   className,
+  children,
   ...props
 }: CarouselProps) {
   const [viewportRef, api] = useEmblaCarousel(
@@ -135,6 +189,11 @@ function Carousel({
   )
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
+  const [slides, setSlides] = useState<ReadonlyArray<HTMLElement>>([])
+  const [inView, setInView] = useState<ReadonlySet<number>>()
+  const [announcement, setAnnouncement] = useState("")
+  const userScroll = useRef(false)
+  const labels = useMemo(() => ({ ...defaultCarouselLabels, ...labelsProp }), [labelsProp])
 
   useEffect(() => {
     if (!api) return
@@ -142,26 +201,70 @@ function Carousel({
       setCanScrollPrev(api.canScrollPrev())
       setCanScrollNext(api.canScrollNext())
     }
-    update()
-    api.on("reInit", update).on("select", update)
-    return () => {
-      api.off("reInit", update).off("select", update)
+    const measure = () => {
+      setSlides(api.slideNodes())
+      setInView(slidesInView(api, orientation))
     }
-  }, [api])
+    const markUserScroll = () => {
+      userScroll.current = true
+    }
+    update()
+    measure()
+    api
+      .on("reInit", update)
+      .on("reInit", measure)
+      .on("select", update)
+      .on("slidesInView", measure)
+      .on("settle", measure)
+      .on("pointerDown", markUserScroll)
+    return () => {
+      api
+        .off("reInit", update)
+        .off("reInit", measure)
+        .off("select", update)
+        .off("slidesInView", measure)
+        .off("settle", measure)
+        .off("pointerDown", markUserScroll)
+    }
+  }, [api, orientation])
+
+  useEffect(() => {
+    if (!api) return
+    const announce = () => {
+      if (!userScroll.current) return
+      userScroll.current = false
+      setAnnouncement(
+        labels.announcement(api.selectedScrollSnap() + 1, api.scrollSnapList().length),
+      )
+    }
+    const settle = () => {
+      userScroll.current = false
+    }
+    api.on("select", announce).on("settle", settle)
+    return () => {
+      api.off("select", announce).off("settle", settle)
+    }
+  }, [api, labels])
 
   useEffect(() => {
     if (api) setApi?.(api)
   }, [api, setApi])
 
-  const scrollPrev = () => api?.scrollPrev(reducedMotion())
-  const scrollNext = () => api?.scrollNext(reducedMotion())
+  const scrollPrev = () => {
+    userScroll.current = true
+    api?.scrollPrev(reducedMotion())
+  }
+  const scrollNext = () => {
+    userScroll.current = true
+    api?.scrollNext(reducedMotion())
+  }
 
   const previousKey = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp"
   const nextKey = orientation === "horizontal" ? "ArrowRight" : "ArrowDown"
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    onKeyDownCapture?.(event)
-    if (event.defaultPrevented) return
+    onKeyDown?.(event)
+    if (event.defaultPrevented || ownsArrowKeys(event.target)) return
     if (event.key === previousKey) {
       event.preventDefault()
       scrollPrev()
@@ -183,9 +286,17 @@ function Carousel({
       "data-orientation": orientation,
       ...sx,
       ...props,
-      onKeyDownCapture: handleKeyDown,
+      onKeyDown: handleKeyDown,
       className: clsx(sx.className, className),
       style: { ...sx.style, ...style },
+      children: (
+        <>
+          {children}
+          <span data-slot="carousel-announcer" aria-live="polite" {...stylex.props(states.srOnly)}>
+            {announcement}
+          </span>
+        </>
+      ),
     },
   })
 
@@ -199,6 +310,9 @@ function Carousel({
         canScrollNext,
         scrollPrev,
         scrollNext,
+        slides,
+        inView,
+        labels,
       }}
     >
       {element}
@@ -255,26 +369,44 @@ function CarouselContent({
   )
 }
 
+type CarouselItemProps = useRender.ComponentProps<"div"> & Overrides
+
 function CarouselItem({
   render,
   ref,
   style,
   xstyle,
   className,
+  onFocus,
+  onBlur,
   ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
-  const { orientation } = useCarousel()
+}: CarouselItemProps) {
+  const { orientation, slides, inView, labels } = useCarousel()
+  const [node, setNode] = useState<HTMLDivElement | null>(null)
+  const [focusWithin, setFocusWithin] = useState(false)
+  const index = node ? slides.indexOf(node) : -1
+  const measured = index !== -1
   const sx = stylex.props(styles.item, itemOrientations[orientation], xstyle)
   return useRender({
     defaultTagName: "div",
     render,
-    ref,
+    ref: [ref ?? null, setNode],
     props: {
       role: "group",
       "aria-roledescription": "slide",
+      "aria-label": measured ? labels.slide(index + 1, slides.length) : undefined,
       "data-slot": "carousel-item",
+      inert: measured && inView !== undefined && !inView.has(index) && !focusWithin,
       ...sx,
       ...props,
+      onFocus: (event: FocusEvent<HTMLDivElement>) => {
+        onFocus?.(event)
+        setFocusWithin(true)
+      },
+      onBlur: (event: FocusEvent<HTMLDivElement>) => {
+        onBlur?.(event)
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false)
+      },
       className: clsx(sx.className, className),
       style: { ...sx.style, ...style },
     },
@@ -291,15 +423,17 @@ function CarouselPrevious({
   children,
   ...props
 }: CarouselButtonProps) {
-  const { orientation, canScrollPrev, scrollPrev } = useCarousel()
+  const { orientation, canScrollPrev, scrollPrev, labels } = useCarousel()
   const Icon = orientation === "horizontal" ? CaretLeftIcon : CaretUpIcon
   return (
     <Button
       data-slot="carousel-previous"
       variant={variant}
       size={size}
-      aria-label="Previous slide"
+      aria-label={labels.previous}
       disabled={!canScrollPrev}
+      focusableWhenDisabled
+      tabIndex={canScrollPrev ? undefined : -1}
       xstyle={[styles.button, buttonPlacements[`${orientation}Previous`], xstyle]}
       onClick={(event) => {
         onClick?.(event)
@@ -320,15 +454,17 @@ function CarouselNext({
   children,
   ...props
 }: CarouselButtonProps) {
-  const { orientation, canScrollNext, scrollNext } = useCarousel()
+  const { orientation, canScrollNext, scrollNext, labels } = useCarousel()
   const Icon = orientation === "horizontal" ? CaretRightIcon : CaretDownIcon
   return (
     <Button
       data-slot="carousel-next"
       variant={variant}
       size={size}
-      aria-label="Next slide"
+      aria-label={labels.next}
       disabled={!canScrollNext}
+      focusableWhenDisabled
+      tabIndex={canScrollNext ? undefined : -1}
       xstyle={[styles.button, buttonPlacements[`${orientation}Next`], xstyle]}
       onClick={(event) => {
         onClick?.(event)
@@ -348,9 +484,15 @@ export {
   CarouselNext,
   CarouselPrevious,
   carouselStyles,
+  defaultCarouselLabels,
   useCarousel,
   type CarouselApi,
+  type CarouselButtonProps,
+  type CarouselContentProps,
+  type CarouselItemProps,
+  type CarouselLabels,
   type CarouselOptions,
   type CarouselOrientation,
   type CarouselPlugin,
+  type CarouselProps,
 }

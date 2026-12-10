@@ -5,7 +5,9 @@ import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
+import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
 
+import { collapsibleStyles } from "@ui/base/collapsible"
 import { stateStyles } from "@ui/lib/state-styles"
 import { accordionTrigger } from "@ui/theme/markers.stylex"
 import { states } from "@ui/theme/states"
@@ -31,31 +33,25 @@ const styles = stylex.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderStyle: "solid",
+    "--arene-border-color": color.transparent,
+    "--arene-collapsible-open": 0,
     transitionProperty: "border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
     "--arene-icon-size": space.s4,
   },
+  triggerOpen: { "--arene-collapsible-open": 1 },
   chevron: {
+    flexShrink: 0,
     marginInlineStart: "auto",
-    width: space.s5,
-    height: space.s5,
+    marginBlock: `calc((${text.sm} * ${leading.sm} - ${space.s4}) / 2)`,
+    width: space.s4,
+    height: space.s4,
     color: {
       default: color.mutedForeground,
       [stylex.when.ancestor(":hover", accordionTrigger)]: color.foreground,
     },
-    transitionProperty: "color",
-    transitionDuration: duration.color,
-    transitionTimingFunction: ease.standard,
-  },
-  chevronPath: {
-    transformBox: "fill-box",
-    transformOrigin: "center",
-    transform: {
-      default: "none",
-      [stylex.when.ancestor("[data-panel-open]", accordionTrigger)]: "scaleY(-1)",
-    },
-    transitionProperty: "transform",
+    transitionProperty: "color, transform",
     transitionDuration: { default: duration.move, "@media (prefers-reduced-motion: reduce)": "0s" },
     transitionTimingFunction: ease.standard,
   },
@@ -77,9 +73,10 @@ const styles = stylex.create({
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
-type AccordionProps = Omit<AccordionPrimitive.Root.Props, "className"> & Overrides
+type AccordionProps = Omit<AccordionPrimitive.Root.Props, "className" | "style"> &
+  Overrides & { style?: CSSProperties }
 
-function Accordion({ xstyle, className, ...props }: AccordionProps) {
+function Accordion({ xstyle, className, style, ...props }: AccordionProps) {
   const sx = stylex.props(styles.root, xstyle)
   return (
     <AccordionPrimitive.Root
@@ -87,13 +84,15 @@ function Accordion({ xstyle, className, ...props }: AccordionProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type AccordionItemProps = Omit<AccordionPrimitive.Item.Props, "className"> & Overrides
+type AccordionItemProps = Omit<AccordionPrimitive.Item.Props, "className" | "style"> &
+  Overrides & { style?: CSSProperties }
 
-function AccordionItem({ xstyle, className, ...props }: AccordionItemProps) {
+function AccordionItem({ xstyle, className, style, ...props }: AccordionItemProps) {
   const sx = stylex.props(styles.item, xstyle)
   return (
     <AccordionPrimitive.Item
@@ -101,6 +100,7 @@ function AccordionItem({ xstyle, className, ...props }: AccordionItemProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -132,6 +132,7 @@ function AccordionTrigger({
           (state) => [
             accordionTrigger,
             styles.trigger,
+            state.open && styles.triggerOpen,
             states.focusRing,
             state.disabled && states.disabled,
             xstyle,
@@ -140,23 +141,11 @@ function AccordionTrigger({
         )}
       >
         {children}
-        <svg
+        <CaretDownIcon
           data-slot="accordion-trigger-icon"
           aria-hidden="true"
-          viewBox="0 0 16 16"
-          fill="none"
-          {...stylex.props(styles.chevron)}
-        >
-          <path
-            d="M4.75 6.75 8 10.25l3.25-3.5"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-            {...stylex.props(styles.chevronPath)}
-          />
-        </svg>
+          {...stylex.props(collapsibleStyles.chevron, styles.chevron)}
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
@@ -189,4 +178,13 @@ function AccordionContent({ xstyle, style, className, children, ...props }: Acco
   )
 }
 
-export { Accordion, AccordionContent, AccordionItem, AccordionTrigger }
+export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  type AccordionContentProps,
+  type AccordionItemProps,
+  type AccordionProps,
+  type AccordionTriggerProps,
+}

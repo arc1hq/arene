@@ -6,12 +6,11 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 
 import { stateStyles } from "@ui/lib/state-styles"
-import { FieldStateContext } from "@ui/lib/field-state"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, radius, shadow, space } from "@ui/theme/tokens.stylex"
 
 const switchTrackBg = `light-dark(${color.input}, color-mix(in oklab, ${color.input} 80%, transparent))`
-const switchThumbBg = `light-dark(${color.background}, ${color.foreground})`
 const switchThumbCheckedBg = `light-dark(${color.background}, ${color.primaryForeground})`
 
 const styles = stylex.create({
@@ -23,6 +22,7 @@ const styles = stylex.create({
     borderRadius: radius.full,
     borderWidth: 1,
     borderStyle: "solid",
+    "--arene-border-color": color.choiceEdge,
     backgroundColor: switchTrackBg,
     backgroundOrigin: "border-box",
     transitionProperty: "background-color, border-color, box-shadow",
@@ -36,8 +36,8 @@ const styles = stylex.create({
     },
   },
   checked: {
+    "--arene-border-color": color.primary,
     backgroundColor: color.primary,
-    backgroundImage: `linear-gradient(to bottom, ${color.buttonPrimarySheen}, transparent)`,
   },
   thumb: {
     position: "relative",
@@ -45,7 +45,7 @@ const styles = stylex.create({
     width: "var(--arene-switch-thumb)",
     height: "var(--arene-switch-thumb)",
     borderRadius: radius.full,
-    backgroundColor: switchThumbBg,
+    backgroundColor: color.thumbBg,
     backgroundImage: `linear-gradient(to bottom, transparent, ${color.thumbShade})`,
     boxShadow: shadow.thumb,
     pointerEvents: "none",
@@ -76,8 +76,9 @@ const sizes = stylex.create({
 })
 
 const switchStyles = {
-  root: styles.root,
+  base: styles.root,
   sizes,
+  hover: states.choiceHover,
   checked: styles.checked,
   disabled: states.disabled,
   invalid: states.invalidRing,
@@ -104,13 +105,10 @@ function Switch({ size = "default", xstyle, style, className, ...props }: Switch
       {...stateStyles(
         (state) => [
           styles.root,
+          !state.readOnly && states.choiceHover,
           states.focusRing,
           sizes[size],
-          (state.valid === false ||
-            fieldState?.valid === false ||
-            props["aria-invalid"] === true ||
-            props["aria-invalid"] === "true") &&
-            states.invalidRing,
+          isInvalid(props["aria-invalid"], state, fieldState) && states.invalidRing,
           state.checked && styles.checked,
           state.disabled && states.disabled,
           xstyle,
@@ -126,4 +124,4 @@ function Switch({ size = "default", xstyle, style, className, ...props }: Switch
   )
 }
 
-export { Switch, switchStyles, type SwitchSize }
+export { Switch, switchStyles, type SwitchProps, type SwitchSize }

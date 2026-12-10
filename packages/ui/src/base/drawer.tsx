@@ -8,6 +8,7 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
+import { modalStyles } from "@ui/lib/modal-styles"
 import { stateStyles } from "@ui/lib/state-styles"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { drawerPopup } from "@ui/theme/markers.stylex"
@@ -34,20 +35,17 @@ const styles = stylex.create({
   nestedY: { height: "var(--arene-drawer-stack-height)" },
   overlay: {
     position: { default: "fixed", "@supports (-webkit-touch-callout: none)": "absolute" },
-    inset: 0,
-    zIndex: layer.popup,
     minHeight: "100dvh",
-    backgroundColor: color.overlay,
-    backdropFilter: "blur(2px)",
     userSelect: "none",
     opacity:
       "max(var(--arene-drawer-overlay-min-opacity, 0), calc(1 - var(--drawer-swipe-progress)))",
-    transitionProperty: "opacity",
     transitionDuration: {
       default: duration.drawer,
       "@media (prefers-reduced-motion: reduce)": "0s",
     },
     transitionTimingFunction: ease.decelerate,
+    "--arene-drawer-exit-duration": duration.drawerExit,
+    "--arene-drawer-exit-ease": ease.exit,
   },
   overlaySnapPoints: { "--arene-drawer-overlay-min-opacity": "0.5" },
 
@@ -85,6 +83,8 @@ const styles = stylex.create({
       "@media (prefers-reduced-motion: reduce)": "0s",
     },
     transitionTimingFunction: ease.decelerate,
+    "--arene-drawer-exit-duration": duration.drawerExit,
+    "--arene-drawer-exit-ease": ease.exit,
 
     "--arene-drawer-peek": "1rem",
     "--arene-drawer-stack-step": "0.05",
@@ -123,8 +123,8 @@ const styles = stylex.create({
   popupUp: {
     insetBlockStart: 0,
     transformOrigin: "top",
-    borderEndStartRadius: radius.xl2,
-    borderEndEndRadius: radius.xl2,
+    borderEndStartRadius: radius.xl,
+    borderEndEndRadius: radius.xl,
     "--arene-drawer-closed-transform":
       "translate3d(0, calc(-100% - var(--arene-drawer-inset, 0px) - 2px), 0)",
     "--arene-drawer-y":
@@ -134,8 +134,8 @@ const styles = stylex.create({
   popupDown: {
     insetBlockEnd: 0,
     transformOrigin: "bottom",
-    borderStartStartRadius: radius.xl2,
-    borderStartEndRadius: radius.xl2,
+    borderStartStartRadius: radius.xl,
+    borderStartEndRadius: radius.xl,
     "--arene-drawer-closed-transform":
       "translate3d(0, calc(100% + var(--arene-drawer-inset, 0px) + 2px), 0)",
     "--arene-drawer-y":
@@ -145,8 +145,8 @@ const styles = stylex.create({
   popupLeft: {
     insetInlineStart: 0,
     transformOrigin: "left",
-    borderStartEndRadius: radius.xl2,
-    borderEndEndRadius: radius.xl2,
+    borderStartEndRadius: radius.xl,
+    borderEndEndRadius: radius.xl,
     "--arene-drawer-closed-transform":
       "translate3d(calc(-100% - var(--arene-drawer-inset, 0px) - 2px), 0, 0)",
     "--arene-drawer-x":
@@ -156,8 +156,8 @@ const styles = stylex.create({
   popupRight: {
     insetInlineEnd: 0,
     transformOrigin: "right",
-    borderStartStartRadius: radius.xl2,
-    borderEndStartRadius: radius.xl2,
+    borderStartStartRadius: radius.xl,
+    borderEndStartRadius: radius.xl,
     "--arene-drawer-closed-transform":
       "translate3d(calc(100% + var(--arene-drawer-inset, 0px) + 2px), 0, 0)",
     "--arene-drawer-x":
@@ -234,8 +234,6 @@ const styles = stylex.create({
   handleRight: { justifyContent: "flex-end" },
 
   header: {
-    display: "grid",
-    rowGap: space.s1,
     flexShrink: 0,
     paddingInline: space.s4,
     paddingBlockStart: space.s4,
@@ -248,8 +246,6 @@ const styles = stylex.create({
     gap: space.s2,
     marginBlockStart: "auto",
   },
-  title: { fontSize: text.base, lineHeight: leading.base, fontWeight: 500 },
-  description: { color: color.mutedForeground, textWrap: "balance" },
 })
 
 const popupDirections = {
@@ -285,8 +281,7 @@ const DrawerContext = createContext<DrawerContextValue>({
   swipeAxis: "y",
 })
 
-type Overrides = { xstyle?: StyleXStyles; className?: string }
-type StateOverrides = Overrides & { style?: CSSProperties }
+type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
 
 type DrawerProps<Payload> = DrawerPrimitive.Root.Props<Payload> & {
   showSwipeHandle?: boolean
@@ -333,8 +328,7 @@ function DrawerClose(props: DrawerPrimitive.Close.Props) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
 }
 
-type DrawerOverlayProps = Omit<DrawerPrimitive.Backdrop.Props, "className" | "style"> &
-  StateOverrides
+type DrawerOverlayProps = Omit<DrawerPrimitive.Backdrop.Props, "className" | "style"> & Overrides
 
 function DrawerOverlay({ xstyle, className, style, ...props }: DrawerOverlayProps) {
   const { hasSnapPoints } = use(DrawerContext)
@@ -346,6 +340,7 @@ function DrawerOverlay({ xstyle, className, style, ...props }: DrawerOverlayProp
       {...props}
       {...stateStyles(
         (state) => [
+          modalStyles.overlay,
           styles.overlay,
           hasSnapPoints && styles.overlaySnapPoints,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
@@ -359,9 +354,9 @@ function DrawerOverlay({ xstyle, className, style, ...props }: DrawerOverlayProp
   )
 }
 
-type DrawerViewportProps = Omit<DrawerPrimitive.Viewport.Props, "className"> & Overrides
+type DrawerViewportProps = Omit<DrawerPrimitive.Viewport.Props, "className" | "style"> & Overrides
 
-function DrawerViewport({ xstyle, className, ...props }: DrawerViewportProps) {
+function DrawerViewport({ xstyle, className, style, ...props }: DrawerViewportProps) {
   const { modal } = use(DrawerContext)
   const sx = stylex.props(styles.viewport, modal === true && styles.viewportModal, xstyle)
 
@@ -372,9 +367,12 @@ function DrawerViewport({ xstyle, className, ...props }: DrawerViewportProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
+
+type DrawerSwipeHandleProps = useRender.ComponentProps<"div"> & Overrides
 
 function DrawerSwipeHandle({
   render,
@@ -383,7 +381,7 @@ function DrawerSwipeHandle({
   xstyle,
   className,
   ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+}: DrawerSwipeHandleProps) {
   const { swipeAxis, swipeDirection } = use(DrawerContext)
   const sx = stylex.props(
     styles.handle,
@@ -408,10 +406,10 @@ function DrawerSwipeHandle({
 }
 
 type DrawerContentProps = Omit<DrawerPrimitive.Popup.Props, "className" | "style"> &
-  StateOverrides & {
+  Overrides & {
     overlayProps?: DrawerOverlayProps
     viewportProps?: DrawerViewportProps
-    bodyProps?: Omit<DrawerPrimitive.Content.Props, "className"> & Overrides
+    bodyProps?: Omit<DrawerPrimitive.Content.Props, "className" | "style"> & Overrides
   }
 
 function DrawerContent({
@@ -425,7 +423,12 @@ function DrawerContent({
   ...props
 }: DrawerContentProps) {
   const { hasSnapPoints, modal, showSwipeHandle, swipeAxis, swipeDirection } = use(DrawerContext)
-  const { xstyle: bodyXstyle, className: bodyClassName, ...restBodyProps } = bodyProps ?? {}
+  const {
+    xstyle: bodyXstyle,
+    className: bodyClassName,
+    style: bodyStyle,
+    ...restBodyProps
+  } = bodyProps ?? {}
 
   const bodySx = stylex.props(styles.content, bodyXstyle)
 
@@ -462,6 +465,7 @@ function DrawerContent({
             {...bodySx}
             {...restBodyProps}
             className={clsx(bodySx.className, bodyClassName)}
+            style={{ ...bodySx.style, ...bodyStyle }}
           >
             {children}
           </DrawerPrimitive.Content>
@@ -471,15 +475,10 @@ function DrawerContent({
   )
 }
 
-function DrawerHeader({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
-  const sx = stylex.props(styles.header, xstyle)
+type DrawerHeaderProps = useRender.ComponentProps<"div"> & Overrides
+
+function DrawerHeader({ render, ref, style, xstyle, className, ...props }: DrawerHeaderProps) {
+  const sx = stylex.props(modalStyles.header, styles.header, xstyle)
   return useRender({
     defaultTagName: "div",
     render,
@@ -494,14 +493,9 @@ function DrawerHeader({
   })
 }
 
-function DrawerFooter({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+type DrawerFooterProps = useRender.ComponentProps<"div"> & Overrides
+
+function DrawerFooter({ render, ref, style, xstyle, className, ...props }: DrawerFooterProps) {
   const sx = stylex.props(states.trayFooter, styles.footer, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -517,30 +511,33 @@ function DrawerFooter({
   })
 }
 
-function DrawerTitle({ xstyle, className, ...props }: DrawerPrimitive.Title.Props & Overrides) {
-  const sx = stylex.props(styles.title, xstyle)
+type DrawerTitleProps = Omit<DrawerPrimitive.Title.Props, "className" | "style"> & Overrides
+
+function DrawerTitle({ xstyle, className, style, ...props }: DrawerTitleProps) {
+  const sx = stylex.props(modalStyles.title, xstyle)
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-function DrawerDescription({
-  xstyle,
-  className,
-  ...props
-}: DrawerPrimitive.Description.Props & Overrides) {
-  const sx = stylex.props(styles.description, xstyle)
+type DrawerDescriptionProps = Omit<DrawerPrimitive.Description.Props, "className" | "style"> &
+  Overrides
+
+function DrawerDescription({ xstyle, className, style, ...props }: DrawerDescriptionProps) {
+  const sx = stylex.props(modalStyles.description, xstyle)
   return (
     <DrawerPrimitive.Description
       data-slot="drawer-description"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -558,4 +555,13 @@ export {
   DrawerTitle,
   DrawerTrigger,
   DrawerViewport,
+  type DrawerContentProps,
+  type DrawerDescriptionProps,
+  type DrawerFooterProps,
+  type DrawerHeaderProps,
+  type DrawerOverlayProps,
+  type DrawerProps,
+  type DrawerSwipeHandleProps,
+  type DrawerTitleProps,
+  type DrawerViewportProps,
 }

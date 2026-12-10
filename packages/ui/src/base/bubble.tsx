@@ -7,11 +7,10 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { VStack, type SpacingStep } from "@ui/base/stack"
-import { states } from "@ui/theme/states"
+import { states, status } from "@ui/theme/states"
 import { color, duration, ease, layer, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
 const primaryHoverBg = `color-mix(in oklab, ${color.primary} 85%, transparent)`
-const destructiveHoverBg = `light-dark(color-mix(in oklab, ${color.destructive} 16%, transparent), color-mix(in oklab, ${color.destructive} 28%, transparent))`
 
 const contentPadding = space.s3
 const contentBorder = "1px"
@@ -21,7 +20,15 @@ type BubbleVariant = keyof typeof variants
 
 const MessageContext = createContext<{ align: BubbleAlign } | null>(null)
 
-const BubbleContext = createContext<{ variant: BubbleVariant; align: BubbleAlign } | null>(null)
+type BubbleLabels = { destructive: string }
+
+const defaultBubbleLabels: BubbleLabels = { destructive: "Error:" }
+
+const BubbleContext = createContext<{
+  variant: BubbleVariant
+  align: BubbleAlign
+  labels: BubbleLabels
+} | null>(null)
 
 const styles = stylex.create({
   root: {
@@ -45,6 +52,7 @@ const styles = stylex.create({
     borderRadius: radius.xl2,
     borderWidth: contentBorder,
     borderStyle: "solid",
+    "--arene-border-color": color.transparent,
     backgroundClip: "padding-box",
     fontSize: text.sm,
     lineHeight: leading.sm,
@@ -81,7 +89,7 @@ const aligns = stylex.create({
   end: { alignSelf: "flex-end" },
 })
 
-const variants = stylex.create({
+const tones = stylex.create({
   default: {
     backgroundColor: { default: color.primary, ":is(a, button):hover": primaryHoverBg },
     color: color.primaryForeground,
@@ -99,14 +107,15 @@ const variants = stylex.create({
     backgroundColor: { default: color.transparent, ":is(a, button):hover": color.itemHighlightBg },
     color: color.foreground,
   },
-  destructive: {
-    backgroundColor: {
-      default: color.buttonDestructiveBg,
-      ":is(a, button):hover": destructiveHoverBg,
-    },
-    color: color.destructive,
-  },
 })
+
+const variants = {
+  default: tones.default,
+  secondary: tones.secondary,
+  outline: tones.outline,
+  ghost: tones.ghost,
+  destructive: status.destructive,
+}
 
 const reactionSides = stylex.create({
   top: { insetBlockStart: 0, transform: "translateY(-75%)" },
@@ -139,7 +148,7 @@ function BubbleGroup({ gap = 1, ...props }: BubbleGroupProps) {
 }
 
 type BubbleProps = useRender.ComponentProps<"div"> &
-  Overrides & { variant?: BubbleVariant; align?: BubbleAlign }
+  Overrides & { variant?: BubbleVariant; align?: BubbleAlign; labels?: Partial<BubbleLabels> }
 
 function Bubble({
   render,
@@ -147,6 +156,7 @@ function Bubble({
   style,
   variant = "default",
   align,
+  labels,
   xstyle,
   className,
   ...props
@@ -161,7 +171,9 @@ function Bubble({
   )
 
   return (
-    <BubbleContext value={{ variant, align: resolved }}>
+    <BubbleContext
+      value={{ variant, align: resolved, labels: { ...defaultBubbleLabels, ...labels } }}
+    >
       {useRender({
         defaultTagName: "div",
         render,
@@ -180,14 +192,17 @@ function Bubble({
   )
 }
 
+type BubbleContentProps = useRender.ComponentProps<"div"> & Overrides
+
 function BubbleContent({
   render,
   ref,
   style,
   xstyle,
   className,
+  children,
   ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+}: BubbleContentProps) {
   const bubble = use(BubbleContext)
   const sx = stylex.props(
     styles.content,
@@ -207,6 +222,15 @@ function BubbleContent({
       ...props,
       className: clsx(sx.className, className),
       style: { ...sx.style, ...style },
+      children:
+        bubble?.variant === "destructive" ? (
+          <>
+            <span {...stylex.props(states.srOnly)}>{bubble.labels.destructive} </span>
+            {children}
+          </>
+        ) : (
+          children
+        ),
     },
   })
 }
@@ -249,6 +273,12 @@ export {
   BubbleReactions,
   MessageContext,
   bubbleStyles,
+  defaultBubbleLabels,
   type BubbleAlign,
+  type BubbleContentProps,
+  type BubbleGroupProps,
+  type BubbleLabels,
+  type BubbleProps,
+  type BubbleReactionsProps,
   type BubbleVariant,
 }

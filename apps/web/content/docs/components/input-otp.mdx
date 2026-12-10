@@ -115,6 +115,14 @@ Use the `mask` prop to obscure the code on a shared screen.
 
 <ComponentPreview name="input-otp-mask" />
 
+## Size
+
+`size="sm"` makes each slot 28px square with a smaller radius and the compact
+type size. A `readOnly` OTP keeps its slots focusable and gives them the muted
+fill of a read-only [Input](/docs/components/input).
+
+<ComponentPreview name="input-otp-size" />
+
 ## Disabled
 
 Set `disabled` on `Field` to disable its control and dim its label, or on a bare control directly.
@@ -161,6 +169,7 @@ Each part also takes `xstyle` and `className`.
 | Prop              | Type                                               | Default           |
 | ----------------- | -------------------------------------------------- | ----------------- |
 | `length`          | `number`                                           | required          |
+| `size`            | `"sm" \| "default"`                                | `"default"`       |
 | `value`           | `string`                                           | —                 |
 | `defaultValue`    | `string`                                           | —                 |
 | `onValueChange`   | `(value: string, details) => void`                 | —                 |
@@ -176,11 +185,25 @@ Each part also takes `xstyle` and `className`.
 | `name`            | `string`                                           | —                 |
 | `autoComplete`    | `string`                                           | `"one-time-code"` |
 | `normalizeValue`  | `(value: string) => string`                        | —                 |
+| `labels`          | `Partial<InputOTPLabels>`                          | —                 |
 
 `length` is required. The root clamps the value, detects completion and renders
 the hidden validation input from it, all before the slots hydrate.
 
 Set `invalid` on a bare OTP. Inside `Field`, slots inherit validity without that prop.
+
+### Labels
+
+`labels` replaces the English strings the OTP writes itself. Unset keys keep
+the defaults in `defaultInputOTPLabels`.
+
+| Key    | Default                                    | Used for                 |
+| ------ | ------------------------------------------ | ------------------------ |
+| `slot` | `(position, length) => "Character 1 of 6"` | Each slot's `aria-label` |
+
+Inside a `Field`, the first slot is named by the `FieldLabel` and the rest by
+`slot`. Outside one, every slot is named by `slot`, and an `aria-label` on the
+root names the group. An `aria-label` you pass to a slot after the first wins.
 
 ### InputOTPGroup
 
@@ -201,15 +224,18 @@ Phosphor `MinusIcon`.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key           | What it is                                         |
-| ------------- | -------------------------------------------------- |
-| `base`        | The root row and its gap                           |
-| `disabled`    | The dimmed, non-interactive state                  |
-| `group`       | A run of slots, carrying the drop once             |
-| `slot`        | One slot: box, type, field surface, stacking order |
-| `slotJoined`  | A member's squared corners, shared border, no drop |
-| `slotInvalid` | The destructive border and ring                    |
-| `separator`   | The glyph between two groups                       |
+| Key            | What it is                                         |
+| -------------- | -------------------------------------------------- |
+| `base`         | The root row and its gap                           |
+| `disabled`     | The dimmed, non-interactive state                  |
+| `group`        | A run of slots, carrying the drop once             |
+| `slot`         | One slot: box, field surface, stacking order       |
+| `sizes`        | One namespace per `size`: box, type and radius     |
+| `groupSizes`   | The group's radius in each `size`                  |
+| `slotJoined`   | A member's squared corners, shared border, no drop |
+| `slotReadOnly` | The muted fill, with no hover edge and no halo     |
+| `slotInvalid`  | The destructive border and ring                    |
+| `separator`    | The glyph between two groups                       |
 
 `slot` is three styles, in merge order: the slot's own, the shared
 `states.focusRing` and `states.fieldSurface`. `slotInvalid` is `invalidRing` and

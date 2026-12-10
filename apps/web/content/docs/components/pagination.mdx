@@ -124,6 +124,15 @@ another control, set `width: "auto"` through `xstyle` so the nav shrinks to
 its content.
 :::
 
+## Disabled
+
+Pass `disabled` to the previous link on the first page and the next link on the
+last. A disabled link loses its `href`, sets `aria-disabled` and ignores clicks.
+It leaves the tab order, but a link that is focused when it becomes disabled
+keeps focus.
+
+<ComponentPreview name="pagination-disabled" />
+
 ## Link component
 
 Pass a router link through `render` on `PaginationLink`. `PaginationLink` then
@@ -138,6 +147,10 @@ import { Link } from "@tanstack/react-router"
   2
 </PaginationLink>
 ```
+
+A router link builds its own `href` from `to`, so a disabled `PaginationLink`
+can't remove it. The click is still cancelled, which stops the router; leave
+`render` off a disabled link if it shouldn't show an address.
 
 :::warn
 Do not render a `PaginationLink` from `Button`. Base UI's `Button` puts
@@ -165,14 +178,14 @@ button variant and `aria-current="page"`; every other page is `ghost`.
 | Prop       | Type                                                                                 | Default  |
 | ---------- | ------------------------------------------------------------------------------------ | -------- |
 | `isActive` | `boolean`                                                                            | `false`  |
+| `disabled` | `boolean`                                                                            | `false`  |
 | `size`     | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"icon"` |
 | `render`   | `React.ReactElement`                                                                 | `<a />`  |
 
 ### PaginationPrevious and PaginationNext
 
-A `PaginationLink` with a chevron and a word. The word is hidden below `40rem`,
-and the `aria-label` reads "Go to previous page" or "Go to next page" whatever
-`text` says.
+A `PaginationLink` with a chevron and a word. Below `40rem` the word is visually
+hidden but still read, so the link's accessible name is always `text`.
 
 | Prop   | Type                                                                                 | Default                 |
 | ------ | ------------------------------------------------------------------------------------ | ----------------------- |
@@ -189,12 +202,13 @@ the row keeps its rhythm.
 The style map behind the component. Spread it onto any element. A link's styles
 are `buttonStyles` from the Button page.
 
-| Key        | Description                                     |
-| ---------- | ----------------------------------------------- |
-| `nav`      | The landmark, full width, its links centred     |
-| `content`  | The list row and the gap between links          |
-| `ellipsis` | The ellipsis box and its icon size              |
-| `text`     | The word beside a chevron, hidden below `40rem` |
+| Key        | Description                                              |
+| ---------- | -------------------------------------------------------- |
+| `nav`      | The landmark, full width, its links centred              |
+| `content`  | The list row and the gap between links                   |
+| `ellipsis` | The ellipsis box and its icon size                       |
+| `text`     | The word beside a chevron, visually hidden below `40rem` |
+| `disabled` | The dim on a disabled link                               |
 
 ### Data attributes
 
@@ -205,6 +219,7 @@ are `buttonStyles` from the Button page.
 | `data-slot="pagination-item"`          | an item          | Targets one list item                     |
 | `data-slot="pagination-link"`          | a link           | Present on whatever `render` produces     |
 | `data-active`                          | the current link | Set when `isActive` is true               |
+| `data-disabled`                        | a disabled link  | Set when `disabled` is true               |
 | `data-variant`, `data-size`            | a link           | `outline` or `ghost`, and the `size` prop |
 | `data-slot="pagination-previous-text"` | the word         | The text inside `PaginationPrevious`      |
 | `data-slot="pagination-next-text"`     | the word         | The text inside `PaginationNext`          |

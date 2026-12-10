@@ -78,13 +78,19 @@ Slider
     └── thumb
 ```
 
-Inside `Field`, use `FieldLabel` for automatic association. For a bare slider, pass `aria-labelledby`. Base UI copies it to the
-`<input>` inside every thumb, and a screen reader announces that input. A
-label's `htmlFor` cannot reach an input the slider renders itself.
+Inside `Field`, use `FieldLabel` for automatic association. For a bare slider, pass `aria-labelledby`
+or `aria-label`. The slider copies either to the `<input>` inside every thumb, and a screen reader
+announces that input. A label's `htmlFor` cannot reach an input the slider renders itself. When
+the thumbs mean different things, `getAriaLabel` names each one by its index.
 
 ```tsx
 <Label id="volume">Volume</Label>
 <Slider aria-labelledby="volume" defaultValue={[40]} />
+<Slider aria-label="Volume" defaultValue={[40]} />
+<Slider
+  getAriaLabel={(index) => (index === 0 ? "Minimum price" : "Maximum price")}
+  defaultValue={[20, 80]}
+/>
 ```
 
 ## Range
@@ -156,6 +162,8 @@ takes `xstyle`, `style` and `className` and applies them to the root.
 | `thumbAlignment`         | `"center" \| "edge" \| "edge-client-only"` | `"edge"`       |
 | `format`                 | `Intl.NumberFormatOptions`                 | —              |
 | `locale`                 | `Intl.LocalesArgument`                     | —              |
+| `aria-label`             | `string`                                   | —              |
+| `getAriaLabel`           | `(index: number) => string`                | —              |
 | `xstyle`                 | `StyleXStyles`                             | —              |
 | `style`                  | `CSSProperties`                            | —              |
 | `className`              | `string`                                   | —              |
@@ -171,22 +179,22 @@ The style maps behind the component. Spread them onto any element.
 
 | Key               | What it is                                          |
 | ----------------- | --------------------------------------------------- |
-| `root`            | The full-width root                                 |
-| `rootVertical`    | The full-height root                                |
+| `base`            | The full-width root                                 |
+| `vertical`        | The full-height root                                |
 | `control`         | The gesture surface: flex row, no touch scrolling   |
 | `controlVertical` | The column, with its `10rem` floor                  |
 | `disabled`        | The dimmed, non-interactive state                   |
 | `track`           | The groove: height, fill, inset shadow, clipping    |
 | `trackVertical`   | The groove turned on its side                       |
 | `range`           | The primary fill                                    |
-| `thumb`           | The raised circle: edge, lit face, lift, hover ring |
+| `thumb`           | The raised circle: edge, lit face, lift, hover edge |
 | `thumbRing`       | The ring while focused from the keyboard or dragged |
 
 `disabled` is the shared `states.disabled` from `theme/states.ts`. `thumbRing`
 is the shared ring with no pseudo-class on it, with the thumb's lift kept under
 the halo. A thumb needs a ring without a pseudo-class because focus goes to the
-`<input>` nested inside it. The hover halo stays on `thumb`, since the thumb
-itself receives the hover.
+`<input>` nested inside it. Hover only darkens the thumb's edge, so
+a pointer passing over it doesn't look like focus.
 
 ### Data attributes
 

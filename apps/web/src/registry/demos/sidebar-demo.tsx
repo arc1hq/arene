@@ -268,31 +268,34 @@ function NavMain({
       <SidebarGroupLabel>Workspace</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
-          <Collapsible key={item.title} defaultOpen={item.isActive}>
-            <SidebarMenuItem>
-              <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
-                {item.icon && <item.icon />}
-                <span {...stylex.props(sidebarStyles.truncate)}>{item.title}</span>
-                <CaretRightIcon
-                  aria-hidden="true"
-                  {...stylex.props(collapsibleStyles.chevronInline, styles.trailing)}
-                />
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <SidebarMenuSub>
-                  {item.items?.map((subItem) => (
-                    <SidebarMenuSubItem key={subItem.title}>
-                      <SidebarMenuSubButton
-                        render={<a href={subItem.url} />}
-                        isActive={subItem.isActive}
-                      >
-                        <span {...stylex.props(sidebarStyles.truncate)}>{subItem.title}</span>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                  ))}
-                </SidebarMenuSub>
-              </CollapsibleContent>
-            </SidebarMenuItem>
+          <Collapsible
+            key={item.title}
+            defaultOpen={item.isActive}
+            data-slot="sidebar-menu-item"
+            render={<SidebarMenuItem />}
+          >
+            <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
+              {item.icon && <item.icon />}
+              <span {...stylex.props(sidebarStyles.truncate)}>{item.title}</span>
+              <CaretRightIcon
+                aria-hidden="true"
+                {...stylex.props(collapsibleStyles.chevronInline, styles.trailing)}
+              />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                {item.items?.map((subItem) => (
+                  <SidebarMenuSubItem key={subItem.title}>
+                    <SidebarMenuSubButton
+                      render={<a href={subItem.url} />}
+                      isActive={subItem.isActive}
+                    >
+                      <span {...stylex.props(sidebarStyles.truncate)}>{subItem.title}</span>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                ))}
+              </SidebarMenuSub>
+            </CollapsibleContent>
           </Collapsible>
         ))}
       </SidebarMenu>

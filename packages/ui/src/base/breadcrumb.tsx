@@ -7,6 +7,7 @@ import { clsx } from "clsx"
 import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 import { DotsThreeIcon } from "@phosphor-icons/react/dist/csr/DotsThree"
 
+import { states } from "@ui/theme/states"
 import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
@@ -24,13 +25,11 @@ const styles = stylex.create({
   },
   item: { display: "inline-flex", alignItems: "center", gap: space.s1 },
   link: {
+    marginInline: `calc(-1 * ${space.s0_5})`,
+    paddingInline: space.s0_5,
     borderRadius: radius.sm,
     color: { default: null, ":hover": color.foreground },
-    outlineColor: color.ring,
-    outlineWidth: 2,
-    outlineOffset: 2,
-    outlineStyle: { default: "none", ":focus-visible": "solid" },
-    transitionProperty: "color",
+    transitionProperty: "color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
   },
@@ -53,7 +52,7 @@ const styles = stylex.create({
 const breadcrumbStyles = {
   list: styles.list,
   item: styles.item,
-  link: styles.link,
+  link: [styles.link, states.rowFocusRing],
   page: styles.page,
   separator: styles.separator,
   ellipsis: styles.ellipsis,
@@ -61,14 +60,9 @@ const breadcrumbStyles = {
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
-function Breadcrumb({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"nav"> & Overrides) {
+type BreadcrumbProps = useRender.ComponentProps<"nav"> & Overrides
+
+function Breadcrumb({ render, ref, style, xstyle, className, ...props }: BreadcrumbProps) {
   const sx = stylex.props(xstyle)
   return useRender({
     defaultTagName: "nav",
@@ -131,10 +125,10 @@ function BreadcrumbItem({
   })
 }
 
-type BreadcrumbLinkProps = useRender.ComponentProps<"a"> & { xstyle?: StyleXStyles }
+type BreadcrumbLinkProps = useRender.ComponentProps<"a"> & Overrides
 
-function BreadcrumbLink({ xstyle, className, render, ...props }: BreadcrumbLinkProps) {
-  const sx = stylex.props(styles.link, xstyle)
+function BreadcrumbLink({ xstyle, className, style, render, ...props }: BreadcrumbLinkProps) {
+  const sx = stylex.props(styles.link, states.rowFocusRing, xstyle)
   return useRender({
     defaultTagName: "a",
     render,
@@ -143,6 +137,7 @@ function BreadcrumbLink({ xstyle, className, render, ...props }: BreadcrumbLinkP
       ...sx,
       ...props,
       className: clsx(sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 }
@@ -239,4 +234,6 @@ export {
   BreadcrumbPage,
   BreadcrumbSeparator,
   breadcrumbStyles,
+  type BreadcrumbLinkProps,
+  type BreadcrumbProps,
 }

@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
-import type { Root } from "mdast"
+import type { List, ListItem, Root } from "mdast"
 import { frontmatter } from "fumadocs-core/content/md/frontmatter"
 import remarkDirective from "remark-directive"
 import remarkGfm from "remark-gfm"
@@ -23,6 +23,7 @@ import {
 import { docSections } from "../src/lib/doc-order"
 import { agentSkills, agentSkillsIndex, type AgentSkill } from "./agent-skills"
 import { remarkRegistrySource } from "./remark-registry-source"
+import { remarkLiteralDirectives } from "./remark-literal-directives"
 
 type Options = {
   siteUrl: string
@@ -56,10 +57,56 @@ const CALLOUT_LABELS: Record<string, string> = {
   success: "Success",
 }
 
+type TreeNode = Root["children"][number]
+
+const nameOf = (node: TreeNode) =>
+  node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement"
+    ? node.attributes.find(
+        (attribute) => attribute.type === "mdxJsxAttribute" && attribute.name === "name",
+      )?.value
+    : undefined
+
+function fileTree(children: TreeNode[]): List {
+  const entries = children.filter(
+    (child) =>
+      (child.type === "mdxJsxFlowElement" || child.type === "mdxJsxTextElement") &&
+      (child.name === "Folder" || child.name === "File"),
+  )
+  return {
+    type: "list",
+    ordered: false,
+    spread: false,
+    children: entries.map((entry) => {
+      const name = String(nameOf(entry) ?? "")
+      const folder = "name" in entry && entry.name === "Folder"
+      const label: TreeNode = {
+        type: "paragraph",
+        children: [{ type: "inlineCode", value: folder ? `${name}/` : name }],
+      }
+      const nested = folder && "children" in entry ? [fileTree(entry.children as TreeNode[])] : []
+      return {
+        type: "listItem",
+        spread: false,
+        children: [label, ...nested] as ListItem["children"],
+      }
+    }),
+  }
+}
+
 function remarkPlainMarkdown({ siteUrl }: { siteUrl: string }) {
   return (tree: Root) => {
     visit(tree, (node, index, parent) => {
       if (!parent || index === undefined) return
+
+      if (node.type === "mdxjsEsm") {
+        parent.children.splice(index, 1)
+        return index
+      }
+
+      if (node.type === "mdxJsxFlowElement" && node.name === "Files") {
+        parent.children[index] = fileTree(node.children)
+        return index
+      }
 
       if (node.type === "mdxJsxFlowElement" && node.name === "Steps") {
         parent.children[index] = {
@@ -192,6 +239,7 @@ export function docsMarkdown(options: Options): Plugin {
     .use(remarkMdx)
     .use(remarkGfm)
     .use(remarkDirective)
+    .use(remarkLiteralDirectives)
     .use(remarkRegistrySource, { importDemos: false })
     .use(remarkPlainMarkdown, { siteUrl })
     .use(remarkStringify, { bullet: "-", rule: "-" })

@@ -27,7 +27,7 @@ import { WarningCircleIcon } from "@phosphor-icons/react/dist/csr/WarningCircle"
 
 const styles = stylex.create({
   reasoning: { whiteSpace: "pre-wrap" },
-  error: { color: color.destructive },
+  error: { color: color.destructiveInk },
 })
 
 const reasoning =

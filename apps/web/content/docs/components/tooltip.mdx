@@ -186,6 +186,19 @@ A `delay` on the trigger is only read when the provider sets none.
 The popup is as wide as its text and wraps past `20rem`. Change the width
 through `xstyle`.
 
+The tooltip is inverted in light mode, a dark fill with light text. In dark mode
+an inverted tooltip would be near-white and glare, so it is a raised gray with
+the usual light text and a faint rim. The arrow takes the same fill.
+
+### tooltipStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key       | What it is                                                  |
+| --------- | ----------------------------------------------------------- |
+| `content` | The tooltip box: fill, text, shadow, type and transition    |
+| `arrow`   | The arrow square, before it is rotated and placed on a side |
+
 ### Data attributes
 
 | Attribute                                  | On          | Effect                                                       |

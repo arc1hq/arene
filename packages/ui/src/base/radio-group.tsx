@@ -8,7 +8,7 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { stateStyles } from "@ui/lib/state-styles"
-import { FieldStateContext } from "@ui/lib/field-state"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, radius, space } from "@ui/theme/tokens.stylex"
 
@@ -60,6 +60,7 @@ const radioGroupStyles = {
   indicator: styles.indicator,
   indicatorHidden: styles.indicatorHidden,
   choice: states.choice,
+  hover: states.choiceHover,
   checked: states.choiceChecked,
   disabled: states.disabled,
   invalid: states.invalidRing,
@@ -72,9 +73,9 @@ type StyleProps = {
 
 type StateOverrides = StyleProps & { style?: CSSProperties }
 
-type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className"> & StyleProps
+type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "style"> & StateOverrides
 
-function RadioGroup({ xstyle, className, ...props }: RadioGroupProps) {
+function RadioGroup({ xstyle, className, style, ...props }: RadioGroupProps) {
   const sx = stylex.props(styles.group, xstyle)
 
   return (
@@ -83,6 +84,7 @@ function RadioGroup({ xstyle, className, ...props }: RadioGroupProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -99,12 +101,9 @@ function RadioGroupItem({ xstyle, style, className, ...props }: RadioGroupItemPr
         (state) => [
           styles.item,
           states.choice,
+          !state.readOnly && states.choiceHover,
           states.focusRing,
-          (state.valid === false ||
-            fieldState?.valid === false ||
-            props["aria-invalid"] === true ||
-            props["aria-invalid"] === "true") &&
-            states.invalidRing,
+          isInvalid(props["aria-invalid"], state, fieldState) && states.invalidRing,
           state.checked && states.choiceChecked,
           state.disabled && states.disabled,
           xstyle,
@@ -124,4 +123,10 @@ function RadioGroupItem({ xstyle, style, className, ...props }: RadioGroupItemPr
   )
 }
 
-export { RadioGroup, RadioGroupItem, radioGroupStyles }
+export {
+  RadioGroup,
+  RadioGroupItem,
+  radioGroupStyles,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+}

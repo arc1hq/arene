@@ -86,6 +86,15 @@ Use `value` and `onValueChange` to control the number; an empty input produces `
 
 <ComponentPreview name="number-field-controlled" />
 
+## Size
+
+Set `size` on the root. The group and the input read it, so `size="sm"` gives
+a 28px frame with compact type. A `readOnly` number field keeps its value
+focusable, turns the steppers off and gives the frame the muted fill of a
+read-only [Input](/docs/components/input).
+
+<ComponentPreview name="number-field-size" />
+
 ## Disabled and invalid
 
 Set `disabled` or `invalid` on `Field`, or use `readOnly` on `NumberField` to keep the value fixed.
@@ -101,6 +110,12 @@ Use `required` and `allowOutOfRange` with [Form](/docs/components/form) to show 
 ## API reference
 
 Parts accept [Base UI Number Field props](https://base-ui.com/react/components/number-field), including `render`. Styled parts accept `xstyle`, `className`, and inline `style`.
+
+### NumberField
+
+| Prop   | Type                | Default     |
+| ------ | ------------------- | ----------- |
+| `size` | `"sm" \| "default"` | `"default"` |
 
 ### NumberFieldIncrement and NumberFieldDecrement
 
@@ -123,21 +138,22 @@ Use this input inside a [Toolbar](/docs/components/toolbar) to join its arrow na
 
 ### numberFieldStyles
 
-| Key                                        | What it is                                  |
-| ------------------------------------------ | ------------------------------------------- |
-| `root`                                     | Label and control layout                    |
-| `group`                                    | InputGroup padding and no wrapping          |
-| `input`                                    | Centered tabular numbers                    |
-| `inputBase`, `inputInGroup`                | Shared input styles                         |
-| `undim`                                    | Clears dimming already applied by the group |
-| `scrubArea`, `verticalScrub`, `inertScrub` | Drag area cursor states                     |
-| `cursor`                                   | Custom scrub cursor icon size               |
+| Key                                                | What it is                                         |
+| -------------------------------------------------- | -------------------------------------------------- |
+| `base`                                             | Label and control layout                           |
+| `group`                                            | InputGroup padding and no wrapping                 |
+| `input`                                            | A standalone input: field surface, tabular numbers |
+| `sizes`                                            | One namespace per `size`, shared with `Input`      |
+| `readOnly`, `invalid`, `disabled`                  | A standalone input's states, shared with `Input`   |
+| `scrubArea`, `scrubAreaVertical`, `scrubAreaInert` | Drag area cursor states                            |
+| `scrubAreaCursor`                                  | Custom scrub cursor icon size                      |
 
 ### Data attributes
 
 | Attribute                                                                                 | On                    | Effect             |
 | ----------------------------------------------------------------------------------------- | --------------------- | ------------------ |
 | `data-slot="number-field"`                                                                | root                  | Field anatomy      |
+| `data-size`                                                                               | root, input           | Reflects the size  |
 | `data-slot="number-field-group"`                                                          | group                 | Shared frame       |
 | `data-slot="number-field-input"`                                                          | input outside a group | Input anatomy      |
 | `data-slot="input-group-control"`                                                         | input inside a group  | Shared focus ring  |

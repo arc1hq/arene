@@ -102,7 +102,7 @@ Pass `render` to replace a part's element or compose it with another component.
 Every part wraps the Base UI `PreviewCard` part of the same name and accepts its
 props. See the
 [Base UI reference](https://base-ui.com/react/components/preview-card) for the
-full list. Each styled part also takes `xstyle` and `className`.
+full list. `HoverCardContent` also takes `xstyle`, `className` and `style`.
 
 ### HoverCard
 
@@ -133,6 +133,12 @@ full list. Each styled part also takes `xstyle` and `className`.
 The card is `16rem` wide and clamped to `--available-width`, so it narrows
 rather than overflowing a phone-width viewport. Change the width through
 `xstyle`.
+
+### hoverCardStyles
+
+| Key       | What it is                                                       |
+| --------- | ---------------------------------------------------------------- |
+| `content` | The card: `states.popupSurface`, width, padding, radius and type |
 
 ### Data attributes
 

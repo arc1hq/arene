@@ -5,3 +5,5 @@
 - `columnMeta` is TanStack's type-only slot on the feature set. It types `meta.label` and `meta.align` without augmenting TanStack's global `ColumnMeta` interface, which would change `meta` for every other table in the consumer's app.
 - The select column calls `toggleSelected(checked)` instead of `getToggleSelectedHandler()`. The handler reads `event.target.checked` from a native checkbox input, and Base UI's checkbox fires `onCheckedChange` from its own element, so there is no shift-click range selection.
 - The sort button's negative inline margin cancels the extra-small button's padding, so the label lines up with the cells under it. The block margin keeps the header row at the height of a plain label.
+- The page buttons use `focusableWhenDisabled` with `tabIndex={-1}` while disabled. Next and Last disable themselves on the last page while one has focus, and a natively disabled button dropped that focus to `<body>`.
+- Loading rows render one skeleton line per visible column, as many rows as the page shows (or the page size when it is empty), so the table keeps its height when data arrives.

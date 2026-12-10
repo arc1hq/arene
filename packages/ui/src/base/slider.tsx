@@ -6,14 +6,11 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 
-import { FieldStateContext } from "@ui/lib/field-state"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { useFocusVisible } from "@ui/lib/focus-visible"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, radius, shadow, space } from "@ui/theme/tokens.stylex"
-
-const thumbEdge = "oklch(0 0 0 / 8%)"
-const sliderThumbBg = `light-dark(${color.background}, ${color.foreground})`
 
 const styles = stylex.create({
   root: {
@@ -60,19 +57,16 @@ const styles = stylex.create({
     borderRadius: radius.full,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: thumbEdge,
-    backgroundColor: sliderThumbBg,
+    borderColor: {
+      default: color.thumbEdge,
+      "@media (hover: hover)": { default: color.thumbEdge, ":hover": color.thumbHoverEdge },
+    },
+    backgroundColor: color.thumbBg,
     backgroundImage: `linear-gradient(to bottom, transparent, ${color.thumbShade})`,
     backgroundOrigin: "border-box",
     outlineStyle: "none",
-    boxShadow: {
-      default: shadow.thumb,
-      ":hover": {
-        default: shadow.thumb,
-        "@media (hover: hover)": `${shadow.thumb}, ${shadow.ring}`,
-      },
-    },
-    transitionProperty: "box-shadow",
+    boxShadow: shadow.thumb,
+    transitionProperty: "border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
     "::after": {
@@ -85,8 +79,8 @@ const styles = stylex.create({
 })
 
 const sliderStyles = {
-  root: styles.root,
-  rootVertical: styles.rootVertical,
+  base: styles.root,
+  vertical: styles.rootVertical,
   control: styles.control,
   controlVertical: styles.controlVertical,
   disabled: states.disabled,
@@ -94,7 +88,7 @@ const sliderStyles = {
   trackVertical: styles.trackVertical,
   range: styles.range,
   thumb: styles.thumb,
-  thumbRing: styles.thumbRing,
+  thumbRing: [states.ring, styles.thumbRing],
 }
 
 type StateOverrides = { xstyle?: StyleXStyles; style?: CSSProperties; className?: string }
@@ -103,7 +97,8 @@ type SliderProps<Value extends number | readonly number[]> = Omit<
   SliderPrimitive.Root.Props<Value>,
   "className" | "style"
 > &
-  StateOverrides
+  StateOverrides &
+  Pick<SliderPrimitive.Thumb.Props, "getAriaLabel">
 
 function Slider<Value extends number | readonly number[]>({
   xstyle,
@@ -111,6 +106,7 @@ function Slider<Value extends number | readonly number[]>({
   className,
   value,
   defaultValue,
+  getAriaLabel,
   ...props
 }: SliderProps<Value>) {
   const count = Array.isArray(value)
@@ -152,7 +148,9 @@ function Slider<Value extends number | readonly number[]>({
           <SliderThumb
             key={index}
             index={index}
-            invalid={props["aria-invalid"] === true || props["aria-invalid"] === "true"}
+            invalid={isInvalid(props["aria-invalid"])}
+            aria-label={props["aria-label"]}
+            getAriaLabel={getAriaLabel}
           />
         ))}
       </SliderPrimitive.Control>
@@ -160,7 +158,12 @@ function Slider<Value extends number | readonly number[]>({
   )
 }
 
-function SliderThumb({ index, invalid }: { index: number; invalid: boolean }) {
+type SliderThumbProps = Pick<SliderPrimitive.Thumb.Props, "aria-label" | "getAriaLabel"> & {
+  index: number
+  invalid: boolean
+}
+
+function SliderThumb({ index, invalid, ...props }: SliderThumbProps) {
   const fieldState = use(FieldStateContext)
   const { focusVisible, setFocusVisible, focusProps } = useFocusVisible()
 
@@ -169,15 +172,19 @@ function SliderThumb({ index, invalid }: { index: number; invalid: boolean }) {
       data-slot="slider-thumb"
       data-focus-visible={focusVisible ? "" : undefined}
       index={index}
+      {...props}
       {...focusProps}
       onKeyDown={() => setFocusVisible(true)}
       {...stateStyles((state) => [
         styles.thumb,
         (state.valid === false || fieldState?.valid === false || invalid) && states.invalidRing,
-        (focusVisible || (state.dragging && state.activeThumbIndex === index)) && styles.thumbRing,
+        (focusVisible || (state.dragging && state.activeThumbIndex === index)) && [
+          states.ring,
+          styles.thumbRing,
+        ],
       ])}
     />
   )
 }
 
-export { Slider, sliderStyles }
+export { Slider, sliderStyles, type SliderProps }

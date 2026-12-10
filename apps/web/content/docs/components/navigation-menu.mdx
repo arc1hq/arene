@@ -180,10 +180,20 @@ viewport. The positioning props are forwarded to the positioner.
 | `closeDelay`    | `number`                                                             | `50`                                |
 | `orientation`   | `"horizontal" \| "vertical"`                                         | `"horizontal"`                      |
 | `side`          | `"top" \| "bottom" \| "left" \| "right"`                             | `"bottom"`, `"right"` when vertical |
-| `sideOffset`    | `number`                                                             | `8`                                 |
+| `sideOffset`    | `number`                                                             | `4`                                 |
 | `align`         | `"start" \| "center" \| "end"`                                       | `"start"`                           |
 | `alignOffset`   | `number`                                                             | `0`                                 |
 | `popupProps`    | `NavigationMenuPrimitive.Popup.Props & { xstyle, className, style }` | —                                   |
+
+### NavigationMenuTrigger
+
+| Prop       | Type      | Default |
+| ---------- | --------- | ------- |
+| `disabled` | `boolean` | `false` |
+
+A disabled trigger stays focusable, as Base UI keeps it in the tab order with
+`aria-disabled`, so it dims with the not-allowed cursor and drops its hover
+fill instead of turning inert.
 
 ### NavigationMenuLink
 
@@ -200,14 +210,16 @@ viewport. The positioning props are forwarded to the positioner.
 
 ### navigationMenuStyles
 
-| Key       | Description                                                                   |
-| --------- | ----------------------------------------------------------------------------- |
-| `trigger` | The trigger's box and the shared focus ring, for a link that sits beside them |
-| `link`    | The link's box and the same ring, for a control in a panel that is not a link |
+| Key               | Description                                                                   |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `trigger`         | The trigger's box and the shared focus ring, for a link that sits beside them |
+| `triggerDisabled` | The dimmed trigger that stays focusable                                       |
+| `link`            | The link's box and the same ring, for a control in a panel that is not a link |
 
-Each key pairs the part's own box with `states.focusRing` from
+Each key pairs the part's own box with `states.rowFocusRing` from
 `theme/states.ts`, so an element that uses one shows the same focus ring as the
-part it came from. The popup's fill and hairline ring are `states.popupSurface`
+part it came from. A trigger has no border, so its ring is the solid row ring
+rather than a control's halo. The popup's fill and hairline ring are `states.popupSurface`
 and the positioner's layer is `states.positioner`. Neither is in the map,
 because neither is a box you would put on an element of your own.
 

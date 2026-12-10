@@ -28,10 +28,15 @@ const styles = stylex.create({
   },
 })
 
+const hoverCardStyles = { content: [states.popupSurface, styles.content] }
+
 type Overrides = { xstyle?: StyleXStyles; className?: string }
+
 type StateOverrides = Overrides & { style?: CSSProperties }
 
-function HoverCard<Payload>(props: PreviewCardPrimitive.Root.Props<Payload>) {
+type HoverCardProps<Payload> = PreviewCardPrimitive.Root.Props<Payload>
+
+function HoverCard<Payload>(props: HoverCardProps<Payload>) {
   return <PreviewCardPrimitive.Root {...props} />
 }
 
@@ -73,6 +78,7 @@ function HoverCardContent({
                 states.transparent,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 popupSlide[state.side],
+              state.transitionStatus === "ending" && states.popupExit,
               xstyle,
             ],
             { className, style },
@@ -83,4 +89,11 @@ function HoverCardContent({
   )
 }
 
-export { HoverCard, HoverCardContent, HoverCardTrigger }
+export {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  hoverCardStyles,
+  type HoverCardContentProps,
+  type HoverCardProps,
+}

@@ -3,6 +3,7 @@
 import type { ComponentProps, CSSProperties } from "react"
 import {
   createContext,
+  isValidElement,
   use,
   useCallback,
   useEffect,
@@ -41,10 +42,7 @@ import {
   text,
 } from "@ui/theme/tokens.stylex"
 
-const sidebarForeground = "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))"
 const sidebarAccent = "light-dark(oklch(0.95 0 0), oklch(0.269 0 0))"
-const sidebarAccentForeground = "light-dark(oklch(0.205 0 0), oklch(0.985 0 0))"
-const sidebarBorder = "light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%))"
 
 const SIDEBAR_COOKIE_NAME = "arene-sidebar"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -58,6 +56,18 @@ type SidebarVariant = "sidebar" | "floating" | "inset"
 type SidebarCollapsible = "offcanvas" | "icon" | "none"
 type SidebarState = "expanded" | "collapsed"
 
+type SidebarLabels = {
+  toggle: string
+  sheetTitle: string
+  sheetDescription: string
+}
+
+const defaultSidebarLabels: SidebarLabels = {
+  toggle: "Toggle sidebar",
+  sheetTitle: "Sidebar",
+  sheetDescription: "Displays the mobile sidebar.",
+}
+
 type SidebarContextValue = {
   state: SidebarState
   open: boolean
@@ -70,6 +80,8 @@ type SidebarContextValue = {
   peeking: boolean
   setPeeking: (peeking: boolean) => void
   instant: boolean
+  panelId: string
+  labels: SidebarLabels
 }
 
 const SidebarContext = createContext<SidebarContextValue | null>(null)
@@ -100,7 +112,7 @@ const styles = stylex.create({
   wrapperInset: { backgroundColor: color.tray },
   root: {
     display: { default: "none", [breakpoints.md]: "block" },
-    color: sidebarForeground,
+    color: color.foreground,
   },
   gap: {
     position: "relative",
@@ -141,12 +153,12 @@ const styles = stylex.create({
   containerBorderRight: {
     borderRightWidth: 1,
     borderRightStyle: "solid",
-    borderRightColor: sidebarBorder,
+    borderRightColor: color.border,
   },
   containerBorderLeft: {
     borderLeftWidth: 1,
     borderLeftStyle: "solid",
-    borderLeftColor: sidebarBorder,
+    borderLeftColor: color.border,
   },
   inner: {
     display: "flex",
@@ -160,26 +172,36 @@ const styles = stylex.create({
     boxShadow: shadow.raised,
   },
   innerInset: { backgroundColor: color.transparent },
+  innerHidden: {
+    visibility: "hidden",
+    transitionProperty: "visibility",
+    transitionDuration: "0s",
+    transitionDelay: {
+      default: duration.panel,
+      "@media (prefers-reduced-motion: reduce)": "0s",
+    },
+  },
   none: {
     display: "flex",
     height: "100%",
     width: "var(--arene-sidebar-width)",
     flexDirection: "column",
     backgroundColor: color.sidebar,
-    color: sidebarForeground,
+    color: color.foreground,
   },
   sheet: {
     width: "18rem",
     padding: 0,
     gap: 0,
     backgroundColor: color.sidebar,
-    color: sidebarForeground,
+    color: color.foreground,
     "--arene-sidebar-width": "18rem",
   },
   sheetBody: { display: "flex", height: "100%", width: "100%", flexDirection: "column" },
   rail: {
     position: "absolute",
     insetBlock: 0,
+    visibility: "visible",
     zIndex: layer.sticky,
     display: { default: "none", [breakpoints.sm]: "flex" },
     width: space.s4,
@@ -196,7 +218,7 @@ const styles = stylex.create({
       insetBlock: 0,
       left: "50%",
       width: 2,
-      backgroundColor: { default: null, ":hover": sidebarBorder },
+      backgroundColor: { default: null, ":hover": color.border },
     },
   },
   railLeft: { right: `calc(-1 * ${space.s4})`, cursor: "w-resize" },
@@ -227,7 +249,7 @@ const styles = stylex.create({
   },
   insetVariantCollapsed: { marginInlineStart: { default: null, [breakpoints.md]: space.s2 } },
   input: { backgroundColor: { default: color.background, ":disabled": color.inputDisabledBg } },
-  separator: { marginInline: space.s2, width: "auto", backgroundColor: sidebarBorder },
+  separator: { marginInline: space.s2, width: "auto", backgroundColor: color.border },
   contentIcon: { overflow: "hidden" },
   group: { position: "relative", width: "100%" },
   groupLabel: {
@@ -240,7 +262,7 @@ const styles = stylex.create({
     fontSize: text.xs,
     lineHeight: leading.xs,
     fontWeight: 500,
-    color: `color-mix(in oklab, ${sidebarForeground} 70%, transparent)`,
+    color: `color-mix(in oklab, ${color.foreground} 70%, transparent)`,
     transitionProperty: "margin, opacity",
     transitionDuration: {
       default: duration.panel,
@@ -253,7 +275,7 @@ const styles = stylex.create({
   groupAction: {
     position: "absolute",
     top: space.s3_5,
-    right: space.s3,
+    insetInlineEnd: space.s3,
     display: "flex",
     aspectRatio: "1",
     width: space.s5,
@@ -261,7 +283,7 @@ const styles = stylex.create({
     justifyContent: "center",
     borderRadius: radius.md,
     padding: 0,
-    color: { default: sidebarForeground, ":hover": sidebarAccentForeground },
+    color: { default: color.foreground, ":hover": color.secondaryForeground },
     backgroundColor: { default: null, ":hover": color.itemHighlightBg },
     transitionProperty: "color, background-color, box-shadow",
     transitionDuration: duration.color,
@@ -270,8 +292,7 @@ const styles = stylex.create({
     "::after": {
       content: "''",
       position: "absolute",
-      inset: `calc(-1 * ${space.s2})`,
-      display: { default: "block", [breakpoints.md]: "none" },
+      inset: { default: `calc(-1 * ${space.s2})`, [breakpoints.md]: `calc(-1 * ${space.s0_5})` },
     },
   },
   groupContent: { width: "100%", fontSize: text.sm, lineHeight: leading.sm },
@@ -285,7 +306,7 @@ const styles = stylex.create({
     overflow: "hidden",
     borderRadius: radius.md,
     padding: space.s2,
-    textAlign: "left",
+    textAlign: "start",
     fontSize: text.sm,
     lineHeight: leading.sm,
     backgroundColor: {
@@ -295,8 +316,8 @@ const styles = stylex.create({
     },
     color: {
       default: null,
-      ":hover": sidebarAccentForeground,
-      ":active": sidebarAccentForeground,
+      ":hover": color.secondaryForeground,
+      ":active": color.secondaryForeground,
     },
     transitionProperty: "width, height, padding, color, background-color, box-shadow",
     transitionDuration: {
@@ -304,15 +325,13 @@ const styles = stylex.create({
       "@media (prefers-reduced-motion: reduce)": "0s",
     },
     transitionTimingFunction: ease.standard,
-    pointerEvents: { default: null, ":disabled": "none" },
-    opacity: { default: 1, ":disabled": 0.5 },
     "--arene-icon-size": space.s4,
     "--arene-menu-open-bg": color.itemHighlightBg,
-    "--arene-menu-open-fg": sidebarAccentForeground,
+    "--arene-menu-open-fg": color.secondaryForeground,
   },
   rowActive: {
     backgroundColor: sidebarAccent,
-    color: sidebarAccentForeground,
+    color: color.secondaryForeground,
   },
   rowActiveLabel: {
     WebkitTextStrokeWidth: "0.3px",
@@ -326,7 +345,7 @@ const styles = stylex.create({
   menuButtonIconLg: { padding: 0 },
   menuAction: {
     position: "absolute",
-    right: space.s1,
+    insetInlineEnd: space.s1,
     display: "flex",
     aspectRatio: "1",
     width: space.s5,
@@ -335,9 +354,9 @@ const styles = stylex.create({
     borderRadius: radius.md,
     padding: 0,
     color: {
-      default: sidebarForeground,
-      ":hover": sidebarAccentForeground,
-      [stylex.when.ancestor(":hover", sidebarMenuItem)]: sidebarAccentForeground,
+      default: color.foreground,
+      ":hover": color.secondaryForeground,
+      [stylex.when.ancestor(":hover", sidebarMenuItem)]: color.secondaryForeground,
     },
     backgroundColor: { default: null, ":hover": color.itemHighlightBg },
     transitionProperty: "color, background-color, box-shadow, opacity",
@@ -347,8 +366,7 @@ const styles = stylex.create({
     "::after": {
       content: "''",
       position: "absolute",
-      inset: `calc(-1 * ${space.s2})`,
-      display: { default: "block", [breakpoints.md]: "none" },
+      inset: { default: `calc(-1 * ${space.s2})`, [breakpoints.md]: `calc(-1 * ${space.s0_5})` },
     },
   },
   menuActionShowOnHover: {
@@ -364,7 +382,7 @@ const styles = stylex.create({
   menuBadge: {
     pointerEvents: "none",
     position: "absolute",
-    right: space.s1,
+    insetInlineEnd: space.s1,
     display: "flex",
     height: space.s5,
     minWidth: space.s5,
@@ -378,8 +396,8 @@ const styles = stylex.create({
     fontWeight: 500,
     fontVariantNumeric: "tabular-nums",
     color: {
-      default: sidebarForeground,
-      [stylex.when.ancestor(":hover", sidebarMenuItem)]: sidebarAccentForeground,
+      default: color.foreground,
+      [stylex.when.ancestor(":hover", sidebarMenuItem)]: color.secondaryForeground,
     },
   },
   menuSkeleton: {
@@ -399,9 +417,9 @@ const styles = stylex.create({
     transform: "translateX(1px)",
     flexDirection: "column",
     gap: space.s1,
-    borderLeftWidth: 1,
-    borderLeftStyle: "solid",
-    borderLeftColor: sidebarBorder,
+    borderInlineStartWidth: 1,
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: color.border,
     paddingInline: space.s2_5,
     paddingBlock: space.s0_5,
   },
@@ -417,9 +435,9 @@ const styles = stylex.create({
     borderRadius: radius.md,
     paddingInline: space.s2,
     color: {
-      default: sidebarForeground,
-      ":hover": sidebarAccentForeground,
-      ":active": sidebarAccentForeground,
+      default: color.foreground,
+      ":hover": color.secondaryForeground,
+      ":active": color.secondaryForeground,
     },
     backgroundColor: {
       default: null,
@@ -429,8 +447,6 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    pointerEvents: { default: null, ":disabled": "none" },
-    opacity: { default: 1, ":disabled": 0.5 },
     "--arene-icon-size": space.s4,
   },
   truncate: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
@@ -446,7 +462,7 @@ const menuButtonVariants = stylex.create({
       ":active": color.itemHighlightBg,
     },
     boxShadow: {
-      default: `0 0 0 1px ${sidebarBorder}`,
+      default: `0 0 0 1px ${color.border}`,
       ":hover": `0 0 0 1px ${sidebarAccent}`,
       ":focus-visible": shadow.rowRing,
     },
@@ -498,6 +514,28 @@ function useIsMobile() {
   )
 }
 
+function isEditable(target: EventTarget | null) {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || target.closest("input, textarea, select") !== null)
+  )
+}
+
+function rendersLink(render: unknown) {
+  return render !== undefined && !(isValidElement(render) && render.type === "button")
+}
+
+function disabledStyle(props: {
+  disabled?: boolean
+  "aria-disabled"?: boolean | "true" | "false"
+}) {
+  if (props.disabled) return states.disabled
+  if (props["aria-disabled"] === true || props["aria-disabled"] === "true") {
+    return states.disabledFocusable
+  }
+  return null
+}
+
 function useSidebar() {
   const context = use(SidebarContext)
   if (!context) {
@@ -512,6 +550,7 @@ type SidebarProviderProps = useRender.ComponentProps<"div"> &
     open?: boolean
     onOpenChange?: (open: boolean) => void
     variant?: SidebarVariant
+    labels?: Partial<SidebarLabels>
   }
 
 function SidebarProvider({
@@ -522,12 +561,15 @@ function SidebarProvider({
   open: openProp,
   onOpenChange: setOpenProp,
   variant = "sidebar",
+  labels: labelsProp,
   xstyle,
   className,
   children,
   ...props
 }: SidebarProviderProps) {
   const isMobile = useIsMobile()
+  const panelId = useId()
+  const labels = useMemo(() => ({ ...defaultSidebarLabels, ...labelsProp }), [labelsProp])
   const [openMobile, setOpenMobile] = useState(false)
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
@@ -586,7 +628,11 @@ function SidebarProvider({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
+      if (
+        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+        (event.metaKey || event.ctrlKey) &&
+        !isEditable(event.target)
+      ) {
         event.preventDefault()
         toggleSidebar()
       } else if (event.key === "Escape") {
@@ -613,6 +659,8 @@ function SidebarProvider({
       peeking,
       setPeeking,
       instant,
+      panelId,
+      labels,
     }),
     [
       state,
@@ -625,6 +673,8 @@ function SidebarProvider({
       peeking,
       setPeeking,
       instant,
+      panelId,
+      labels,
     ],
   )
 
@@ -667,8 +717,18 @@ function Sidebar({
   onPointerLeave,
   ...props
 }: SidebarProps) {
-  const { isMobile, state, openMobile, setOpenMobile, variant, peeking, setPeeking, instant } =
-    useSidebar()
+  const {
+    isMobile,
+    state,
+    openMobile,
+    setOpenMobile,
+    variant,
+    peeking,
+    setPeeking,
+    instant,
+    panelId,
+    labels,
+  } = useSidebar()
 
   if (collapsible === "none") {
     const sx = stylex.props(styles.none, xstyle)
@@ -694,6 +754,7 @@ function Sidebar({
       <SidebarPanelContext value={{ side, collapsible, iconMode: false }}>
         <Sheet open={openMobile} onOpenChange={setOpenMobile}>
           <SheetContent
+            id={panelId}
             data-sidebar="sidebar"
             data-mobile=""
             data-side={side}
@@ -705,8 +766,8 @@ function Sidebar({
             {...props}
           >
             <SheetHeader xstyle={states.srOnly}>
-              <SheetTitle>Sidebar</SheetTitle>
-              <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+              <SheetTitle>{labels.sheetTitle}</SheetTitle>
+              <SheetDescription>{labels.sheetDescription}</SheetDescription>
             </SheetHeader>
             <div {...stylex.props(styles.sheetBody)}>{children}</div>
           </SheetContent>
@@ -755,6 +816,7 @@ function Sidebar({
           )}
         />
         <SidebarPanel
+          id={panelId}
           data-slot="sidebar-container"
           data-side={side}
           {...sx}
@@ -777,6 +839,7 @@ function Sidebar({
               styles.inner,
               variant === "floating" && styles.innerFloating,
               variant === "inset" && styles.innerInset,
+              offcanvas && !peek && styles.innerHidden,
             )}
           >
             {children}
@@ -802,7 +865,7 @@ function SidebarTrigger({
   peek = false,
   ...props
 }: SidebarTriggerProps) {
-  const { toggleSidebar, open, isMobile, setPeeking } = useSidebar()
+  const { toggleSidebar, open, openMobile, isMobile, setPeeking, panelId, labels } = useSidebar()
   const peeks = peek && !open && !isMobile
 
   return (
@@ -810,7 +873,9 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
-      aria-label="Toggle sidebar"
+      aria-label={labels.toggle}
+      aria-expanded={isMobile ? openMobile : open}
+      aria-controls={panelId}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
@@ -838,7 +903,7 @@ function SidebarRail({
   className,
   ...props
 }: useRender.ComponentProps<"button"> & Overrides) {
-  const { toggleSidebar, state } = useSidebar()
+  const { toggleSidebar, state, labels } = useSidebar()
   const { side, collapsible } = use(SidebarPanelContext)
   const collapsed = state === "collapsed"
   const offcanvas = collapsed && collapsible === "offcanvas"
@@ -859,10 +924,10 @@ function SidebarRail({
     props: {
       type: "button",
       "data-slot": "sidebar-rail",
-      "aria-label": "Toggle sidebar",
+      "aria-label": labels.toggle,
       tabIndex: -1,
       onClick: toggleSidebar,
-      title: "Toggle sidebar",
+      title: labels.toggle,
       ...sx,
       ...props,
       className: clsx(sx.className, className),
@@ -975,7 +1040,7 @@ function SidebarGroup({
 
 type SidebarGroupLabelProps = useRender.ComponentProps<"div"> & { xstyle?: StyleXStyles }
 
-function SidebarGroupLabel({ xstyle, className, render, ...props }: SidebarGroupLabelProps) {
+function SidebarGroupLabel({ xstyle, className, style, render, ...props }: SidebarGroupLabelProps) {
   const { iconMode } = use(SidebarPanelContext)
   const sx = stylex.props(
     styles.groupLabel,
@@ -992,13 +1057,20 @@ function SidebarGroupLabel({ xstyle, className, render, ...props }: SidebarGroup
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 }
 
 type SidebarGroupActionProps = useRender.ComponentProps<"button"> & { xstyle?: StyleXStyles }
 
-function SidebarGroupAction({ xstyle, className, render, ...props }: SidebarGroupActionProps) {
+function SidebarGroupAction({
+  xstyle,
+  className,
+  style,
+  render,
+  ...props
+}: SidebarGroupActionProps) {
   const { iconMode } = use(SidebarPanelContext)
   const sx = stylex.props(
     styles.groupAction,
@@ -1016,6 +1088,7 @@ function SidebarGroupAction({ xstyle, className, render, ...props }: SidebarGrou
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 }
@@ -1111,6 +1184,7 @@ function SidebarMenuButton({
   tooltip,
   xstyle,
   className,
+  style,
   ...props
 }: SidebarMenuButtonProps) {
   const { isMobile, state } = useSidebar()
@@ -1128,6 +1202,7 @@ function SidebarMenuButton({
     menuButtonSizes[size] ?? menuButtonSizes.default,
     isActive && styles.rowActive,
     isActive && styles.rowActiveLabel,
+    disabledStyle(props),
     item?.hasAction && !iconMode && styles.menuButtonWithAction,
     item?.hasBadge && !iconMode && styles.menuButtonWithBadge,
     iconMode && styles.menuButtonIcon,
@@ -1154,9 +1229,11 @@ function SidebarMenuButton({
       "data-sidebar": "menu-button",
       "data-variant": variant,
       "data-size": size,
+      "aria-current": isActive && rendersLink(render) ? "page" : undefined,
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 
@@ -1182,6 +1259,7 @@ type SidebarMenuActionProps = useRender.ComponentProps<"button"> & {
 function SidebarMenuAction({
   xstyle,
   className,
+  style,
   render,
   showOnHover = false,
   ...props
@@ -1214,6 +1292,7 @@ function SidebarMenuAction({
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 }
@@ -1368,6 +1447,7 @@ function SidebarMenuSubButton({
   isActive = false,
   xstyle,
   className,
+  style,
   ...props
 }: SidebarMenuSubButtonProps) {
   const { iconMode } = use(SidebarPanelContext)
@@ -1376,6 +1456,7 @@ function SidebarMenuSubButton({
     states.rowFocusRing,
     menuSubButtonSizes[size] ?? menuSubButtonSizes.md,
     isActive && styles.rowActive,
+    disabledStyle(props),
     iconMode && styles.hidden,
     xstyle,
   )
@@ -1388,9 +1469,11 @@ function SidebarMenuSubButton({
     props: {
       "data-slot": "sidebar-menu-sub-button",
       "data-size": size,
+      "aria-current": isActive ? "page" : undefined,
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 }
@@ -1419,12 +1502,24 @@ export {
   SidebarRail,
   SidebarSeparator,
   SidebarTrigger,
+  defaultSidebarLabels,
   sidebarStyles,
   useSidebar,
   type SidebarCollapsible,
+  type SidebarGroupActionProps,
+  type SidebarGroupLabelProps,
+  type SidebarInsetProps,
+  type SidebarLabels,
+  type SidebarMenuActionProps,
+  type SidebarMenuButtonProps,
   type SidebarMenuButtonSize,
   type SidebarMenuButtonVariant,
+  type SidebarMenuSkeletonProps,
+  type SidebarMenuSubButtonProps,
   type SidebarMenuSubButtonSize,
+  type SidebarProps,
+  type SidebarProviderProps,
   type SidebarSide,
+  type SidebarTriggerProps,
   type SidebarVariant,
 }

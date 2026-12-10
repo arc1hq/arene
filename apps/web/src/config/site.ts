@@ -34,6 +34,8 @@ export const llmsTxtPath = "/llms.txt"
 export const homeMarkdownPath = "/index.md"
 export const llmsFullTxtPath = "/llms-full.txt"
 
+export const changelogFeedPath = "/changelog.xml"
+
 export type NavItem = {
   label: string
   to?: "/docs" | "/changelog"
@@ -59,6 +61,7 @@ export const registryNamespace = "@arene"
 export const registryDir = "/r"
 export const registryItemPath = (name: string) => `${registryDir}/${name}.json`
 export const registryInitItem = "init"
+export const registryTokensPath = `${registryDir}/tokens.json`
 
 export const installMethods = [
   { value: "command", label: "Command" },

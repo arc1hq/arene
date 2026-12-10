@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { installationPath, registryNamespace, type InstallMethod } from "../src/config/site"
+import { formatReleaseDate } from "../src/lib/changelog"
 import { toConsumerSource } from "./consumer-source"
 import { clear, walk, type Attribute, type Node } from "./mdx-tree"
 import { recordEmbed } from "./embedded-sources"
@@ -141,6 +142,13 @@ const text = (value: string): Node => ({ type: "text", value })
 
 const link = (url: string, label: string): Node => ({ type: "link", url, children: [text(label)] })
 
+const time = (date: string): Node => ({
+  type: "mdxJsxTextElement",
+  name: "time",
+  attributes: [{ type: "mdxJsxAttribute", name: "dateTime", value: date }],
+  children: [text(formatReleaseDate(date))],
+})
+
 function listed(nodes: Node[]) {
   return nodes.flatMap((node, index) => {
     if (index === 0) return [node]
@@ -226,6 +234,7 @@ function expandInstall(node: Node, registry: Registry, file: File) {
   }
 
   const links = added.map((component) => link(`/docs/${component.slug}`, component.title))
+  const updated = item.meta?.updated
   const note: Node = {
     type: "paragraph",
     children: [
@@ -233,6 +242,7 @@ function expandInstall(node: Node, registry: Registry, file: File) {
       link(installationPath, "arene setup"),
       text(" first."),
       ...(links.length > 0 ? [text(" Also adds "), ...listed(links), text(".")] : []),
+      ...(updated ? [text(" Updated "), time(updated), text(".")] : []),
     ],
   }
 

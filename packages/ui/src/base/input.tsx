@@ -8,11 +8,9 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
-import { FieldStateContext } from "@ui/lib/field-state"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
-
-const InputGroupContext = createContext<{ disabled: boolean; invalid: boolean } | null>(null)
 
 const styles = stylex.create({
   base: {
@@ -30,8 +28,6 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    opacity: { default: 1, ":disabled": 0.5 },
-    pointerEvents: { default: null, ":disabled": "none" },
     "::placeholder": { color: color.mutedForeground },
     "::file-selector-button": {
       height: space.s6,
@@ -52,23 +48,48 @@ const styles = stylex.create({
     borderRadius: 0,
     backgroundColor: { default: color.transparent, ":disabled": color.transparent },
     boxShadow: { default: "none", ":focus-visible": "none" },
-    opacity: { default: 1, ":disabled": 1 },
+    opacity: 1,
+  },
+  inGroupSm: { height: `calc(${space.s7} - 2px)` },
+})
+
+const sizes = stylex.create({
+  default: { height: space.s8 },
+  sm: {
+    height: space.s7,
+    borderRadius: radius.md,
+    fontSize: { default: text.base, [breakpoints.md]: text.compact },
+    lineHeight: { default: leading.base, [breakpoints.md]: leading.compact },
   },
 })
 
+type InputSize = keyof typeof sizes
+
+const InputGroupContext = createContext<{
+  disabled: boolean
+  invalid: boolean
+  size?: InputSize
+} | null>(null)
+
 const inputStyles = {
   base: [styles.base, states.focusRing, states.fieldSurface],
+  sizes,
+  readOnly: states.fieldReadOnly,
   invalid: states.invalidRing,
+  disabled: states.disabled,
   inGroup: styles.inGroup,
+  inGroupSizes: { default: null, sm: styles.inGroupSm },
 }
 
-type InputProps = Omit<InputPrimitive.Props, "className" | "style"> & {
+type InputProps = Omit<InputPrimitive.Props, "className" | "style" | "size"> & {
+  size?: InputSize
   style?: CSSProperties
   xstyle?: StyleXStyles
   className?: string
 }
 
 function Input({
+  size: sizeProp = "default",
   disabled,
   "aria-invalid": ariaInvalid,
   xstyle,
@@ -78,24 +99,26 @@ function Input({
 }: InputProps) {
   const fieldState = use(FieldStateContext)
   const group = use(InputGroupContext)
-  const invalid = group?.invalid || (ariaInvalid != null && ariaInvalid !== false)
+  const size = group?.size ?? sizeProp
 
   return (
     <InputPrimitive
       data-slot={group ? "input-group-control" : "input"}
+      data-size={size}
       {...props}
       disabled={group?.disabled || disabled}
-      aria-invalid={invalid || undefined}
+      aria-invalid={group?.invalid || isInvalid(ariaInvalid) || undefined}
       {...stateStyles(
         (state) => [
           styles.base,
           states.focusRing,
           states.fieldSurface,
-          (state.valid === false || fieldState?.valid === false || invalid) &&
-            !group &&
-            states.invalidRing,
+          sizes[size],
+          props.readOnly && !group && states.fieldReadOnly,
+          !group && isInvalid(ariaInvalid, state, fieldState) && states.invalidRing,
           state.disabled && !group && states.disabled,
           group && styles.inGroup,
+          group && size === "sm" && styles.inGroupSm,
           xstyle,
         ],
         { className, style },
@@ -104,4 +127,4 @@ function Input({
   )
 }
 
-export { Input, InputGroupContext, inputStyles }
+export { Input, InputGroupContext, inputStyles, type InputProps, type InputSize }

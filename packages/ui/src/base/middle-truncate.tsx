@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type FocusEvent,
   type MouseEvent,
   type PointerEvent,
 } from "react"
@@ -383,6 +384,7 @@ function MiddleTruncate({
   className,
   style,
   onPointerEnter,
+  onFocus,
   onMouseDown,
   ...props
 }: MiddleTruncateProps) {
@@ -414,6 +416,10 @@ function MiddleTruncate({
       style: { ...sx.style, ...style },
       onPointerEnter: (event: PointerEvent<HTMLSpanElement>) => {
         onPointerEnter?.(event)
+        setClipped(isClipped(event.currentTarget))
+      },
+      onFocus: (event: FocusEvent<HTMLSpanElement>) => {
+        onFocus?.(event)
         setClipped(isClipped(event.currentTarget))
       },
       onMouseDown: (event: MouseEvent<HTMLSpanElement>) => {

@@ -160,7 +160,7 @@ test("an annotated block keeps a space-separated class list", async () => {
   assert.ok(hasClass(pre, "highlights"))
   assert.ok(hasClass(pre, "has-highlighted"))
   assert.doesNotMatch(html, /class="[^"]*,/)
-  assert.ok(hasClass(pre, "github-light") && hasClass(pre, "github-dark"))
+  assert.ok(hasClass(pre, "github-light-default") && hasClass(pre, "github-dark-default"))
   assert.ok(!hasClass(pre, "GitHub") && !hasClass(pre, "Dark"))
 })
 
@@ -184,7 +184,7 @@ test("an indented JSX annotation highlights the next line and leaves no blank ro
   assert.ok(lines.every((line) => text(line).trim() !== ""))
 })
 
-test("the two theme colours that miss AA are replaced", async () => {
+test("comments and keywords take the GitHub default colours", async () => {
   const { html } = await compile(fence("ts", "const a = 1 // note"))
   assert.match(html, /--hls-light:#cf222e/i)
   assert.match(html, /--hls-dark:#8b949e/i)

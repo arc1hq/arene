@@ -9,7 +9,16 @@ const styles = stylex.create({
 })
 
 function BareDisabled() {
-  return <Slider defaultValue={[50]} max={100} step={1} disabled xstyle={styles.slider} />
+  return (
+    <Slider
+      aria-label="Volume"
+      defaultValue={[50]}
+      max={100}
+      step={1}
+      disabled
+      xstyle={styles.slider}
+    />
+  )
 }
 
 export default function DisabledExample() {

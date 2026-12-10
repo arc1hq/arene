@@ -10,85 +10,31 @@ import { clsx } from "clsx"
 import { XIcon } from "@phosphor-icons/react/dist/csr/X"
 
 import { Button } from "@ui/base/button"
+import { modalExits, modalStyles } from "@ui/lib/modal-styles"
 import { stateStyles } from "@ui/lib/state-styles"
-import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
-import {
-  color,
-  duration,
-  ease,
-  layer,
-  leading,
-  radius,
-  shadow,
-  space,
-  text,
-  width,
-} from "@ui/theme/tokens.stylex"
+import { width } from "@ui/theme/tokens.stylex"
 
-const styles = stylex.create({
-  overlay: {
-    position: "fixed",
-    inset: 0,
-    zIndex: layer.popup,
-    backgroundColor: color.overlay,
-    backdropFilter: "blur(2px)",
-    transitionProperty: "opacity",
-    transitionDuration: {
-      default: duration.modal,
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
-    transitionTimingFunction: ease.standard,
-  },
-  viewport: {
-    position: "fixed",
-    inset: 0,
-    zIndex: layer.popup,
-    display: "grid",
-    alignItems: "safe center",
-    justifyItems: "center",
-    overflow: "auto",
-    padding: space.s4,
-  },
-  content: {
-    position: "relative",
-    display: "grid",
-    gap: space.s4,
-    width: "100%",
-    maxWidth: width.sm,
-    borderRadius: radius.xl,
-    padding: space.s5,
-    boxShadow: shadow.popupLifted,
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    transitionProperty: "opacity, transform",
-    transitionDuration: {
-      default: duration.modal,
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
-    transitionTimingFunction: ease.standard,
-  },
-  close: { position: "absolute", insetBlockStart: space.s3_5, insetInlineEnd: space.s3_5 },
-  header: { display: "grid", rowGap: space.s1 },
-  footer: {
-    display: "flex",
-    flexDirection: { default: "column-reverse", [breakpoints.md]: "row" },
-    justifyContent: { default: null, [breakpoints.md]: "flex-end" },
-    gap: space.s2,
-    marginInline: `calc(-1 * ${space.s5})`,
-    marginBlockStart: `calc(${space.s1} - ${radius.xl})`,
-    marginBlockEnd: `calc(-1 * ${space.s5})`,
-    borderEndStartRadius: radius.xl,
-    borderEndEndRadius: radius.xl,
-  },
-  title: { fontSize: text.base, lineHeight: leading.base, fontWeight: 500 },
-  description: { color: color.mutedForeground },
+const sizes = stylex.create({
+  sm: { maxWidth: width.xs },
+  default: { maxWidth: width.sm },
+  lg: { maxWidth: width.lg },
+  xl: { maxWidth: width.xl3 },
 })
 
-type Overrides = { xstyle?: StyleXStyles; className?: string }
-type StateOverrides = Overrides & { style?: CSSProperties }
+const dialogStyles = { base: [states.popupSurface, modalStyles.content], sizes }
 
-function Dialog<Payload>(props: DialogPrimitive.Root.Props<Payload>) {
+type DialogSize = keyof typeof sizes
+
+type DialogLabels = { close: string }
+
+const defaultDialogLabels: DialogLabels = { close: "Close" }
+
+type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
+
+type DialogProps<Payload = unknown> = DialogPrimitive.Root.Props<Payload>
+
+function Dialog<Payload>(props: DialogProps<Payload>) {
   return <DialogPrimitive.Root {...props} />
 }
 
@@ -104,8 +50,7 @@ function DialogClose(props: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
-type DialogOverlayProps = Omit<DialogPrimitive.Backdrop.Props, "className" | "style"> &
-  StateOverrides
+type DialogOverlayProps = Omit<DialogPrimitive.Backdrop.Props, "className" | "style"> & Overrides
 
 function DialogOverlay({ xstyle, className, style, ...props }: DialogOverlayProps) {
   return (
@@ -114,9 +59,10 @@ function DialogOverlay({ xstyle, className, style, ...props }: DialogOverlayProp
       {...props}
       {...stateStyles(
         (state) => [
-          styles.overlay,
+          modalStyles.overlay,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
             states.transparent,
+          state.transitionStatus === "ending" && modalExits.modal,
           xstyle,
         ],
         { className, style },
@@ -125,23 +71,26 @@ function DialogOverlay({ xstyle, className, style, ...props }: DialogOverlayProp
   )
 }
 
-type DialogViewportProps = Omit<DialogPrimitive.Viewport.Props, "className"> & Overrides
+type DialogViewportProps = Omit<DialogPrimitive.Viewport.Props, "className" | "style"> & Overrides
 
-function DialogViewport({ xstyle, className, ...props }: DialogViewportProps) {
-  const sx = stylex.props(styles.viewport, xstyle)
+function DialogViewport({ xstyle, className, style, ...props }: DialogViewportProps) {
+  const sx = stylex.props(modalStyles.viewport, xstyle)
   return (
     <DialogPrimitive.Viewport
       data-slot="dialog-viewport"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
 type DialogContentProps = Omit<DialogPrimitive.Popup.Props, "className" | "style"> &
-  StateOverrides & {
+  Overrides & {
+    size?: DialogSize
     showCloseButton?: boolean
+    labels?: Partial<DialogLabels>
     overlayProps?: DialogOverlayProps
     viewportProps?: DialogViewportProps
   }
@@ -151,24 +100,30 @@ function DialogContent({
   className,
   style,
   children,
+  size = "default",
   showCloseButton = true,
+  labels,
   overlayProps,
   viewportProps,
   ...props
 }: DialogContentProps) {
+  const { close } = { ...defaultDialogLabels, ...labels }
   return (
     <DialogPortal>
       <DialogOverlay {...overlayProps} />
       <DialogViewport {...viewportProps}>
         <DialogPrimitive.Popup
           data-slot="dialog-content"
+          data-size={size}
           {...props}
           {...stateStyles(
             (state) => [
               states.popupSurface,
-              styles.content,
+              modalStyles.content,
+              sizes[size],
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 states.popupTransparent,
+              state.transitionStatus === "ending" && modalExits.modal,
               xstyle,
             ],
             { className, style },
@@ -177,8 +132,8 @@ function DialogContent({
           {children}
           {showCloseButton && (
             <DialogClose
-              render={<Button variant="ghost" size="icon-sm" xstyle={styles.close} />}
-              aria-label="Close"
+              render={<Button variant="ghost" size="icon-sm" xstyle={modalStyles.close} />}
+              aria-label={close}
             >
               <XIcon aria-hidden="true" />
             </DialogClose>
@@ -189,15 +144,10 @@ function DialogContent({
   )
 }
 
-function DialogHeader({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
-  const sx = stylex.props(styles.header, xstyle)
+type DialogHeaderProps = useRender.ComponentProps<"div"> & Overrides
+
+function DialogHeader({ render, ref, style, xstyle, className, ...props }: DialogHeaderProps) {
+  const sx = stylex.props(modalStyles.header, xstyle)
   return useRender({
     defaultTagName: "div",
     render,
@@ -212,7 +162,8 @@ function DialogHeader({
   })
 }
 
-type DialogFooterProps = useRender.ComponentProps<"div"> & Overrides & { showCloseButton?: boolean }
+type DialogFooterProps = useRender.ComponentProps<"div"> &
+  Overrides & { showCloseButton?: boolean; labels?: Partial<DialogLabels> }
 
 function DialogFooter({
   render,
@@ -222,9 +173,11 @@ function DialogFooter({
   className,
   children,
   showCloseButton = false,
+  labels,
   ...props
 }: DialogFooterProps) {
-  const sx = stylex.props(states.trayFooter, styles.footer, xstyle)
+  const { close } = { ...defaultDialogLabels, ...labels }
+  const sx = stylex.props(states.trayFooter, modalStyles.footer, xstyle)
   return useRender({
     defaultTagName: "div",
     render,
@@ -239,7 +192,7 @@ function DialogFooter({
         <>
           {children}
           {showCloseButton && (
-            <DialogClose render={<Button variant="outline" />}>Close</DialogClose>
+            <DialogClose render={<Button variant="outline" />}>{close}</DialogClose>
           )}
         </>
       ),
@@ -247,30 +200,33 @@ function DialogFooter({
   })
 }
 
-function DialogTitle({ xstyle, className, ...props }: DialogPrimitive.Title.Props & Overrides) {
-  const sx = stylex.props(styles.title, xstyle)
+type DialogTitleProps = Omit<DialogPrimitive.Title.Props, "className" | "style"> & Overrides
+
+function DialogTitle({ xstyle, className, style, ...props }: DialogTitleProps) {
+  const sx = stylex.props(modalStyles.title, xstyle)
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-function DialogDescription({
-  xstyle,
-  className,
-  ...props
-}: DialogPrimitive.Description.Props & Overrides) {
-  const sx = stylex.props(styles.description, xstyle)
+type DialogDescriptionProps = Omit<DialogPrimitive.Description.Props, "className" | "style"> &
+  Overrides
+
+function DialogDescription({ xstyle, className, style, ...props }: DialogDescriptionProps) {
+  const sx = stylex.props(modalStyles.description, xstyle)
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -320,6 +276,7 @@ function defineDialog<Payload = void>(
 }
 
 export {
+  defaultDialogLabels,
   defineDialog,
   Dialog,
   DialogClose,
@@ -329,8 +286,19 @@ export {
   DialogHeader,
   DialogOverlay,
   DialogPortal,
+  dialogStyles,
   DialogTitle,
   DialogTrigger,
   DialogViewport,
   type DefinedDialog,
+  type DialogContentProps,
+  type DialogDescriptionProps,
+  type DialogFooterProps,
+  type DialogHeaderProps,
+  type DialogLabels,
+  type DialogOverlayProps,
+  type DialogProps,
+  type DialogSize,
+  type DialogTitleProps,
+  type DialogViewportProps,
 }

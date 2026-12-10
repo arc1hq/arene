@@ -36,9 +36,9 @@ const styles = stylex.create({
   viewport: {
     position: "fixed",
     zIndex: layer.popup,
-    bottom: space.s4,
-    right: space.s4,
-    left: { default: space.s4, [breakpoints.sm]: "auto" },
+    insetBlockEnd: space.s4,
+    insetInlineEnd: space.s4,
+    insetInlineStart: { default: space.s4, [breakpoints.sm]: "auto" },
     width: { default: "auto", [breakpoints.sm]: "100%" },
     marginInline: { default: "auto", [breakpoints.sm]: 0 },
     maxWidth: width.sm,
@@ -51,16 +51,20 @@ const styles = stylex.create({
   },
   root: {
     position: "absolute",
-    right: 0,
-    bottom: 0,
+    insetInlineEnd: 0,
+    insetBlockEnd: 0,
     width: "100%",
     height: "var(--arene-toast-height)",
     transformOrigin: "bottom",
     borderRadius: radius.xl,
     boxShadow: {
       default: shadow.popupLifted,
-      ":focus-visible": `0 0 0 1px ${color.ring}, 0 0 0 3px color-mix(in oklab, ${color.ring} 30%, transparent), ${shadow.popupLifted}`,
+      ":focus-visible": `${shadow.rowRing}, ${shadow.popupLifted}`,
     },
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    outlineOffset: 0,
+    outlineColor: color.transparent,
     userSelect: "none",
     pointerEvents: "auto",
     willChange: "transform",
@@ -75,15 +79,15 @@ const styles = stylex.create({
       "translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) - var(--toast-index) * var(--arene-toast-peek) - var(--arene-toast-shrink) * var(--arene-toast-height))) scale(var(--arene-toast-scale))",
     transitionProperty: "transform, opacity, height",
     transitionDuration: {
-      default: `${duration.stack}, ${duration.stack}, 150ms`,
+      default: `${duration.stack}, ${duration.stack}, ${duration.modal}`,
       "@media (prefers-reduced-motion: reduce)": "0s",
     },
     transitionTimingFunction: `${ease.decelerate}, ${ease.standard}, ${ease.standard}`,
     "::after": {
       content: '""',
       position: "absolute",
-      top: "100%",
-      left: 0,
+      insetBlockStart: "100%",
+      insetInlineStart: 0,
       width: "100%",
       height: "calc(var(--arene-toast-gap) + 1px)",
     },
@@ -111,12 +115,16 @@ const styles = stylex.create({
   title: { fontSize: text.sm, lineHeight: leading.sm, fontWeight: 500 },
   description: { fontSize: text.sm, lineHeight: leading.sm, color: color.mutedForeground },
   action: { flexShrink: 0 },
-  close: {
-    flexShrink: 0,
-    color: { default: color.mutedForeground, ":hover": color.foreground },
-  },
+  close: { flexShrink: 0, marginInlineEnd: `calc(-1 * ${space.s1_5})` },
   icon: { display: "flex", flexShrink: 0, "--arene-icon-size": space.s4 },
-  iconError: { color: color.destructive },
+})
+
+const tones = stylex.create({
+  success: { color: color.success },
+  info: { color: color.info },
+  warning: { color: color.warning },
+  error: { color: color.destructive },
+  loading: {},
 })
 
 const exits = stylex.create({
@@ -133,11 +141,24 @@ const exits = stylex.create({
   },
 })
 
-type Overrides = { xstyle?: StyleXStyles; className?: string }
+type ToastType = keyof typeof tones
 
-type StateOverrides = Overrides & { style?: CSSProperties }
+type ToastLabels = Record<ToastType | "close", string>
 
-function ToastProvider(props: ToastPrimitive.Provider.Props) {
+const defaultToastLabels: ToastLabels = {
+  close: "Close",
+  success: "Success",
+  info: "Info",
+  warning: "Warning",
+  error: "Error",
+  loading: "Loading",
+}
+
+type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
+
+type ToastProviderProps = ToastPrimitive.Provider.Props
+
+function ToastProvider(props: ToastProviderProps) {
   return <ToastPrimitive.Provider {...props} />
 }
 
@@ -145,9 +166,9 @@ function ToastPortal(props: ToastPrimitive.Portal.Props) {
   return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />
 }
 
-type ToastViewportProps = Omit<ToastPrimitive.Viewport.Props, "className"> & Overrides
+type ToastViewportProps = Omit<ToastPrimitive.Viewport.Props, "className" | "style"> & Overrides
 
-function ToastViewport({ xstyle, className, ...props }: ToastViewportProps) {
+function ToastViewport({ xstyle, className, style, ...props }: ToastViewportProps) {
   const sx = stylex.props(styles.viewport, xstyle)
   return (
     <ToastPrimitive.Viewport
@@ -155,11 +176,12 @@ function ToastViewport({ xstyle, className, ...props }: ToastViewportProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type ToastProps = Omit<ToastPrimitive.Root.Props, "className" | "style"> & StateOverrides
+type ToastProps = Omit<ToastPrimitive.Root.Props, "className" | "style"> & Overrides
 
 function Toast({ xstyle, style, className, ...props }: ToastProps) {
   return (
@@ -185,7 +207,7 @@ function Toast({ xstyle, style, className, ...props }: ToastProps) {
   )
 }
 
-type ToastContentProps = Omit<ToastPrimitive.Content.Props, "className" | "style"> & StateOverrides
+type ToastContentProps = Omit<ToastPrimitive.Content.Props, "className" | "style"> & Overrides
 
 function ToastContent({ xstyle, style, className, ...props }: ToastContentProps) {
   return (
@@ -200,9 +222,9 @@ function ToastContent({ xstyle, style, className, ...props }: ToastContentProps)
   )
 }
 
-type ToastTitleProps = Omit<ToastPrimitive.Title.Props, "className"> & Overrides
+type ToastTitleProps = Omit<ToastPrimitive.Title.Props, "className" | "style"> & Overrides
 
-function ToastTitle({ xstyle, className, ...props }: ToastTitleProps) {
+function ToastTitle({ xstyle, className, style, ...props }: ToastTitleProps) {
   const sx = stylex.props(styles.title, xstyle)
   return (
     <ToastPrimitive.Title
@@ -210,13 +232,15 @@ function ToastTitle({ xstyle, className, ...props }: ToastTitleProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type ToastDescriptionProps = Omit<ToastPrimitive.Description.Props, "className"> & Overrides
+type ToastDescriptionProps = Omit<ToastPrimitive.Description.Props, "className" | "style"> &
+  Overrides
 
-function ToastDescription({ xstyle, className, ...props }: ToastDescriptionProps) {
+function ToastDescription({ xstyle, className, style, ...props }: ToastDescriptionProps) {
   const sx = stylex.props(styles.description, xstyle)
   return (
     <ToastPrimitive.Description
@@ -224,74 +248,94 @@ function ToastDescription({ xstyle, className, ...props }: ToastDescriptionProps
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
+type ToastActionProps = ToastPrimitive.Action.Props
+
 function ToastAction({
   render = <Button variant="outline" size="sm" xstyle={styles.action} />,
   ...props
-}: ToastPrimitive.Action.Props) {
+}: ToastActionProps) {
   return <ToastPrimitive.Action data-slot="toast-action" render={render} {...props} />
 }
+
+type ToastCloseProps = ToastPrimitive.Close.Props
 
 function ToastClose({
   render = <Button variant="ghost" size="icon-sm" xstyle={styles.close} />,
   children,
   ...props
-}: ToastPrimitive.Close.Props) {
+}: ToastCloseProps) {
   return (
-    <ToastPrimitive.Close data-slot="toast-close" aria-label="Close" render={render} {...props}>
+    <ToastPrimitive.Close
+      data-slot="toast-close"
+      aria-label={defaultToastLabels.close}
+      render={render}
+      {...props}
+    >
       {children ?? <XIcon aria-hidden="true" />}
     </ToastPrimitive.Close>
   )
 }
 
-const icons: Record<string, ReactNode> = {
+const icons: Record<ToastType, ReactNode> = {
   success: <CheckCircleIcon aria-hidden="true" />,
   info: <InfoIcon aria-hidden="true" />,
   warning: <WarningIcon aria-hidden="true" />,
-  error: <XCircleIcon aria-hidden="true" {...stylex.props(styles.iconError)} />,
+  error: <XCircleIcon aria-hidden="true" />,
   loading: <Spinner aria-hidden="true" />,
 }
 
-function ToastIcon({ type }: { type: string | undefined }) {
-  const icon = type ? icons[type] : null
-  if (!icon) return null
+const isToastType = (type: string | undefined): type is ToastType =>
+  type !== undefined && Object.hasOwn(icons, type)
 
-  const sx = stylex.props(styles.icon)
+type ToastIconProps = { type: ToastType | undefined; label?: string }
+
+function ToastIcon({ type, label }: ToastIconProps) {
+  if (!type) return null
+
+  const sx = stylex.props(styles.icon, tones[type])
   return (
     <span data-slot="toast-icon" {...sx} className={clsx("arene-icons", sx.className)}>
-      {icon}
+      {icons[type]}
+      <span {...stylex.props(states.srOnly)}>{label ?? defaultToastLabels[type]}</span>
     </span>
   )
 }
 
-function ToastList() {
+function ToastList({ labels }: { labels: ToastLabels }) {
   const { toasts } = ToastPrimitive.useToastManager()
 
-  return toasts.map((item) => (
-    <Toast key={item.id} toast={item}>
-      <ToastContent>
-        <ToastIcon type={item.type} />
-        <VStack gap={1} grow xstyle={styles.text}>
-          <ToastTitle />
-          <ToastDescription />
-        </VStack>
-        <ToastAction />
-        <ToastClose />
-      </ToastContent>
-    </Toast>
-  ))
+  return toasts.map((item) => {
+    const type = isToastType(item.type) ? item.type : undefined
+    return (
+      <Toast key={item.id} toast={item}>
+        <ToastContent>
+          <ToastIcon type={type} label={type && labels[type]} />
+          <VStack gap={1} grow xstyle={styles.text}>
+            <ToastTitle />
+            <ToastDescription />
+          </VStack>
+          <ToastAction />
+          <ToastClose aria-label={labels.close} />
+        </ToastContent>
+      </Toast>
+    )
+  })
 }
 
-function Toaster({ children, toastManager = toast, ...props }: ToastPrimitive.Provider.Props) {
+type ToasterProps = ToastPrimitive.Provider.Props & { labels?: Partial<ToastLabels> }
+
+function Toaster({ children, toastManager = toast, labels, ...props }: ToasterProps) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
       <ToastPortal>
         <ToastViewport>
-          <ToastList />
+          <ToastList labels={{ ...defaultToastLabels, ...labels }} />
         </ToastViewport>
       </ToastPortal>
     </ToastProvider>
@@ -302,6 +346,8 @@ const createToastManager = ToastPrimitive.createToastManager
 const useToastManager = ToastPrimitive.useToastManager
 
 export {
+  defaultToastLabels,
+  isToastType,
   Toast,
   ToastAction,
   ToastClose,
@@ -316,4 +362,16 @@ export {
   createToastManager,
   toast,
   useToastManager,
+  type ToastActionProps,
+  type ToastCloseProps,
+  type ToastContentProps,
+  type ToastDescriptionProps,
+  type ToastIconProps,
+  type ToasterProps,
+  type ToastLabels,
+  type ToastProps,
+  type ToastProviderProps,
+  type ToastTitleProps,
+  type ToastType,
+  type ToastViewportProps,
 }

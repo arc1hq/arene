@@ -19,14 +19,11 @@ const variants = stylex.create({
 })
 type FieldLegendVariant = keyof typeof variants
 type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
-function Fieldset({
-  gap = 4,
-  xstyle,
-  className,
-  style,
-  render,
-  ...props
-}: Omit<FieldsetPrimitive.Root.Props, "className" | "style"> & Overrides & { gap?: SpacingStep }) {
+type FieldsetProps = Omit<FieldsetPrimitive.Root.Props, "className" | "style"> &
+  Overrides & { gap?: SpacingStep }
+type FieldsetLegendProps = Omit<FieldsetPrimitive.Legend.Props, "className" | "style"> &
+  Overrides & { variant?: FieldLegendVariant }
+function Fieldset({ gap = 4, xstyle, className, style, render, ...props }: FieldsetProps) {
   return (
     <FieldsetPrimitive.Root
       data-slot="fieldset"
@@ -50,8 +47,7 @@ function FieldsetLegend({
   className,
   style,
   ...props
-}: Omit<FieldsetPrimitive.Legend.Props, "className" | "style"> &
-  Overrides & { variant?: FieldLegendVariant }) {
+}: FieldsetLegendProps) {
   return (
     <FieldsetPrimitive.Legend
       data-slot="fieldset-legend"
@@ -61,5 +57,12 @@ function FieldsetLegend({
     />
   )
 }
-const fieldsetStyles = { ...styles, variants }
-export { Fieldset, FieldsetLegend, fieldsetStyles, type FieldLegendVariant }
+const fieldsetStyles = { base: styles.root, legend: styles.legend, variants }
+export {
+  Fieldset,
+  FieldsetLegend,
+  fieldsetStyles,
+  type FieldLegendVariant,
+  type FieldsetLegendProps,
+  type FieldsetProps,
+}

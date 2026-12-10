@@ -6,16 +6,13 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 
 import { stateStyles } from "@ui/lib/state-styles"
 
-function Form({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<FormPrimitive.Props, "className" | "style"> & {
+type FormProps = Omit<FormPrimitive.Props, "className" | "style"> & {
   xstyle?: StyleXStyles
   className?: string
   style?: CSSProperties
-}) {
+}
+
+function Form({ xstyle, className, style, ...props }: FormProps) {
   return (
     <FormPrimitive
       data-slot="form"
@@ -24,4 +21,4 @@ function Form({
     />
   )
 }
-export { Form }
+export { Form, type FormProps }

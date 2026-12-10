@@ -123,7 +123,14 @@ Wraps `Popover.Trigger` and accepts its props, plus:
 | `className`    | `string`            | —               |
 | `style`        | `CSSProperties`     | —               |
 
-Inside a `Field`, the trigger shows the invalid ring when the field is invalid.
+Inside a `Field`, the trigger shows the invalid ring when the field is invalid
+and turns disabled with it. The label doesn't associate on its own, because the
+trigger is a popover trigger rather than a field control. Give `FieldLabel` an
+`id` and point the trigger's `aria-labelledby` at it.
+
+The trigger's accessible name always includes the date or placeholder it shows.
+Give it `aria-label="Date"` or `aria-labelledby`, and it is named by that label
+followed by its value, such as "Date June 1, 2025".
 
 ### DatePickerContent
 

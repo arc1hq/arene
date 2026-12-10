@@ -29,8 +29,8 @@ Set up the token layer and the StyleX compiler, if you have not already. See
 [Table](/docs/components/table), and its parts use the
 [Button](/docs/components/button), [Checkbox](/docs/components/checkbox),
 [Dropdown Menu](/docs/components/dropdown-menu),
-[Select](/docs/components/select), [Stack](/docs/components/stack) and
-[Text](/docs/components/text). It also needs `interop.css`, which sizes the
+[Select](/docs/components/select), [Skeleton](/docs/components/skeleton),
+[Stack](/docs/components/stack) and [Text](/docs/components/text). It also needs `interop.css`, which sizes the
 icons.
 
 </Step>
@@ -111,6 +111,13 @@ cycles ascending, descending and off, and the heading carries `aria-sort`.
 
 <ComponentPreview name="data-table-search" />
 
+## Loading
+
+Set `loading` while the data is on its way. The body shows a row of skeleton
+lines per row on the page, and the table sets `aria-busy`.
+
+<ComponentPreview name="data-table-loading" />
+
 ## Column meta
 
 The preset types `meta` on every column.
@@ -139,10 +146,12 @@ preset, so `meta`, `sortFn` and `filterFn` are typed against what is registered.
 
 Takes the `table` and every [Table](/docs/components/table) prop.
 
-| Prop    | Type                       | Default         |
-| ------- | -------------------------- | --------------- |
-| `table` | `DataTableInstance<TData>` | —               |
-| `empty` | `ReactNode`                | `"No results."` |
+| Prop      | Type                       | Default                  |
+| --------- | -------------------------- | ------------------------ |
+| `table`   | `DataTableInstance<TData>` | —                        |
+| `empty`   | `ReactNode`                | `labels.empty`           |
+| `loading` | `boolean`                  | `false`                  |
+| `labels`  | `Partial<DataTableLabels>` | `defaultDataTableLabels` |
 
 A selected row renders with `TableRow`'s `selected` fill.
 
@@ -158,38 +167,74 @@ A column that can't sort renders its label as plain text.
 
 ### DataTablePagination
 
-| Prop        | Type                    | Default                |
-| ----------- | ----------------------- | ---------------------- |
-| `table`     | `DataTableInstance`     | —                      |
-| `pageSizes` | `ReadonlyArray<number>` | `[10, 20, 30, 40, 50]` |
-| `xstyle`    | `StyleXStyles`          | —                      |
+| Prop        | Type                       | Default                  |
+| ----------- | -------------------------- | ------------------------ |
+| `table`     | `DataTableInstance`        | —                        |
+| `pageSizes` | `ReadonlyArray<number>`    | `[10, 20, 30, 40, 50]`   |
+| `labels`    | `Partial<DataTableLabels>` | `defaultDataTableLabels` |
+| `xstyle`    | `StyleXStyles`             | —                        |
 
 It shows the row count, or how many rows are selected, then the page size, the
 page number and the first, previous, next and last buttons. Below the `md`
 breakpoint it keeps only the row count, the page number and the previous and
 next buttons. Set the first page size with `initialState.pagination` on
-`useDataTable`.
+`useDataTable`. The row count and the page number are polite live regions, so a
+screen reader hears them change. A page button that disables itself keeps focus
+and leaves the tab order once focus moves on.
 
 ### DataTableViewOptions
 
 A **View** button that opens a menu with a checkbox for each column that can be
 hidden. Columns with `enableHiding: false` are left out.
 
-| Prop       | Type                | Default  |
-| ---------- | ------------------- | -------- |
-| `table`    | `DataTableInstance` | —        |
-| `children` | `ReactNode`         | `"View"` |
+| Prop       | Type                       | Default                  |
+| ---------- | -------------------------- | ------------------------ |
+| `table`    | `DataTableInstance`        | —                        |
+| `children` | `ReactNode`                | `labels.view`            |
+| `labels`   | `Partial<DataTableLabels>` | `defaultDataTableLabels` |
 
 ### dataTableSelectColumn
 
 `dataTableSelectColumn<TData>()` returns a display column with a checkbox in
 each row and a select-all checkbox for the page in the header. It can't be
-sorted or hidden.
+sorted or hidden. Pass `getRowLabel` so each checkbox names its row; without it
+every row reads `labels.selectRow`.
+
+```tsx
+dataTableSelectColumn<Payment>({ getRowLabel: (row) => `Select ${row.original.email}` })
+```
+
+| Option        | Type                       | Default                  |
+| ------------- | -------------------------- | ------------------------ |
+| `getRowLabel` | `(row: Row) => string`     | —                        |
+| `labels`      | `Partial<DataTableLabels>` | `defaultDataTableLabels` |
+
+### Labels
+
+Every part that takes `labels` merges it over `defaultDataTableLabels`, so pass
+only the strings you change. The counts are functions, so a translation can
+place the numbers.
+
+| Key             | Default                                        |
+| --------------- | ---------------------------------------------- |
+| `empty`         | `"No results."`                                |
+| `selectAll`     | `"Select all rows on this page"`               |
+| `selectRow`     | `"Select row"`                                 |
+| `view`          | `"View"`                                       |
+| `toggleColumns` | `"Toggle columns"`                             |
+| `rowsPerPage`   | `"Rows per page"`                              |
+| `firstPage`     | `"First page"`                                 |
+| `previousPage`  | `"Previous page"`                              |
+| `nextPage`      | `"Next page"`                                  |
+| `lastPage`      | `"Last page"`                                  |
+| `rows`          | `(count) => "12 rows"`                         |
+| `selected`      | `(selected, total) => "2 of 12 rows selected"` |
+| `page`          | `(page, pageCount) => "Page 1 of 2"`           |
 
 ### dataTableStyles
 
-The style maps the parts use: `empty` for the empty row and `sort` for the
-header button's offsets.
+The style maps the parts use: `empty` for the empty row, `loading` for a loading
+row's skeleton line and `sort` for the header button's offsets.
 
 ### Data attributes
 
@@ -199,4 +244,5 @@ header button's offsets.
 | `data-slot="data-table-column-header"` | a sort button  | Sortable header       |
 | `data-slot="data-table-pagination"`    | the pagination | Pagination bar        |
 | `data-slot="data-table-view-options"`  | the trigger    | View menu trigger     |
+| `data-slot="data-table-loading-row"`   | a loading row  | Skeleton row          |
 | `data-selected`                        | a row          | Present when selected |

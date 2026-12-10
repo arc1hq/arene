@@ -3,14 +3,18 @@ import path from "node:path"
 import { frontmatter } from "fumadocs-core/content/md/frontmatter"
 import type { Plugin } from "vite"
 import {
+  docMarkdownPath,
   installationPath,
   registryDir,
   registryInitItem,
   registryItemPath,
   registryNamespace,
+  registryTokensPath,
   siteConfig,
 } from "../src/config/site"
 import { toConsumerSource } from "./consumer-source"
+import { designTokens } from "./design-tokens"
+import { commitDates } from "./git-dates"
 
 type FileType = "registry:ui" | "registry:lib" | "registry:file"
 
@@ -27,13 +31,17 @@ export type RegistryItem = {
   registryDependencies?: string[]
   files: RegistryFile[]
   docs?: string
+  meta?: { updated: string }
 }
 
 type Component = { title: string; description: string; slug: string }
 
+type Page = { title: string; slug: string }
+
 export type Registry = {
   items: Map<string, RegistryItem>
   components: Map<string, Component>
+  pages: Map<string, Page>
   compiler: string
 }
 
@@ -42,13 +50,18 @@ const UI_ROOT = path.join(REPO_ROOT, "packages/ui")
 const BASE_DIR = path.join(UI_ROOT, "src/base")
 const LIB_DIR = path.join(UI_ROOT, "src/lib")
 const THEME_DIR = path.join(UI_ROOT, "src/theme")
-const COMPONENT_DOCS = path.resolve(import.meta.dirname, "../content/docs/components")
+const DOCS = path.resolve(import.meta.dirname, "../content/docs")
+const COMPONENT_DOCS = path.join(DOCS, "components")
+const UTILITY_DOCS = path.join(DOCS, "utilities")
+const OXLINT_CONFIG = path.join(REPO_ROOT, ".oxlintrc.json")
+const LINT_PLUGIN = path.join(REPO_ROOT, "scripts/stylex-lint.mjs")
 
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json"
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json"
 const CONFIG_SCHEMA = "https://ui.shadcn.com/schema.json"
 
 const THEME_ITEM = "theme"
+const LINT_ITEM = "lint"
 const THEME_STYLESHEETS = ["theme.css", "interop.css"]
 const PEER_DEPENDENCIES = new Set(["react", "react-dom"])
 
@@ -80,6 +93,11 @@ async function readJson(file: string) {
   }
 }
 
+async function pageTitle(file: string) {
+  const { data } = frontmatter(await readFile(file, "utf8"))
+  return (data as { title: string }).title
+}
+
 async function names(dir: string, suffix: string) {
   return (await readdir(dir))
     .filter((entry) => entry.endsWith(suffix))
@@ -103,6 +121,17 @@ async function documentedComponents() {
   }
 
   return components
+}
+
+async function documentedLibs(libs: Iterable<string>) {
+  const pages = new Map<string, Page>()
+  const documented = new Set(await names(UTILITY_DOCS, ".mdx"))
+  for (const name of libs) {
+    if (!documented.has(name)) continue
+    const title = await pageTitle(path.join(UTILITY_DOCS, `${name}.mdx`))
+    pages.set(name, { title, slug: `utilities/${name}` })
+  }
+  return pages
 }
 
 type Versions = Record<string, string>
@@ -173,18 +202,59 @@ async function themeFiles(versions: Versions) {
   return {
     files: read.map(({ file }) => file),
     dependencies: sorted(read.flatMap(({ npm }) => npm)),
+    sources: sources.map(([source]) => source),
   }
+}
+
+async function lintFiles() {
+  const config = JSON.parse(await readFile(OXLINT_CONFIG, "utf8")) as {
+    jsPlugins?: { name: string; specifier: string }[]
+    rules?: Record<string, unknown>
+  }
+  const jsPlugins = config.jsPlugins ?? []
+  const prefixes = jsPlugins.map(({ name }) => `${name}/`)
+  const rules = Object.fromEntries(
+    Object.entries(config.rules ?? {}).filter(([rule]) =>
+      prefixes.some((prefix) => rule.startsWith(prefix)),
+    ),
+  )
+  if (!jsPlugins.some(({ specifier }) => specifier === `./${relative(LINT_PLUGIN)}`)) {
+    throw new Error(`${relative(OXLINT_CONFIG)} does not load ${relative(LINT_PLUGIN)}`)
+  }
+
+  const file = (source: string, content: string): RegistryFile => ({
+    path: `registry/arene/${relative(source)}`,
+    type: "registry:file",
+    target: `~/${relative(source)}`,
+    content: withNewline(content),
+  })
+
+  return [
+    file(LINT_PLUGIN, await readFile(LINT_PLUGIN, "utf8")),
+    file(OXLINT_CONFIG, JSON.stringify({ jsPlugins, rules }, null, 2)),
+  ]
 }
 
 export async function buildRegistry(): Promise<Registry> {
   const ui = await readJson(path.join(UI_ROOT, "package.json"))
   const root = await readJson(path.join(REPO_ROOT, "package.json"))
   const versions = ui.dependencies ?? {}
+  const rootVersions = root.devDependencies ?? {}
   const published = {
     components: await documentedComponents(),
     libs: new Set(await names(LIB_DIR, ".ts")),
   }
+  const pages = new Map<string, Page>([
+    ...published.components,
+    ...(await documentedLibs(published.libs)),
+    [LINT_ITEM, { title: "Styling", slug: "styling" }],
+  ])
   const items = new Map<string, RegistryItem>()
+  const lastCommit = commitDates()
+  const dated = (sources: string[]) => {
+    const updated = lastCommit(sources)
+    return updated ? { meta: { updated } } : {}
+  }
 
   const add = (item: Omit<RegistryItem, "$schema">) => {
     if (items.has(item.name)) throw new Error(`registry item "${item.name}" is defined twice`)
@@ -200,6 +270,20 @@ export async function buildRegistry(): Promise<Registry> {
       "The token layer every arene component reads: theme.css, interop.css, the StyleX token modules and the shared state styles.",
     dependencies: theme.dependencies,
     files: theme.files,
+    ...dated(theme.sources),
+  })
+
+  add({
+    name: LINT_ITEM,
+    type: "registry:item",
+    title: "Lint",
+    description:
+      "The StyleX lint checks arene runs: scripts/stylex-lint.mjs and an .oxlintrc.json that loads it with @stylexjs/eslint-plugin.",
+    devDependencies: ["oxlint", "@stylexjs/eslint-plugin"].map((pkg) =>
+      pinned(rootVersions, pkg, "package.json"),
+    ),
+    files: await lintFiles(),
+    ...dated([LINT_PLUGIN, OXLINT_CONFIG]),
   })
 
   const sourceItem = async (
@@ -221,6 +305,7 @@ export async function buildRegistry(): Promise<Registry> {
           content: withNewline(toConsumerSource(source)),
         },
       ],
+      ...dated([file]),
     })
   }
 
@@ -249,7 +334,8 @@ export async function buildRegistry(): Promise<Registry> {
   return {
     items,
     components: published.components,
-    compiler: pinned(root.devDependencies ?? {}, "@stylexjs/unplugin", "package.json"),
+    pages,
+    compiler: pinned(rootVersions, "@stylexjs/unplugin", "package.json"),
   }
 }
 
@@ -298,7 +384,20 @@ export function setupItem({ items, compiler }: Registry, siteUrl: string): Regis
       ...theme.files,
     ],
     docs: `arene is set up. Finish with the edits under Installation: ${origin}${installationPath}`,
+    ...(theme.meta ? { meta: theme.meta } : {}),
   }
+}
+
+export function servedItems(registry: Registry, siteUrl: string): RegistryItem[] {
+  const origin = new URL(siteUrl).origin
+  return [
+    setupItem(registry, siteUrl),
+    ...[...registry.items.values()].map((item) => {
+      const page = registry.pages.get(item.name)
+      if (!page) return item
+      return { ...item, docs: `${page.title} docs: ${origin}${docMarkdownPath(page.slug)}` }
+    }),
+  ]
 }
 
 export function registryCatalog(items: RegistryItem[], siteUrl: string) {
@@ -339,12 +438,16 @@ export const libSourcePath = (name: string) => path.join(LIB_DIR, `${name}.ts`)
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
 
 async function registryFiles(siteUrl: string) {
-  const registry = await buildRegistry()
-  const items = [setupItem(registry, siteUrl), ...registry.items.values()]
-  return new Map([
+  const items = servedItems(await buildRegistry(), siteUrl)
+  const files = new Map([
     [`${registryDir}/registry.json`, json(registryCatalog(items, siteUrl))],
     ...items.map((item) => [registryItemPath(item.name), json(item)] as const),
   ])
+  if (files.has(registryTokensPath)) {
+    throw new Error(`a registry item is served at ${registryTokensPath}, where the tokens go`)
+  }
+  files.set(registryTokensPath, json(await designTokens()))
+  return files
 }
 
 export function areneRegistry({ siteUrl }: { siteUrl: string }): Plugin {

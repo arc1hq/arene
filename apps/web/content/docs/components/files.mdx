@@ -1,0 +1,166 @@
+---
+title: Files
+description: A file tree with folders that open and close.
+group: Components
+---
+
+<ComponentPreview name="files-demo" />
+
+## Installation
+
+<ComponentInstall name="files">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` and `state-styles.ts`
+from the same page. Include `interop.css`, which sizes the icons.
+
+</Step>
+
+<Step>
+
+Add [Collapsible](/docs/components/collapsible).
+
+</Step>
+
+<Step>
+
+Copy `mdx.css` from [Code Block](/docs/components/code-block#syntax-highlighting)
+and import it after `interop.css`. Without it, folders open and close with no
+animation.
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="files" title="components/ui/files.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { File, Files, Folder } from "@ui/base/files"
+```
+
+```tsx
+<Files>
+  <Folder name="src" defaultOpen>
+    <File name="main.tsx" />
+  </Folder>
+  <File name="package.json" />
+</Files>
+```
+
+The tree keeps the order you write. A trailing `/` in a `Folder` name is
+dropped from the label.
+
+## Icons
+
+Pass `icon` to replace a `File`'s generic icon.
+
+<ComponentPreview name="files-icons" />
+
+## Disabled
+
+A disabled `Folder` stays focusable but does not open.
+
+<ComponentPreview name="files-disabled" />
+
+## In MDX
+
+Fumadocs' `remarkMdxFiles` plugin turns a `files` fence into the same tree,
+with every folder open. A line ending in `/` or with lines nested under it is a
+folder.
+
+````md
+```files
+src/
+├── components/
+│   └── button.tsx
+└── main.tsx
+```
+````
+
+## API reference
+
+`Files` and `File` render through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render). `Folder` wraps Base UI's
+[`Collapsible`](https://base-ui.com/react/components/collapsible) root and
+takes its props, except `open` and `onOpenChange`.
+
+### Files
+
+| Prop        | Type                                               | Default   |
+| ----------- | -------------------------------------------------- | --------- |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<div />` |
+| `xstyle`    | `StyleXStyles`                                     | —         |
+| `className` | `string`                                           | —         |
+| `style`     | `CSSProperties`                                    | —         |
+
+The root holds a raised panel, which is a `ul`. The root carries the
+`not-typeset` class.
+
+### Folder
+
+| Prop          | Type            | Default |
+| ------------- | --------------- | ------- |
+| `name`        | `string`        | —       |
+| `defaultOpen` | `boolean`       | `false` |
+| `disabled`    | `boolean`       | `false` |
+| `xstyle`      | `StyleXStyles`  | —       |
+| `className`   | `string`        | —       |
+| `style`       | `CSSProperties` | —       |
+
+A folder renders an `li` with a button row and a nested `ul`. `xstyle`,
+`className` and `style` apply to the `li`.
+
+### File
+
+| Prop        | Type                                               | Default        |
+| ----------- | -------------------------------------------------- | -------------- |
+| `name`      | `string`                                           | —              |
+| `icon`      | `ReactNode`                                        | `<FileIcon />` |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<li />`       |
+| `xstyle`    | `StyleXStyles`                                     | —              |
+| `className` | `string`                                           | —              |
+| `style`     | `CSSProperties`                                    | —              |
+
+A file row is not focusable. A long name ends in an ellipsis.
+
+### Data attributes
+
+| Attribute                        | On                  | Effect                            |
+| -------------------------------- | ------------------- | --------------------------------- |
+| `data-slot="files"`              | the root            | Targets the tree from a parent    |
+| `data-slot="files-panel"`        | the raised list     | Targets the panel inside the tray |
+| `data-slot="files-folder"`       | a folder's `li`     | Targets a folder                  |
+| `data-slot="files-folder-panel"` | a folder's children | What `mdx.css` animates           |
+| `data-slot="file"`               | a file's row        | Targets a file                    |
+| `data-open`, `data-closed`       | a folder, its panel | Base UI writes them               |
+| `data-disabled`                  | a disabled folder   | Base UI writes it                 |

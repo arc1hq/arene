@@ -9,26 +9,15 @@ import { clsx } from "clsx"
 import { XIcon } from "@phosphor-icons/react/dist/csr/X"
 
 import { Button } from "@ui/base/button"
+import { modalExits, modalStyles } from "@ui/lib/modal-styles"
 import { stateStyles } from "@ui/lib/state-styles"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
-import { color, duration, ease, layer, leading, shadow, space, text } from "@ui/theme/tokens.stylex"
+import { duration, ease, layer, leading, shadow, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   hidden: { transform: "var(--arene-sheet-closed-transform)" },
-  ending: {
-    transitionDuration: {
-      default: duration.panel,
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
-  },
   overlay: {
-    position: "fixed",
-    inset: 0,
-    zIndex: layer.popup,
-    backgroundColor: color.overlay,
-    backdropFilter: "blur(2px)",
-    transitionProperty: "opacity",
     transitionDuration: {
       default: duration.sheet,
       "@media (prefers-reduced-motion: reduce)": "0s",
@@ -51,16 +40,14 @@ const styles = stylex.create({
     },
     transitionTimingFunction: ease.decelerate,
   },
-  close: { position: "absolute", top: space.s2_5, right: space.s2_5 },
-  header: { display: "grid", rowGap: space.s1, padding: space.s4 },
+  close: { position: "absolute", insetBlockStart: space.s2_5, insetInlineEnd: space.s2_5 },
+  header: { padding: space.s4 },
   footer: {
     display: "flex",
     flexDirection: "column",
     gap: space.s2,
     marginBlockStart: "auto",
   },
-  title: { fontSize: text.base, lineHeight: leading.base, fontWeight: 500 },
-  description: { color: color.mutedForeground },
 })
 
 const sides = stylex.create({
@@ -92,14 +79,19 @@ const sides = stylex.create({
   },
 })
 
-const sheetStyles = { content: [states.popupSurface, styles.content], sides }
+const sheetStyles = { base: [states.popupSurface, styles.content], sides }
 
 type SheetSide = keyof typeof sides
 
-type Overrides = { xstyle?: StyleXStyles; className?: string }
-type StateOverrides = Overrides & { style?: CSSProperties }
+type SheetLabels = { close: string }
 
-function Sheet<Payload>(props: SheetPrimitive.Root.Props<Payload>) {
+const defaultSheetLabels: SheetLabels = { close: "Close" }
+
+type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
+
+type SheetProps<Payload = unknown> = SheetPrimitive.Root.Props<Payload>
+
+function Sheet<Payload>(props: SheetProps<Payload>) {
   return <SheetPrimitive.Root {...props} />
 }
 
@@ -115,7 +107,7 @@ function SheetClose(props: SheetPrimitive.Close.Props) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
 
-type SheetOverlayProps = Omit<SheetPrimitive.Backdrop.Props, "className" | "style"> & StateOverrides
+type SheetOverlayProps = Omit<SheetPrimitive.Backdrop.Props, "className" | "style"> & Overrides
 
 function SheetOverlay({ xstyle, className, style, ...props }: SheetOverlayProps) {
   return (
@@ -124,10 +116,11 @@ function SheetOverlay({ xstyle, className, style, ...props }: SheetOverlayProps)
       {...props}
       {...stateStyles(
         (state) => [
+          modalStyles.overlay,
           styles.overlay,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
             states.transparent,
-          state.transitionStatus === "ending" && styles.ending,
+          state.transitionStatus === "ending" && modalExits.sheet,
           xstyle,
         ],
         { className, style },
@@ -137,9 +130,10 @@ function SheetOverlay({ xstyle, className, style, ...props }: SheetOverlayProps)
 }
 
 type SheetContentProps = Omit<SheetPrimitive.Popup.Props, "className" | "style"> &
-  StateOverrides & {
+  Overrides & {
     side?: SheetSide
     showCloseButton?: boolean
+    labels?: Partial<SheetLabels>
     overlayProps?: SheetOverlayProps
   }
 
@@ -150,9 +144,11 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  labels,
   overlayProps,
   ...props
 }: SheetContentProps) {
+  const { close } = { ...defaultSheetLabels, ...labels }
   return (
     <SheetPortal>
       <SheetOverlay {...overlayProps} />
@@ -167,7 +163,7 @@ function SheetContent({
             sides[side] ?? sides.right,
             (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
               styles.hidden,
-            state.transitionStatus === "ending" && styles.ending,
+            state.transitionStatus === "ending" && modalExits.sheet,
             xstyle,
           ],
           { className, style },
@@ -177,7 +173,7 @@ function SheetContent({
         {showCloseButton && (
           <SheetClose
             render={<Button variant="ghost" size="icon-sm" xstyle={styles.close} />}
-            aria-label="Close"
+            aria-label={close}
           >
             <XIcon aria-hidden="true" />
           </SheetClose>
@@ -187,15 +183,10 @@ function SheetContent({
   )
 }
 
-function SheetHeader({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
-  const sx = stylex.props(styles.header, xstyle)
+type SheetHeaderProps = useRender.ComponentProps<"div"> & Overrides
+
+function SheetHeader({ render, ref, style, xstyle, className, ...props }: SheetHeaderProps) {
+  const sx = stylex.props(modalStyles.header, styles.header, xstyle)
   return useRender({
     defaultTagName: "div",
     render,
@@ -210,14 +201,9 @@ function SheetHeader({
   })
 }
 
-function SheetFooter({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+type SheetFooterProps = useRender.ComponentProps<"div"> & Overrides
+
+function SheetFooter({ render, ref, style, xstyle, className, ...props }: SheetFooterProps) {
   const sx = stylex.props(states.trayFooter, styles.footer, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -233,35 +219,39 @@ function SheetFooter({
   })
 }
 
-function SheetTitle({ xstyle, className, ...props }: SheetPrimitive.Title.Props & Overrides) {
-  const sx = stylex.props(styles.title, xstyle)
+type SheetTitleProps = Omit<SheetPrimitive.Title.Props, "className" | "style"> & Overrides
+
+function SheetTitle({ xstyle, className, style, ...props }: SheetTitleProps) {
+  const sx = stylex.props(modalStyles.title, xstyle)
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-function SheetDescription({
-  xstyle,
-  className,
-  ...props
-}: SheetPrimitive.Description.Props & Overrides) {
-  const sx = stylex.props(styles.description, xstyle)
+type SheetDescriptionProps = Omit<SheetPrimitive.Description.Props, "className" | "style"> &
+  Overrides
+
+function SheetDescription({ xstyle, className, style, ...props }: SheetDescriptionProps) {
+  const sx = stylex.props(modalStyles.description, xstyle)
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
 export {
+  defaultSheetLabels,
   Sheet,
   SheetClose,
   SheetContent,
@@ -273,5 +263,13 @@ export {
   SheetTitle,
   SheetTrigger,
   sheetStyles,
+  type SheetContentProps,
+  type SheetDescriptionProps,
+  type SheetFooterProps,
+  type SheetHeaderProps,
+  type SheetLabels,
+  type SheetOverlayProps,
+  type SheetProps,
   type SheetSide,
+  type SheetTitleProps,
 }

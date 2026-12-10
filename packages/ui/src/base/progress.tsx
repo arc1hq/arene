@@ -19,8 +19,8 @@ import {
 } from "@ui/theme/tokens.stylex"
 
 const sweep = stylex.keyframes({
-  from: { transform: "translateX(-100%)" },
-  to: { transform: "translateX(400%)" },
+  from: { insetInlineStart: "-25%" },
+  to: { insetInlineStart: "100%" },
 })
 
 const pulse = stylex.keyframes({
@@ -50,7 +50,6 @@ const styles = stylex.create({
     height: "100%",
     borderRadius: radius.full,
     backgroundColor: color.primary,
-    backgroundImage: `linear-gradient(to bottom, ${color.buttonPrimarySheen}, transparent)`,
     transitionProperty: "width",
     transitionDuration: {
       default: duration.panel,
@@ -59,6 +58,7 @@ const styles = stylex.create({
     transitionTimingFunction: ease.spring,
   },
   indeterminate: {
+    position: "relative",
     width: { default: "25%", "@media (prefers-reduced-motion: reduce)": "100%" },
     animationName: { default: sweep, "@media (prefers-reduced-motion: reduce)": pulse },
     animationDuration: { default: "1.2s", "@media (prefers-reduced-motion: reduce)": "2s" },
@@ -83,7 +83,7 @@ const styles = stylex.create({
 })
 
 const progressStyles = {
-  root: styles.root,
+  base: styles.root,
   track: styles.track,
   indicator: styles.indicator,
   indeterminate: styles.indeterminate,
@@ -91,16 +91,11 @@ const progressStyles = {
   value: styles.value,
 }
 
-type StyleProps = {
-  xstyle?: StyleXStyles
-  className?: string
-}
+type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
 
-type StateOverrides = StyleProps & { style?: CSSProperties }
+type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className" | "style"> & Overrides
 
-type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className"> & StyleProps
-
-function Progress({ xstyle, className, children, ...props }: ProgressProps) {
+function Progress({ xstyle, className, style, children, ...props }: ProgressProps) {
   const sx = stylex.props(styles.root, xstyle)
 
   return (
@@ -109,6 +104,7 @@ function Progress({ xstyle, className, children, ...props }: ProgressProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     >
       {children}
       <ProgressTrack>
@@ -118,11 +114,9 @@ function Progress({ xstyle, className, children, ...props }: ProgressProps) {
   )
 }
 
-function ProgressTrack({
-  xstyle,
-  className,
-  ...props
-}: Omit<ProgressPrimitive.Track.Props, "className"> & StyleProps) {
+type ProgressTrackProps = Omit<ProgressPrimitive.Track.Props, "className" | "style"> & Overrides
+
+function ProgressTrack({ xstyle, className, style, ...props }: ProgressTrackProps) {
   const sx = stylex.props(styles.track, xstyle)
 
   return (
@@ -131,16 +125,15 @@ function ProgressTrack({
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-function ProgressIndicator({
-  xstyle,
-  style,
-  className,
-  ...props
-}: Omit<ProgressPrimitive.Indicator.Props, "className" | "style"> & StateOverrides) {
+type ProgressIndicatorProps = Omit<ProgressPrimitive.Indicator.Props, "className" | "style"> &
+  Overrides
+
+function ProgressIndicator({ xstyle, style, className, ...props }: ProgressIndicatorProps) {
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
@@ -157,11 +150,9 @@ function ProgressIndicator({
   )
 }
 
-function ProgressLabel({
-  xstyle,
-  className,
-  ...props
-}: Omit<ProgressPrimitive.Label.Props, "className"> & StyleProps) {
+type ProgressLabelProps = Omit<ProgressPrimitive.Label.Props, "className" | "style"> & Overrides
+
+function ProgressLabel({ xstyle, className, style, ...props }: ProgressLabelProps) {
   const sx = stylex.props(styles.label, xstyle)
 
   return (
@@ -170,15 +161,14 @@ function ProgressLabel({
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-function ProgressValue({
-  xstyle,
-  className,
-  ...props
-}: Omit<ProgressPrimitive.Value.Props, "className"> & StyleProps) {
+type ProgressValueProps = Omit<ProgressPrimitive.Value.Props, "className" | "style"> & Overrides
+
+function ProgressValue({ xstyle, className, style, ...props }: ProgressValueProps) {
   const sx = stylex.props(styles.value, xstyle)
 
   return (
@@ -187,8 +177,21 @@ function ProgressValue({
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-export { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue, progressStyles }
+export {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+  progressStyles,
+  type ProgressIndicatorProps,
+  type ProgressLabelProps,
+  type ProgressProps,
+  type ProgressTrackProps,
+  type ProgressValueProps,
+}

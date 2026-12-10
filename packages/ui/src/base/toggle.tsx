@@ -6,12 +6,12 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 
 import { ButtonGroupContext, buttonStyles } from "@ui/base/button"
+import { isInvalid } from "@ui/lib/field-state"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
-import { color, radius, space } from "@ui/theme/tokens.stylex"
+import { color, space } from "@ui/theme/tokens.stylex"
 
 const pressedBg = "light-dark(oklch(0.93 0 0), oklch(0.3 0 0))"
-const outlineBg = `light-dark(${color.background}, color-mix(in oklab, ${color.input} 30%, transparent))`
 const outlineEdge = `light-dark(${color.border}, ${color.input})`
 const outlineHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.input} 50%, transparent))`
 
@@ -19,7 +19,7 @@ const styles = stylex.create({
   outline: {
     backgroundClip: "padding-box",
     "--arene-border-color": outlineEdge,
-    backgroundColor: { default: outlineBg, ":hover": outlineHoverBg },
+    backgroundColor: { default: color.fieldBg, ":hover": outlineHoverBg },
     color: { default: null, ":hover": color.foreground },
   },
   pressed: {
@@ -35,9 +35,6 @@ const styles = stylex.create({
     "--arene-button-drop": color.keyDrop,
   },
   onWell: { backgroundColor: { default: null, ":hover": color.itemHighlightBg } },
-  segment: {
-    "--arene-button-radius": `calc(var(--arene-toggle-group-radius, ${radius.lg}) - 3px)`,
-  },
 })
 const minimums = stylex.create({
   default: { minWidth: space.s8 },
@@ -58,7 +55,8 @@ const toggleStyles = {
   pressedKey: [states.key, states.keySurface, styles.pressedKey],
   onWell: styles.onWell,
   pressedOnWell: states.wellKey,
-  segment: styles.segment,
+  segment: states.wellItem,
+  invalid: states.invalidRing,
   disabled: states.disabled,
 }
 type ToggleVariant = keyof typeof variants
@@ -106,11 +104,11 @@ function Toggle<Value extends string = string>({
           variants[resolvedVariant],
           sizes[resolvedSize],
           group?.onWell && resolvedVariant === "default" && styles.onWell,
-          group?.segmented && styles.segment,
+          group?.segmented && states.wellItem,
           state.pressed && !group?.onWell && styles.pressed,
           state.pressed &&
             group?.onWell && [states.key, states.keySurface, styles.pressedKey, states.wellKey],
-          props["aria-invalid"] && states.invalidRing,
+          isInvalid(props["aria-invalid"]) && states.invalidRing,
           state.disabled && states.disabled,
           joined && buttonStyles.group[joined.orientation],
           xstyle,

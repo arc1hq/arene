@@ -11,7 +11,8 @@ it like any other file.
 
 Before you add the first component, set up StyleX and add arene's theme files.
 The arene setup is written and tested for Vite + React + TypeScript. Other
-bundlers are not documented. File paths are relative to `src/`.
+bundlers are not documented. File paths are relative to `src/`. Components are
+laid out for left-to-right text; right-to-left layouts are not supported yet.
 
 Follow every step, then render a component to check the setup. A successful
 build does not prove that the styles are correct.
@@ -67,8 +68,9 @@ controls dark mode, and the font stacks.
 <Step>
 
 Copy the token module. Colors are `defineVars`, and each one is a
-`light-dark()` pair. The fixed scales, such as `space`, `radius`, `width`, `text` and
-`shadow`, are `defineConsts`. The `interop` group publishes the flat custom
+`light-dark()` pair. `radius` is also `defineVars`, so a theme can override it.
+The fixed scales, such as `space`, `width`, `text` and `shadow`, are
+`defineConsts`. The `interop` group publishes the flat custom
 properties that `theme.css` reads. See [Theming](/docs/theming) before changing these values.
 
 <ComponentSource file="src/theme/tokens.stylex.ts" title="theme/tokens.stylex.ts" />

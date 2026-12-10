@@ -76,7 +76,10 @@
 
 .highlights .highlighted {
   --code-marker: var(--code-highlight);
-  background-color: color-mix(in oklab, var(--code-highlight) 9%, transparent);
+  background-color: light-dark(
+    color-mix(in oklab, var(--code-highlight) 5%, transparent),
+    color-mix(in oklab, var(--code-highlight) 9%, transparent)
+  );
   box-shadow: inset 2px 0 0 color-mix(in oklab, var(--code-highlight) 55%, transparent);
 }
 
@@ -84,7 +87,10 @@
   padding: 0.125em 0.2em;
   margin-inline: -0.2em;
   border-radius: 0.25rem;
-  background-color: color-mix(in oklab, var(--code-highlight) 14%, transparent);
+  background-color: light-dark(
+    color-mix(in oklab, var(--code-highlight) 5%, transparent),
+    color-mix(in oklab, var(--code-highlight) 14%, transparent)
+  );
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--code-highlight) 30%, transparent);
 }
 
@@ -96,7 +102,10 @@
 
 .highlights .diff.add {
   --code-marker: var(--code-add);
-  background-color: color-mix(in oklab, var(--code-add) 12%, transparent);
+  background-color: light-dark(
+    color-mix(in oklab, var(--code-add) 5%, transparent),
+    color-mix(in oklab, var(--code-add) 12%, transparent)
+  );
 }
 
 .highlights .diff.add::before {
@@ -106,8 +115,10 @@
 
 .highlights .diff.remove {
   --code-marker: var(--code-remove);
-  background-color: color-mix(in oklab, var(--code-remove) 12%, transparent);
-  opacity: 0.75;
+  background-color: light-dark(
+    color-mix(in oklab, var(--code-remove) 5%, transparent),
+    color-mix(in oklab, var(--code-remove) 12%, transparent)
+  );
 }
 
 .highlights .diff.remove::before {
@@ -285,7 +296,45 @@
 
 [data-rmiz-btn-zoom],
 [data-rmiz-btn-unzoom] {
-  display: none;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ring);
+  border-radius: 0.5rem;
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  appearance: none;
+}
+
+[data-rmiz-btn-zoom] {
+  inset: 0.5rem 0.5rem auto auto;
+}
+
+[data-rmiz-btn-unzoom] {
+  inset: 1.25rem 1.25rem auto auto;
+  z-index: 1;
+}
+
+:is([data-rmiz-btn-zoom], [data-rmiz-btn-unzoom]) svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+:is([data-rmiz-btn-zoom], [data-rmiz-btn-unzoom]):not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 [data-rmiz-content="found"] img {

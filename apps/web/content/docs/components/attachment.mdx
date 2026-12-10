@@ -106,6 +106,13 @@ Attachment
 └── AttachmentTrigger
 ```
 
+Use `AttachmentDropzone` to take new files:
+
+```text
+AttachmentDropzone
+└── your prompt, or labels.prompt
+```
+
 Use `AttachmentGroup` to lay out several attachments in a row that scrolls:
 
 ```text
@@ -178,6 +185,31 @@ The dialog's trigger goes in the attachment trigger's `render`, not the other
 way round. `DialogTrigger` passes `data-slot="dialog-trigger"` to the element
 it renders, which would replace the attachment trigger's own slot.
 
+## Drop zone
+
+`AttachmentDropzone` takes dropped files or opens the file dialog. It does not
+upload. It checks each file against `accept`, `maxSize` and `multiple`, and
+passes the kept and rejected files to `onFiles`. Render an `Attachment` for
+each file and set its `state` as the upload runs.
+
+<ComponentPreview name="attachment-dropzone" />
+
+```tsx
+<AttachmentDropzone
+  accept="image/*,.pdf"
+  multiple
+  maxSize={5 * 1024 * 1024}
+  onFiles={(files, rejected) => startUploads(files)}
+/>
+```
+
+The drop zone shows and announces why it rejected a file.
+
+<ComponentPreview name="attachment-dropzone-options" />
+
+Children replace `labels.prompt` and name the button that opens the file
+dialog, so they should say what it does.
+
 ## Accessibility
 
 `AttachmentAction` renders a [Button](/docs/components/button), and
@@ -234,9 +266,22 @@ Renders a `div`.
 | `state`       | `"idle" \| "uploading" \| "processing" \| "error" \| "done"` | `"done"`       |
 | `size`        | `"default" \| "sm" \| "xs"`                                  | `"default"`    |
 | `orientation` | `"horizontal" \| "vertical"`                                 | `"horizontal"` |
+| `labels`      | `Partial<AttachmentLabels>`                                  | —              |
 
 A horizontal attachment fits its content, with a 160px minimum. Pass a width
 through `xstyle` to fill a column.
+
+While `uploading` or `processing` the root carries `aria-busy`. The `uploading`,
+`processing` and `error` states also put their label in a visually hidden
+status region, which the trigger takes as its description. `labels` replaces
+those words, merged over `defaultAttachmentLabels`; set one to `""` when the
+description already says it.
+
+| Key          | Default           |
+| ------------ | ----------------- |
+| `uploading`  | `"Uploading"`     |
+| `processing` | `"Processing"`    |
+| `error`      | `"Upload failed"` |
 
 ### AttachmentMedia
 
@@ -279,11 +324,41 @@ Renders a [Button](/docs/components/button) and accepts its props.
 ### AttachmentTrigger
 
 Renders a `button` with `type="button"` that covers the attachment, its edge
-included. With `render`, it renders your element and leaves `type` to you.
+included. With `render`, it renders your element and leaves `type` to you. It is
+named by the `AttachmentTitle` through `aria-labelledby` unless you give it an
+`aria-label`.
 
 ### AttachmentGroup
 
-Renders a `div` that scrolls sideways and snaps each attachment to its start.
+Renders a `div` with `role="list"` that scrolls sideways and snaps each
+attachment to its start. Each attachment inside it is a `listitem`. When none of
+them holds a link or button, the group joins the tab order so the keyboard can
+scroll it.
+
+### AttachmentDropzone
+
+Renders a `div` that takes drops. A `button` covers it and opens a hidden file
+input.
+
+| Prop       | Type                                                           | Default |
+| ---------- | -------------------------------------------------------------- | ------- |
+| `accept`   | `string`                                                       | —       |
+| `multiple` | `boolean`                                                      | `false` |
+| `maxSize`  | `number`, in bytes                                             | —       |
+| `disabled` | `boolean`                                                      | `false` |
+| `onFiles`  | `(files: File[], rejected: AttachmentFileRejection[]) => void` | —       |
+| `labels`   | `Partial<AttachmentDropzoneLabels>`                            | —       |
+
+`accept` applies to dropped files too. Without `multiple`, the drop zone keeps
+the first acceptable file and rejects the rest with `"count"`. An
+`AttachmentFileRejection` is `{ file: File; reason: "type" \| "size" \| "count" }`.
+
+| Key             | Default                                 |
+| --------------- | --------------------------------------- |
+| `prompt`        | `"Drop files here, or click to browse"` |
+| `rejectedType`  | `"That file type isn't accepted."`      |
+| `rejectedSize`  | `"That file is too large."`             |
+| `rejectedCount` | `"Only one file can be added."`         |
 
 ### attachmentStyles
 
@@ -308,6 +383,8 @@ The style maps behind the component. Spread them onto any element.
 | `actionsVertical`  | The actions pinned over the image               |
 | `trigger`          | The covering trigger, its hover and focus ring  |
 | `group`            | The scrolling, snapping row                     |
+| `dropzone`         | The dashed drop target                          |
+| `dropzoneDragging` | The edge while files are dragged over           |
 
 ### Data attributes
 
@@ -326,6 +403,9 @@ The style maps behind the component. Spread them onto any element.
 | `data-slot="attachment-action"`      | each action     | Targets an action from a parent       |
 | `data-slot="attachment-trigger"`     | the trigger     | Targets the trigger from a parent     |
 | `data-slot="attachment-group"`       | the group       | Targets the group from a parent       |
+| `data-slot="attachment-dropzone"`    | the drop zone   | Targets the drop zone from a parent   |
+| `data-dragging`                      | the drop zone   | Present while files are dragged over  |
+| `data-disabled`                      | the drop zone   | Present while `disabled`              |
 
 ### CSS variables
 

@@ -4,8 +4,10 @@ import { createContext, use, type CSSProperties } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
-import { clsx } from "clsx"
 
+import { Spinner } from "@ui/base/spinner"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
+import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
 import {
   color,
@@ -20,12 +22,12 @@ import {
 } from "@ui/theme/tokens.stylex"
 
 const buttonGhostHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.muted} 50%, transparent))`
-const buttonDestructiveFill = "oklch(0.577 0.245 27.325)"
+const buttonDestructiveFill = `light-dark(color-mix(in oklab, ${color.destructive} 90%, oklch(0 0 0)), oklch(0.5 0.2 25))`
 const buttonDestructiveForeground = "oklch(0.985 0 0)"
 const buttonDestructiveEdge = "oklch(0 0 0 / 20%)"
 const buttonDestructiveSheen = "oklch(1 0 0 / 20%)"
 const buttonReflection = "oklch(1 0 0 / 10%)"
-const keyHoverBg = "light-dark(oklch(0.96 0 0), oklch(0.245 0 0))"
+const keyHoverBg = "light-dark(oklch(0.96 0 0), oklch(0.3 0 0))"
 
 type ButtonGroupOrientation = "horizontal" | "vertical"
 
@@ -48,8 +50,6 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, border-color, box-shadow, opacity, transform",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    pointerEvents: { default: null, ":disabled": "none" },
-    opacity: { default: 1, ":disabled": 0.5 },
     "--arene-icon-size": space.s4,
     "--arene-button-radius": radius.lg,
   },
@@ -87,9 +87,12 @@ const styles = stylex.create({
       mixBlendMode: "overlay",
     },
   },
+  loading: { position: "relative" },
+  loadingContent: { display: "contents", color: color.transparent },
+  spinner: { position: "absolute", inset: 0, margin: "auto" },
 })
 
-const variants = stylex.create({
+const variantStyles = stylex.create({
   default: {
     backgroundColor: color.primary,
     color: color.primaryForeground,
@@ -104,16 +107,9 @@ const variants = stylex.create({
   },
   outline: {
     backgroundColor: { default: color.keyBg, ":hover": keyHoverBg },
-    backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, transparent)`,
-    backgroundOrigin: "border-box",
-    "--arene-border-color": color.keyEdge,
     "--arene-button-highlight": color.keyHighlight,
     "--arene-button-drop": color.keyDrop,
     color: color.foreground,
-    boxShadow: {
-      default: shadow.key,
-      ":focus-visible": `${shadow.key}, ${shadow.ring}`,
-    },
     "--arene-menu-open-bg": keyHoverBg,
     "--arene-menu-open-fg": color.foreground,
   },
@@ -128,7 +124,7 @@ const variants = stylex.create({
     "--arene-border-color": color.transparent,
     backgroundColor: { default: null, ":hover": buttonGhostHoverBg },
     color: { default: null, ":hover": color.foreground },
-    "--arene-menu-open-bg": color.itemHighlightBg,
+    "--arene-menu-open-bg": buttonGhostHoverBg,
     "--arene-menu-open-fg": color.foreground,
   },
   destructive: {
@@ -153,6 +149,15 @@ const variants = stylex.create({
     textDecorationLine: { default: "none", ":hover": "underline" },
   },
 })
+
+const variants = {
+  default: variantStyles.default,
+  outline: [states.key, states.keySurface, variantStyles.outline],
+  secondary: variantStyles.secondary,
+  ghost: variantStyles.ghost,
+  destructive: variantStyles.destructive,
+  link: variantStyles.link,
+}
 
 const sizes = stylex.create({
   default: { height: space.s8, gap: space.s1_5, paddingInline: space.s2_5 },
@@ -276,6 +281,8 @@ const buttonStyles = {
   iconStart,
   iconEnd,
   group,
+  disabled: states.disabled,
+  disabledFocusable: states.disabledFocusable,
 }
 
 type ButtonVariant = keyof typeof variants
@@ -285,6 +292,7 @@ type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "style"> & {
   variant?: ButtonVariant
   size?: ButtonSize
   iconPosition?: "start" | "end" | "both"
+  loading?: boolean
   xstyle?: StyleXStyles
   className?: string
   style?: CSSProperties
@@ -294,39 +302,60 @@ function Button({
   variant = "default",
   size = "default",
   iconPosition,
+  loading = false,
+  disabled = false,
+  focusableWhenDisabled = false,
   xstyle,
   className,
   style,
+  children,
   ...props
 }: ButtonProps) {
   const grouped = use(ButtonGroupContext)
+  const fieldState = use(FieldStateContext)
   const glossy = variant === "default" || variant === "destructive"
   const raised = glossy || variant === "outline"
-
-  const sx = stylex.props(
-    styles.base,
-    states.focusRing,
-    glossy && styles.gloss,
-    !grouped && raised && styles.pressable,
-    variants[variant],
-    sizes[size],
-    (iconPosition === "start" || iconPosition === "both") && iconStart[size],
-    (iconPosition === "end" || iconPosition === "both") && iconEnd[size],
-    grouped && group[grouped.orientation],
-    props["aria-invalid"] && states.invalidRing,
-    xstyle,
-  )
+  const invalid = isInvalid(props["aria-invalid"], fieldState)
 
   return (
     <ButtonPrimitive
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      {...sx}
+      aria-busy={loading || undefined}
       {...props}
-      className={clsx("arene-icons", sx.className, className)}
-      style={{ ...sx.style, ...style }}
-    />
+      disabled={disabled || loading}
+      focusableWhenDisabled={focusableWhenDisabled || loading}
+      {...stateStyles(
+        (state) => [
+          styles.base,
+          states.focusRing,
+          glossy && styles.gloss,
+          !grouped && raised && styles.pressable,
+          variants[variant],
+          sizes[size],
+          (iconPosition === "start" || iconPosition === "both") && iconStart[size],
+          (iconPosition === "end" || iconPosition === "both") && iconEnd[size],
+          grouped && group[grouped.orientation],
+          invalid && states.invalidRing,
+          loading && styles.loading,
+          state.disabled &&
+            !loading &&
+            (focusableWhenDisabled ? states.disabledFocusable : states.disabled),
+          xstyle,
+        ],
+        { className, style, hook: "arene-icons" },
+      )}
+    >
+      {loading ? (
+        <>
+          <span {...stylex.props(styles.loadingContent)}>{children}</span>
+          <Spinner aria-hidden="true" xstyle={styles.spinner} />
+        </>
+      ) : (
+        children
+      )}
+    </ButtonPrimitive>
   )
 }
 
@@ -335,6 +364,7 @@ export {
   ButtonGroupContext,
   buttonStyles,
   type ButtonGroupOrientation,
+  type ButtonProps,
   type ButtonSize,
   type ButtonVariant,
 }

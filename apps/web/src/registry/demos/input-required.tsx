@@ -6,7 +6,7 @@ import { color } from "@ui/theme/tokens.stylex"
 import { widths } from "@ui/theme/widths"
 
 const styles = stylex.create({
-  marker: { color: color.destructive },
+  marker: { color: color.destructiveInk },
 })
 
 export default function InputRequired() {

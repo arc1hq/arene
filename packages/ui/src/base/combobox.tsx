@@ -13,6 +13,8 @@ import { XIcon } from "@phosphor-icons/react/dist/csr/X"
 import { Button } from "@ui/base/button"
 import { Input } from "@ui/base/input"
 import { InputGroup, InputGroupAddon, InputGroupButton } from "@ui/base/input-group"
+import { isInvalid } from "@ui/lib/field-state"
+import { menuParts } from "@ui/lib/menu-styles"
 import { stateStyles } from "@ui/lib/state-styles"
 import { popupSlide, states } from "@ui/theme/states"
 import {
@@ -53,40 +55,6 @@ const styles = stylex.create({
     padding: space.s1,
   },
   listEmpty: { padding: 0 },
-  item: {
-    position: "relative",
-    display: "flex",
-    width: "100%",
-    alignItems: "center",
-    gap: space.s1_5,
-    cursor: "default",
-    userSelect: "none",
-    paddingBlock: space.s1,
-    paddingInlineStart: space.s1_5,
-    paddingInlineEnd: space.s8,
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    outlineStyle: "none",
-    "--arene-icon-size": space.s4,
-  },
-  indicator: {
-    pointerEvents: "none",
-    position: "absolute",
-    insetInlineEnd: space.s2,
-    display: "flex",
-    width: space.s4,
-    height: space.s4,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  label: {
-    paddingInline: space.s1_5,
-    paddingBlock: space.s1,
-    fontSize: text.xs,
-    lineHeight: leading.xs,
-    fontWeight: 500,
-    color: color.mutedForeground,
-  },
   empty: {
     display: "flex",
     width: "100%",
@@ -96,12 +64,6 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
     color: color.mutedForeground,
-  },
-  separator: {
-    marginInline: `calc(-1 * ${space.s1})`,
-    marginBlock: space.s1,
-    height: 1,
-    backgroundColor: color.border,
   },
   chevron: { color: color.mutedForeground },
   frame: { width: "auto" },
@@ -137,7 +99,7 @@ const styles = stylex.create({
     borderColor: {
       default: "var(--arene-border-color)",
       ":hover": color.fieldHoverEdge,
-      ":focus-within": color.fieldFocusEdge,
+      ":focus-within": color.ring,
     },
     boxShadow: { default: shadow.field, ":focus-within": `${shadow.field}, ${shadow.fieldFocus}` },
   },
@@ -159,10 +121,16 @@ const styles = stylex.create({
   },
   chipWithRemove: { paddingInlineEnd: 0 },
   chipRemove: {
+    position: "relative",
     width: space.s5,
     height: space.s5,
     marginInlineStart: `calc(-1 * ${space.s1})`,
     opacity: { default: 0.5, ":hover": 1 },
+    "::after": {
+      content: "''",
+      position: "absolute",
+      inset: `calc(-1 * ${space.s1})`,
+    },
   },
   chipsInput: {
     flexGrow: 1,
@@ -180,25 +148,34 @@ const styles = stylex.create({
 })
 
 const comboboxStyles = {
-  content: styles.content,
+  content: [states.popupSurface, styles.content],
   list: styles.list,
-  item: [styles.item, states.popupItem],
+  item: [menuParts.item, states.popupItem, menuParts.indicatorItem],
   itemHighlighted: states.itemHighlight,
   itemDisabled: states.disabled,
-  label: styles.label,
+  label: menuParts.label,
   empty: styles.empty,
-  separator: styles.separator,
+  separator: menuParts.separator,
   chips: [styles.chips, states.focusWithinRing, states.fieldSurface, styles.chipsDrop],
   chip: styles.chip,
   chipsInput: styles.chipsInput,
 }
 
+type ComboboxLabels = { clear: string; open: string; remove: string }
+
+const defaultComboboxLabels: ComboboxLabels = { clear: "Clear", open: "Open", remove: "Remove" }
+
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
 type StateOverrides = Overrides & { style?: CSSProperties }
 
+type ComboboxProps<
+  Value,
+  Multiple extends boolean | undefined = false,
+> = ComboboxPrimitive.Root.Props<Value, Multiple>
+
 function Combobox<Value, Multiple extends boolean | undefined = false>(
-  props: ComboboxPrimitive.Root.Props<Value, Multiple>,
+  props: ComboboxProps<Value, Multiple>,
 ) {
   return <ComboboxPrimitive.Root {...props} />
 }
@@ -207,9 +184,10 @@ function ComboboxValue(props: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value {...props} />
 }
 
-type ComboboxTriggerProps = Omit<ComboboxPrimitive.Trigger.Props, "className"> & Overrides
+type ComboboxTriggerProps = Omit<ComboboxPrimitive.Trigger.Props, "className" | "style"> &
+  StateOverrides
 
-function ComboboxTrigger({ xstyle, className, children, ...props }: ComboboxTriggerProps) {
+function ComboboxTrigger({ xstyle, className, style, children, ...props }: ComboboxTriggerProps) {
   const sx = stylex.props(xstyle)
   return (
     <ComboboxPrimitive.Trigger
@@ -217,6 +195,7 @@ function ComboboxTrigger({ xstyle, className, children, ...props }: ComboboxTrig
       {...sx}
       {...props}
       className={clsx("arene-icons", sx.className, className)}
+      style={{ ...sx.style, ...style }}
     >
       {children}
       <CaretDownIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
@@ -224,9 +203,11 @@ function ComboboxTrigger({ xstyle, className, children, ...props }: ComboboxTrig
   )
 }
 
-type ComboboxClearProps = Omit<ComboboxPrimitive.Clear.Props, "className"> & Overrides
+type ComboboxClearProps = Omit<ComboboxPrimitive.Clear.Props, "className"> &
+  Overrides & { labels?: Partial<ComboboxLabels> }
 
-function ComboboxClear({ xstyle, className, ...props }: ComboboxClearProps) {
+function ComboboxClear({ xstyle, className, labels, ...props }: ComboboxClearProps) {
+  const labelText = { ...defaultComboboxLabels, ...labels }
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
@@ -238,7 +219,7 @@ function ComboboxClear({ xstyle, className, ...props }: ComboboxClearProps) {
           className={className}
         />
       }
-      aria-label="Clear"
+      aria-label={labelText.clear}
       {...props}
     >
       <XIcon aria-hidden="true" />
@@ -250,6 +231,7 @@ type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "className"> &
   Overrides & {
     showTrigger?: boolean
     showClear?: boolean
+    labels?: Partial<ComboboxLabels>
   }
 
 function ComboboxInput({
@@ -260,10 +242,12 @@ function ComboboxInput({
   "aria-invalid": ariaInvalid,
   showTrigger = true,
   showClear = false,
+  labels,
   ...props
 }: ComboboxInputProps) {
+  const labelText = { ...defaultComboboxLabels, ...labels }
   const inPopup = use(ComboboxContentContext)
-  const invalid = ariaInvalid != null && ariaInvalid !== false
+  const invalid = isInvalid(ariaInvalid)
 
   return (
     <ComboboxPrimitive.InputGroup
@@ -279,7 +263,7 @@ function ComboboxInput({
       <ComboboxPrimitive.Input render={<Input />} aria-invalid={invalid || undefined} {...props} />
       {(showTrigger || showClear) && (
         <InputGroupAddon align="inline-end">
-          {showClear && <ComboboxClear disabled={disabled} />}
+          {showClear && <ComboboxClear disabled={disabled} labels={labels} />}
           {showTrigger && (
             <ComboboxTrigger
               render={
@@ -289,7 +273,7 @@ function ComboboxInput({
                   xstyle={styles.inputTrigger}
                 />
               }
-              aria-label="Open"
+              aria-label={labelText.open}
               disabled={disabled}
             />
           )}
@@ -312,7 +296,7 @@ function ComboboxContent({
   style,
   className,
   side = "bottom",
-  sideOffset = 6,
+  sideOffset = 4,
   align = "start",
   alignOffset = 0,
   anchor,
@@ -340,6 +324,7 @@ function ComboboxContent({
                   states.transparent,
                 (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                   popupSlide[state.side],
+                state.transitionStatus === "ending" && states.popupExit,
                 xstyle,
               ],
               { className, style },
@@ -376,8 +361,9 @@ function ComboboxItem({ xstyle, style, className, children, ...props }: Combobox
       {...props}
       {...stateStyles(
         (state) => [
-          styles.item,
+          menuParts.item,
           states.popupItem,
+          menuParts.indicatorItem,
           state.highlighted && states.itemHighlight,
           state.disabled && states.disabled,
           xstyle,
@@ -387,7 +373,7 @@ function ComboboxItem({ xstyle, style, className, children, ...props }: Combobox
     >
       {children}
       <ComboboxPrimitive.ItemIndicator
-        render={<span data-slot="combobox-item-indicator" {...stylex.props(styles.indicator)} />}
+        render={<span data-slot="combobox-item-indicator" {...stylex.props(menuParts.indicator)} />}
       >
         <CheckIcon aria-hidden="true" />
       </ComboboxPrimitive.ItemIndicator>
@@ -399,16 +385,18 @@ function ComboboxGroup(props: ComboboxPrimitive.Group.Props) {
   return <ComboboxPrimitive.Group data-slot="combobox-group" {...props} />
 }
 
-type ComboboxLabelProps = Omit<ComboboxPrimitive.GroupLabel.Props, "className"> & Overrides
+type ComboboxLabelProps = Omit<ComboboxPrimitive.GroupLabel.Props, "className" | "style"> &
+  StateOverrides
 
-function ComboboxLabel({ xstyle, className, ...props }: ComboboxLabelProps) {
-  const sx = stylex.props(styles.label, xstyle)
+function ComboboxLabel({ xstyle, className, style, ...props }: ComboboxLabelProps) {
+  const sx = stylex.props(menuParts.label, xstyle)
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -417,9 +405,10 @@ function ComboboxCollection(props: ComboboxPrimitive.Collection.Props) {
   return <ComboboxPrimitive.Collection {...props} />
 }
 
-type ComboboxEmptyProps = Omit<ComboboxPrimitive.Empty.Props, "className"> & Overrides
+type ComboboxEmptyProps = Omit<ComboboxPrimitive.Empty.Props, "className" | "style"> &
+  StateOverrides
 
-function ComboboxEmpty({ xstyle, className, ...props }: ComboboxEmptyProps) {
+function ComboboxEmpty({ xstyle, className, style, ...props }: ComboboxEmptyProps) {
   const sx = stylex.props(styles.empty, xstyle)
   return (
     <ComboboxPrimitive.Empty
@@ -427,27 +416,33 @@ function ComboboxEmpty({ xstyle, className, ...props }: ComboboxEmptyProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type ComboboxSeparatorProps = Omit<ComboboxPrimitive.Separator.Props, "className"> & Overrides
+type ComboboxSeparatorProps = Omit<ComboboxPrimitive.Separator.Props, "className" | "style"> &
+  StateOverrides
 
-function ComboboxSeparator({ xstyle, className, ...props }: ComboboxSeparatorProps) {
-  const sx = stylex.props(styles.separator, xstyle)
+function ComboboxSeparator({ xstyle, className, style, ...props }: ComboboxSeparatorProps) {
+  const sx = stylex.props(menuParts.separator, xstyle)
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
+      role="none"
+      aria-orientation={undefined}
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type ComboboxChipsProps = Omit<ComboboxPrimitive.Chips.Props, "className"> & Overrides
+type ComboboxChipsProps = Omit<ComboboxPrimitive.Chips.Props, "className" | "style"> &
+  StateOverrides
 
-function ComboboxChips({ xstyle, className, ...props }: ComboboxChipsProps) {
+function ComboboxChips({ xstyle, className, style, ...props }: ComboboxChipsProps) {
   const sx = stylex.props(
     styles.chips,
     states.focusWithinRing,
@@ -461,12 +456,13 @@ function ComboboxChips({ xstyle, className, ...props }: ComboboxChipsProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
 type ComboboxChipProps = Omit<ComboboxPrimitive.Chip.Props, "className" | "style"> &
-  StateOverrides & { showRemove?: boolean }
+  StateOverrides & { showRemove?: boolean; labels?: Partial<ComboboxLabels> }
 
 function ComboboxChip({
   xstyle,
@@ -474,8 +470,10 @@ function ComboboxChip({
   className,
   children,
   showRemove = true,
+  labels,
   ...props
 }: ComboboxChipProps) {
+  const labelText = { ...defaultComboboxLabels, ...labels }
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
@@ -502,7 +500,7 @@ function ComboboxChip({
               xstyle={styles.chipRemove}
             />
           }
-          aria-label="Remove"
+          aria-label={labelText.remove}
         >
           <XIcon aria-hidden="true" />
         </ComboboxPrimitive.ChipRemove>
@@ -511,9 +509,10 @@ function ComboboxChip({
   )
 }
 
-type ComboboxChipsInputProps = Omit<ComboboxPrimitive.Input.Props, "className"> & Overrides
+type ComboboxChipsInputProps = Omit<ComboboxPrimitive.Input.Props, "className" | "style"> &
+  StateOverrides
 
-function ComboboxChipsInput({ xstyle, className, ...props }: ComboboxChipsInputProps) {
+function ComboboxChipsInput({ xstyle, className, style, ...props }: ComboboxChipsInputProps) {
   const sx = stylex.props(styles.chipsInput, xstyle)
   return (
     <ComboboxPrimitive.Input
@@ -521,6 +520,7 @@ function ComboboxChipsInput({ xstyle, className, ...props }: ComboboxChipsInputP
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -547,5 +547,20 @@ export {
   ComboboxTrigger,
   ComboboxValue,
   comboboxStyles,
+  defaultComboboxLabels,
   useComboboxAnchor,
+  type ComboboxChipProps,
+  type ComboboxChipsInputProps,
+  type ComboboxChipsProps,
+  type ComboboxClearProps,
+  type ComboboxContentProps,
+  type ComboboxEmptyProps,
+  type ComboboxInputProps,
+  type ComboboxItemProps,
+  type ComboboxLabelProps,
+  type ComboboxLabels,
+  type ComboboxListProps,
+  type ComboboxProps,
+  type ComboboxSeparatorProps,
+  type ComboboxTriggerProps,
 }

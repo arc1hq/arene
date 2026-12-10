@@ -186,14 +186,15 @@ The style maps behind the component. Spread them onto any element.
 | `item`            | The circle: size, border width, hit area      |
 | `indicator`       | The dot and its fade                          |
 | `indicatorHidden` | The dot faded out and scaled down             |
-| `choice`          | The hairline edge and fill at a choice's size |
+| `choice`          | The 3:1 edge and fill at a choice's size      |
+| `hover`           | The edge one step darker under the pointer    |
 | `checked`         | The flat primary fill and inverted dot colour |
 | `disabled`        | The dimmed, non-interactive state             |
 | `invalid`         | The destructive border and ring               |
 
 `item` has no colour and no focus ring. Everything else comes from `states`
-in `theme/states.ts`, the same material the checkbox uses. Merge `choice`, then
-`states.focusRing`. Merge `invalid` before `checked`, so a selected invalid
+in `theme/states.ts`, the same material the checkbox uses. Merge `choice`, `hover`,
+then `states.focusRing`. Merge `invalid` before `checked`, so a selected invalid
 button keeps the primary fill and shows only the destructive ring.
 
 ### Data attributes

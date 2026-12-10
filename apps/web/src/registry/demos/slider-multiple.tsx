@@ -7,5 +7,13 @@ const styles = stylex.create({
 })
 
 export default function SliderMultiple() {
-  return <Slider defaultValue={[10, 20, 70]} max={100} step={10} xstyle={styles.slider} />
+  return (
+    <Slider
+      getAriaLabel={(index) => `Stop ${index + 1}`}
+      defaultValue={[10, 20, 70]}
+      max={100}
+      step={10}
+      xstyle={styles.slider}
+    />
+  )
 }

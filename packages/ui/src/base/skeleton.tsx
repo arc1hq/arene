@@ -68,4 +68,4 @@ function Skeleton({ render, ref, style, xstyle, className, ...props }: SkeletonP
   })
 }
 
-export { Skeleton, skeletonStyles }
+export { Skeleton, skeletonStyles, type SkeletonProps }

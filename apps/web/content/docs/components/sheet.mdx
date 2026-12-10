@@ -33,7 +33,10 @@ Copy `states.ts` for the shared popup surface and install the
 
 <Step>
 
-Paste this source into the file named in its title.
+Paste the shared modal styles and the component into your project. Dialog,
+Alert Dialog and Drawer read the same `modal-styles.ts`.
+
+<ComponentSource file="src/lib/modal-styles.ts" title="lib/modal-styles.ts" />
 
 <ComponentSource name="sheet" title="components/ui/sheet.tsx" />
 
@@ -140,21 +143,31 @@ for the full list. Each styled part also takes `xstyle` and `className`.
 | ----------------- | ---------------------------------------- | --------- |
 | `side`            | `"top" \| "right" \| "bottom" \| "left"` | `"right"` |
 | `showCloseButton` | `boolean`                                | `true`    |
+| `labels`          | `Partial<SheetLabels>`                   | —         |
 | `overlayProps`    | `SheetOverlayProps`                      | —         |
 | `initialFocus`    | `boolean \| RefObject \| (type) => …`    | —         |
 | `finalFocus`      | `boolean \| RefObject \| (type) => …`    | —         |
+
+### Labels
+
+`labels` replaces the English strings the sheet writes itself. Unset keys keep
+the defaults in `defaultSheetLabels`.
+
+| Key     | Default   | Used for                         |
+| ------- | --------- | -------------------------------- |
+| `close` | `"Close"` | The corner button's `aria-label` |
 
 ### sheetStyles
 
 The style map behind `SheetContent`, exported so the same box can be put on
 another element.
 
-| Key       | Description                                                 |
-| --------- | ----------------------------------------------------------- |
-| `content` | The fixed panel: the shared surface, shadow and transition  |
-| `sides`   | One style per `side`, with the edge, size and closed offset |
+| Key     | Description                                                 |
+| ------- | ----------------------------------------------------------- |
+| `base`  | The fixed panel: the shared surface, shadow and transition  |
+| `sides` | One style per `side`, with the edge, size and closed offset |
 
-`content` is a pair: `states.popupSurface` from `theme/states.ts` and the
+`base` is a pair: `states.popupSurface` from `theme/states.ts` and the
 panel's own box over it. The panel takes the surface's shadow a level deeper,
 as the dialog does. There is no border. The shadow's hairline ring draws the edge
 that faces the page, and the other three sides sit past the viewport.

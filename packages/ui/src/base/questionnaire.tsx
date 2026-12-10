@@ -115,7 +115,7 @@ const styles = stylex.create({
 })
 
 const questionnaireStyles = {
-  root: styles.root,
+  base: styles.root,
   progress: styles.progress,
   item: styles.item,
   title: styles.title,
@@ -147,7 +147,7 @@ type QuestionnaireInputState = PartState<typeof QuestionnairePrimitive.Input>
 type QuestionnaireNavigationState = PartState<typeof QuestionnairePrimitive.Next>
 
 const choiceControls = {
-  checkbox: { control: checkboxStyles, box: checkboxStyles.root, glyph: <CheckIcon /> },
+  checkbox: { control: checkboxStyles, box: checkboxStyles.base, glyph: <CheckIcon /> },
   radio: { control: radioGroupStyles, box: radioGroupStyles.item, glyph: null },
 }
 
@@ -586,5 +586,6 @@ export {
   type QuestionnaireItemDefinition,
   type QuestionnaireItemStatus,
   type QuestionnaireNavigationState,
+  type QuestionnaireProps,
   type QuestionnaireShortcutMode,
 }

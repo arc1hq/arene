@@ -20,6 +20,12 @@ import {
   width,
 } from "@ui/theme/tokens.stylex"
 
+const tooltipFill = `light-dark(${color.foreground}, oklch(0.3 0 0))`
+
+const tooltipInk = `light-dark(${color.background}, ${color.foreground})`
+
+const tooltipShadow = `inset 0 1px 0 light-dark(${color.buttonPrimaryHighlight}, ${color.transparent}), ${shadow.rim}, 0 4px 12px -2px ${color.popupShadowFar}`
+
 const styles = stylex.create({
   content: {
     zIndex: layer.popup,
@@ -31,9 +37,9 @@ const styles = stylex.create({
     borderRadius: radius.md,
     paddingInline: space.s3,
     paddingBlock: space.s1_5,
-    backgroundColor: color.foreground,
-    color: color.background,
-    boxShadow: shadow.tooltip,
+    backgroundColor: tooltipFill,
+    color: tooltipInk,
+    boxShadow: tooltipShadow,
     fontSize: text.xs,
     lineHeight: leading.xs,
     transformOrigin: "var(--transform-origin)",
@@ -48,8 +54,8 @@ const styles = stylex.create({
     zIndex: layer.popup,
     width: space.s2_5,
     height: space.s2_5,
-    borderRadius: 2,
-    backgroundColor: color.foreground,
+    borderRadius: radius.xs,
+    backgroundColor: tooltipFill,
   },
 })
 
@@ -61,19 +67,25 @@ const arrowSides = stylex.create({
   bottom: { top: space.s1, transform: "translateY(calc(-50% - 2px)) rotate(45deg)" },
   left: { right: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
   right: { left: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
-  "inline-start": { right: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
-  "inline-end": { left: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
+  "inline-start": { insetInlineEnd: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
+  "inline-end": { insetInlineStart: `calc(-1 * ${space.s1})`, transform: "rotate(45deg)" },
 })
+
+const tooltipStyles = { content: styles.content, arrow: styles.arrow }
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
 type StateOverrides = Overrides & { style?: CSSProperties }
 
-function TooltipProvider({ delay = 0, ...props }: TooltipPrimitive.Provider.Props) {
+type TooltipProviderProps = TooltipPrimitive.Provider.Props
+
+function TooltipProvider({ delay = 0, ...props }: TooltipProviderProps) {
   return <TooltipPrimitive.Provider delay={delay} {...props} />
 }
 
-function Tooltip<Payload>(props: TooltipPrimitive.Root.Props<Payload>) {
+type TooltipProps<Payload> = TooltipPrimitive.Root.Props<Payload>
+
+function Tooltip<Payload>(props: TooltipProps<Payload>) {
   return <TooltipPrimitive.Root {...props} />
 }
 
@@ -115,13 +127,11 @@ function TooltipContent({
                 states.transparent,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 popupSlide[state.side],
+              state.transitionStatus === "ending" && states.popupExit,
               state.instant && states.instant,
               xstyle,
             ],
-            {
-              className,
-              style,
-            },
+            { className, style },
           )}
         >
           {children}
@@ -135,4 +145,13 @@ function TooltipContent({
   )
 }
 
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger }
+export {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  tooltipStyles,
+  type TooltipContentProps,
+  type TooltipProps,
+  type TooltipProviderProps,
+}

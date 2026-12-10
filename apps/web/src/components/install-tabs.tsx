@@ -1,10 +1,13 @@
 import { Children, isValidElement, type ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
-import { Tabs, TabsContent } from "@ui/base/tabs"
+import { ClipboardTextIcon } from "@phosphor-icons/react/dist/csr/ClipboardText"
+import { TerminalWindowIcon } from "@phosphor-icons/react/dist/csr/TerminalWindow"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/base/tabs"
 import { useTabGroup } from "@ui/lib/tab-group"
 import { space } from "@ui/theme/tokens.stylex"
-import { InstallMethodSwitch } from "@/components/install-method-switch"
 import { installMethods, type InstallMethod } from "@/config/site"
+
+const icons = { command: TerminalWindowIcon, manual: ClipboardTextIcon }
 
 const styles = stylex.create({
   root: { gap: 0, marginBlock: space.s6 },
@@ -32,7 +35,19 @@ export function InstallTabs({ children }: { children?: ReactNode }) {
   const heading = items.find((child) => isValidElement(child) && child.type === InstallHeading)
   const panels = items.filter((child) => child !== heading)
 
-  const list = <InstallMethodSwitch value={value} />
+  const list = (
+    <TabsList className="not-typeset">
+      {installMethods.map((method) => {
+        const Icon = icons[method.value]
+        return (
+          <TabsTrigger key={method.value} value={method.value}>
+            <Icon aria-hidden="true" />
+            {method.label}
+          </TabsTrigger>
+        )
+      })}
+    </TabsList>
+  )
 
   return (
     <Tabs

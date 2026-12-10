@@ -12,5 +12,5 @@ export default function ProgressDemo() {
     return () => clearTimeout(timer)
   }, [])
 
-  return <Progress value={value} xstyle={widths.sm} />
+  return <Progress value={value} aria-label="Upload" xstyle={widths.sm} />
 }

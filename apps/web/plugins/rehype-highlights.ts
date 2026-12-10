@@ -1,5 +1,5 @@
 import { codeToTokens, isSupportedLanguage } from "@pierre/highlights"
-import { githubDark, githubLight } from "@pierre/highlights/themes"
+import { githubDarkDefault, githubLightDefault } from "@pierre/highlights/themes"
 import { splitTokens, tokensToHast } from "@shikijs/core"
 import type { CodeToHastOptions } from "@shikijs/core"
 import {
@@ -17,29 +17,9 @@ type AttributeExpression = Exclude<MdxJsxAttribute["value"], string | null | und
 type Program = NonNullable<NonNullable<AttributeExpression["data"]>["estree"]>
 
 const defaults = rehypeCodeDefaultOptions()
-const themes = { light: githubLight, dark: githubDark }
+const themes = { light: githubLightDefault, dark: githubDarkDefault }
 
 type Tokens = ReturnType<typeof codeToTokens>["tokens"]
-
-const colorReplacements: Record<string, Record<string, string>> = {
-  "--hls-light": { "#d73a49": "#cf222e" },
-  "--hls-dark": { "#6a737d": "#8b949e" },
-}
-
-function replaceColors(tokens: Tokens): Tokens {
-  return tokens.map((line) =>
-    line.map((token) => {
-      if (!token.htmlStyle) return token
-      const htmlStyle = { ...token.htmlStyle }
-      for (const [property, map] of Object.entries(colorReplacements)) {
-        const value = htmlStyle[property]
-        const replaced = typeof value === "string" ? map[value.toLowerCase()] : undefined
-        if (replaced) htmlStyle[property] = replaced
-      }
-      return { ...token, htmlStyle }
-    }),
-  )
-}
 
 function mergeWhitespace(tokens: Tokens): Tokens {
   return tokens.map((line) => {
@@ -109,8 +89,8 @@ function unwrapWhitespace(root: Root) {
 function tokenize(source: string, language: string) {
   const lang = isSupportedLanguage(language) ? language : "plaintext"
   const result = codeToTokens(source, { lang, themes, defaultColor: false })
-  result.tokens = replaceColors(mergeWhitespace(result.tokens))
-  result.themeName = "github-light github-dark"
+  result.tokens = mergeWhitespace(result.tokens)
+  result.themeName = "github-light-default github-dark-default"
   if (SHELL_LANGS.includes(language)) {
     result.tokens = splitTokens(mergeWords(result.tokens), whitespaceBoundaries(source))
   }
@@ -211,7 +191,7 @@ export function rehypeHighlights({ html = true }: { html?: boolean } = {}) {
       const meta = defaults.parseMetaString?.(raw, node, tree) ?? {}
       const fragment = render(source, {
         lang: language,
-        themes: { light: "github-light", dark: "github-dark" },
+        themes: { light: "github-light-default", dark: "github-dark-default" },
         defaultColor: false,
         meta: { __raw: raw, ...meta },
         transformers: [

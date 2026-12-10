@@ -34,9 +34,39 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  browser:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v5
+        with:
+          name: site
+          path: apps/web/dist/client
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: pnpm --filter @arene/web e2e
+
+  registry:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v5
+        with:
+          name: site
+          path: apps/web/dist/client
+      - run: |
+          PORT=4173 node e2e/serve.ts &
+          for _ in $(seq 30); do curl -fs http://localhost:4173/ >/dev/null && break; sleep 1; done
+          pnpm e2e:registry http://localhost:4173
+        working-directory: apps/web
+
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: check
+    needs: [check, browser, registry]
     runs-on: ubuntu-latest
     environment:
       name: production

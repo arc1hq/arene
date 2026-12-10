@@ -214,10 +214,10 @@ rules in `mdx.css`. The CLI doesn't add `mdx.css`, so to highlight code:
 ```tsx
 import { Fragment, type CSSProperties } from "react"
 import { codeToTokens, type Lang } from "@pierre/highlights"
-import { githubDark, githubLight } from "@pierre/highlights/themes"
+import { githubDarkDefault, githubLightDefault } from "@pierre/highlights/themes"
 import { CodeBlock, Pre } from "@ui/base/code-block"
 
-const themes = { light: githubLight, dark: githubDark }
+const themes = { light: githubLightDefault, dark: githubDarkDefault }
 
 export function HighlightedCode({
   code,
@@ -293,23 +293,33 @@ every `CodeBlockRoot` prop, plus:
 | `icon`          | `ReactNode`              | —       |
 | `viewportProps` | `CodeBlockViewportProps` | —       |
 
-A string `title` also labels the viewport (`Code: <title>`). Without one the
-viewport is labelled "Code block".
+A `title` also labels the viewport, through `aria-labelledby` on the caption.
+Without one the viewport is labelled with `labels.codeBlock`.
 
 ### CodeBlockRoot
 
 The `<figure>`. It holds the wrap state and reads its frame from the
 surrounding context.
 
-| Prop                      | Type                      | Default |
-| ------------------------- | ------------------------- | ------- |
-| `wrap`                    | `boolean`                 | —       |
-| `defaultWrap`             | `boolean`                 | `false` |
-| `onWrapChange`            | `(wrap: boolean) => void` | —       |
-| `allowCopy`               | `boolean`                 | `true`  |
-| `keepBackground`          | `boolean`                 | `false` |
-| `data-line-numbers`       | `boolean`                 | `true`  |
-| `data-line-numbers-start` | `number \| string`        | `1`     |
+| Prop                      | Type                       | Default |
+| ------------------------- | -------------------------- | ------- |
+| `wrap`                    | `boolean`                  | —       |
+| `defaultWrap`             | `boolean`                  | `false` |
+| `onWrapChange`            | `(wrap: boolean) => void`  | —       |
+| `allowCopy`               | `boolean`                  | `true`  |
+| `keepBackground`          | `boolean`                  | `false` |
+| `data-line-numbers`       | `boolean`                  | `true`  |
+| `data-line-numbers-start` | `number \| string`         | `1`     |
+| `labels`                  | `Partial<CodeBlockLabels>` | —       |
+
+`labels` replaces the accessible names, merged over `defaultCodeBlockLabels`:
+
+| Key         | Default        | Used for                                   |
+| ----------- | -------------- | ------------------------------------------ |
+| `copy`      | `"Copy code"`  | The copy button's name                     |
+| `copied`    | `"Copied"`     | Announced through a status region on copy  |
+| `softWrap`  | `"Soft wrap"`  | The wrap button's name, a toggle           |
+| `codeBlock` | `"Code block"` | The viewport's name when there is no title |
 
 ### CodeBlockHeader and CodeBlockTitle
 
@@ -330,7 +340,9 @@ overflows or the block is wrapped.
 ### CodeBlockCopyButton
 
 A ghost `icon-xs` [Button](/docs/components/button) that copies the `<pre>`'s
-text. It takes every Button prop and must be inside a `CodeBlockRoot`.
+text. It takes every Button prop and must be inside a `CodeBlockRoot`. Its name
+stays the same, and a visually hidden status region beside it announces the
+copy.
 
 ### CodeBlockPanel
 
@@ -339,7 +351,8 @@ focus ring while the viewport has keyboard focus.
 
 ### CodeBlockViewport
 
-The scrolling `<section>`. It is focusable, so the keyboard can scroll it.
+The scrolling `div`, with `role="group"`. It joins the tab order only while it
+overflows on either axis, so the keyboard can scroll it.
 
 | Prop             | Type      | Default |
 | ---------------- | --------- | ------- |
@@ -390,9 +403,11 @@ another surface. The docs' preview cards use it for the source under each demo.
 
 ### CSS variables
 
-| Variable           | On            | Effect                                                           |
-| ------------------ | ------------- | ---------------------------------------------------------------- |
-| `--code-pad-x`     | the figure    | Inline padding of the text, `1rem`                               |
-| `--code-pad-start` | the viewport  | Start padding of the text. `--code-pad-x` when unset             |
-| `--code-pad-end`   | the viewport  | End padding of the text. `--code-pad-x`, or room for the actions |
-| `--code-gutter`    | `.highlights` | The width of the line-number gutter                              |
+| Variable                    | On            | Effect                                                           |
+| --------------------------- | ------------- | ---------------------------------------------------------------- |
+| `--code-pad-x`              | the figure    | Inline padding of the text, `1rem`                               |
+| `--code-pad-start`          | the viewport  | Start padding of the text. `--code-pad-x` when unset             |
+| `--code-pad-end`            | the viewport  | End padding of the text. `--code-pad-x`, or room for the actions |
+| `--code-gutter`             | `.highlights` | The width of the line-number gutter                              |
+| `--arene-code-block-radius` | the tray      | The tray's radius. The panel's is this less the inset            |
+| `--arene-code-block-inset`  | the tray      | The tray's padding around the panel                              |

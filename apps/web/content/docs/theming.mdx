@@ -16,7 +16,10 @@ Keep theme-dependent colors as `light-dark()` pairs, with the light value
 first. Semantic pairs such as `primary` and `primaryForeground` need enough
 contrast in both schemes.
 
-Fixed scales such as `space`, `width`, `radius` and `text` use
+`radius` also uses `stylex.defineVars()`. Nested corners are `calc()` from the
+outer radius, so they follow it.
+
+Fixed scales such as `space`, `width`, `text` and `duration` use
 `stylex.defineConsts()`. The compiler substitutes them into styles. Edit the
 source to change them; `createTheme` cannot override constants. Keep each
 `text` size paired with its `leading` ratio when you change the type scale.
@@ -34,6 +37,11 @@ Apply the result with `stylex.props()` on a plain ancestor element. The
 override a subset of the group; other values keep their existing definitions.
 
 <ComponentPreview name="theming-scope" />
+
+`createTheme(radius, {…})` works the same way. The second copy lowers `md`, `lg`
+and `xl`, and the tabs' inner pill follows.
+
+<ComponentPreview name="theming-radius" />
 
 CSS variables inherit through DOM ancestry. A popup portalled outside this
 subtree does not inherit its theme. Apply the theme to an ancestor containing
@@ -87,3 +95,7 @@ change. Declining a file replacement keeps the whole old file.
 Follow [Updating](/docs/installation#updating) for the commands. Review theme
 diffs before overwriting: `add @arene/theme --overwrite` replaces the theme
 files, including your token edits, width styles and visibility styles.
+
+arene publishes its default tokens in the Design Tokens Community Group format
+at `https://www.arene.style/r/tokens.json`, for design tools. The file does not
+include your local edits.

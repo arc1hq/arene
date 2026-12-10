@@ -11,7 +11,7 @@ import { Toggle, ToggleGroupContext, type ToggleProps } from "@ui/base/toggle"
 import { separatorStyles } from "@ui/base/separator"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
-import { color, radius, space } from "@ui/theme/tokens.stylex"
+import { color, space } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: {
@@ -19,8 +19,6 @@ const styles = stylex.create({
     alignItems: "center",
     gap: space.s1,
     width: "fit-content",
-    padding: space.s1,
-    borderRadius: radius.xl,
   },
   vertical: { flexDirection: "column", alignItems: "stretch" },
   group: { display: "flex", alignItems: "center", gap: space.s1 },
@@ -31,23 +29,33 @@ const styles = stylex.create({
   },
 })
 const toolbarStyles = {
-  ...styles,
-  root: [states.well, styles.root],
-  button: buttonStyles.base,
-  variants: buttonStyles.variants,
-  sizes: buttonStyles.sizes,
-  input: inputStyles.base,
+  base: [states.well, styles.root],
+  vertical: styles.vertical,
+  group: styles.group,
+  separator: styles.separator,
+  ghostOnWell: styles.ghostOnWell,
+  nestedButton: states.wellItem,
+  nestedInput: states.wellItem,
 }
 type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
 type ButtonOptions = { variant?: ButtonVariant; size?: ButtonSize }
 
-function Toolbar({
-  xstyle,
-  className,
-  style,
-  children,
-  ...props
-}: Omit<ToolbarPrimitive.Root.Props, "className" | "style"> & Overrides) {
+type ToolbarProps = Omit<ToolbarPrimitive.Root.Props, "className" | "style"> & Overrides
+type ToolbarGroupProps = Omit<ToolbarPrimitive.Group.Props, "className" | "style"> & Overrides
+type ToolbarButtonProps = Omit<ToolbarPrimitive.Button.Props, "className" | "style"> &
+  Overrides &
+  ButtonOptions
+type ToolbarToggleProps<Value extends string = string> = ToggleProps<Value> & {
+  focusableWhenDisabled?: boolean
+}
+type ToolbarLinkProps = Omit<ToolbarPrimitive.Link.Props, "className" | "style"> &
+  Overrides &
+  ButtonOptions
+type ToolbarInputProps = Omit<ToolbarPrimitive.Input.Props, "className" | "style"> & Overrides
+type ToolbarSeparatorProps = Omit<ToolbarPrimitive.Separator.Props, "className" | "style"> &
+  Overrides
+
+function Toolbar({ xstyle, className, style, children, ...props }: ToolbarProps) {
   return (
     <ToolbarPrimitive.Root
       data-slot="toolbar"
@@ -66,12 +74,7 @@ function Toolbar({
     </ToolbarPrimitive.Root>
   )
 }
-function ToolbarGroup({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<ToolbarPrimitive.Group.Props, "className" | "style"> & Overrides) {
+function ToolbarGroup({ xstyle, className, style, ...props }: ToolbarGroupProps) {
   return (
     <ToolbarPrimitive.Group
       data-slot="toolbar-group"
@@ -90,7 +93,7 @@ function ToolbarButton({
   className,
   style,
   ...props
-}: Omit<ToolbarPrimitive.Button.Props, "className" | "style"> & Overrides & ButtonOptions) {
+}: ToolbarButtonProps) {
   return (
     <ToolbarPrimitive.Button
       data-slot="toolbar-button"
@@ -103,7 +106,8 @@ function ToolbarButton({
           buttonStyles.variants[variant],
           variant === "ghost" && styles.ghostOnWell,
           buttonStyles.sizes[size],
-          state.disabled && states.disabled,
+          states.wellItem,
+          state.disabled && (state.focusable ? states.disabledFocusable : states.disabled),
           xstyle,
         ],
         { className, style, hook: "arene-icons" },
@@ -114,7 +118,7 @@ function ToolbarButton({
 function ToolbarToggle<Value extends string = string>({
   focusableWhenDisabled = true,
   ...props
-}: ToggleProps<Value> & { focusableWhenDisabled?: boolean }) {
+}: ToolbarToggleProps<Value>) {
   return (
     <ToolbarPrimitive.Button
       disabled={props.disabled}
@@ -132,7 +136,7 @@ function ToolbarLink({
   className,
   style,
   ...props
-}: Omit<ToolbarPrimitive.Link.Props, "className" | "style"> & Overrides & ButtonOptions) {
+}: ToolbarLinkProps) {
   return (
     <ToolbarPrimitive.Link
       data-slot="toolbar-link"
@@ -140,35 +144,36 @@ function ToolbarLink({
       data-size={size}
       {...props}
       {...stateStyles(
-        () => [buttonStyles.base, buttonStyles.variants[variant], buttonStyles.sizes[size], xstyle],
+        () => [
+          buttonStyles.base,
+          buttonStyles.variants[variant],
+          buttonStyles.sizes[size],
+          states.wellItem,
+          xstyle,
+        ],
         { className, style, hook: "arene-icons" },
       )}
     />
   )
 }
-function ToolbarInput({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<ToolbarPrimitive.Input.Props, "className" | "style"> & Overrides) {
+function ToolbarInput({ xstyle, className, style, ...props }: ToolbarInputProps) {
   return (
     <ToolbarPrimitive.Input
       data-slot="toolbar-input"
       {...props}
-      {...stateStyles((state) => [inputStyles.base, state.disabled && states.disabled, xstyle], {
-        className,
-        style,
-      })}
+      {...stateStyles(
+        (state) => [
+          inputStyles.base,
+          states.wellItem,
+          state.disabled && (state.focusable ? states.disabledFocusable : states.disabled),
+          xstyle,
+        ],
+        { className, style },
+      )}
     />
   )
 }
-function ToolbarSeparator({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<ToolbarPrimitive.Separator.Props, "className" | "style"> & Overrides) {
+function ToolbarSeparator({ xstyle, className, style, ...props }: ToolbarSeparatorProps) {
   return (
     <ToolbarPrimitive.Separator
       data-slot="toolbar-separator"
@@ -194,4 +199,11 @@ export {
   ToolbarInput,
   ToolbarSeparator,
   toolbarStyles,
+  type ToolbarButtonProps,
+  type ToolbarGroupProps,
+  type ToolbarInputProps,
+  type ToolbarLinkProps,
+  type ToolbarProps,
+  type ToolbarSeparatorProps,
+  type ToolbarToggleProps,
 }

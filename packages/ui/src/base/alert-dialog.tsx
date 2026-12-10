@@ -9,63 +9,14 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { Button } from "@ui/base/button"
+import { modalExits, modalStyles } from "@ui/lib/modal-styles"
 import { stateStyles } from "@ui/lib/state-styles"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { states } from "@ui/theme/states"
-import {
-  color,
-  duration,
-  ease,
-  layer,
-  leading,
-  radius,
-  shadow,
-  space,
-  text,
-  width,
-} from "@ui/theme/tokens.stylex"
+import { space, width } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  overlay: {
-    position: "fixed",
-    inset: 0,
-    zIndex: layer.popup,
-    backgroundColor: color.overlay,
-    backdropFilter: "blur(2px)",
-    transitionProperty: "opacity",
-    transitionDuration: {
-      default: duration.modal,
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
-    transitionTimingFunction: ease.standard,
-  },
-  viewport: {
-    position: "fixed",
-    inset: 0,
-    zIndex: layer.popup,
-    display: "grid",
-    alignItems: "safe center",
-    justifyItems: "center",
-    overflow: "auto",
-    padding: space.s4,
-  },
-  content: {
-    display: "grid",
-    gap: space.s4,
-    width: "100%",
-    borderRadius: radius.xl,
-    padding: space.s5,
-    boxShadow: shadow.popupLifted,
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    transitionProperty: "opacity, transform",
-    transitionDuration: {
-      default: duration.modal,
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
-    transitionTimingFunction: ease.standard,
-  },
-  header: { display: "grid", rowGap: space.s1_5, justifyItems: "center", textAlign: "center" },
+  header: { justifyItems: "center", textAlign: "center" },
   headerInline: {
     gridTemplateColumns: { default: null, [breakpoints.md]: "auto 1fr" },
     justifyItems: { default: "center", [breakpoints.md]: "start" },
@@ -75,28 +26,15 @@ const styles = stylex.create({
   media: {
     width: space.s10,
     height: space.s10,
-    marginBlockEnd: space.s2,
-    "--arene-icon-size": space.s6,
+    marginBlockEnd: space.s3,
+    "--arene-icon-size": space.s5,
   },
   mediaInline: {
     gridColumnStart: { default: null, [breakpoints.md]: 1 },
     gridRowStart: { default: null, [breakpoints.md]: "1" },
     gridRowEnd: { default: null, [breakpoints.md]: "span 2" },
-    marginBlockEnd: { default: space.s2, [breakpoints.md]: 0 },
+    marginBlockEnd: { default: space.s3, [breakpoints.md]: 0 },
     marginInlineEnd: { default: null, [breakpoints.md]: space.s4 },
-  },
-  title: { fontSize: text.base, lineHeight: leading.base, fontWeight: 500 },
-  description: { color: color.mutedForeground, textWrap: "balance" },
-  footer: {
-    display: "flex",
-    flexDirection: { default: "column-reverse", [breakpoints.md]: "row" },
-    justifyContent: { default: null, [breakpoints.md]: "flex-end" },
-    gap: space.s2,
-    marginInline: `calc(-1 * ${space.s5})`,
-    marginBlockStart: `calc(${space.s1} - ${radius.xl})`,
-    marginBlockEnd: `calc(-1 * ${space.s5})`,
-    borderEndStartRadius: radius.xl,
-    borderEndEndRadius: radius.xl,
   },
   footerSplit: { display: "grid", gridTemplateColumns: "1fr 1fr" },
 })
@@ -106,16 +44,17 @@ const sizes = stylex.create({
   sm: { maxWidth: width.xs },
 })
 
-const alertDialogStyles = { surface: states.popupSurface, base: styles.content, sizes }
+const alertDialogStyles = { base: [states.popupSurface, modalStyles.content], sizes }
 
 type AlertDialogSize = keyof typeof sizes
 
 const AlertDialogContext = createContext<{ size: AlertDialogSize }>({ size: "default" })
 
-type Overrides = { xstyle?: StyleXStyles; className?: string }
-type StateOverrides = Overrides & { style?: CSSProperties }
+type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
 
-function AlertDialog<Payload>(props: AlertDialogPrimitive.Root.Props<Payload>) {
+type AlertDialogProps<Payload = unknown> = AlertDialogPrimitive.Root.Props<Payload>
+
+function AlertDialog<Payload>(props: AlertDialogProps<Payload>) {
   return <AlertDialogPrimitive.Root {...props} />
 }
 
@@ -128,7 +67,7 @@ function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props) {
 }
 
 type AlertDialogOverlayProps = Omit<AlertDialogPrimitive.Backdrop.Props, "className" | "style"> &
-  StateOverrides
+  Overrides
 
 function AlertDialogOverlay({ xstyle, className, style, ...props }: AlertDialogOverlayProps) {
   return (
@@ -137,9 +76,10 @@ function AlertDialogOverlay({ xstyle, className, style, ...props }: AlertDialogO
       {...props}
       {...stateStyles(
         (state) => [
-          styles.overlay,
+          modalStyles.overlay,
           (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
             states.transparent,
+          state.transitionStatus === "ending" && modalExits.modal,
           xstyle,
         ],
         { className, style },
@@ -148,22 +88,24 @@ function AlertDialogOverlay({ xstyle, className, style, ...props }: AlertDialogO
   )
 }
 
-type AlertDialogViewportProps = Omit<AlertDialogPrimitive.Viewport.Props, "className"> & Overrides
+type AlertDialogViewportProps = Omit<AlertDialogPrimitive.Viewport.Props, "className" | "style"> &
+  Overrides
 
-function AlertDialogViewport({ xstyle, className, ...props }: AlertDialogViewportProps) {
-  const sx = stylex.props(styles.viewport, xstyle)
+function AlertDialogViewport({ xstyle, className, style, ...props }: AlertDialogViewportProps) {
+  const sx = stylex.props(modalStyles.viewport, xstyle)
   return (
     <AlertDialogPrimitive.Viewport
       data-slot="alert-dialog-viewport"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
 type AlertDialogContentProps = Omit<AlertDialogPrimitive.Popup.Props, "className" | "style"> &
-  StateOverrides & {
+  Overrides & {
     size?: AlertDialogSize
     overlayProps?: AlertDialogOverlayProps
     viewportProps?: AlertDialogViewportProps
@@ -190,10 +132,11 @@ function AlertDialogContent({
           {...stateStyles(
             (state) => [
               states.popupSurface,
-              styles.content,
+              modalStyles.content,
               sizes[size],
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 states.popupTransparent,
+              state.transitionStatus === "ending" && modalExits.modal,
               xstyle,
             ],
             { className, style },
@@ -206,6 +149,8 @@ function AlertDialogContent({
   )
 }
 
+type AlertDialogHeaderProps = useRender.ComponentProps<"div"> & Overrides
+
 function AlertDialogHeader({
   render,
   ref,
@@ -213,9 +158,14 @@ function AlertDialogHeader({
   xstyle,
   className,
   ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+}: AlertDialogHeaderProps) {
   const { size } = use(AlertDialogContext)
-  const sx = stylex.props(styles.header, size === "default" && styles.headerInline, xstyle)
+  const sx = stylex.props(
+    modalStyles.header,
+    styles.header,
+    size === "default" && styles.headerInline,
+    xstyle,
+  )
   return useRender({
     defaultTagName: "div",
     render,
@@ -230,6 +180,8 @@ function AlertDialogHeader({
   })
 }
 
+type AlertDialogMediaProps = useRender.ComponentProps<"div"> & Overrides
+
 function AlertDialogMedia({
   render,
   ref,
@@ -237,7 +189,7 @@ function AlertDialogMedia({
   xstyle,
   className,
   ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+}: AlertDialogMediaProps) {
   const { size } = use(AlertDialogContext)
   const sx = stylex.props(
     states.iconTile,
@@ -259,39 +211,49 @@ function AlertDialogMedia({
   })
 }
 
-function AlertDialogTitle({
-  xstyle,
-  className,
-  ...props
-}: AlertDialogPrimitive.Title.Props & Overrides) {
+type AlertDialogTitleProps = Omit<AlertDialogPrimitive.Title.Props, "className" | "style"> &
+  Overrides
+
+function AlertDialogTitle({ xstyle, className, style, ...props }: AlertDialogTitleProps) {
   const { size } = use(AlertDialogContext)
-  const sx = stylex.props(styles.title, size === "default" && styles.textColumn, xstyle)
+  const sx = stylex.props(modalStyles.title, size === "default" && styles.textColumn, xstyle)
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
+type AlertDialogDescriptionProps = Omit<
+  AlertDialogPrimitive.Description.Props,
+  "className" | "style"
+> &
+  Overrides
+
 function AlertDialogDescription({
   xstyle,
   className,
+  style,
   ...props
-}: AlertDialogPrimitive.Description.Props & Overrides) {
+}: AlertDialogDescriptionProps) {
   const { size } = use(AlertDialogContext)
-  const sx = stylex.props(styles.description, size === "default" && styles.textColumn, xstyle)
+  const sx = stylex.props(modalStyles.description, size === "default" && styles.textColumn, xstyle)
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
+
+type AlertDialogFooterProps = useRender.ComponentProps<"div"> & Overrides
 
 function AlertDialogFooter({
   render,
@@ -300,11 +262,11 @@ function AlertDialogFooter({
   xstyle,
   className,
   ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+}: AlertDialogFooterProps) {
   const { size } = use(AlertDialogContext)
   const sx = stylex.props(
     states.trayFooter,
-    styles.footer,
+    modalStyles.footer,
     size === "sm" && styles.footerSplit,
     xstyle,
   )
@@ -322,7 +284,9 @@ function AlertDialogFooter({
   })
 }
 
-function AlertDialogAction(props: ComponentProps<typeof Button>) {
+type AlertDialogActionProps = ComponentProps<typeof Button>
+
+function AlertDialogAction(props: AlertDialogActionProps) {
   return <Button data-slot="alert-dialog-action" {...props} />
 }
 
@@ -361,5 +325,16 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertDialogViewport,
+  type AlertDialogActionProps,
+  type AlertDialogCancelProps,
+  type AlertDialogContentProps,
+  type AlertDialogDescriptionProps,
+  type AlertDialogFooterProps,
+  type AlertDialogHeaderProps,
+  type AlertDialogMediaProps,
+  type AlertDialogOverlayProps,
+  type AlertDialogProps,
   type AlertDialogSize,
+  type AlertDialogTitleProps,
+  type AlertDialogViewportProps,
 }

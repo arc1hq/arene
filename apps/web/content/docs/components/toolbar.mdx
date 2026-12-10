@@ -102,16 +102,25 @@ Parts accept [Base UI Toolbar props](https://base-ui.com/react/components/toolba
 
 ### toolbarStyles
 
-| Key                 | What it is                                          |
-| ------------------- | --------------------------------------------------- |
-| `root`              | The well, inset and nested corner                   |
-| `vertical`          | Vertical arrangement                                |
-| `group`             | Group layout                                        |
-| `separator`         | Separator spacing                                   |
-| `ghostOnWell`       | Row-highlight hover and open fill for ghost buttons |
-| `button`            | Button base and focus ring                          |
-| `variants`, `sizes` | Button appearance maps                              |
-| `input`             | Input base and focus ring                           |
+| Key            | What it is                                          |
+| -------------- | --------------------------------------------------- |
+| `base`         | The well, its inset and radius                      |
+| `vertical`     | Vertical arrangement                                |
+| `group`        | Group layout                                        |
+| `separator`    | Separator spacing                                   |
+| `ghostOnWell`  | Row-highlight hover and open fill for ghost buttons |
+| `nestedButton` | A button's radius: the well's radius less its inset |
+| `nestedInput`  | An input's radius, the same nested corner           |
+
+Buttons and inputs on the bar take their own styles from `buttonStyles` and
+`inputStyles`.
+
+### CSS variables
+
+| Variable              | On        | Effect                       |
+| --------------------- | --------- | ---------------------------- |
+| `--arene-well-radius` | `Toolbar` | The bar's radius, `0.75rem`  |
+| `--arene-well-inset`  | `Toolbar` | The bar's padding, `0.25rem` |
 
 ### Data attributes
 

@@ -125,6 +125,9 @@ export function ComponentPreview({
           <CodeBlockFrameContext value="flush">
             <div
               ref={codeRef}
+              role={foldable && expanded ? "region" : undefined}
+              aria-label={foldable && expanded ? "Code" : undefined}
+              tabIndex={foldable && expanded ? 0 : undefined}
               {...clipSx}
               className={clsx(expanded && "no-scrollbar", clipSx.className)}
             >

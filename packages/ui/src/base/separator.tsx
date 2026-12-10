@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -21,12 +22,19 @@ const separatorStyles = { base: styles.base, orientations }
 
 type SeparatorOrientation = keyof typeof orientations
 
-type SeparatorProps = Omit<SeparatorPrimitive.Props, "className"> & {
+type SeparatorProps = Omit<SeparatorPrimitive.Props, "className" | "style"> & {
   xstyle?: StyleXStyles
   className?: string
+  style?: CSSProperties
 }
 
-function Separator({ orientation = "horizontal", xstyle, className, ...props }: SeparatorProps) {
+function Separator({
+  orientation = "horizontal",
+  xstyle,
+  className,
+  style,
+  ...props
+}: SeparatorProps) {
   const sx = stylex.props(styles.base, orientations[orientation] ?? orientations.horizontal, xstyle)
 
   return (
@@ -36,8 +44,9 @@ function Separator({ orientation = "horizontal", xstyle, className, ...props }: 
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-export { Separator, separatorStyles, type SeparatorOrientation }
+export { Separator, separatorStyles, type SeparatorOrientation, type SeparatorProps }

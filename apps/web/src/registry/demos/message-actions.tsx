@@ -17,7 +17,7 @@ import { ThumbsDownIcon } from "@phosphor-icons/react/dist/csr/ThumbsDown"
 import { ThumbsUpIcon } from "@phosphor-icons/react/dist/csr/ThumbsUp"
 
 const styles = stylex.create({
-  failed: { color: color.destructive },
+  failed: { color: color.destructiveInk },
 })
 
 const reply = "The checksum fails because the cached copy of the archive is stale."

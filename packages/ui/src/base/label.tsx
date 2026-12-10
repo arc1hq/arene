@@ -6,7 +6,7 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { states } from "@ui/theme/states"
-import { space, text } from "@ui/theme/tokens.stylex"
+import { leading, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   base: {
@@ -15,7 +15,7 @@ const styles = stylex.create({
     gap: space.s2,
     userSelect: "none",
     fontSize: text.sm,
-    lineHeight: 1,
+    lineHeight: leading.sm,
     fontWeight: 500,
     "--arene-icon-size": space.s4,
   },
@@ -47,4 +47,4 @@ function Label({ render, ref, style, disabled, xstyle, className, ...props }: La
   })
 }
 
-export { Label, labelStyles }
+export { Label, labelStyles, type LabelProps }

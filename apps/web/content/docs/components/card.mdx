@@ -144,8 +144,12 @@ Every part renders a `div` and takes `xstyle` and `className` alongside every
 | `xstyle`    | `StyleXStyles`      | —           |
 | `className` | `string`            | —           |
 
-`size` sets `--arene-card-spacing` and `--arene-card-title-size` on the root.
-Setting either directly overrides it.
+`size` sets `--arene-card-spacing`, `--arene-card-title-size`,
+`--arene-card-title-leading` and `--arene-card-tray-spacing` on the root.
+Setting any of them directly overrides it.
+
+Rendered as a link or a button, the card draws a focus ring when focused from
+the keyboard.
 
 ### CardHeader
 
@@ -154,7 +158,7 @@ nothing without a `CardAction`.
 
 ### CardTitle
 
-Reads `--arene-card-title-size` at weight 500.
+Reads `--arene-card-title-size` and `--arene-card-title-leading` at weight 500.
 
 ### CardDescription
 
@@ -180,7 +184,7 @@ The style maps behind the component. Spread them onto any element.
 
 | Key           | What it is                                      |
 | ------------- | ----------------------------------------------- |
-| `base`        | The surface: fill, ring, radius, shadow, rhythm |
+| `base`        | The surface: fill, rim, radius, shadow, rhythm  |
 | `sizes`       | `default` and `sm`, each a pair of variables    |
 | `header`      | The two-column grid                             |
 | `title`       | The title's type                                |
@@ -204,7 +208,9 @@ The style maps behind the component. Spread them onto any element.
 
 ### CSS variables
 
-| Variable                  | On       | Effect                                                     |
-| ------------------------- | -------- | ---------------------------------------------------------- |
-| `--arene-card-spacing`    | the root | The section gap and every part's inset. 16px, 12px at `sm` |
-| `--arene-card-title-size` | the root | The title's size. 16px, 14px at `sm`                       |
+| Variable                     | On       | Effect                                                     |
+| ---------------------------- | -------- | ---------------------------------------------------------- |
+| `--arene-card-spacing`       | the root | The section gap and every part's inset. 16px, 12px at `sm` |
+| `--arene-card-title-size`    | the root | The title's size. 16px, 14px at `sm`                       |
+| `--arene-card-title-leading` | the root | The title's line height, paired with its size              |
+| `--arene-card-tray-spacing`  | the root | The footer tray's inset. 12px, 8px at `sm`                 |

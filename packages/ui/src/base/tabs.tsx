@@ -20,7 +20,7 @@ const TabsVariantContext = createContext<TabsVariant>("default")
 
 type TabsVariant = keyof typeof listVariants
 
-const pillRadius = `var(--tabs-indicator-radius, calc(${radius.lg} - 3px))`
+const pillRadius = `var(--tabs-indicator-radius, max(0px, calc(var(--arene-well-radius, ${radius.lg}) - var(--arene-well-inset, ${space.s0_5}))))`
 
 const styles = stylex.create({
   root: { display: "flex", gap: space.s2 },
@@ -30,12 +30,10 @@ const styles = stylex.create({
   list: {
     position: "relative",
     display: "inline-flex",
-    height: space.s9,
+    height: space.s8,
     width: "fit-content",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: radius.lg,
-    padding: "3px",
     color: color.mutedForeground,
   },
   listVertical: { height: "fit-content", flexDirection: "column" },
@@ -52,6 +50,7 @@ const styles = stylex.create({
     borderRadius: pillRadius,
     borderWidth: 1,
     borderStyle: "solid",
+    "--arene-border-color": color.transparent,
     paddingInline: space.s3,
     paddingBlock: space.s1,
     fontSize: text.sm,
@@ -59,13 +58,9 @@ const styles = stylex.create({
     fontWeight: 500,
     whiteSpace: "nowrap",
     color: { default: tabsTriggerIdle, ":hover": color.foreground },
-    transitionProperty: "color, background-color, border-color",
+    transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
-    outlineStyle: { default: "none", ":focus-visible": "solid" },
-    outlineWidth: { default: null, ":focus-visible": "1px" },
-    outlineColor: { default: null, ":focus-visible": color.ring },
-    pointerEvents: { default: null, ":disabled": "none" },
-    opacity: { default: 1, ":disabled": 0.5 },
+    transitionTimingFunction: ease.standard,
     "--arene-icon-size": space.s4,
   },
   triggerVertical: { width: "100%", justifyContent: "flex-start" },
@@ -138,10 +133,8 @@ const styles = stylex.create({
 
 const lineList = stylex.create({
   line: {
-    borderRadius: 0,
     gap: space.s1,
-    backgroundColor: color.transparent,
-    paddingInline: 0,
+    paddingBlock: space.s0_5,
     "::before": {
       content: "''",
       position: "absolute",
@@ -153,7 +146,7 @@ const lineList = stylex.create({
   },
 })
 
-const listVariants = { default: states.well, line: lineList.line }
+const listVariants = { default: [states.well, states.wellSm], line: lineList.line }
 
 const tabsStyles = {
   list: styles.list,
@@ -161,12 +154,13 @@ const tabsStyles = {
   trigger: [states.focusRing, styles.trigger],
 }
 
-type TabsProps = Omit<TabsPrimitive.Root.Props, "className"> & {
+type TabsProps = Omit<TabsPrimitive.Root.Props, "className" | "style"> & {
   xstyle?: StyleXStyles
   className?: string
+  style?: CSSProperties
 }
 
-function Tabs({ xstyle, className, orientation = "horizontal", ...props }: TabsProps) {
+function Tabs({ xstyle, className, style, orientation = "horizontal", ...props }: TabsProps) {
   const sx = stylex.props(
     styles.root,
     orientation === "vertical" ? styles.rootVertical : styles.rootHorizontal,
@@ -182,18 +176,27 @@ function Tabs({ xstyle, className, orientation = "horizontal", ...props }: TabsP
         {...sx}
         {...props}
         className={clsx(sx.className, className)}
+        style={{ ...sx.style, ...style }}
       />
     </TabsOrientationContext>
   )
 }
 
-type TabsListProps = Omit<TabsPrimitive.List.Props, "className"> & {
+type TabsListProps = Omit<TabsPrimitive.List.Props, "className" | "style"> & {
   variant?: TabsVariant
   xstyle?: StyleXStyles
   className?: string
+  style?: CSSProperties
 }
 
-function TabsList({ xstyle, className, variant = "default", children, ...props }: TabsListProps) {
+function TabsList({
+  xstyle,
+  className,
+  style,
+  variant = "default",
+  children,
+  ...props
+}: TabsListProps) {
   const orientation = use(TabsOrientationContext)
   const vertical = orientation === "vertical"
 
@@ -208,6 +211,7 @@ function TabsList({ xstyle, className, variant = "default", children, ...props }
         {...sx}
         {...props}
         className={clsx(sx.className, className)}
+        style={{ ...sx.style, ...style }}
       >
         {children}
         {variant === "default" && (
@@ -289,6 +293,7 @@ function TabsTrigger({
         (state) => [
           ...shared,
           variant !== "default" && state.active && styles.triggerActive,
+          state.disabled && states.disabledFocusable,
           xstyle,
         ],
         { className, style, hook: "arene-icons" },
@@ -299,12 +304,13 @@ function TabsTrigger({
   )
 }
 
-type TabsContentProps = Omit<TabsPrimitive.Panel.Props, "className"> & {
+type TabsContentProps = Omit<TabsPrimitive.Panel.Props, "className" | "style"> & {
   xstyle?: StyleXStyles
   className?: string
+  style?: CSSProperties
 }
 
-function TabsContent({ xstyle, className, ...props }: TabsContentProps) {
+function TabsContent({ xstyle, className, style, ...props }: TabsContentProps) {
   const sx = stylex.props(styles.content, xstyle)
   return (
     <TabsPrimitive.Panel
@@ -312,8 +318,20 @@ function TabsContent({ xstyle, className, ...props }: TabsContentProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-export { Tabs, TabsContent, TabsList, tabsStyles, TabsTrigger, type TabsVariant }
+export {
+  Tabs,
+  TabsContent,
+  TabsList,
+  tabsStyles,
+  TabsTrigger,
+  type TabsContentProps,
+  type TabsListProps,
+  type TabsProps,
+  type TabsTriggerProps,
+  type TabsVariant,
+}

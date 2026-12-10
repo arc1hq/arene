@@ -151,11 +151,15 @@ a ref of the right type.
 
 ### ResizableHandle
 
-| Prop                 | Type      | Default |
-| -------------------- | --------- | ------- |
-| `withHandle`         | `boolean` | `false` |
-| `disabled`           | `boolean` | `false` |
-| `disableDoubleClick` | `boolean` | `false` |
+| Prop                 | Type                             | Default |
+| -------------------- | -------------------------------- | ------- |
+| `withHandle`         | `boolean`                        | `false` |
+| `disabled`           | `boolean`                        | `false` |
+| `disableDoubleClick` | `boolean`                        | `false` |
+| `labels`             | `Partial<ResizableHandleLabels>` | —       |
+
+`labels.handle` is the separator's accessible name, `"Resize panels"` by
+default (`defaultResizableHandleLabels`). An `aria-label` you pass wins.
 
 Double-clicking a handle resets its panels to their default sizes unless
 `disableDoubleClick` is set. A disabled handle cannot be dragged, but its

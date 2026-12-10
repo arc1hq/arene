@@ -6,3 +6,4 @@
 - Base UI gives the chevron `aria-haspopup` and `aria-expanded`, which the open-menu rule in `interop.css` matches. `styles.inputTrigger` blanks both `--arene-menu-open-*` variables so the open popup doesn't fill the chevron.
 - `ComboboxEmpty` is a live region Base UI needs mounted, so it can't be hidden. It renders nothing when there is a match, and `:empty` removes its padding.
 - `states.fieldSurface` puts its halo on `:focus-visible`, which a chips frame never matches, so `chipsDrop` restates the border and shadow on `:focus-within`.
+- `ComboboxSeparator` is `role="none"` with no `aria-orientation`, because a `listbox` may own only options and groups.

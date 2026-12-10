@@ -126,7 +126,9 @@ it, so it can fade out in place.
 ## Types
 
 Set the `type` option to render a status icon. The built-in list recognises
-`success`, `info`, `warning`, `error` and `loading`.
+`success`, `info`, `warning`, `error` and `loading`. Each status icon takes its
+status colour, and the type is also written as visually hidden text beside the
+icon, so a screen reader hears it with the title.
 
 <ComponentPreview name="toast-types" />
 
@@ -171,14 +173,39 @@ too. It is real inline CSS, merged over whatever the stack's state resolves to.
 
 `Toaster` takes the props of `ToastProvider`.
 
-| Prop           | Type           | Default |
-| -------------- | -------------- | ------- |
-| `timeout`      | `number`       | `5000`  |
-| `limit`        | `number`       | `3`     |
-| `toastManager` | `ToastManager` | `toast` |
+| Prop           | Type                   | Default |
+| -------------- | ---------------------- | ------- |
+| `timeout`      | `number`               | `5000`  |
+| `limit`        | `number`               | `3`     |
+| `toastManager` | `ToastManager`         | `toast` |
+| `labels`       | `Partial<ToastLabels>` | —       |
 
 A `timeout` of `0` keeps a toast up until it is closed. The timer pauses while
 the stack is fanned out.
+
+### Labels
+
+`labels` on `Toaster` replaces the English strings the built-in list writes.
+Unset keys keep the defaults in `defaultToastLabels`.
+
+| Key       | Default     | Used for                              |
+| --------- | ----------- | ------------------------------------- |
+| `close`   | `"Close"`   | The close button's `aria-label`       |
+| `success` | `"Success"` | Hidden text beside the `success` icon |
+| `info`    | `"Info"`    | Hidden text beside the `info` icon    |
+| `warning` | `"Warning"` | Hidden text beside the `warning` icon |
+| `error`   | `"Error"`   | Hidden text beside the `error` icon   |
+| `loading` | `"Loading"` | Hidden text beside the `loading` icon |
+
+### ToastIcon
+
+| Prop    | Type                     | Default                    |
+| ------- | ------------------------ | -------------------------- |
+| `type`  | `ToastType \| undefined` | —                          |
+| `label` | `string`                 | the `type`'s default label |
+
+A toast's `type` is a plain `string` in Base UI. Narrow it with `isToastType`
+before passing it, as the built-in list does.
 
 ### toast
 

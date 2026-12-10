@@ -1,0 +1,252 @@
+---
+title: Autocomplete
+description: A text input that suggests values as you type, and keeps whatever you type.
+group: Components
+---
+
+<ComponentPreview name="autocomplete-demo" />
+
+## Installation
+
+<ComponentInstall name="autocomplete">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts`, `state-styles.ts`
+and `field-state.ts` from the same page. Include `interop.css`, which sizes the
+icons. Paste `lib/menu-styles.ts` from
+[Dropdown Menu](/docs/components/dropdown-menu).
+
+</Step>
+
+<Step>
+
+Add [Input](/docs/components/input) and
+[Input Group](/docs/components/input-group).
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="autocomplete" title="components/ui/autocomplete.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@ui/base/autocomplete"
+```
+
+```tsx
+const tags = ["bug", "docs", "feature", "fix"]
+
+export function Example() {
+  return (
+    <Autocomplete items={tags}>
+      <AutocompleteInput placeholder="e.g. feature" aria-label="Tag" />
+      <AutocompleteContent>
+        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>
+        <AutocompleteList>
+          {(tag: string) => (
+            <AutocompleteItem key={tag} value={tag}>
+              {tag}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  )
+}
+```
+
+The value is the input's text, whether or not it matches a suggestion. Use
+[Combobox](/docs/components/combobox) when the value must be one of the items.
+
+Base UI filters `items` against the text.
+
+## Composition
+
+```text
+Autocomplete
+├── AutocompleteInput
+└── AutocompleteContent
+    ├── AutocompleteStatus
+    ├── AutocompleteEmpty
+    └── AutocompleteList
+        └── AutocompleteGroup
+            ├── AutocompleteSeparator
+            ├── AutocompleteLabel
+            └── AutocompleteCollection
+                └── AutocompleteItem
+```
+
+## Groups
+
+Pass groups shaped `{ value, items }` to `items`. Render each as an
+`AutocompleteGroup` holding an `AutocompleteLabel` and an
+`AutocompleteCollection`. Put an `AutocompleteSeparator` inside every group but
+the first, because filtering removes empty groups.
+
+<ComponentPreview name="autocomplete-groups" />
+
+## Async
+
+To load suggestions from a server, control the text with `value` and
+`onValueChange`, set `filter={null}` and pass the results to `items`. Put
+loading and result-count messages in `AutocompleteStatus`, which screen readers
+announce. `useAutocompleteFilter` returns Base UI's `contains`, `startsWith` and
+`endsWith` matchers.
+
+<ComponentPreview name="autocomplete-async" />
+
+:::note
+Keep `AutocompleteStatus` and `AutocompleteEmpty` mounted and change only their
+children. A live region that mounts with its message is not announced.
+:::
+
+## Field
+
+Inside a [Field](/docs/components/field), the input is the field's control.
+`showClear` adds a button that clears the text.
+
+<ComponentPreview name="autocomplete-field" />
+
+## API reference
+
+Every part wraps the Base UI `Autocomplete` part of the same name and accepts
+its props. See the
+[Base UI reference](https://base-ui.com/react/components/autocomplete) for the
+full list. Each styled part also takes `xstyle` and `className`, and the popup,
+list, items, label, separator, empty and status parts take `style`.
+
+### Autocomplete
+
+| Prop                | Type                                     | Default  |
+| ------------------- | ---------------------------------------- | -------- |
+| `items`             | `readonly Item[] \| readonly Group[]`    | —        |
+| `value`             | `string`                                 | —        |
+| `defaultValue`      | `string`                                 | —        |
+| `onValueChange`     | `(value: string, details) => void`       | —        |
+| `mode`              | `"list" \| "both" \| "inline" \| "none"` | `"list"` |
+| `filter`            | `((item, query) => boolean) \| null`     | —        |
+| `itemToStringValue` | `(item: Item) => string`                 | —        |
+| `autoHighlight`     | `boolean \| "always"`                    | `false`  |
+| `openOnInputClick`  | `boolean`                                | `false`  |
+| `submitOnItemClick` | `boolean`                                | `false`  |
+
+`mode="list"` filters the items. `inline` fills the highlighted item into the
+input, `both` does both, and `none` does neither. Pass `itemToStringValue` when
+the items are objects.
+
+### AutocompleteInput
+
+| Prop           | Type                          | Default                     |
+| -------------- | ----------------------------- | --------------------------- |
+| `showTrigger`  | `boolean`                     | `false`                     |
+| `showClear`    | `boolean`                     | `false`                     |
+| `disabled`     | `boolean`                     | `false`                     |
+| `aria-invalid` | `boolean`                     | —                           |
+| `labels`       | `Partial<AutocompleteLabels>` | `defaultAutocompleteLabels` |
+
+`labels` names the trigger and clear buttons. Its keys are `clear`, default
+`"Clear"`, and `open`, default `"Open"`.
+`AutocompleteClear` takes `labels` too.
+
+`xstyle` and `className` apply to the `InputGroup` frame, not the `<input>`.
+Children render inside the frame, so an `InputGroupAddon` adds an icon or text.
+
+### AutocompleteContent
+
+| Prop          | Type                                                                       | Default    |
+| ------------- | -------------------------------------------------------------------------- | ---------- |
+| `side`        | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
+| `sideOffset`  | `number`                                                                   | `4`        |
+| `align`       | `"start" \| "center" \| "end"`                                             | `"start"`  |
+| `alignOffset` | `number`                                                                   | `0`        |
+| `anchor`      | `Element \| RefObject<Element>`                                            | —          |
+
+The popup is the input frame's width, at least `9rem`, and at most `18rem`
+tall.
+
+### AutocompleteItem
+
+| Prop       | Type              | Default |
+| ---------- | ----------------- | ------- |
+| `value`    | `Item`            | —       |
+| `disabled` | `boolean`         | `false` |
+| `onClick`  | `(event) => void` | —       |
+
+### AutocompleteGroup
+
+| Prop    | Type              | Default |
+| ------- | ----------------- | ------- |
+| `items` | `readonly Item[]` | —       |
+
+### autocompleteStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key               | What it is                            |
+| ----------------- | ------------------------------------- |
+| `content`         | The popup                             |
+| `item`            | An item's row, type and nested corner |
+| `itemHighlighted` | The highlight fill and inset ring     |
+| `itemDisabled`    | The dimmed, inert item                |
+| `label`           | A group label                         |
+| `separator`       | The hairline between groups           |
+| `empty`           | The centred empty message             |
+| `status`          | The status message                    |
+
+`content`, `item`, `label` and `separator` come from `lib/menu-styles.ts`.
+
+### Data attributes
+
+| Attribute                                  | On                | Effect                                           |
+| ------------------------------------------ | ----------------- | ------------------------------------------------ |
+| `data-slot="autocomplete-content"`         | the popup         | Popup surface                                    |
+| `data-side`, `data-align`                  | the popup         | Base UI writes them                              |
+| `data-empty`                               | the popup         | Base UI writes it when the filter leaves nothing |
+| `data-starting-style`, `data-ending-style` | the popup         | Base UI writes them while the popup animates     |
+| `data-slot="input-group"`                  | the input frame   | The frame `AutocompleteInput` renders            |
+| `data-popup-open`                          | the frame, input  | Base UI writes it while the popup is open        |
+| `data-slot="autocomplete-trigger"`         | the chevron       | Targets the trigger                              |
+| `data-slot="autocomplete-clear"`           | the clear button  | Mounted only while there is text                 |
+| `data-slot="autocomplete-list"`            | the list          | Targets the list                                 |
+| `data-slot="autocomplete-item"`            | an item           | Targets items from a parent                      |
+| `data-highlighted`                         | an item           | Base UI writes it                                |
+| `data-disabled`                            | an item           | Base UI writes it                                |
+| `data-slot="autocomplete-status"`          | the status        | Targets the live region                          |
+| `data-slot="autocomplete-empty"`           | the empty message | Targets the empty message                        |

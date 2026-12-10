@@ -1,6 +1,6 @@
 "use client"
 
-import { use, type CSSProperties, type ComponentProps } from "react"
+import { createContext, use, type CSSProperties, type ComponentProps } from "react"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
 import * as stylex from "@stylexjs/stylex"
@@ -9,9 +9,9 @@ import { ArrowsLeftRightIcon } from "@phosphor-icons/react/dist/csr/ArrowsLeftRi
 import { MinusIcon } from "@phosphor-icons/react/dist/csr/Minus"
 import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus"
 
-import { InputGroupContext, inputStyles } from "@ui/base/input"
+import { InputGroupContext, inputStyles, type InputSize } from "@ui/base/input"
 import { InputGroup, InputGroupButton } from "@ui/base/input-group"
-import { FieldStateContext } from "@ui/lib/field-state"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
 import { space } from "@ui/theme/tokens.stylex"
@@ -32,32 +32,44 @@ const styles = stylex.create({
   cursor: { "--arene-icon-size": space.s5 },
 })
 const numberFieldStyles = {
-  ...styles,
-  inputBase: inputStyles.base,
-  inputInGroup: inputStyles.inGroup,
+  base: styles.root,
+  group: styles.group,
+  input: [inputStyles.base, styles.input],
+  sizes: inputStyles.sizes,
+  readOnly: inputStyles.readOnly,
+  invalid: inputStyles.invalid,
+  disabled: inputStyles.disabled,
+  scrubArea: styles.scrubArea,
+  scrubAreaVertical: styles.verticalScrub,
+  scrubAreaInert: styles.inertScrub,
+  scrubAreaCursor: styles.cursor,
 }
+
+const NumberFieldSizeContext = createContext<InputSize>("default")
+
 type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
 
-function NumberField({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<NumberFieldPrimitive.Root.Props, "className" | "style"> & Overrides) {
+type NumberFieldProps = Omit<NumberFieldPrimitive.Root.Props, "className" | "style"> &
+  Overrides & { size?: InputSize }
+
+function NumberField({ size = "default", xstyle, className, style, ...props }: NumberFieldProps) {
   return (
-    <NumberFieldPrimitive.Root
-      data-slot="number-field"
-      {...props}
-      {...stateStyles(() => [styles.root, xstyle], { className, style })}
-    />
+    <NumberFieldSizeContext value={size}>
+      <NumberFieldPrimitive.Root
+        data-slot="number-field"
+        data-size={size}
+        {...props}
+        {...stateStyles(() => [styles.root, xstyle], { className, style })}
+      />
+    </NumberFieldSizeContext>
   )
 }
 
-function NumberFieldGroup({
-  render,
-  xstyle,
-  ...props
-}: Omit<NumberFieldPrimitive.Group.Props, "className" | "style"> & Overrides) {
+type NumberFieldGroupProps = Omit<NumberFieldPrimitive.Group.Props, "className" | "style"> &
+  Overrides
+
+function NumberFieldGroup({ render, xstyle, ...props }: NumberFieldGroupProps) {
+  const size = use(NumberFieldSizeContext)
   return (
     <NumberFieldPrimitive.Group
       data-slot="number-field-group"
@@ -65,8 +77,10 @@ function NumberFieldGroup({
       render={(groupProps, state) => (
         <InputGroup
           {...groupProps}
+          size={size}
           disabled={state.disabled}
           invalid={state.valid === false}
+          readOnly={state.readOnly}
           xstyle={[styles.group, xstyle]}
           render={typeof render === "function" ? (props) => render(props, state) : render}
         />
@@ -75,29 +89,28 @@ function NumberFieldGroup({
   )
 }
 
-function NumberFieldInput({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<NumberFieldPrimitive.Input.Props, "className" | "style"> & Overrides) {
+type NumberFieldInputProps = Omit<NumberFieldPrimitive.Input.Props, "className" | "style"> &
+  Overrides
+
+function NumberFieldInput({ xstyle, className, style, ...props }: NumberFieldInputProps) {
   const group = use(InputGroupContext)
   const field = use(FieldStateContext)
+  const rootSize = use(NumberFieldSizeContext)
+  const size = group?.size ?? rootSize
   return (
     <NumberFieldPrimitive.Input
       data-slot={group ? "input-group-control" : "number-field-input"}
+      data-size={size}
       {...props}
       {...stateStyles(
         (state) => [
           inputStyles.base,
-          !group &&
-            (state.valid === false ||
-              field?.valid === false ||
-              props["aria-invalid"] === true ||
-              props["aria-invalid"] === "true") &&
-            states.invalidRing,
+          inputStyles.sizes[size],
+          !group && state.readOnly && inputStyles.readOnly,
+          !group && isInvalid(props["aria-invalid"], state, field) && states.invalidRing,
           !group && state.disabled && states.disabled,
           group && inputStyles.inGroup,
+          group && inputStyles.inGroupSizes[size],
           styles.input,
           xstyle,
         ],
@@ -169,7 +182,7 @@ function NumberFieldIncrement({ children, ...props }: StepperProps) {
 function NumberFieldToolbarInput({
   focusableWhenDisabled = true,
   ...props
-}: ComponentProps<typeof NumberFieldInput> & { focusableWhenDisabled?: boolean }) {
+}: NumberFieldInputProps & { focusableWhenDisabled?: boolean }) {
   return (
     <ToolbarPrimitive.Input
       disabled={props.disabled}
@@ -231,4 +244,7 @@ export {
   NumberFieldScrubArea,
   NumberFieldScrubAreaCursor,
   numberFieldStyles,
+  type NumberFieldGroupProps,
+  type NumberFieldInputProps,
+  type NumberFieldProps,
 }

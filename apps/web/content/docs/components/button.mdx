@@ -17,7 +17,7 @@ group: Components
 Install the packages it imports:
 
 ```bash
-npm install @base-ui/react @stylexjs/stylex clsx
+npm install @base-ui/react @stylexjs/stylex
 ```
 
 </Step>
@@ -25,10 +25,18 @@ npm install @base-ui/react @stylexjs/stylex clsx
 <Step>
 
 Set up the token layer and the StyleX compiler, if you have not already. See
-[Installation](/docs/installation), and paste `states.ts` from the same page.
-The button's focus ring and invalid ring come from it. The button also needs
-`interop.css`, which sizes its icons and holds the background a trigger keeps
-while its menu is open.
+[Installation](/docs/installation), and paste `states.ts`, `state-styles.ts`
+and `field-state.ts` from the same page. The button's focus ring, invalid ring
+and disabled dim come from them. The button also needs `interop.css`, which
+sizes its icons and holds the background a trigger keeps while its menu is
+open.
+
+</Step>
+
+<Step>
+
+Add the [Spinner](/docs/components/spinner), which the button shows while
+`loading`.
 
 </Step>
 
@@ -96,10 +104,21 @@ StyleX has no `:has()`, so the button has to be told which side the icon is on.
 
 ## Loading
 
-Render a [Spinner](/docs/components/spinner) with `iconPosition="start"` and
-set `disabled` while the action is in flight.
+Set `loading` while the action is in flight. The label and icon turn
+transparent and a [Spinner](/docs/components/spinner) takes their place, so the
+button keeps its width. The button stays focusable, ignores clicks and sets
+`aria-busy`, and its label stays its accessible name.
 
 <ComponentPreview name="button-loading" />
+
+## Disabled
+
+`disabled` dims the button to half opacity and turns off its pointer events.
+With `focusableWhenDisabled` the button stays in the tab order, so a tooltip
+can still explain why it is off. It dims the same way and shows the
+`not-allowed` cursor instead.
+
+<ComponentPreview name="button-disabled" />
 
 ## Rounded
 
@@ -142,6 +161,7 @@ Wraps Base UI's `Button` and accepts every prop it does, `render` and
 | `variant`      | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`        | `"default"` |
 | `size`         | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
 | `iconPosition` | `"start" \| "end" \| "both"`                                                         | —           |
+| `loading`      | `boolean`                                                                            | `false`     |
 | `xstyle`       | `StyleXStyles`                                                                       | —           |
 | `style`        | `CSSProperties`                                                                      | —           |
 | `className`    | `string`                                                                             | —           |
@@ -166,16 +186,22 @@ const sx = stylex.props(buttonStyles.base, buttonStyles.variants.outline, button
 Merge `className` from the `stylex.props()` result by hand. A second
 `className` attribute beside the spread replaces it.
 
-| Key         | What it is                                                            |
-| ----------- | --------------------------------------------------------------------- |
-| `base`      | Shape, type and disabled state, with the shared focus ring            |
-| `variants`  | One namespace per `variant`, including hover styles                   |
-| `sizes`     | One namespace per `size`                                              |
-| `iconStart` | Leading-icon padding, keyed by size                                   |
-| `iconEnd`   | Trailing-icon padding, keyed by size                                  |
-| `pressable` | The 1px press, applied by `Button` to a lone raised variant           |
-| `gloss`     | The sheen and reflection line, applied to `default` and `destructive` |
-| `group`     | Inner-edge radii and shared borders, keyed by group orientation       |
+| Key                 | What it is                                                            |
+| ------------------- | --------------------------------------------------------------------- |
+| `base`              | Shape and type, with the shared focus ring                            |
+| `variants`          | One namespace per `variant`, including hover styles                   |
+| `sizes`             | One namespace per `size`                                              |
+| `iconStart`         | Leading-icon padding, keyed by size                                   |
+| `iconEnd`           | Trailing-icon padding, keyed by size                                  |
+| `pressable`         | The press scale, applied by `Button` to a lone raised variant         |
+| `gloss`             | The sheen and reflection line, applied to `default` and `destructive` |
+| `group`             | Inner-edge radii and shared borders, keyed by group orientation       |
+| `disabled`          | The disabled dim, with pointer events off                             |
+| `disabledFocusable` | The dim for a disabled part that stays focusable                      |
+
+`base` carries no disabled state. Merge `disabled` (or `disabledFocusable`)
+yourself when the element can be disabled, keyed on its state rather than
+`:disabled`, which misses `aria-disabled`.
 
 `base` is two styles, the button's own and the shared `states.focusRing`. Set a
 border of your own through `--arene-border-color` rather than `borderColor`. A
@@ -197,6 +223,8 @@ from `buttonStyles` can join a group too.
 | `data-slot="button"` | the button | Targets the button from a parent                             |
 | `data-variant`       | the button | Picks the background the button holds while its menu is open |
 | `data-size`          | the button | Reflects the size prop, for styling from a parent            |
+| `data-disabled`      | the button | Present while the button is disabled, Base UI's state        |
+| `aria-busy`          | the button | Set while `loading`                                          |
 
 `interop.css` sizes icons only inside the `arene-icons` class. Without it a child
 `<svg>` keeps its own size, which defaults to `1em` for a Phosphor icon.

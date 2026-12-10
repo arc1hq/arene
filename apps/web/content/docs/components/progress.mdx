@@ -55,12 +55,13 @@ import { Progress } from "@ui/base/progress"
 ```
 
 ```tsx
-<Progress value={33} />
+<Progress value={33} aria-label="Upload" />
 ```
 
 `value` is required and runs from `min` to `max`, which default to `0` and
 `100`. `Progress` renders the track and the indicator itself, so children sit
-above the bar.
+above the bar. Every bar needs a name: a `ProgressLabel`, which names it
+through `aria-labelledby`, or an `aria-label` when no visible label fits.
 
 ```text
 Progress
@@ -161,7 +162,7 @@ The style maps behind the component. Spread them onto any element.
 
 | Key             | What it is                                       |
 | --------------- | ------------------------------------------------ |
-| `root`          | The wrapping row: flex, wrap, gap                |
+| `base`          | The wrapping row: flex, wrap, gap                |
 | `track`         | The groove: height, fill, inset shadow, clipping |
 | `indicator`     | The lit bar and its width transition             |
 | `indeterminate` | The sweep, and its reduced-motion replacement    |

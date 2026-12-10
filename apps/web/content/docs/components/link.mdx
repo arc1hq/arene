@@ -1,0 +1,133 @@
+---
+title: Link
+description: An inline text link that navigates to another page.
+group: Components
+---
+
+<ComponentPreview name="link-demo" />
+
+## Installation
+
+<ComponentInstall name="link">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` from the same page.
+Include `interop.css`, which sizes the external icon.
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="link" title="components/ui/link.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Link } from "@ui/base/link"
+```
+
+```tsx
+<Link href="/docs/theming">Theming</Link>
+```
+
+For an action, use a [Button](/docs/components/button) instead.
+
+## Router links
+
+Pass your router's link through `render`. The router renders the `a` and keeps
+its own navigation. With TanStack Router:
+
+```tsx
+import { Link as RouterLink } from "@tanstack/react-router"
+import { Link } from "@ui/base/link"
+
+export function Example() {
+  return <Link render={<RouterLink to="/docs/theming" />}>Theming</Link>
+}
+```
+
+## Variants
+
+`default` is underlined. `muted` is underlined only on hover, so use it for
+links outside a sentence, such as in a footer.
+
+<ComponentPreview name="link-variants" />
+
+## External
+
+Set `external` for a link to another site. It sets `target="_blank"` and
+`rel="noopener noreferrer"` and shows an arrow after the text. A screen reader hears `labels.external` instead of the
+arrow. Pass `target` or `rel` to replace the defaults.
+
+<ComponentPreview name="link-external" />
+
+## API reference
+
+`Link` renders an `a` through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render) and takes every `a`
+attribute.
+
+### Link
+
+| Prop        | Type                                               | Default             |
+| ----------- | -------------------------------------------------- | ------------------- |
+| `variant`   | `"default" \| "muted"`                             | `"default"`         |
+| `external`  | `boolean`                                          | `false`             |
+| `labels`    | `Partial<LinkLabels>`                              | `defaultLinkLabels` |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<a />`             |
+| `xstyle`    | `StyleXStyles`                                     | —                   |
+| `className` | `string`                                           | —                   |
+| `style`     | `CSSProperties`                                    | —                   |
+
+`labels` has one key, `external`, which defaults to `"(opens in a new tab)"`.
+
+### linkStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key        | What it is                                |
+| ---------- | ----------------------------------------- |
+| `base`     | Pointer, underline, ring padding and ring |
+| `variants` | Colour and underline per `variant`        |
+| `icon`     | The external arrow's spacing and baseline |
+
+### Data attributes
+
+| Attribute          | On       | Effect                         |
+| ------------------ | -------- | ------------------------------ |
+| `data-slot="link"` | the link | Targets the link from a parent |
+| `data-variant`     | the link | Reflects the variant           |
+
+### CSS variables
+
+| Variable            | On       | Effect                               |
+| ------------------- | -------- | ------------------------------------ |
+| `--arene-icon-size` | the link | The external arrow's size. `0.875em` |

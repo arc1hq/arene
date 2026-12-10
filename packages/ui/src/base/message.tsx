@@ -208,4 +208,7 @@ export {
   MessageGroup,
   MessageHeader,
   messageStyles,
+  type MessageContentProps,
+  type MessageGroupProps,
+  type MessageProps,
 }

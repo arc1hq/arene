@@ -133,6 +133,21 @@ Pass `InputGroupButton` to a menu trigger through `render`.
 
 <ComponentPreview name="input-group-dropdown" />
 
+## Size
+
+`size="sm"` makes the frame 28px tall with a smaller radius, and passes the
+size to the control, the addons and the text through context. A button inside
+keeps its corner concentric with the frame. In a small frame an `sm` button
+renders at `xs`, because a 28px button does not fit inside a 28px frame.
+
+<ComponentPreview name="input-group-size" />
+
+## Read-only
+
+`readOnly` on the group gives the frame the muted fill of a read-only
+[Input](/docs/components/input), with no hover edge and no halo. Set `readOnly`
+on the control as well, so it rejects typing.
+
 ## Disabled and invalid
 
 Set `disabled` or `invalid` on the enclosing `Field` or directly on the group. The group passes both to the
@@ -155,12 +170,14 @@ Every part renders a `div` (or a `span`, for `InputGroupText`) and takes
 
 ### InputGroup
 
-| Prop        | Type           | Default |
-| ----------- | -------------- | ------- |
-| `disabled`  | `boolean`      | `false` |
-| `invalid`   | `boolean`      | `false` |
-| `xstyle`    | `StyleXStyles` | —       |
-| `className` | `string`       | —       |
+| Prop        | Type                | Default     |
+| ----------- | ------------------- | ----------- |
+| `size`      | `"sm" \| "default"` | `"default"` |
+| `disabled`  | `boolean`           | `false`     |
+| `invalid`   | `boolean`           | `false`     |
+| `readOnly`  | `boolean`           | `false`     |
+| `xstyle`    | `StyleXStyles`      | —           |
+| `className` | `string`            | —           |
 
 The group draws its focus ring from React state. It sets that state from a
 `focus` event that bubbles up from an element with
@@ -194,23 +211,28 @@ A muted run of text at the control's size, with a `0.5rem` gap for an icon.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key        | What it is                                           |
-| ---------- | ---------------------------------------------------- |
-| `base`     | The frame: field surface, wrap layout, min height    |
-| `focused`  | The ring, with no pseudo-class on it, over the drop  |
-| `invalid`  | The destructive border and ring                      |
-| `disabled` | The disabled fill, dimmed and inert                  |
-| `addon`    | An addon's row, type and cursor                      |
-| `aligns`   | One key per `align` value, each an `order` and inset |
-| `text`     | `InputGroupText`                                     |
-| `buttons`  | An in-frame button, flat and concentric, `xs`/`sm`   |
+| Key               | What it is                                                     |
+| ----------------- | -------------------------------------------------------------- |
+| `base`            | The frame: field surface, wrap layout, min height              |
+| `sizes`           | One namespace per `size`: height, radius and the inset vars    |
+| `focused`         | The ring, with no pseudo-class on it, over the drop            |
+| `readOnly`        | The muted fill, with no hover edge and no halo                 |
+| `readOnlyFocused` | The ring-coloured border a focused read-only frame keeps       |
+| `invalid`         | The destructive border and ring                                |
+| `disabled`        | The disabled fill, dimmed and inert                            |
+| `addon`           | An addon's row, type and cursor                                |
+| `aligns`          | One key per `align` value, each an `order` and inset           |
+| `text`            | `InputGroupText`                                               |
+| `compactText`     | The compact type and icon size an addon takes in an `sm` frame |
+| `buttons`         | An in-frame button, flat and concentric, `xs`/`sm`             |
 
 `base` is the frame's own box plus `states.fieldSurface`. `focused` is `ring`
 with the field's shadow kept under it. `invalid` is `invalidRing`. All three
 come from `states` in `theme/states.ts`. `disabled` is two styles, the group's own fill and
 the shared `disabled`. `buttons.xs` and `buttons.sm` set
 `--arene-button-radius` to the frame's radius less the button's inset, for a
-24px and a 28px button. The frame tracks focus itself, from a `focus` event
+24px and a 28px button, reading `--arene-input-group-radius` and
+`--arene-input-group-height` from the frame's size. The frame tracks focus itself, from a `focus` event
 the control raises, so its ring has no pseudo-class.
 
 ### Data attributes

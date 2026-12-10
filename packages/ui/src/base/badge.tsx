@@ -5,7 +5,8 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
-import { states } from "@ui/theme/states"
+import { isInvalid } from "@ui/lib/field-state"
+import { states, status } from "@ui/theme/states"
 import {
   color,
   duration,
@@ -16,6 +17,8 @@ import {
   space,
   text,
 } from "@ui/theme/tokens.stylex"
+
+const primaryHoverBg = `color-mix(in oklab, ${color.primary} 85%, transparent)`
 
 const styles = stylex.create({
   base: {
@@ -33,6 +36,7 @@ const styles = stylex.create({
     borderRadius: radius.xl4,
     borderWidth: 1,
     borderStyle: "solid",
+    "--arene-border-color": color.transparent,
     fontSize: text.xs,
     lineHeight: leading.xs,
     fontWeight: 500,
@@ -45,37 +49,50 @@ const styles = stylex.create({
   iconEnd: { paddingInlineEnd: space.s1_5 },
 })
 
-const variants = stylex.create({
+const tones = stylex.create({
   default: {
-    backgroundColor: color.primary,
+    backgroundColor: { default: color.primary, ":is(a, button):hover": primaryHoverBg },
     color: color.primaryForeground,
   },
   secondary: {
-    backgroundColor: color.secondary,
+    backgroundColor: { default: color.secondary, ":is(a, button):hover": color.secondaryHoverBg },
     color: color.secondaryForeground,
   },
-  destructive: {
-    backgroundColor: color.buttonDestructiveBg,
-    color: color.destructive,
-    boxShadow: { default: null, ":focus-visible": shadow.ringInvalid },
-  },
+  destructive: { boxShadow: { default: null, ":focus-visible": shadow.ringInvalid } },
   outline: {
     "--arene-border-color": color.border,
+    backgroundColor: { default: color.transparent, ":is(a, button):hover": color.itemHighlightBg },
     color: color.foreground,
   },
-  ghost: {},
+  ghost: {
+    backgroundColor: { default: color.transparent, ":is(a, button):hover": color.itemHighlightBg },
+    color: color.foreground,
+  },
   link: {
     color: color.primary,
     textUnderlineOffset: "4px",
-    textDecorationLine: "none",
+    textDecorationLine: { default: "none", ":is(a, button):hover": "underline" },
   },
 })
+
+const variants = {
+  default: tones.default,
+  secondary: tones.secondary,
+  destructive: [status.destructive, tones.destructive],
+  info: status.info,
+  success: status.success,
+  warning: status.warning,
+  outline: tones.outline,
+  ghost: tones.ghost,
+  link: tones.link,
+}
 
 const badgeStyles = {
   base: [styles.base, states.focusRing],
   variants,
   iconStart: styles.iconStart,
   iconEnd: styles.iconEnd,
+  invalid: states.invalidRing,
 }
 
 type BadgeVariant = keyof typeof variants
@@ -91,6 +108,7 @@ function Badge({
   iconPosition,
   xstyle,
   className,
+  style,
   render,
   ...props
 }: BadgeProps) {
@@ -100,7 +118,7 @@ function Badge({
     variants[variant] ?? variants.default,
     (iconPosition === "start" || iconPosition === "both") && styles.iconStart,
     (iconPosition === "end" || iconPosition === "both") && styles.iconEnd,
-    props["aria-invalid"] && states.invalidRing,
+    isInvalid(props["aria-invalid"]) && states.invalidRing,
     xstyle,
   )
 
@@ -113,8 +131,9 @@ function Badge({
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 }
 
-export { Badge, badgeStyles, type BadgeVariant }
+export { Badge, badgeStyles, type BadgeProps, type BadgeVariant }

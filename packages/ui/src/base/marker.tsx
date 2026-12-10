@@ -24,7 +24,6 @@ const styles = stylex.create({
     textAlign: "start",
     textDecorationLine: { default: null, ":is(a)": "underline" },
     textUnderlineOffset: 3,
-    cursor: { default: null, ":is(a, button)": "pointer" },
     transitionProperty: "color",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
@@ -153,4 +152,4 @@ function MarkerContent({
   })
 }
 
-export { Marker, MarkerContent, MarkerIcon, markerStyles, type MarkerVariant }
+export { Marker, MarkerContent, MarkerIcon, markerStyles, type MarkerProps, type MarkerVariant }

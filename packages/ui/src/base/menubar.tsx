@@ -6,9 +6,10 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 
+import { menuStyles } from "@ui/lib/menu-styles"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
-import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { color, duration, ease, leading, space, text } from "@ui/theme/tokens.stylex"
 import {
   DropdownMenu,
   DropdownMenuPortal,
@@ -24,23 +25,26 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
   DropdownMenuContent,
+  type DropdownMenuContentProps,
 } from "@ui/base/dropdown-menu"
+
+const wellInset = Number.parseFloat(space.s0_5) * 16
+
+const popupGap = 4
 
 const styles = stylex.create({
   root: {
     display: "flex",
-    alignItems: "center",
+    alignItems: "stretch",
     height: space.s8,
     gap: space.s0_5,
-    borderRadius: radius.lg,
-    padding: "3px",
   },
-  vertical: { flexDirection: "column", height: "auto", alignItems: "stretch" },
+  vertical: { flexDirection: "column", height: "auto" },
   trigger: {
+    "--arene-border-color": color.transparent,
     display: "flex",
     alignItems: "center",
     userSelect: "none",
-    borderRadius: `calc(${radius.lg} - 3px)`,
     borderWidth: 1,
     borderStyle: "solid",
     paddingInline: space.s1_5,
@@ -56,23 +60,22 @@ const styles = stylex.create({
   open: {
     color: color.secondaryForeground,
   },
-  content: {
-    minWidth: "9rem",
-  },
 })
+
 const menubarStyles = {
-  ...styles,
-  root: [states.well, styles.root],
-  open: [states.key, states.keySurface, states.wellKey, styles.open],
-  focusRing: states.focusRing,
+  base: [states.well, states.wellSm, styles.root],
+  vertical: styles.vertical,
+  trigger: [styles.trigger, states.wellItem, states.focusRing],
+  triggerOpen: [states.key, states.keySurface, states.wellKey, styles.open],
+  triggerDisabled: states.disabled,
+  ...menuStyles,
 }
+
 type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
-function Menubar({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<MenubarPrimitive.Props, "className" | "style"> & Overrides) {
+
+type MenubarProps = Omit<MenubarPrimitive.Props, "className" | "style"> & Overrides
+
+function Menubar({ xstyle, className, style, ...props }: MenubarProps) {
   return (
     <MenubarPrimitive
       data-slot="menubar"
@@ -80,6 +83,7 @@ function Menubar({
       {...stateStyles(
         (state) => [
           states.well,
+          states.wellSm,
           styles.root,
           state.orientation === "vertical" && styles.vertical,
           xstyle,
@@ -89,12 +93,10 @@ function Menubar({
     />
   )
 }
-function MenubarTrigger({
-  xstyle,
-  className,
-  style,
-  ...props
-}: Omit<MenuPrimitive.Trigger.Props, "className" | "style"> & Overrides) {
+
+type MenubarTriggerProps = Omit<MenuPrimitive.Trigger.Props, "className" | "style"> & Overrides
+
+function MenubarTrigger({ xstyle, className, style, ...props }: MenubarTriggerProps) {
   return (
     <MenuPrimitive.Trigger
       data-slot="menubar-trigger"
@@ -102,6 +104,7 @@ function MenubarTrigger({
       {...stateStyles(
         (state) => [
           styles.trigger,
+          states.wellItem,
           states.focusRing,
           state.open && [states.key, states.keySurface, states.wellKey, styles.open],
           state.disabled && states.disabled,
@@ -112,18 +115,19 @@ function MenubarTrigger({
     />
   )
 }
+
+type MenubarContentProps = DropdownMenuContentProps
+
 function MenubarContent({
-  xstyle,
   alignOffset = -4,
-  sideOffset = 8,
+  sideOffset = wellInset + popupGap,
   ...props
-}: ComponentProps<typeof DropdownMenuContent>) {
+}: MenubarContentProps) {
   return (
     <DropdownMenuContent
       data-slot="menubar-content"
       alignOffset={alignOffset}
       sideOffset={sideOffset}
-      xstyle={[styles.content, xstyle]}
       {...props}
     />
   )
@@ -199,4 +203,7 @@ export {
   MenubarSubTrigger,
   MenubarSubContent,
   menubarStyles,
+  type MenubarContentProps,
+  type MenubarProps,
+  type MenubarTriggerProps,
 }

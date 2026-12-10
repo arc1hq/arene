@@ -1,6 +1,6 @@
 "use client"
 
-import { use } from "react"
+import { use, type CSSProperties } from "react"
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
@@ -80,31 +80,42 @@ type ButtonGroupTextProps = useRender.ComponentProps<"div"> & {
   xstyle?: StyleXStyles
 }
 
-function ButtonGroupText({ xstyle, className, render, ...props }: ButtonGroupTextProps) {
+function ButtonGroupText({
+  xstyle,
+  className,
+  style,
+  render,
+  ref,
+  ...props
+}: ButtonGroupTextProps) {
   const grouped = use(ButtonGroupContext)
   const sx = stylex.props(styles.text, grouped && buttonStyles.group[grouped.orientation], xstyle)
 
   return useRender({
     defaultTagName: "div",
     render,
+    ref,
     props: {
       "data-slot": "button-group-text",
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
+      style: { ...sx.style, ...style },
     },
   })
 }
 
-type ButtonGroupSeparatorProps = Omit<SeparatorPrimitive.Props, "className"> & {
+type ButtonGroupSeparatorProps = Omit<SeparatorPrimitive.Props, "className" | "style"> & {
   xstyle?: StyleXStyles
   className?: string
+  style?: CSSProperties
 }
 
 function ButtonGroupSeparator({
   orientation,
   xstyle,
   className,
+  style,
   ...props
 }: ButtonGroupSeparatorProps) {
   const grouped = use(ButtonGroupContext)
@@ -122,8 +133,16 @@ function ButtonGroupSeparator({
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText }
+export {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+  type ButtonGroupProps,
+  type ButtonGroupSeparatorProps,
+  type ButtonGroupTextProps,
+}

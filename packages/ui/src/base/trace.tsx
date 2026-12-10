@@ -32,7 +32,6 @@ const styles = stylex.create({
     maxWidth: "100%",
     minWidth: 0,
     borderRadius: radius.md,
-    cursor: "pointer",
     "--arene-trace-line-color": { default: null, ":hover": color.foreground },
   },
   line: {
@@ -50,7 +49,6 @@ const styles = stylex.create({
       default: `var(--arene-trace-line-color, ${color.mutedForeground})`,
       ":is(a, button):hover": color.foreground,
     },
-    cursor: { default: null, ":is(a, button)": "pointer" },
     transitionProperty: "color",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
@@ -64,6 +62,7 @@ const styles = stylex.create({
     height: `var(--arene-icon-size, ${space.s4})`,
     marginInlineStart: { default: `calc(-1 * ${space.s1})`, ":first-child": 0 },
   },
+  iconPending: { opacity: 0.6 },
   title: {
     minWidth: 0,
     overflow: "hidden",
@@ -75,7 +74,7 @@ const styles = stylex.create({
     fontFamily: font.mono,
     fontSize: text.xs,
     lineHeight: leading.xs,
-    color: `color-mix(in oklab, ${color.mutedForeground} 70%, transparent)`,
+    color: color.mutedForeground,
   },
   collapsible: { minWidth: 0 },
   content: {
@@ -100,8 +99,8 @@ const styles = stylex.create({
 
 const statuses = stylex.create({
   running: {},
-  error: { color: color.destructive },
-  pending: { opacity: 0.6 },
+  error: { color: color.destructiveInk },
+  pending: {},
 })
 
 const traceStyles = {
@@ -109,6 +108,7 @@ const traceStyles = {
   line: [styles.line, states.rowFocusRing],
   statuses,
   icon: styles.icon,
+  iconPending: styles.iconPending,
   title: styles.title,
   description: styles.description,
   content: styles.contentInner,
@@ -116,22 +116,27 @@ const traceStyles = {
 
 type TraceStatus = keyof typeof statuses
 
+type TraceLabels = Record<TraceStatus, string>
+
+const defaultTraceLabels: TraceLabels = {
+  running: "Running",
+  error: "Error",
+  pending: "Pending",
+}
+
+const TraceLabelsContext = createContext<TraceLabels>(defaultTraceLabels)
+
 const TraceLineContext = createContext<TraceStatus | undefined>(undefined)
 
 const TraceTriggerContext = createContext(false)
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
-function Trace({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+type TraceProps = useRender.ComponentProps<"div"> & Overrides & { labels?: Partial<TraceLabels> }
+
+function Trace({ render, ref, style, xstyle, className, labels, ...props }: TraceProps) {
   const sx = stylex.props(styles.root, xstyle)
-  return useRender({
+  const element = useRender({
     defaultTagName: "div",
     render,
     ref,
@@ -143,6 +148,9 @@ function Trace({
       style: { ...sx.style, ...style },
     },
   })
+  return (
+    <TraceLabelsContext value={{ ...defaultTraceLabels, ...labels }}>{element}</TraceLabelsContext>
+  )
 }
 
 type TraceLineProps = useRender.ComponentProps<"span", { status: TraceStatus | undefined }> &
@@ -159,6 +167,7 @@ function TraceLine({
   ...props
 }: TraceLineProps) {
   const inTrigger = use(TraceTriggerContext)
+  const labels = use(TraceLabelsContext)
   const sx = stylex.props(traceStyles.line, status && statuses[status], xstyle)
   const element = useRender({
     defaultTagName: "span",
@@ -167,6 +176,7 @@ function TraceLine({
     state: { status },
     props: {
       "data-slot": "trace-line",
+      "aria-busy": status === "running" || undefined,
       ...sx,
       ...props,
       className: clsx("arene-icons", sx.className, className),
@@ -178,6 +188,11 @@ function TraceLine({
             <TraceIcon>
               <CaretRightIcon {...stylex.props(collapsibleStyles.chevronInline)} />
             </TraceIcon>
+          )}
+          {status && (
+            <span data-slot="trace-status" {...stylex.props(states.srOnly)}>
+              {labels[status]}
+            </span>
           )}
         </>
       ),
@@ -194,7 +209,8 @@ function TraceIcon({
   className,
   ...props
 }: useRender.ComponentProps<"span"> & Overrides) {
-  const sx = stylex.props(styles.icon, xstyle)
+  const status = use(TraceLineContext)
+  const sx = stylex.props(styles.icon, status === "pending" && styles.iconPending, xstyle)
   return useRender({
     defaultTagName: "span",
     render,
@@ -308,6 +324,10 @@ export {
   TraceIcon,
   TraceLine,
   TraceTitle,
+  defaultTraceLabels,
   traceStyles,
+  type TraceLabels,
+  type TraceLineProps,
+  type TraceProps,
   type TraceStatus,
 }

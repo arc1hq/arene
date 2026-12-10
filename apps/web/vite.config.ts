@@ -65,7 +65,8 @@ export default defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: true,
-        filter: ({ path }) => !isRedirect(path) && (path === "/" || !path.endsWith("/")),
+        filter: ({ path }) =>
+          !isRedirect(path) && !path.includes("#") && (path === "/" || !path.endsWith("/")),
       },
       pages: [
         {

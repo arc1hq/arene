@@ -77,7 +77,7 @@ function PaymentActions({ payment }: { payment: Payment }) {
 const helper = createDataTableColumnHelper<Payment>()
 
 const columns = helper.columns([
-  dataTableSelectColumn<Payment>(),
+  dataTableSelectColumn<Payment>({ getRowLabel: (row) => `Select ${row.original.email}` }),
   helper.accessor("status", {
     header: "Status",
     enableSorting: false,

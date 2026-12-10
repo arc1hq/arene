@@ -104,6 +104,7 @@ beside them. The `line` bar moves to the list's inline end.
 ## Disabled
 
 Use the `disabled` prop on `TabsTrigger` to dim a tab and stop it activating.
+The tab stays focusable, so the arrow keys still reach it.
 
 <ComponentPreview name="tabs-disabled" />
 
@@ -127,8 +128,8 @@ Pass `render` to replace a part's element or compose it with another component.
 
 Every part wraps the Base UI `Tabs` part of the same name and accepts its props.
 See the [Base UI reference](https://base-ui.com/react/components/tabs). Each
-part also takes `xstyle` and `className`. `TabsTrigger` takes `style` too. It is
-real inline CSS, merged over whatever its Base UI state resolves to.
+part also takes `xstyle`, `className` and `style`. `style` is real inline CSS,
+merged over the compiled styles.
 
 ### Tabs
 
@@ -180,9 +181,8 @@ The style maps behind the component. Spread them onto any element.
 | `trigger`  | The shared focus ring and one tab's box, in order  |
 
 `trigger` is two styles, `states.focusRing` from `theme/states.ts` and the tab's
-own box. The ring comes first, because a tab sets its own `outline-style` for the
-1px line it draws inside the halo, and a shared style takes a property with every one of its
-conditions.
+own box. A disabled tab stays focusable, so it dims with
+`states.disabledFocusable` rather than `states.disabled`.
 
 ### Data attributes
 
@@ -205,9 +205,13 @@ conditions.
 | Variable                        | On         | Effect                                                          |
 | ------------------------------- | ---------- | --------------------------------------------------------------- |
 | `--tabs-indicator-radius`       | `TabsList` | Rounds the pill and the clip together                           |
+| `--arene-well-radius`           | `TabsList` | The list's radius, `0.5rem`                                     |
+| `--arene-well-inset`            | `TabsList` | The list's padding, `0.125rem`                                  |
 | `--tabs-indicator-color`        | `TabsList` | The `line` bar's colour                                         |
 | `--active-tab-left`, `-top`     | the list   | Base UI measures them; the pill and the clip transition to them |
 | `--active-tab-width`, `-height` | the list   | The active tab's box, same source                               |
 
-Set the two `--tabs-*` properties with `style` on `TabsList`. They are plain
-custom properties, so they inherit to the pill and the clip layer inside it.
+Set the `--tabs-*` and `--arene-well-*` properties with `style` on `TabsList`.
+They are plain custom properties, so they inherit to the pill and the clip layer
+inside it. Without `--tabs-indicator-radius`, the pill's radius is the list's
+radius less its inset.

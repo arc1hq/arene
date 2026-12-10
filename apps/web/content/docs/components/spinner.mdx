@@ -58,13 +58,14 @@ import { Spinner } from "@ui/base/spinner"
 ```
 
 The spinner keeps turning under `prefers-reduced-motion: reduce`, because a
-stopped spinner looks like a stalled one.
+stopped spinner looks like a stalled one. It slows to one turn every three
+seconds instead.
 
 ## Variants
 
 `default` turns a glyph. `ring` is a ring with one bright head and a tail that
 fades behind it. `dots` lights three dots one after another. All three take the
-same size and colour, and all keep moving under reduced motion.
+same size and colour, and all keep moving, more slowly, under reduced motion.
 
 <ComponentPreview name="spinner-variants" />
 
@@ -108,7 +109,7 @@ Put the spinner in an `InputGroupAddon` and position it with the addon's
 
 :::note
 `Spinner` renders `role="status"` with `aria-label="Loading"`, so a screen
-reader announces it on its own. Pass `aria-hidden` when the text beside it
+reader announces it on its own. Pass `labels={{ loading: "…" }}` to translate it. Pass `aria-hidden` when the text beside it
 already says the same thing, such as a button labelled "Loading...".
 :::
 
@@ -125,10 +126,20 @@ its own defaults, including `role` and `aria-label`.
 | Prop         | Type                            | Default     |
 | ------------ | ------------------------------- | ----------- |
 | `variant`    | `"default" \| "ring" \| "dots"` | `"default"` |
+| `labels`     | `Partial<SpinnerLabels>`        | —           |
 | `xstyle`     | `StyleXStyles`                  | —           |
 | `className`  | `string`                        | —           |
 | `role`       | `string`                        | `"status"`  |
 | `aria-label` | `string`                        | `"Loading"` |
+
+### Labels
+
+`labels` replaces the English string the spinner writes itself. Unset keys keep
+the defaults in `defaultSpinnerLabels`. An `aria-label` you pass still wins.
+
+| Key       | Default     | Used for         |
+| --------- | ----------- | ---------------- |
+| `loading` | `"Loading"` | The `aria-label` |
 
 ### spinnerStyles
 

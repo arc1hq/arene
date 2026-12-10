@@ -1,11 +1,16 @@
 "use client"
 
+import type { CSSProperties } from "react"
 import { useRender } from "@base-ui/react/use-render"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
-type StepsProps = useRender.ComponentProps<"div"> & { xstyle?: StyleXStyles }
+type Overrides = { xstyle?: StyleXStyles; className?: string; style?: CSSProperties }
+
+type StepsProps = useRender.ComponentProps<"div"> & Overrides
+
+type StepProps = useRender.ComponentProps<"div"> & Overrides
 
 function Steps({ render, ref, style, xstyle, className, ...props }: StepsProps) {
   const sx = stylex.props(xstyle)
@@ -14,6 +19,7 @@ function Steps({ render, ref, style, xstyle, className, ...props }: StepsProps) 
     render,
     ref,
     props: {
+      role: "list",
       "data-slot": "steps",
       ...sx,
       ...props,
@@ -23,13 +29,14 @@ function Steps({ render, ref, style, xstyle, className, ...props }: StepsProps) 
   })
 }
 
-function Step({ render, ref, style, xstyle, className, ...props }: StepsProps) {
+function Step({ render, ref, style, xstyle, className, ...props }: StepProps) {
   const sx = stylex.props(xstyle)
   return useRender({
     defaultTagName: "div",
     render,
     ref,
     props: {
+      role: "listitem",
       "data-slot": "step",
       ...sx,
       ...props,
@@ -39,4 +46,4 @@ function Step({ render, ref, style, xstyle, className, ...props }: StepsProps) {
   })
 }
 
-export { Step, Steps }
+export { Step, Steps, type StepProps, type StepsProps }

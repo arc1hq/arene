@@ -25,6 +25,7 @@ import {
   type Column,
   type DisplayColumnDef,
   type ReactTable,
+  type Row,
   type RowData,
   type TableOptions,
 } from "@tanstack/react-table"
@@ -57,6 +58,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ui/base/select"
+import { Skeleton } from "@ui/base/skeleton"
 import { HStack } from "@ui/base/stack"
 import {
   Table,
@@ -68,7 +70,7 @@ import {
   type TableAlign,
 } from "@ui/base/table"
 import { Text } from "@ui/base/text"
-import { color, space } from "@ui/theme/tokens.stylex"
+import { color, leading, space } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
 
 const styles = stylex.create({
@@ -81,11 +83,47 @@ const styles = stylex.create({
     marginInlineEnd: `calc(-1 * ${space.s2})`,
     marginBlock: `calc(-1 * ${space.s1})`,
   },
+  loadingLine: { height: `calc(${leading.sm} * 1em)`, maxWidth: space.s24 },
 })
 
 const dataTableStyles = {
   empty: styles.empty,
+  loading: styles.loadingLine,
   sort: { start: styles.sortStart, end: styles.sortEnd },
+}
+
+type DataTableLabels = {
+  empty: string
+  selectAll: string
+  selectRow: string
+  view: string
+  toggleColumns: string
+  rowsPerPage: string
+  firstPage: string
+  previousPage: string
+  nextPage: string
+  lastPage: string
+  rows: (count: number) => string
+  selected: (selected: number, total: number) => string
+  page: (page: number, pageCount: number) => string
+}
+
+const rowCount = (count: number) => `${count} ${count === 1 ? "row" : "rows"}`
+
+const defaultDataTableLabels: DataTableLabels = {
+  empty: "No results.",
+  selectAll: "Select all rows on this page",
+  selectRow: "Select row",
+  view: "View",
+  toggleColumns: "Toggle columns",
+  rowsPerPage: "Rows per page",
+  firstPage: "First page",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  lastPage: "Last page",
+  rows: rowCount,
+  selected: (selected, total) => `${selected} of ${rowCount(total)} selected`,
+  page: (page, pageCount) => `Page ${page} of ${pageCount}`,
 }
 
 type DataTableColumnMeta = {
@@ -153,16 +191,23 @@ type Overrides = { xstyle?: StyleXStyles; className?: string }
 type DataTableProps<TData extends RowData> = Omit<ComponentProps<typeof Table>, "children"> & {
   table: DataTableInstance<TData>
   empty?: ReactNode
+  loading?: boolean
+  labels?: Partial<DataTableLabels>
 }
 
 function DataTable<TData extends RowData>({
   table,
-  empty = "No results.",
+  empty,
+  loading = false,
+  labels,
   ...props
 }: DataTableProps<TData>) {
+  const text = { ...defaultDataTableLabels, ...labels }
   const rows = table.getRowModel().rows
+  const columns = table.getVisibleLeafColumns()
+  const loadingRows = Math.max(1, rows.length || table.state.pagination.pageSize)
   return (
-    <Table data-slot="data-table" {...props}>
+    <Table data-slot="data-table" aria-busy={loading || undefined} {...props}>
       <TableHeader>
         {table.getHeaderGroups().map((group) => (
           <TableRow key={group.id}>
@@ -180,7 +225,17 @@ function DataTable<TData extends RowData>({
         ))}
       </TableHeader>
       <TableBody>
-        {rows.length > 0 ? (
+        {loading ? (
+          Array.from({ length: loadingRows }, (_, index) => (
+            <TableRow key={index} data-slot="data-table-loading-row">
+              {columns.map((column) => (
+                <TableCell key={column.id} align={column.columnDef.meta?.align}>
+                  <Skeleton xstyle={styles.loadingLine} />
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : rows.length > 0 ? (
           rows.map((row) => (
             <TableRow key={row.id} selected={row.getIsSelected()}>
               {row.getVisibleCells().map((cell) => (
@@ -192,12 +247,8 @@ function DataTable<TData extends RowData>({
           ))
         ) : (
           <TableRow>
-            <TableCell
-              colSpan={table.getVisibleLeafColumns().length}
-              align="center"
-              xstyle={styles.empty}
-            >
-              {empty}
+            <TableCell colSpan={columns.length} align="center" xstyle={styles.empty}>
+              {empty ?? text.empty}
             </TableCell>
           </TableRow>
         )}
@@ -237,11 +288,16 @@ function DataTableColumnHeader<TData extends RowData, TValue>({
   )
 }
 
-function dataTableSelectColumn<TData extends RowData>(): DisplayColumnDef<
-  DataTableFeatures,
-  TData,
-  unknown
-> {
+type DataTableSelectColumnOptions<TData extends RowData> = {
+  labels?: Partial<DataTableLabels>
+  getRowLabel?: (row: Row<DataTableFeatures, TData>) => string
+}
+
+function dataTableSelectColumn<TData extends RowData>({
+  labels,
+  getRowLabel,
+}: DataTableSelectColumnOptions<TData> = {}): DisplayColumnDef<DataTableFeatures, TData, unknown> {
+  const text = { ...defaultDataTableLabels, ...labels }
   return {
     id: "select",
     enableSorting: false,
@@ -251,7 +307,7 @@ function dataTableSelectColumn<TData extends RowData>(): DisplayColumnDef<
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
         onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked)}
-        aria-label="Select all rows on this page"
+        aria-label={text.selectAll}
       />
     ),
     cell: ({ row }) => (
@@ -259,7 +315,7 @@ function dataTableSelectColumn<TData extends RowData>(): DisplayColumnDef<
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
         onCheckedChange={(checked) => row.toggleSelected(checked)}
-        aria-label="Select row"
+        aria-label={getRowLabel?.(row) ?? text.selectRow}
       />
     ),
   }
@@ -268,12 +324,15 @@ function dataTableSelectColumn<TData extends RowData>(): DisplayColumnDef<
 type DataTableViewOptionsProps<TData extends RowData> = {
   table: DataTableInstance<TData>
   children?: ReactNode
+  labels?: Partial<DataTableLabels>
 }
 
 function DataTableViewOptions<TData extends RowData>({
   table,
-  children = "View",
+  children,
+  labels,
 }: DataTableViewOptionsProps<TData>) {
+  const text = { ...defaultDataTableLabels, ...labels }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -281,11 +340,11 @@ function DataTableViewOptions<TData extends RowData>({
         render={<Button variant="outline" size="sm" iconPosition="start" />}
       >
         <SlidersHorizontalIcon aria-hidden="true" />
-        {children}
+        {children ?? text.view}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+          <DropdownMenuLabel>{text.toggleColumns}</DropdownMenuLabel>
           {table
             .getAllLeafColumns()
             .filter((column) => column.getCanHide())
@@ -304,19 +363,35 @@ function DataTableViewOptions<TData extends RowData>({
   )
 }
 
-const rows = (count: number) => `${count} ${count === 1 ? "row" : "rows"}`
-
 type DataTablePaginationProps<TData extends RowData> = Overrides & {
   table: DataTableInstance<TData>
   pageSizes?: ReadonlyArray<number>
+  labels?: Partial<DataTableLabels>
+}
+
+type PageButtonProps = Omit<ComponentProps<typeof Button>, "variant" | "size">
+
+function PageButton({ disabled, ...props }: PageButtonProps) {
+  return (
+    <Button
+      variant="outline"
+      size="icon-sm"
+      disabled={disabled}
+      focusableWhenDisabled
+      tabIndex={disabled ? -1 : undefined}
+      {...props}
+    />
+  )
 }
 
 function DataTablePagination<TData extends RowData>({
   table,
   pageSizes = [10, 20, 30, 40, 50],
+  labels,
   xstyle,
   className,
 }: DataTablePaginationProps<TData>) {
+  const text = { ...defaultDataTableLabels, ...labels }
   const { pageIndex, pageSize } = table.state.pagination
   const total = table.getFilteredRowModel().rows.length
   const selected = table.getFilteredSelectedRowModel().rows.length
@@ -331,20 +406,20 @@ function DataTablePagination<TData extends RowData>({
       xstyle={xstyle}
       className={className}
     >
-      <Text size="sm" tone="muted">
-        {selected > 0 ? `${selected} of ${rows(total)} selected` : rows(total)}
+      <Text size="sm" tone="muted" aria-live="polite">
+        {selected > 0 ? text.selected(selected, total) : text.rows(total)}
       </Text>
       <HStack align="center" gap={6} wrap="wrap">
         <HStack align="center" gap={2} xstyle={visibility.flexFromMd}>
           <Text size="sm" weight="medium">
-            Rows per page
+            {text.rowsPerPage}
           </Text>
           <Select
             items={sizes}
             value={pageSize}
             onValueChange={(size) => size != null && table.setPageSize(size)}
           >
-            <SelectTrigger size="sm" aria-label="Rows per page">
+            <SelectTrigger size="sm" aria-label={text.rowsPerPage}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -358,48 +433,40 @@ function DataTablePagination<TData extends RowData>({
             </SelectContent>
           </Select>
         </HStack>
-        <Text size="sm" weight="medium">
-          Page {pageIndex + 1} of {Math.max(1, table.getPageCount())}
+        <Text size="sm" weight="medium" aria-live="polite">
+          {text.page(pageIndex + 1, Math.max(1, table.getPageCount()))}
         </Text>
         <HStack align="center" gap={2}>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label="First page"
+          <PageButton
+            aria-label={text.firstPage}
             xstyle={visibility.inlineFlexFromMd}
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.firstPage()}
           >
             <CaretDoubleLeftIcon aria-hidden="true" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label="Previous page"
+          </PageButton>
+          <PageButton
+            aria-label={text.previousPage}
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.previousPage()}
           >
             <CaretLeftIcon aria-hidden="true" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label="Next page"
+          </PageButton>
+          <PageButton
+            aria-label={text.nextPage}
             disabled={!table.getCanNextPage()}
             onClick={() => table.nextPage()}
           >
             <CaretRightIcon aria-hidden="true" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label="Last page"
+          </PageButton>
+          <PageButton
+            aria-label={text.lastPage}
             xstyle={visibility.inlineFlexFromMd}
             disabled={!table.getCanNextPage()}
             onClick={() => table.lastPage()}
           >
             <CaretDoubleRightIcon aria-hidden="true" />
-          </Button>
+          </PageButton>
         </HStack>
       </HStack>
     </HStack>
@@ -415,9 +482,16 @@ export {
   dataTableFeatures,
   dataTableSelectColumn,
   dataTableStyles,
+  defaultDataTableLabels,
   useDataTable,
+  type DataTableColumnHeaderProps,
   type DataTableColumnMeta,
   type DataTableFeatures,
   type DataTableInstance,
+  type DataTableLabels,
   type DataTableOptions,
+  type DataTablePaginationProps,
+  type DataTableProps,
+  type DataTableSelectColumnOptions,
+  type DataTableViewOptionsProps,
 }

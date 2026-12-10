@@ -52,9 +52,10 @@ const collapsibleStyles = { chevron: chevrons.chevron, chevronInline: chevrons.c
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
-type CollapsibleProps = Omit<CollapsiblePrimitive.Root.Props, "className"> & Overrides
+type CollapsibleProps = Omit<CollapsiblePrimitive.Root.Props, "className" | "style"> &
+  Overrides & { style?: CSSProperties }
 
-function Collapsible({ xstyle, className, ...props }: CollapsibleProps) {
+function Collapsible({ xstyle, className, style, ...props }: CollapsibleProps) {
   const sx = stylex.props(xstyle)
   return (
     <CollapsiblePrimitive.Root
@@ -62,6 +63,7 @@ function Collapsible({ xstyle, className, ...props }: CollapsibleProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -115,4 +117,12 @@ function CollapsibleContent({
   )
 }
 
-export { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleStyles }
+export {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  collapsibleStyles,
+  type CollapsibleContentProps,
+  type CollapsibleProps,
+  type CollapsibleTriggerProps,
+}

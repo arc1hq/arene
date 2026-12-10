@@ -22,7 +22,7 @@ npm install @base-ui/react @stylexjs/stylex
 </Step>
 <Step>
 
-Set up the token layer and the StyleX compiler from [Installation](/docs/installation), including `states.ts`, `state-styles.ts`, and `interop.css` for icons. Install [Dropdown Menu](/docs/components/dropdown-menu) for the shared menu parts.
+Set up the token layer and the StyleX compiler from [Installation](/docs/installation), including `states.ts`, `state-styles.ts`, and `interop.css` for icons. Install [Dropdown Menu](/docs/components/dropdown-menu) for the shared menu parts and `lib/menu-styles.ts`, which both read.
 
 </Step>
 <Step>
@@ -154,20 +154,24 @@ Place an icon before an item's label. The item sizes it.
 | Prop          | Type                                                                       | Default    |
 | ------------- | -------------------------------------------------------------------------- | ---------- |
 | `side`        | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
-| `sideOffset`  | `number`                                                                   | `8`        |
+| `sideOffset`  | `number`                                                                   | `6`        |
 | `align`       | `"start" \| "center" \| "end"`                                             | `"start"`  |
 | `alignOffset` | `number`                                                                   | `-4`       |
 
+The trigger sits 2px inside the bar's well, so the default `sideOffset` is that
+inset plus the 4px every anchored popup keeps, and the menu opens 4px below the
+bar.
+
 ### menubarStyles
 
-| Key         | What it is                                       |
-| ----------- | ------------------------------------------------ |
-| `root`      | The well and trigger spacing                     |
-| `vertical`  | Vertical arrangement                             |
-| `trigger`   | Trigger type, nested corner, row-highlight hover |
-| `open`      | The raised key while the menu is open            |
-| `content`   | Menu minimum width                               |
-| `focusRing` | Shared keyboard focus ring                       |
+| Key               | What it is                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `base`            | The well and trigger spacing                                                                 |
+| `vertical`        | Vertical arrangement                                                                         |
+| `trigger`         | Trigger type, nested corner, row-highlight hover and focus ring                              |
+| `triggerOpen`     | The raised key while the menu is open                                                        |
+| `triggerDisabled` | The dimmed, inert trigger                                                                    |
+| `content`, …      | The menu keys from [`dropdownMenuStyles`](/docs/components/dropdown-menu#dropdownmenustyles) |
 
 ### Data attributes
 

@@ -9,93 +9,15 @@ import { clsx } from "clsx"
 import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
 import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight"
 
+import { menuParts, menuStyles, submenuAlignOffset } from "@ui/lib/menu-styles"
 import { stateStyles } from "@ui/lib/state-styles"
 import { popupSlide, states } from "@ui/theme/states"
-import {
-  color,
-  duration,
-  ease,
-  layer,
-  leading,
-  radius,
-  shadow,
-  space,
-  text,
-  tracking,
-} from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   trigger: { userSelect: "none" },
-  content: {
-    zIndex: layer.popup,
-    maxHeight: "var(--available-height)",
-    minWidth: "9rem",
-    overflowX: "hidden",
-    overflowY: "auto",
-    "--arene-popup-radius": radius.lg,
-    borderRadius: "var(--arene-popup-radius)",
-    padding: space.s1,
-    transformOrigin: "var(--transform-origin)",
-    transitionProperty: "opacity, transform",
-    transitionDuration: {
-      default: duration.fade,
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
-    transitionTimingFunction: ease.standard,
-  },
-  subContent: {
-    width: "auto",
-    minWidth: "8rem",
-    boxShadow: shadow.popupLifted,
-  },
-  label: {
-    paddingInline: space.s1_5,
-    paddingBlock: space.s1,
-    fontSize: text.xs,
-    lineHeight: leading.xs,
-    fontWeight: 500,
-    color: color.mutedForeground,
-  },
-  item: {
-    position: "relative",
-    display: "flex",
-    alignItems: "center",
-    gap: space.s1_5,
-    cursor: "default",
-    userSelect: "none",
-    paddingInline: space.s1_5,
-    paddingBlock: space.s1,
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    outlineStyle: "none",
-    "--arene-icon-size": space.s4,
-  },
-  inset: { paddingInlineStart: space.s7 },
-  destructive: { color: color.destructive },
-  indicatorItem: { paddingInlineEnd: space.s8 },
-  indicator: {
-    pointerEvents: "none",
-    position: "absolute",
-    insetInlineEnd: space.s2,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  chevron: { marginInlineStart: "auto" },
-  separator: {
-    marginInline: `calc(-1 * ${space.s1})`,
-    marginBlock: space.s1,
-    height: 1,
-    backgroundColor: color.border,
-  },
-  shortcut: {
-    marginInlineStart: "auto",
-    fontSize: text.xs,
-    lineHeight: leading.xs,
-    letterSpacing: tracking.widest,
-    color: color.mutedForeground,
-  },
 })
+
+const contextMenuStyles = menuStyles
 
 type ItemVariant = "default" | "destructive"
 
@@ -103,7 +25,9 @@ type Overrides = { xstyle?: StyleXStyles; className?: string }
 
 type StateOverrides = Overrides & { style?: CSSProperties }
 
-function ContextMenu(props: ContextMenuPrimitive.Root.Props) {
+type ContextMenuProps = ContextMenuPrimitive.Root.Props
+
+function ContextMenu(props: ContextMenuProps) {
   return <ContextMenuPrimitive.Root {...props} />
 }
 
@@ -111,9 +35,10 @@ function ContextMenuPortal(props: ContextMenuPrimitive.Portal.Props) {
   return <ContextMenuPrimitive.Portal {...props} />
 }
 
-type ContextMenuTriggerProps = Omit<ContextMenuPrimitive.Trigger.Props, "className"> & Overrides
+type ContextMenuTriggerProps = Omit<ContextMenuPrimitive.Trigger.Props, "className" | "style"> &
+  StateOverrides
 
-function ContextMenuTrigger({ xstyle, className, ...props }: ContextMenuTriggerProps) {
+function ContextMenuTrigger({ xstyle, className, style, ...props }: ContextMenuTriggerProps) {
   const sx = stylex.props(styles.trigger, xstyle)
   return (
     <ContextMenuPrimitive.Trigger
@@ -121,6 +46,7 @@ function ContextMenuTrigger({ xstyle, className, ...props }: ContextMenuTriggerP
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -153,12 +79,12 @@ function ContextMenuContent({
           {...props}
           {...stateStyles(
             (state) => [
-              states.popupSurface,
-              styles.content,
+              ...menuStyles.content,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 states.transparent,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 popupSlide[state.side],
+              state.transitionStatus === "ending" && menuStyles.contentExit,
               xstyle,
             ],
             { className, style },
@@ -173,11 +99,11 @@ function ContextMenuGroup(props: ContextMenuPrimitive.Group.Props) {
   return <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
 }
 
-type ContextMenuLabelProps = Omit<ContextMenuPrimitive.GroupLabel.Props, "className"> &
-  Overrides & { inset?: boolean }
+type ContextMenuLabelProps = Omit<ContextMenuPrimitive.GroupLabel.Props, "className" | "style"> &
+  StateOverrides & { inset?: boolean }
 
-function ContextMenuLabel({ xstyle, className, inset, ...props }: ContextMenuLabelProps) {
-  const sx = stylex.props(styles.label, inset && styles.inset, xstyle)
+function ContextMenuLabel({ xstyle, className, style, inset, ...props }: ContextMenuLabelProps) {
+  const sx = stylex.props(menuParts.label, inset && menuParts.inset, xstyle)
   return (
     <ContextMenuPrimitive.GroupLabel
       data-slot="context-menu-label"
@@ -185,6 +111,7 @@ function ContextMenuLabel({ xstyle, className, inset, ...props }: ContextMenuLab
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -209,10 +136,10 @@ function ContextMenuItem({
       {...props}
       {...stateStyles(
         (state) => [
-          styles.item,
+          menuParts.item,
           states.popupItem,
-          inset && styles.inset,
-          destructive && styles.destructive,
+          inset && menuParts.inset,
+          destructive && menuParts.destructive,
           state.highlighted &&
             (destructive ? states.itemHighlightDestructive : states.itemHighlight),
           state.disabled && states.disabled,
@@ -245,10 +172,10 @@ function ContextMenuCheckboxItem({
       {...props}
       {...stateStyles(
         (state) => [
-          styles.item,
+          menuParts.item,
           states.popupItem,
-          styles.indicatorItem,
-          inset && styles.inset,
+          menuParts.indicatorItem,
+          inset && menuParts.inset,
           state.highlighted && states.itemHighlight,
           state.disabled && states.disabled,
           xstyle,
@@ -256,7 +183,7 @@ function ContextMenuCheckboxItem({
         { className, style, hook: "arene-icons" },
       )}
     >
-      <span data-slot="context-menu-checkbox-item-indicator" {...stylex.props(styles.indicator)}>
+      <span data-slot="context-menu-checkbox-item-indicator" {...stylex.props(menuParts.indicator)}>
         <ContextMenuPrimitive.CheckboxItemIndicator>
           <CheckIcon aria-hidden="true" />
         </ContextMenuPrimitive.CheckboxItemIndicator>
@@ -288,10 +215,10 @@ function ContextMenuRadioItem({
       {...props}
       {...stateStyles(
         (state) => [
-          styles.item,
+          menuParts.item,
           states.popupItem,
-          styles.indicatorItem,
-          inset && styles.inset,
+          menuParts.indicatorItem,
+          inset && menuParts.inset,
           state.highlighted && states.itemHighlight,
           state.disabled && states.disabled,
           xstyle,
@@ -299,7 +226,7 @@ function ContextMenuRadioItem({
         { className, style, hook: "arene-icons" },
       )}
     >
-      <span data-slot="context-menu-radio-item-indicator" {...stylex.props(styles.indicator)}>
+      <span data-slot="context-menu-radio-item-indicator" {...stylex.props(menuParts.indicator)}>
         <ContextMenuPrimitive.RadioItemIndicator>
           <CheckIcon aria-hidden="true" />
         </ContextMenuPrimitive.RadioItemIndicator>
@@ -309,16 +236,18 @@ function ContextMenuRadioItem({
   )
 }
 
-type ContextMenuSeparatorProps = Omit<ContextMenuPrimitive.Separator.Props, "className"> & Overrides
+type ContextMenuSeparatorProps = Omit<ContextMenuPrimitive.Separator.Props, "className" | "style"> &
+  StateOverrides
 
-function ContextMenuSeparator({ xstyle, className, ...props }: ContextMenuSeparatorProps) {
-  const sx = stylex.props(styles.separator, xstyle)
+function ContextMenuSeparator({ xstyle, className, style, ...props }: ContextMenuSeparatorProps) {
+  const sx = stylex.props(menuParts.separator, xstyle)
   return (
     <ContextMenuPrimitive.Separator
       data-slot="context-menu-separator"
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -333,7 +262,7 @@ function ContextMenuShortcut({
   className,
   ...props
 }: ContextMenuShortcutProps) {
-  const sx = stylex.props(styles.shortcut, xstyle)
+  const sx = stylex.props(menuParts.shortcut, xstyle)
   return useRender({
     defaultTagName: "span",
     render,
@@ -373,9 +302,9 @@ function ContextMenuSubTrigger({
       {...props}
       {...stateStyles(
         (state) => [
-          styles.item,
+          menuParts.item,
           states.popupItem,
-          inset && styles.inset,
+          inset && menuParts.inset,
           (state.highlighted || state.open) && states.itemHighlight,
           state.disabled && states.disabled,
           xstyle,
@@ -384,7 +313,7 @@ function ContextMenuSubTrigger({
       )}
     >
       {children}
-      <CaretRightIcon aria-hidden="true" {...stylex.props(styles.chevron)} />
+      <CaretRightIcon aria-hidden="true" {...stylex.props(menuParts.chevron)} />
     </ContextMenuPrimitive.SubmenuTrigger>
   )
 }
@@ -394,7 +323,7 @@ function ContextMenuSubContent({
   side = "right",
   sideOffset = 0,
   align = "start",
-  alignOffset = -3,
+  alignOffset = submenuAlignOffset,
   ...props
 }: ContextMenuContentProps) {
   return (
@@ -404,7 +333,7 @@ function ContextMenuSubContent({
       sideOffset={sideOffset}
       align={align}
       alignOffset={alignOffset}
-      xstyle={[styles.subContent, xstyle]}
+      xstyle={[menuParts.subPopup, xstyle]}
       {...props}
     />
   )
@@ -426,4 +355,15 @@ export {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
+  contextMenuStyles,
+  type ContextMenuCheckboxItemProps,
+  type ContextMenuContentProps,
+  type ContextMenuItemProps,
+  type ContextMenuLabelProps,
+  type ContextMenuProps,
+  type ContextMenuRadioItemProps,
+  type ContextMenuSeparatorProps,
+  type ContextMenuShortcutProps,
+  type ContextMenuSubTriggerProps,
+  type ContextMenuTriggerProps,
 }

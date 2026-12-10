@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex"
 import { Button } from "@ui/base/button"
+import { Field, FieldLabel } from "@ui/base/field"
 import {
   Combobox,
   ComboboxContent,
@@ -38,21 +39,24 @@ const styles = stylex.create({
 
 export default function ComboboxPopup() {
   return (
-    <Combobox items={countries} defaultValue={countries[0]}>
-      <ComboboxTrigger render={<Button variant="outline" xstyle={styles.trigger} />}>
-        <ComboboxValue />
-      </ComboboxTrigger>
-      <ComboboxContent>
-        <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search countries" />
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(item: Country) => (
-            <ComboboxItem key={item.code} value={item}>
-              {item.label}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+    <Field>
+      <FieldLabel>Country</FieldLabel>
+      <Combobox items={countries} defaultValue={countries[0]}>
+        <ComboboxTrigger render={<Button variant="outline" xstyle={styles.trigger} />}>
+          <ComboboxValue />
+        </ComboboxTrigger>
+        <ComboboxContent>
+          <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search countries" />
+          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxList>
+            {(item: Country) => (
+              <ComboboxItem key={item.code} value={item}>
+                {item.label}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </Field>
   )
 }

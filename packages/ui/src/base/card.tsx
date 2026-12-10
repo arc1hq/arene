@@ -10,19 +10,36 @@ import { color, leading, radius, shadow, space, text } from "@ui/theme/tokens.st
 
 const styles = stylex.create({
   root: {
+    position: "relative",
     display: "flex",
     flexDirection: "column",
     "--arene-card-spacing": space.s4,
     "--arene-card-title-size": text.base,
+    "--arene-card-title-leading": leading.base,
+    "--arene-card-tray-spacing": space.s3,
     rowGap: "var(--arene-card-spacing)",
     paddingBlock: "var(--arene-card-spacing)",
     overflow: "hidden",
     borderRadius: radius.xl,
     backgroundColor: color.card,
     color: color.cardForeground,
-    boxShadow: shadow.raised,
+    boxShadow: {
+      default: shadow.raisedOuter,
+      ":is(a, button):focus-visible": `${shadow.raisedOuter}, ${shadow.rowRing}`,
+    },
+    outlineStyle: { default: "none", ":is(a, button):focus-visible": "solid" },
+    outlineWidth: 2,
+    outlineColor: color.transparent,
     fontSize: text.sm,
     lineHeight: leading.sm,
+    "::after": {
+      content: "''",
+      position: "absolute",
+      inset: 0,
+      borderRadius: "inherit",
+      boxShadow: shadow.rim,
+      pointerEvents: "none",
+    },
   },
   header: {
     display: "grid",
@@ -35,7 +52,7 @@ const styles = stylex.create({
   title: {
     gridColumnStart: "1",
     fontSize: "var(--arene-card-title-size)",
-    lineHeight: leading.base,
+    lineHeight: "var(--arene-card-title-leading)",
     fontWeight: 500,
   },
   description: { gridColumnStart: "1", color: color.mutedForeground },
@@ -50,7 +67,7 @@ const styles = stylex.create({
   footer: {
     display: "flex",
     alignItems: "center",
-    "--arene-tray-spacing": "calc(var(--arene-card-spacing) * 0.75)",
+    "--arene-tray-spacing": "var(--arene-card-tray-spacing)",
     "--arene-tray-body-bg": color.card,
     marginBlockStart: `calc(-1 * ${radius.xl})`,
     marginBlockEnd: "calc(-1 * var(--arene-card-spacing))",
@@ -62,6 +79,8 @@ const sizes = stylex.create({
   sm: {
     "--arene-card-spacing": space.s3,
     "--arene-card-title-size": text.sm,
+    "--arene-card-title-leading": leading.sm,
+    "--arene-card-tray-spacing": space.s2,
   },
 })
 
@@ -79,6 +98,8 @@ const cardStyles = {
 type CardSize = keyof typeof sizes
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
+
+type CardPartProps = useRender.ComponentProps<"div"> & Overrides
 
 type CardProps = useRender.ComponentProps<"div"> & Overrides & { size?: CardSize }
 
@@ -99,14 +120,7 @@ function Card({ render, ref, style, size = "default", xstyle, className, ...prop
   })
 }
 
-function CardHeader({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function CardHeader({ render, ref, style, xstyle, className, ...props }: CardPartProps) {
   const sx = stylex.props(styles.header, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -122,14 +136,7 @@ function CardHeader({
   })
 }
 
-function CardTitle({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function CardTitle({ render, ref, style, xstyle, className, ...props }: CardPartProps) {
   const sx = stylex.props(styles.title, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -145,14 +152,7 @@ function CardTitle({
   })
 }
 
-function CardDescription({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function CardDescription({ render, ref, style, xstyle, className, ...props }: CardPartProps) {
   const sx = stylex.props(styles.description, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -168,14 +168,7 @@ function CardDescription({
   })
 }
 
-function CardAction({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function CardAction({ render, ref, style, xstyle, className, ...props }: CardPartProps) {
   const sx = stylex.props(styles.action, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -191,14 +184,7 @@ function CardAction({
   })
 }
 
-function CardContent({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function CardContent({ render, ref, style, xstyle, className, ...props }: CardPartProps) {
   const sx = stylex.props(styles.content, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -214,14 +200,7 @@ function CardContent({
   })
 }
 
-function CardFooter({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function CardFooter({ render, ref, style, xstyle, className, ...props }: CardPartProps) {
   const sx = stylex.props(states.trayFooter, styles.footer, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -246,5 +225,7 @@ export {
   CardHeader,
   CardTitle,
   cardStyles,
+  type CardPartProps,
+  type CardProps,
   type CardSize,
 }

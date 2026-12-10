@@ -4,6 +4,7 @@ set -euo pipefail
 if [[ $# -ne 1 ]]; then
   echo "usage: $0 <base-url>   e.g. $0 http://localhost:3001 or $0 https://www.arene.style" >&2
   echo "       SHADCN_VERSION=latest $0 <base-url> runs the newest CLI instead of the pinned one" >&2
+  echo "       REGISTRY_COMPONENTS=\"button dialog\" $0 <base-url> adds only those instead of every component" >&2
   exit 2
 fi
 
@@ -123,7 +124,12 @@ node "$HELPERS/setup.mjs" "$APP" >"$LOGS/setup.log" 2>&1
 
 THEME_DIGEST="$(digest "${THEME_FILES[@]}")"
 
-COMPONENTS=(button combobox sidebar field checkbox toast dialog text grid container)
+if [[ -n "${REGISTRY_COMPONENTS:-}" ]]; then
+  read -ra COMPONENTS <<<"$REGISTRY_COMPONENTS"
+else
+  # shellcheck disable=SC2207
+  COMPONENTS=($(curl -fsSL "$BASE_URL/r/registry.json" | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>console.log(JSON.parse(s).items.filter((i)=>i.type==="registry:ui").map((i)=>i.name).join(" ")))'))
+fi
 run add shadcn add "${COMPONENTS[@]/#/@arene/}" --yes
 
 for name in "${COMPONENTS[@]}" input input-group sheet tooltip; do

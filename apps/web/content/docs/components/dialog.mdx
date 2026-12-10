@@ -33,7 +33,10 @@ Copy `states.ts` for the shared popup surface and install the
 
 <Step>
 
-Paste this source into the file named in its title.
+Paste the shared modal styles and the component into your project. Alert
+Dialog, Sheet and Drawer read the same `modal-styles.ts`.
+
+<ComponentSource file="src/lib/modal-styles.ts" title="lib/modal-styles.ts" />
 
 <ComponentSource name="dialog" title="components/ui/dialog.tsx" />
 
@@ -101,6 +104,14 @@ one part. Pass props to the overlay and the viewport through `overlayProps` and
 raised panel with rounded bottom corners and a hairline shadow. Keep the footer
 the last child of `DialogContent`. It extends to the popup's edges and draws the
 panel's bottom edge itself, so the panel needs no wrapper.
+
+## Size
+
+`size` caps the popup's width on the `width` scale: `sm` is `20rem`, `default`
+`24rem`, `lg` `32rem` and `xl` `48rem`. On a narrow screen the popup takes the
+viewport's width less its padding.
+
+<ComponentPreview name="dialog-size" />
 
 ## Custom close button
 
@@ -221,19 +232,38 @@ write an unsaved-changes guard.
 
 ### DialogContent
 
-| Prop              | Type                                  | Default |
-| ----------------- | ------------------------------------- | ------- |
-| `showCloseButton` | `boolean`                             | `true`  |
-| `overlayProps`    | `DialogOverlayProps`                  | —       |
-| `viewportProps`   | `DialogViewportProps`                 | —       |
-| `initialFocus`    | `boolean \| RefObject \| (type) => …` | —       |
-| `finalFocus`      | `boolean \| RefObject \| (type) => …` | —       |
+| Prop              | Type                                  | Default     |
+| ----------------- | ------------------------------------- | ----------- |
+| `size`            | `"sm" \| "default" \| "lg" \| "xl"`   | `"default"` |
+| `showCloseButton` | `boolean`                             | `true`      |
+| `labels`          | `Partial<DialogLabels>`               | —           |
+| `overlayProps`    | `DialogOverlayProps`                  | —           |
+| `viewportProps`   | `DialogViewportProps`                 | —           |
+| `initialFocus`    | `boolean \| RefObject \| (type) => …` | —           |
+| `finalFocus`      | `boolean \| RefObject \| (type) => …` | —           |
 
 ### DialogFooter
 
-| Prop              | Type      | Default |
-| ----------------- | --------- | ------- |
-| `showCloseButton` | `boolean` | `false` |
+| Prop              | Type                    | Default |
+| ----------------- | ----------------------- | ------- |
+| `showCloseButton` | `boolean`               | `false` |
+| `labels`          | `Partial<DialogLabels>` | —       |
+
+### Labels
+
+`labels` replaces the English strings the dialog writes itself. Unset keys keep
+the defaults in `defaultDialogLabels`.
+
+| Key     | Default   | Used for                                                      |
+| ------- | --------- | ------------------------------------------------------------- |
+| `close` | `"Close"` | The corner button's `aria-label` and the footer button's text |
+
+### dialogStyles
+
+| Key     | Contents                                                       |
+| ------- | -------------------------------------------------------------- |
+| `base`  | The shared popup surface and the popup box from `modal-styles` |
+| `sizes` | `sm`, `default`, `lg` and `xl`, each a `maxWidth`              |
 
 ### defineDialog
 
@@ -255,6 +285,7 @@ and unmounts.
 | ------------------------------------------ | ----------------- | --------------------------------------------- |
 | `data-slot="dialog-content"`               | the popup         | Popup slot                                    |
 | `data-slot="dialog-overlay"`               | the scrim         | Backdrop surface                              |
+| `data-size`                                | the popup         | The `size` prop                               |
 | `data-starting-style`, `data-ending-style` | popup and overlay | Base UI writes them while the dialog animates |
 | `data-open`, `data-closed`                 | popup and overlay | Base UI writes them                           |
 | `data-nested`, `data-nested-dialog-open`   | popup             | Set when dialogs are stacked                  |

@@ -83,6 +83,15 @@ the control.
 
 <ComponentPreview name="textarea-field" />
 
+## Size
+
+`size="sm"` tightens the block padding and uses a smaller radius and the
+compact type size. Below the `md` breakpoint both sizes keep 16px text.
+A `readOnly` textarea takes the same muted fill as a read-only
+[Input](/docs/components/input).
+
+<ComponentPreview name="textarea-size" />
+
 ## Disabled
 
 Set `disabled` on `Field` to disable its control and dim its label, or on a bare control directly.
@@ -119,23 +128,28 @@ takes.
 
 ### Textarea
 
-| Prop           | Type           | Default |
-| -------------- | -------------- | ------- |
-| `disabled`     | `boolean`      | `false` |
-| `aria-invalid` | `boolean`      | —       |
-| `placeholder`  | `string`       | —       |
-| `xstyle`       | `StyleXStyles` | —       |
-| `className`    | `string`       | —       |
+| Prop           | Type                | Default     |
+| -------------- | ------------------- | ----------- |
+| `size`         | `"sm" \| "default"` | `"default"` |
+| `readOnly`     | `boolean`           | `false`     |
+| `disabled`     | `boolean`           | `false`     |
+| `aria-invalid` | `boolean`           | —           |
+| `placeholder`  | `string`            | —           |
+| `xstyle`       | `StyleXStyles`      | —           |
+| `className`    | `string`            | —           |
 
 ### textareaStyles
 
 The style maps behind the component. Spread them onto any element.
 
-| Key       | What it is                                                  |
-| --------- | ----------------------------------------------------------- |
-| `base`    | The control: frame, fill, type scale, placeholder, disabled |
-| `invalid` | The destructive border and ring                             |
-| `inGroup` | The frameless form a textarea takes inside an `InputGroup`  |
+| Key        | What it is                                                 |
+| ---------- | ---------------------------------------------------------- |
+| `base`     | The control: frame, fill, type scale, placeholder          |
+| `sizes`    | One namespace per `size`                                   |
+| `readOnly` | The muted fill, with no hover edge and no halo             |
+| `invalid`  | The destructive border and ring                            |
+| `disabled` | The disabled dim, with pointer events off                  |
+| `inGroup`  | The frameless form a textarea takes inside an `InputGroup` |
 
 `base` is three styles, in merge order: the control's own, the shared
 `states.focusRing`, and `states.fieldSurface`, which is the hairline edge, the
@@ -148,4 +162,5 @@ A flat `borderColor` replaces the property with all of its conditions, so the ri
 | Attribute              | On          | Effect                                          |
 | ---------------------- | ----------- | ----------------------------------------------- |
 | `data-slot="textarea"` | the control | Targets the control from a parent               |
+| `data-size`            | the control | Reflects the size                               |
 | `aria-invalid`         | the control | Set from the prop, and dropped when it is false |

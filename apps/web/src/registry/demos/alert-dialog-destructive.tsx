@@ -16,7 +16,7 @@ import { Button } from "@ui/base/button"
 import { color } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
-  media: { backgroundColor: color.buttonDestructiveBg, color: color.destructive },
+  media: { backgroundColor: color.destructiveBg, color: color.destructive },
 })
 
 export default function AlertDialogDestructiveDemo() {

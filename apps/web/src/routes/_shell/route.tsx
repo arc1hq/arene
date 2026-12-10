@@ -3,7 +3,7 @@ import { createFileRoute, Outlet } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { Container } from "@ui/base/container"
 import { SidebarInset, SidebarProvider } from "@ui/base/sidebar"
-import { space, width } from "@ui/theme/tokens.stylex"
+import { color, layer, leading, radius, shadow, space, text, width } from "@ui/theme/tokens.stylex"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { SiteHeader } from "@/components/site-header"
 import { shell, shellQuery } from "@/styles/tokens.stylex"
@@ -13,6 +13,23 @@ const railWidth: CSSProperties & { "--arene-sidebar-width": string } = {
 }
 
 const styles = stylex.create({
+  skip: {
+    position: "fixed",
+    insetBlockStart: space.s2,
+    insetInlineStart: space.s2,
+    zIndex: layer.popup,
+    paddingInline: space.s3,
+    paddingBlock: space.s2,
+    borderRadius: radius.lg,
+    backgroundColor: color.popover,
+    color: color.popoverForeground,
+    boxShadow: shadow.popup,
+    fontSize: text.sm,
+    lineHeight: leading.sm,
+    fontWeight: 500,
+    outlineStyle: "none",
+    transform: { default: "translateY(-200%)", ":focus-visible": "none" },
+  },
   inset: {
     minWidth: 0,
     overflowX: "clip",
@@ -36,9 +53,12 @@ function SiteShell() {
 
   return (
     <SidebarProvider style={railWidth}>
+      <a href="#content" {...stylex.props(styles.skip)}>
+        Skip to content
+      </a>
       <SiteHeader />
       <DocsSidebar />
-      <SidebarInset xstyle={styles.inset}>
+      <SidebarInset id="content" xstyle={styles.inset}>
         <Container xstyle={styles.content}>
           <Outlet />
         </Container>

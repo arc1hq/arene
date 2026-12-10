@@ -159,14 +159,27 @@ offset and the rail use LTR physical properties.
 
 Wrap the layout in a `SidebarProvider`. It holds the open state for the desktop
 panel and the mobile sheet, persists the desktop one in a `arene-sidebar`
-cookie, and binds ⌘B on Mac and Ctrl+B on Windows.
+cookie, and binds ⌘B on Mac and Ctrl+B on Windows. The shortcut does nothing
+while focus is in an input, a textarea, a select or editable content.
 
-| Prop           | Type                                 | Default     |
-| -------------- | ------------------------------------ | ----------- |
-| `defaultOpen`  | `boolean`                            | `true`      |
-| `open`         | `boolean`                            | —           |
-| `onOpenChange` | `(open: boolean) => void`            | —           |
-| `variant`      | `"sidebar" \| "floating" \| "inset"` | `"sidebar"` |
+| Prop           | Type                                 | Default                |
+| -------------- | ------------------------------------ | ---------------------- |
+| `defaultOpen`  | `boolean`                            | `true`                 |
+| `open`         | `boolean`                            | —                      |
+| `onOpenChange` | `(open: boolean) => void`            | —                      |
+| `variant`      | `"sidebar" \| "floating" \| "inset"` | `"sidebar"`            |
+| `labels`       | `Partial<SidebarLabels>`             | `defaultSidebarLabels` |
+
+### Labels
+
+`labels` names the trigger and the rail, and titles the mobile sheet for screen
+readers. Pass only the strings you change.
+
+| Key                | Default                          |
+| ------------------ | -------------------------------- |
+| `toggle`           | `"Toggle sidebar"`               |
+| `sheetTitle`       | `"Sidebar"`                      |
+| `sheetDescription` | `"Displays the mobile sidebar."` |
 
 ### Width
 
@@ -429,6 +442,27 @@ on hydration.
 </SidebarMenuItem>
 ```
 
+To fold the nested list, render the `Collapsible` as the menu item. Wrapping
+the item in a `Collapsible` puts a `div` between the `ul` and its `li`, and
+screen readers stop announcing it as a list. Give the `Collapsible` the item's
+`data-slot` too, or its own `collapsible` slot replaces it.
+
+```tsx
+<Collapsible data-slot="sidebar-menu-item" render={<SidebarMenuItem />} defaultOpen>
+  <CollapsibleTrigger render={<SidebarMenuButton />}>
+    Notebooks
+    <CaretRightIcon {...stylex.props(collapsibleStyles.chevronInline, styles.trailing)} />
+  </CollapsibleTrigger>
+  <CollapsibleContent>
+    <SidebarMenuSub>
+      <SidebarMenuSubItem>
+        <SidebarMenuSubButton />
+      </SidebarMenuSubItem>
+    </SidebarMenuSub>
+  </CollapsibleContent>
+</Collapsible>
+```
+
 ## SidebarMenuBadge
 
 `SidebarMenuBadge` shows a count or a short label at the end of a
@@ -465,7 +499,9 @@ element's id so the server and the client agree.
 
 `SidebarTrigger` is a button that opens and collapses the sidebar.
 It is a ghost `icon-sm` [Button](/docs/components/button) and takes every prop
-one does.
+one does. It sets `aria-expanded` from the open state and `aria-controls` to the
+panel's id. A collapsed off-canvas panel is `inert`, so its links leave the tab
+order until it opens or peeks.
 
 ```tsx
 import { useSidebar } from "@ui/base/sidebar"
@@ -512,17 +548,17 @@ export function AppSidebar() {
 
 ## Theming
 
-The sidebar reads its own tokens, so it can differ from the page around it.
-They are in `tokens.stylex.ts` beside the rest.
+The panel's fill is `color.sidebar` in `tokens.stylex.ts`, so it can differ from
+the page around it. Text, hover and edges read the shared `foreground`,
+`secondaryForeground` and `border` tokens. The active row's fill is
+`sidebarAccent`, a constant at the top of `sidebar.tsx`.
 
 ```ts title="theme/tokens.stylex.ts"
 sidebar: "light-dark(oklch(0.985 0 0), oklch(0.205 0 0))",
-sidebarForeground: "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
-sidebarPrimary: "light-dark(oklch(0.205 0 0), oklch(0.922 0 0))",
-sidebarPrimaryForeground: "light-dark(oklch(0.985 0 0), oklch(0.205 0 0))",
-sidebarAccent: "light-dark(oklch(0.95 0 0), oklch(0.269 0 0))",
-sidebarAccentForeground: "light-dark(oklch(0.205 0 0), oklch(0.985 0 0))",
-sidebarBorder: "light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%))",
+```
+
+```ts title="components/ui/sidebar.tsx"
+const sidebarAccent = "light-dark(oklch(0.95 0 0), oklch(0.269 0 0))"
 ```
 
 ## Styling
@@ -546,12 +582,13 @@ Every part renders a plain element, or Base UI's `useRender` where it takes
 
 ### SidebarProvider
 
-| Prop           | Type                                 | Default     |
-| -------------- | ------------------------------------ | ----------- |
-| `defaultOpen`  | `boolean`                            | `true`      |
-| `open`         | `boolean`                            | —           |
-| `onOpenChange` | `(open: boolean) => void`            | —           |
-| `variant`      | `"sidebar" \| "floating" \| "inset"` | `"sidebar"` |
+| Prop           | Type                                 | Default                |
+| -------------- | ------------------------------------ | ---------------------- |
+| `defaultOpen`  | `boolean`                            | `true`                 |
+| `open`         | `boolean`                            | —                      |
+| `onOpenChange` | `(open: boolean) => void`            | —                      |
+| `variant`      | `"sidebar" \| "floating" \| "inset"` | `"sidebar"`            |
+| `labels`       | `Partial<SidebarLabels>`             | `defaultSidebarLabels` |
 
 ### Sidebar
 
@@ -615,10 +652,10 @@ another element.
 | `data-collapsible`                                           | the sidebar root        | The `collapsible` prop while collapsed, `""` while open       |
 | `data-side`                                                  | root, container         | Mirrors `side`                                                |
 | `data-slot="sidebar-gap"`                                    | the in-flow spacer      | Animates its width with the panel                             |
-| `data-slot="sidebar-container"`                              | the fixed panel         | Where `xstyle` and `className` land                           |
+| `data-slot="sidebar-container"`                              | the fixed panel         | Where `xstyle` and `className` land; `inert` while off-canvas |
 | `data-slot="sidebar-inner"`                                  | the panel's surface     | Fill, and the floating variant's raised shadow                |
 | `data-sidebar="sidebar"`, `data-mobile`                      | the sheet popup         | Written beside the sheet's own `data-slot`                    |
-| `data-slot="sidebar-trigger"`                                | the trigger             |                                                               |
+| `data-slot="sidebar-trigger"`                                | the trigger             | Also `aria-expanded`, and `aria-controls` naming the panel    |
 | `data-slot="sidebar-rail"`                                   | the rail                |                                                               |
 | `data-slot="sidebar-inset"`                                  | the `main`              |                                                               |
 | `data-slot="sidebar-header"`, `-footer`, `-content`          | each region             |                                                               |
@@ -627,6 +664,7 @@ another element.
 | `data-slot="sidebar-menu-button"`                            | a row                   | Replaced by the trigger's slot when rendered through `render` |
 | `data-sidebar="menu-button"`                                 | a row                   | Where `interop.css` keys the open-menu fill                   |
 | `data-variant`, `data-size`, `data-active`                   | a row, a nested row     | Mirror the props; `data-active` is present only when true     |
+| `aria-current="page"`                                        | an active link row      | Set by `isActive` when the row renders a link                 |
 | `data-slot="sidebar-menu-action"`                            | an action               | Replaced by the trigger's slot when rendered through `render` |
 | `data-sidebar="menu-action"`                                 | an action               | Where `interop.css` keys the open-menu opacity                |
 | `data-slot="sidebar-menu-badge"`                             | a badge                 |                                                               |

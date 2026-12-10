@@ -1,0 +1,123 @@
+---
+title: Image Zoom
+description: An image that opens full screen when clicked.
+group: Components
+---
+
+<ComponentPreview name="image-zoom-demo" />
+
+## Installation
+
+<ComponentInstall name="image-zoom">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx react-medium-image-zoom
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation).
+
+</Step>
+
+<Step>
+
+Copy `mdx.css` from [Code Block](/docs/components/code-block#syntax-highlighting)
+and import it after `interop.css`. Its `[data-rmiz]` rules replace
+`react-medium-image-zoom/dist/styles.css`, so don't import that file too.
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="image-zoom" title="components/ui/image-zoom.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { ImageZoom } from "@ui/base/image-zoom"
+```
+
+```tsx
+<ImageZoom src="/screenshot.png" alt="The settings page" width={1600} height={1000} />
+```
+
+Click the image to open it, and click again or press Escape to close it. A zoom
+button for the keyboard stays hidden until it has focus.
+
+`alt` is required. Pass `width` and `height` so the page reserves the image's
+space before it loads.
+
+## High-resolution source
+
+Pass a larger `src` through `zoomInProps` to show a sharper file when zoomed.
+
+<ComponentPreview name="image-zoom-zoomed" />
+
+## In MDX
+
+Map Markdown's `img` to `ImageZoom` so every `![alt](src)` image zooms.
+
+```tsx
+const mdxComponents = {
+  img: (props: ComponentProps<"img">) => <ImageZoom {...props} alt={props.alt ?? ""} />,
+}
+```
+
+## API reference
+
+`ImageZoom` renders an `img` through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render), inside the `Zoom`
+component of
+[react-medium-image-zoom](https://github.com/rpearce/react-medium-image-zoom).
+It takes every `img` attribute.
+
+| Prop          | Type                                               | Default                  |
+| ------------- | -------------------------------------------------- | ------------------------ |
+| `alt`         | `string`                                           | —                        |
+| `zoomInProps` | `ComponentProps<"img">`                            | —                        |
+| `rmiz`        | `UncontrolledProps`                                | —                        |
+| `labels`      | `Partial<ImageZoomLabels>`                         | `defaultImageZoomLabels` |
+| `render`      | `ReactElement \| ((props, state) => ReactElement)` | `<img />`                |
+| `xstyle`      | `StyleXStyles`                                     | —                        |
+| `className`   | `string`                                           | —                        |
+| `style`       | `CSSProperties`                                    | —                        |
+
+`labels` names the zoom and unzoom buttons. Its keys are `zoom`, default
+`"Expand image"`, and `unzoom`, default `"Minimize image"`.
+
+`rmiz` passes props to the library's `Zoom`, such as `zoomMargin` or
+`isDisabled`, and overrides the defaults `ImageZoom` sets.
+
+A single element passed as a child renders in place of the `img`.
+
+### Data attributes
+
+| Attribute                | On              | Effect                          |
+| ------------------------ | --------------- | ------------------------------- |
+| `data-slot="image-zoom"` | the image       | Targets the image from a parent |
+| `data-rmiz`              | the wrapper     | The library writes it           |
+| `data-rmiz-modal`        | the zoom dialog | The library writes it           |

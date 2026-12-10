@@ -1,10 +1,11 @@
 import * as stylex from "@stylexjs/stylex"
 
-import { color, layer, radius, shadow, space } from "./tokens.stylex"
+import { color, duration, ease, layer, radius, shadow, space } from "./tokens.stylex"
 
-const invalidBorder = `light-dark(${color.destructive}, color-mix(in oklab, ${color.destructive} 50%, transparent))`
+const invalidBorder = `light-dark(${color.destructive}, color-mix(in oklab, ${color.destructive} 75%, transparent))`
 const inputBg = `light-dark(transparent, color-mix(in oklab, ${color.input} 30%, transparent))`
 const fieldEdge = "light-dark(oklch(0 0 0 / 10%), oklch(1 0 0 / 8%))"
+const readOnlyBg = `light-dark(${color.muted}, ${color.transparent})`
 
 export const states = stylex.create({
   transparent: { opacity: 0 },
@@ -13,6 +14,13 @@ export const states = stylex.create({
   popupSlideBottom: { transform: `scale(0.95) translateY(calc(-1 * ${space.s2}))` },
   popupSlideLeft: { transform: `scale(0.95) translateX(${space.s2})` },
   popupSlideRight: { transform: `scale(0.95) translateX(calc(-1 * ${space.s2}))` },
+  popupExit: {
+    transitionDuration: {
+      default: duration.fadeExit,
+      "@media (prefers-reduced-motion: reduce)": "0s",
+    },
+    transitionTimingFunction: ease.exit,
+  },
   instant: { transitionDuration: "0s" },
 
   focusRing: {
@@ -21,7 +29,10 @@ export const states = stylex.create({
       ":focus-visible": color.ring,
     },
     boxShadow: { default: null, ":focus-visible": shadow.ring },
-    outlineStyle: "none",
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    outlineOffset: 2,
+    outlineColor: color.transparent,
   },
 
   focusWithinRing: {
@@ -30,14 +41,27 @@ export const states = stylex.create({
       ":focus-within": color.ring,
     },
     boxShadow: { default: null, ":focus-within": shadow.ring },
-    outlineStyle: "none",
+    outlineStyle: { default: "none", ":focus-within": "solid" },
+    outlineWidth: 2,
+    outlineOffset: 2,
+    outlineColor: color.transparent,
   },
 
-  ring: { borderColor: color.ring, boxShadow: shadow.ring },
+  ring: {
+    borderColor: color.ring,
+    boxShadow: shadow.ring,
+    outlineStyle: "solid",
+    outlineWidth: 2,
+    outlineOffset: 2,
+    outlineColor: color.transparent,
+  },
 
   rowFocusRing: {
     boxShadow: { default: null, ":focus-visible": shadow.rowRing },
-    outlineStyle: "none",
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    outlineOffset: -2,
+    outlineColor: color.transparent,
   },
 
   invalidRing: {
@@ -46,6 +70,8 @@ export const states = stylex.create({
   },
 
   disabled: { opacity: 0.5, pointerEvents: "none" },
+
+  disabledFocusable: { opacity: 0.5, cursor: "not-allowed" },
 
   popupSurface: {
     backgroundColor: color.popover,
@@ -60,7 +86,7 @@ export const states = stylex.create({
   },
 
   itemHighlightDestructive: {
-    backgroundColor: `color-mix(in oklab, ${color.destructive} 6%, transparent)`,
+    backgroundColor: color.destructiveBg,
     boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color.destructive} 10%, transparent)`,
   },
 
@@ -73,8 +99,15 @@ export const states = stylex.create({
   },
 
   choice: {
-    "--arene-border-color": color.input,
+    "--arene-border-color": color.choiceEdge,
     backgroundColor: inputBg,
+  },
+
+  choiceHover: {
+    "--arene-border-color": {
+      default: color.choiceEdge,
+      "@media (hover: hover)": { default: color.choiceEdge, ":hover": color.choiceHoverEdge },
+    },
   },
 
   choiceChecked: {
@@ -95,16 +128,30 @@ export const states = stylex.create({
     borderColor: {
       default: "var(--arene-border-color)",
       ":hover": color.fieldHoverEdge,
-      ":focus-visible": color.fieldFocusEdge,
+      ":focus-visible": color.ring,
     },
     backgroundColor: { default: color.fieldBg, ":disabled": color.inputDisabledBg },
     backgroundClip: "padding-box",
     boxShadow: { default: shadow.field, ":focus-visible": `${shadow.field}, ${shadow.fieldFocus}` },
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    outlineOffset: 2,
+    outlineColor: color.transparent,
+  },
+
+  fieldReadOnly: {
+    borderColor: { default: "var(--arene-border-color)", ":focus-visible": color.ring },
+    backgroundColor: readOnlyBg,
+    boxShadow: shadow.field,
   },
 
   fieldFocused: {
-    borderColor: color.fieldFocusEdge,
+    borderColor: color.ring,
     boxShadow: `${shadow.field}, ${shadow.fieldFocus}`,
+    outlineStyle: "solid",
+    outlineWidth: 2,
+    outlineOffset: 2,
+    outlineColor: color.transparent,
   },
 
   fieldFocusedInset: {
@@ -114,14 +161,31 @@ export const states = stylex.create({
       inset: 0,
       zIndex: layer.overlay,
       borderRadius: "inherit",
-      boxShadow: `inset 0 0 0 1px ${color.fieldFocusEdge}, inset 0 0 0 3px ${color.fieldHalo}`,
+      boxShadow: `inset 0 0 0 1px ${color.ring}, inset 0 0 0 3px ${color.fieldHalo}`,
+      outlineStyle: "solid",
+      outlineWidth: 2,
+      outlineOffset: -2,
+      outlineColor: color.transparent,
       pointerEvents: "none",
     },
   },
 
   well: {
+    "--arene-well-radius": radius.xl,
+    "--arene-well-inset": space.s1,
+    borderRadius: "var(--arene-well-radius)",
+    padding: "var(--arene-well-inset)",
     backgroundColor: color.well,
     boxShadow: shadow.well,
+  },
+
+  wellSm: {
+    "--arene-well-radius": radius.lg,
+    "--arene-well-inset": space.s0_5,
+  },
+
+  wellItem: {
+    borderRadius: `max(0px, calc(var(--arene-well-radius, ${radius.xl}) - var(--arene-well-inset, ${space.s1})))`,
   },
 
   wellKey: {
@@ -179,6 +243,37 @@ export const states = stylex.create({
   },
 
   positioner: { isolation: "isolate", zIndex: layer.popup, outlineStyle: "none" },
+})
+
+export const status = stylex.create({
+  info: {
+    "--arene-border-color": color.infoBorder,
+    backgroundColor: { default: color.infoBg, ":is(a, button):hover": color.infoHoverBg },
+    color: color.infoInk,
+  },
+  success: {
+    "--arene-border-color": color.successBorder,
+    backgroundColor: { default: color.successBg, ":is(a, button):hover": color.successHoverBg },
+    color: color.successInk,
+  },
+  warning: {
+    "--arene-border-color": color.warningBorder,
+    backgroundColor: { default: color.warningBg, ":is(a, button):hover": color.warningHoverBg },
+    color: color.warningInk,
+  },
+  tip: {
+    "--arene-border-color": color.tipBorder,
+    backgroundColor: { default: color.tipBg, ":is(a, button):hover": color.tipHoverBg },
+    color: color.tipInk,
+  },
+  destructive: {
+    "--arene-border-color": color.destructiveBorder,
+    backgroundColor: {
+      default: color.destructiveBg,
+      ":is(a, button):hover": color.destructiveHoverBg,
+    },
+    color: color.destructiveInk,
+  },
 })
 
 export const popupSlide = {

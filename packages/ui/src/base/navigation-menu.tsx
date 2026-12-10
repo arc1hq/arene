@@ -57,14 +57,13 @@ const styles = stylex.create({
     transitionProperty: "color, background-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
-    pointerEvents: { default: null, ":disabled": "none" },
-    opacity: { default: 1, ":disabled": 0.5 },
     "--arene-icon-size": space.s4,
   },
+  triggerDisabled: { backgroundColor: color.transparent },
   surface: {
     boxShadow: {
       default: `var(--arene-nav-current-ring, inset 0 0 0 0 ${color.transparent})`,
-      ":focus-visible": `var(--arene-nav-current-ring, inset 0 0 0 0 ${color.transparent}), ${shadow.ring}`,
+      ":focus-visible": `var(--arene-nav-current-ring, inset 0 0 0 0 ${color.transparent}), ${shadow.rowRing}`,
     },
   },
   current: {
@@ -105,7 +104,7 @@ const styles = stylex.create({
     padding: space.s1,
     transitionProperty: "opacity, transform",
     transitionDuration: {
-      default: `150ms, ${duration.panel}`,
+      default: `${duration.fade}, ${duration.panel}`,
       "@media (prefers-reduced-motion: reduce)": "0s",
     },
     transitionTimingFunction: `${ease.standard}, ${ease.decelerate}`,
@@ -131,36 +130,42 @@ const styles = stylex.create({
     transformOrigin: "var(--transform-origin)",
     transitionProperty: "opacity, transform, width, height",
     transitionDuration: {
-      default: duration.panel,
+      default: `${duration.fade}, ${duration.fade}, ${duration.panel}, ${duration.panel}`,
       "@media (prefers-reduced-motion: reduce)": "0s",
     },
-    transitionTimingFunction: ease.decelerate,
-  },
-  popupEnding: {
-    transitionDuration: { default: "150ms", "@media (prefers-reduced-motion: reduce)": "0s" },
-    transitionTimingFunction: ease.standard,
+    transitionTimingFunction: `${ease.standard}, ${ease.standard}, ${ease.decelerate}, ${ease.decelerate}`,
   },
   viewport: { position: "relative", width: "100%", height: "100%", overflow: "hidden" },
 })
 
 const bridge = stylex.create({
   bottom: {
-    "::before": { top: `calc(-1 * ${space.s2_5})`, right: 0, left: 0, height: space.s2_5 },
+    "::before": { top: `calc(-1 * ${space.s1_5})`, right: 0, left: 0, height: space.s1_5 },
   },
   top: {
-    "::before": { bottom: `calc(-1 * ${space.s2_5})`, right: 0, left: 0, height: space.s2_5 },
+    "::before": { bottom: `calc(-1 * ${space.s1_5})`, right: 0, left: 0, height: space.s1_5 },
   },
   left: {
-    "::before": { top: 0, bottom: 0, right: `calc(-1 * ${space.s2_5})`, width: space.s2_5 },
+    "::before": { top: 0, bottom: 0, right: `calc(-1 * ${space.s1_5})`, width: space.s1_5 },
   },
   right: {
-    "::before": { top: 0, bottom: 0, left: `calc(-1 * ${space.s2_5})`, width: space.s2_5 },
+    "::before": { top: 0, bottom: 0, left: `calc(-1 * ${space.s1_5})`, width: space.s1_5 },
   },
   "inline-start": {
-    "::before": { top: 0, bottom: 0, right: `calc(-1 * ${space.s2_5})`, width: space.s2_5 },
+    "::before": {
+      top: 0,
+      bottom: 0,
+      insetInlineEnd: `calc(-1 * ${space.s1_5})`,
+      width: space.s1_5,
+    },
   },
   "inline-end": {
-    "::before": { top: 0, bottom: 0, left: `calc(-1 * ${space.s2_5})`, width: space.s2_5 },
+    "::before": {
+      top: 0,
+      bottom: 0,
+      insetInlineStart: `calc(-1 * ${space.s1_5})`,
+      width: space.s1_5,
+    },
   },
 })
 
@@ -193,7 +198,7 @@ type NavigationMenuPositionerProps = Omit<
 
 function NavigationMenuPositioner({
   side = "bottom",
-  sideOffset = 8,
+  sideOffset = 4,
   align = "start",
   alignOffset = 0,
   popupProps,
@@ -230,7 +235,7 @@ function NavigationMenuPositioner({
               styles.popup,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 states.popupTransparent,
-              state.transitionStatus === "ending" && styles.popupEnding,
+              state.transitionStatus === "ending" && states.popupExit,
               xstyle,
             ],
             { className, style: popupStyle },
@@ -246,12 +251,15 @@ function NavigationMenuPositioner({
   )
 }
 
-type NavigationMenuProps<Value> = Omit<NavigationMenuPrimitive.Root.Props<Value>, "className"> &
+type NavigationMenuProps<Value> = Omit<
+  NavigationMenuPrimitive.Root.Props<Value>,
+  "className" | "style"
+> &
   Pick<
     NavigationMenuPositionerProps,
     "side" | "sideOffset" | "align" | "alignOffset" | "popupProps"
   > &
-  Overrides
+  StateOverrides
 
 function NavigationMenu<Value = any>({
   orientation = "horizontal",
@@ -262,6 +270,7 @@ function NavigationMenu<Value = any>({
   popupProps,
   xstyle,
   className,
+  style,
   children,
   ...props
 }: NavigationMenuProps<Value>) {
@@ -276,6 +285,7 @@ function NavigationMenu<Value = any>({
         {...sx}
         {...props}
         className={clsx(sx.className, className)}
+        style={{ ...sx.style, ...style }}
       >
         {children}
         <NavigationMenuPositioner
@@ -290,9 +300,10 @@ function NavigationMenu<Value = any>({
   )
 }
 
-type NavigationMenuListProps = Omit<NavigationMenuPrimitive.List.Props, "className"> & Overrides
+type NavigationMenuListProps = Omit<NavigationMenuPrimitive.List.Props, "className" | "style"> &
+  StateOverrides
 
-function NavigationMenuList({ xstyle, className, ...props }: NavigationMenuListProps) {
+function NavigationMenuList({ xstyle, className, style, ...props }: NavigationMenuListProps) {
   const orientation = use(NavigationMenuOrientationContext)
   const sx = stylex.props(styles.list, orientation === "vertical" && styles.listVertical, xstyle)
 
@@ -303,13 +314,15 @@ function NavigationMenuList({ xstyle, className, ...props }: NavigationMenuListP
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type NavigationMenuItemProps = Omit<NavigationMenuPrimitive.Item.Props, "className"> & Overrides
+type NavigationMenuItemProps = Omit<NavigationMenuPrimitive.Item.Props, "className" | "style"> &
+  StateOverrides
 
-function NavigationMenuItem({ xstyle, className, ...props }: NavigationMenuItemProps) {
+function NavigationMenuItem({ xstyle, className, style, ...props }: NavigationMenuItemProps) {
   const sx = stylex.props(styles.item, xstyle)
 
   return (
@@ -318,6 +331,7 @@ function NavigationMenuItem({ xstyle, className, ...props }: NavigationMenuItemP
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -332,19 +346,22 @@ function NavigationMenuTrigger({
   xstyle,
   style,
   className,
+  disabled,
   children,
   ...props
 }: NavigationMenuTriggerProps) {
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
+      disabled={disabled}
       {...props}
       {...stateStyles(
         (state) => [
           styles.trigger,
-          states.focusRing,
+          states.rowFocusRing,
           styles.surface,
           state.open && styles.current,
+          disabled && [styles.triggerDisabled, states.disabledFocusable],
           xstyle,
         ],
         { className, style, hook: "arene-icons" },
@@ -407,7 +424,7 @@ function NavigationMenuLink({ xstyle, style, className, ...props }: NavigationMe
       {...stateStyles(
         (state) => [
           styles.link,
-          states.focusRing,
+          states.rowFocusRing,
           styles.surface,
           inContent && states.popupItem,
           state.active && styles.current,
@@ -420,8 +437,9 @@ function NavigationMenuLink({ xstyle, style, className, ...props }: NavigationMe
 }
 
 const navigationMenuStyles = {
-  trigger: [styles.trigger, states.focusRing, styles.surface],
-  link: [styles.link, states.focusRing, styles.surface],
+  trigger: [styles.trigger, states.rowFocusRing, styles.surface],
+  triggerDisabled: [styles.triggerDisabled, states.disabledFocusable],
+  link: [styles.link, states.rowFocusRing, styles.surface],
 }
 
 export {
@@ -433,4 +451,11 @@ export {
   NavigationMenuPositioner,
   NavigationMenuTrigger,
   navigationMenuStyles,
+  type NavigationMenuContentProps,
+  type NavigationMenuItemProps,
+  type NavigationMenuLinkProps,
+  type NavigationMenuListProps,
+  type NavigationMenuPositionerProps,
+  type NavigationMenuProps,
+  type NavigationMenuTriggerProps,
 }

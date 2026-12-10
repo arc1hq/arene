@@ -157,4 +157,4 @@ function VStack<T extends ElementType = "div">(props: Omit<StackProps<T>, "direc
   return <Stack {...props} direction="vertical" />
 }
 
-export { HStack, Stack, VStack, type SpacingStep }
+export { HStack, Stack, VStack, type SpacingStep, type StackProps }

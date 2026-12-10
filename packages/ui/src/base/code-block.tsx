@@ -7,6 +7,7 @@ import {
   use,
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type ComponentProps,
@@ -27,6 +28,7 @@ import { TextAlignLeftIcon } from "@phosphor-icons/react/dist/csr/TextAlignLeft"
 import { Button } from "@ui/base/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ui/base/select"
 import { useTabGroup } from "@ui/lib/tab-group"
+import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { codeBlock as codeBlockMarker } from "@ui/theme/markers.stylex"
 import { states } from "@ui/theme/states"
 import {
@@ -42,6 +44,22 @@ import {
 } from "@ui/theme/tokens.stylex"
 
 const codeCommand = "light-dark(oklch(0.49 0.19 295), oklch(0.73 0.13 300))"
+
+const codeLeading = "1.625"
+
+type CodeBlockLabels = {
+  copy: string
+  copied: string
+  softWrap: string
+  codeBlock: string
+}
+
+const defaultCodeBlockLabels: CodeBlockLabels = {
+  copy: "Copy code",
+  copied: "Copied",
+  softWrap: "Soft wrap",
+  codeBlock: "Code block",
+}
 
 type ButtonProps = ComponentProps<typeof Button>
 
@@ -63,6 +81,8 @@ type CodeBlockContextValue = {
   wrap: boolean
   setWrap: (wrap: boolean) => void
   overflows: boolean
+  scrolls: boolean
+  labels: CodeBlockLabels
 }
 
 const CodeBlockContext = createContext<CodeBlockContextValue | null>(null)
@@ -83,8 +103,10 @@ const styles = stylex.create({
     "--code-pad-x": space.s4,
   },
   rootTray: {
-    borderRadius: radius.xl,
-    padding: space.s1,
+    "--arene-code-block-radius": radius.xl,
+    "--arene-code-block-inset": space.s1,
+    borderRadius: "var(--arene-code-block-radius)",
+    padding: "var(--arene-code-block-inset)",
     backgroundColor: color.tray,
   },
 
@@ -112,17 +134,26 @@ const styles = stylex.create({
 
   panel: { position: "relative", overflow: "clip", color: color.foreground },
   panelRaised: {
-    borderRadius: radius.lg,
+    borderRadius: `max(0px, calc(var(--arene-code-block-radius, ${radius.xl}) - var(--arene-code-block-inset, ${space.s1})))`,
     backgroundColor: color.card,
-    boxShadow: shadow.raised,
+    boxShadow: shadow.raisedOuter,
+    "::after": {
+      content: "''",
+      position: "absolute",
+      inset: 0,
+      zIndex: layer.overlay,
+      borderRadius: "inherit",
+      boxShadow: shadow.rim,
+      pointerEvents: "none",
+    },
   },
 
   floatingAnchor: { position: "sticky", top: 0, zIndex: layer.overlay, height: 0 },
 
   floatingActions: {
     position: "absolute",
-    top: space.s2,
-    right: space.s2,
+    insetBlockStart: space.s2,
+    insetInlineEnd: space.s2,
     zIndex: layer.overlay,
     padding: space.s0_5,
     borderRadius: radius.lg,
@@ -135,7 +166,7 @@ const styles = stylex.create({
       default: 0,
       ":focus-within": 1,
       [stylex.when.ancestor(":hover", codeBlockMarker)]: 1,
-      "@media (width < 48rem)": 1,
+      [breakpoints.maxMd]: 1,
     },
   },
 
@@ -189,8 +220,8 @@ const styles = stylex.create({
     backgroundColor: color.foreground,
     color: color.background,
   },
-  prefixBadgeWrap: { marginBlockStart: `calc((1.625em - ${space.s4}) / 2)` },
-  prefixGlyph: { width: "0.6875rem", height: "0.6875rem" },
+  prefixBadgeWrap: { marginBlockStart: `calc((${codeLeading} * 1em - ${space.s4}) / 2)` },
+  prefixGlyph: { width: space.s3, height: space.s3 },
   prefixTrigger: {
     height: "auto",
     gap: space.s1,
@@ -213,7 +244,7 @@ const styles = stylex.create({
     paddingBlock: 0,
     marginBlock: "-1px",
     marginInlineEnd: 0,
-    lineHeight: 1.625,
+    lineHeight: codeLeading,
   },
   prefixItem: { fontFamily: font.mono, fontSize: text.code, lineHeight: leading.code },
 
@@ -231,7 +262,7 @@ const styles = stylex.create({
     paddingInlineStart: "var(--code-pad-start, var(--code-pad-x))",
     paddingInlineEnd: "var(--code-pad-end, var(--code-pad-x))",
     fontFamily: font.mono,
-    lineHeight: 1.625,
+    lineHeight: codeLeading,
     tabSize: 2,
   },
   preWrap: { width: "100%", whiteSpace: "pre-wrap", overflowWrap: "anywhere" },
@@ -259,8 +290,10 @@ const styles = stylex.create({
   copyGlyphHidden: { transform: "scale(0.5)", opacity: 0 },
 
   tabsRoot: {
-    borderRadius: radius.xl,
-    padding: space.s1,
+    "--arene-code-block-radius": radius.xl,
+    "--arene-code-block-inset": space.s1,
+    borderRadius: "var(--arene-code-block-radius)",
+    padding: "var(--arene-code-block-inset)",
     backgroundColor: color.tray,
   },
 })
@@ -272,6 +305,7 @@ type CodeBlockRootProps = useRender.ComponentProps<"figure"> &
     wrap?: boolean
     defaultWrap?: boolean
     onWrapChange?: (wrap: boolean) => void
+    labels?: Partial<CodeBlockLabels>
     "data-line-numbers"?: boolean | "true" | "false"
     "data-line-numbers-start"?: number | string
   }
@@ -284,6 +318,7 @@ function CodeBlockRoot({
   wrap: wrapProp,
   defaultWrap = false,
   onWrapChange,
+  labels,
   xstyle,
   style,
   className,
@@ -306,7 +341,7 @@ function CodeBlockRoot({
     setUncontrolledWrap(next)
     onWrapChange?.(next)
   }
-  const overflows = useOverflows(viewportRef)
+  const { overflows, scrolls } = useOverflows(viewportRef)
 
   const sx = stylex.props(styles.root, frame === "tray" && styles.rootTray, codeBlockMarker, xstyle)
 
@@ -341,6 +376,8 @@ function CodeBlockRoot({
         wrap,
         setWrap,
         overflows,
+        scrolls,
+        labels: { ...defaultCodeBlockLabels, ...labels },
       }}
     >
       {element}
@@ -421,7 +458,7 @@ function CodeBlockActions({
   className,
   ...props
 }: CodeBlockActionsProps) {
-  const { frame, copyable, wrap, setWrap, overflows } = useCodeBlock("CodeBlockActions")
+  const { frame, copyable, wrap, setWrap, overflows, labels } = useCodeBlock("CodeBlockActions")
   const wrappable = wrap || overflows
   const anchored = floating && frame === "flush"
   const placement = !floating
@@ -432,7 +469,9 @@ function CodeBlockActions({
 
   const buttons = (
     <div {...stylex.props(styles.actions)}>
-      {wrappable && <CodeBlockWrapButton wrap={wrap} onWrapChange={setWrap} />}
+      {wrappable && (
+        <CodeBlockWrapButton wrap={wrap} onWrapChange={setWrap} label={labels.softWrap} />
+      )}
       {copyable && <CodeBlockCopyButton />}
     </div>
   )
@@ -498,7 +537,7 @@ function CodeBlockPanel({
   })
 }
 
-type CodeBlockViewportProps = useRender.ComponentProps<"section"> &
+type CodeBlockViewportProps = useRender.ComponentProps<"div"> &
   Overrides & {
     reserveActions?: boolean
   }
@@ -560,7 +599,8 @@ function CodeBlockViewport({
   children,
   ...props
 }: CodeBlockViewportProps) {
-  const { frame, viewportRef, numbered, lineNumbersStart, wrap } = useCodeBlock("CodeBlockViewport")
+  const { frame, viewportRef, numbered, lineNumbersStart, wrap, scrolls } =
+    useCodeBlock("CodeBlockViewport")
   const prefix = use(CodeBlockPrefixContext)
   const prefixedBodyRef = useRef<HTMLDivElement>(null)
   usePrefixedSelection(prefixedBodyRef, prefix != null)
@@ -584,11 +624,12 @@ function CodeBlockViewport({
   }
 
   return useRender({
-    defaultTagName: "section",
+    defaultTagName: "div",
     render,
     ref: [ref ?? null, viewportRef],
     props: {
-      tabIndex: 0,
+      role: "group",
+      tabIndex: scrolls ? 0 : undefined,
       "data-slot": "code-block-viewport",
       ...sx,
       ...props,
@@ -625,19 +666,23 @@ type CodeBlockProps = Omit<CodeBlockRootProps, "title"> & {
   viewportProps?: CodeBlockViewportProps
 }
 
-function CodeBlock({ title, icon, viewportProps, children, ...props }: CodeBlockProps) {
+function CodeBlock({ title, icon, viewportProps, labels, children, ...props }: CodeBlockProps) {
+  const titleId = useId()
   return (
-    <CodeBlockRoot {...props}>
+    <CodeBlockRoot labels={labels} {...props}>
       {title && (
         <CodeBlockHeader>
-          <CodeBlockTitle icon={icon}>{title}</CodeBlockTitle>
+          <CodeBlockTitle id={titleId} icon={icon}>
+            {title}
+          </CodeBlockTitle>
           <CodeBlockActions />
         </CodeBlockHeader>
       )}
       <CodeBlockPanel>
         {!title && <CodeBlockActions floating />}
         <CodeBlockViewport
-          aria-label={typeof title === "string" ? `Code: ${title}` : "Code block"}
+          aria-labelledby={title ? titleId : undefined}
+          aria-label={title ? undefined : (labels?.codeBlock ?? defaultCodeBlockLabels.codeBlock)}
           reserveActions={!title}
           {...viewportProps}
         >
@@ -674,12 +719,17 @@ function Pre({
 
 function useOverflows(ref: RefObject<HTMLElement | null>) {
   const [overflows, setOverflows] = useState(false)
+  const [scrolls, setScrolls] = useState(false)
 
   useEffect(() => {
     const viewport = ref.current
     if (!viewport) return
 
-    const check = () => setOverflows(viewport.scrollWidth > viewport.clientWidth + 1)
+    const check = () => {
+      const wide = viewport.scrollWidth > viewport.clientWidth + 1
+      setOverflows(wide)
+      setScrolls(wide || viewport.scrollHeight > viewport.clientHeight + 1)
+    }
     const observer = new ResizeObserver(check)
     observer.observe(viewport)
 
@@ -690,15 +740,17 @@ function useOverflows(ref: RefObject<HTMLElement | null>) {
     return () => observer.disconnect()
   }, [ref])
 
-  return overflows
+  return { overflows, scrolls }
 }
 
 function CodeBlockWrapButton({
   wrap,
   onWrapChange,
+  label,
 }: {
   wrap: boolean
   onWrapChange: (wrap: boolean) => void
+  label: string
 }) {
   return (
     <Button
@@ -706,7 +758,7 @@ function CodeBlockWrapButton({
       size="icon-xs"
       onClick={() => onWrapChange(!wrap)}
       aria-pressed={wrap}
-      aria-label={wrap ? "Disable soft wrap" : "Enable soft wrap"}
+      aria-label={label}
       xstyle={[styles.actionIcon, wrap && styles.actionIconPressed]}
     >
       <TextAlignLeftIcon aria-hidden="true" {...stylex.props(styles.icon)} />
@@ -738,7 +790,7 @@ function CodeBlockIcon({ icon }: { icon?: ReactNode }) {
 }
 
 function CodeBlockCopyButton({ xstyle, ...props }: ButtonProps) {
-  const { viewportRef } = useCodeBlock("CodeBlockCopyButton")
+  const { viewportRef, labels } = useCodeBlock("CodeBlockCopyButton")
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -763,25 +815,28 @@ function CodeBlockCopyButton({ xstyle, ...props }: ButtonProps) {
   }, [viewportRef])
 
   return (
-    <Button
-      variant="ghost"
-      size="icon-xs"
-      onClick={copy}
-      aria-label={copied ? "Copied" : "Copy code"}
-      xstyle={[styles.actionIcon, xstyle]}
-      {...props}
-    >
-      <span {...stylex.props(styles.copySwatch)}>
-        <CopyIcon
-          aria-hidden="true"
-          {...stylex.props(styles.copyGlyph, copied && styles.copyGlyphHidden)}
-        />
-        <CheckIcon
-          aria-hidden="true"
-          {...stylex.props(styles.copyGlyph, !copied && styles.copyGlyphHidden)}
-        />
-      </span>
-    </Button>
+    <>
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        onClick={copy}
+        aria-label={labels.copy}
+        xstyle={[styles.actionIcon, xstyle]}
+        {...props}
+      >
+        <span {...stylex.props(styles.copySwatch)}>
+          <CopyIcon
+            aria-hidden="true"
+            {...stylex.props(styles.copyGlyph, copied && styles.copyGlyphHidden)}
+          />
+          <CheckIcon
+            aria-hidden="true"
+            {...stylex.props(styles.copyGlyph, !copied && styles.copyGlyphHidden)}
+          />
+        </span>
+      </Button>
+      <output {...stylex.props(states.srOnly)}>{copied ? labels.copied : ""}</output>
+    </>
   )
 }
 
@@ -928,6 +983,7 @@ function CodeBlockTab({
 
 export {
   CodeBlock,
+  defaultCodeBlockLabels,
   CodeBlockActions,
   CodeBlockFrameContext,
   CodeBlockCopyButton,
@@ -939,4 +995,8 @@ export {
   CodeBlockTab,
   CodeBlockTabs,
   Pre,
+  type CodeBlockLabels,
+  type CodeBlockProps,
+  type CodeBlockRootProps,
+  type CodeBlockViewportProps,
 }

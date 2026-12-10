@@ -36,10 +36,20 @@ const styles = stylex.create({
   description: { color: color.mutedForeground },
 })
 
+const popoverStyles = {
+  content: [states.popupSurface, styles.content],
+  header: styles.header,
+  title: styles.title,
+  description: styles.description,
+}
+
 type Overrides = { xstyle?: StyleXStyles; className?: string }
+
 type StateOverrides = Overrides & { style?: CSSProperties }
 
-function Popover<Payload>(props: PopoverPrimitive.Root.Props<Payload>) {
+type PopoverProps<Payload> = PopoverPrimitive.Root.Props<Payload>
+
+function Popover<Payload>(props: PopoverProps<Payload>) {
   return <PopoverPrimitive.Root {...props} />
 }
 
@@ -85,6 +95,7 @@ function PopoverContent({
                 states.transparent,
               (state.transitionStatus === "starting" || state.transitionStatus === "ending") &&
                 popupSlide[state.side],
+              state.transitionStatus === "ending" && states.popupExit,
               xstyle,
             ],
             { className, style },
@@ -95,14 +106,9 @@ function PopoverContent({
   )
 }
 
-function PopoverHeader({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+type PopoverHeaderProps = useRender.ComponentProps<"div"> & Overrides
+
+function PopoverHeader({ render, ref, style, xstyle, className, ...props }: PopoverHeaderProps) {
   const sx = stylex.props(styles.header, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -118,7 +124,9 @@ function PopoverHeader({
   })
 }
 
-function PopoverTitle({ xstyle, className, ...props }: PopoverPrimitive.Title.Props & Overrides) {
+type PopoverTitleProps = Omit<PopoverPrimitive.Title.Props, "className" | "style"> & StateOverrides
+
+function PopoverTitle({ xstyle, className, style, ...props }: PopoverTitleProps) {
   const sx = stylex.props(styles.title, xstyle)
   return (
     <PopoverPrimitive.Title
@@ -126,15 +134,15 @@ function PopoverTitle({ xstyle, className, ...props }: PopoverPrimitive.Title.Pr
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-function PopoverDescription({
-  xstyle,
-  className,
-  ...props
-}: PopoverPrimitive.Description.Props & Overrides) {
+type PopoverDescriptionProps = Omit<PopoverPrimitive.Description.Props, "className" | "style"> &
+  StateOverrides
+
+function PopoverDescription({ xstyle, className, style, ...props }: PopoverDescriptionProps) {
   const sx = stylex.props(styles.description, xstyle)
   return (
     <PopoverPrimitive.Description
@@ -142,6 +150,7 @@ function PopoverDescription({
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -154,4 +163,10 @@ export {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
+  popoverStyles,
+  type PopoverContentProps,
+  type PopoverDescriptionProps,
+  type PopoverHeaderProps,
+  type PopoverProps,
+  type PopoverTitleProps,
 }

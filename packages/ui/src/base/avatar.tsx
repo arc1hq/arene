@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, use } from "react"
+import { createContext, use, type CSSProperties } from "react"
 import { useRender } from "@base-ui/react/use-render"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import * as stylex from "@stylexjs/stylex"
@@ -22,14 +22,15 @@ const styles = stylex.create({
     flexShrink: 0,
     userSelect: "none",
     borderRadius: radius.full,
+  },
+  edge: {
     "::after": {
       content: "''",
       position: "absolute",
       inset: 0,
-      borderRadius: radius.full,
-      borderWidth: 1,
-      borderStyle: "solid",
-      borderColor: `color-mix(in oklab, ${color.foreground} 10%, transparent)`,
+      borderRadius: "inherit",
+      boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color.foreground} 10%, transparent)`,
+      pointerEvents: "none",
     },
   },
   image: {
@@ -72,8 +73,6 @@ const styles = stylex.create({
     userSelect: "none",
     borderRadius: radius.full,
     backgroundColor: color.muted,
-    "--arene-avatar-surface": `inset 0 0 0 1px color-mix(in oklab, ${color.foreground} 10%, transparent)`,
-    boxShadow: "var(--arene-avatar-surface)",
     color: color.mutedForeground,
   },
   member: {
@@ -81,7 +80,7 @@ const styles = stylex.create({
       default: `calc(-1 * ${space.s2})`,
       ":nth-child(1 of [data-slot])": 0,
     },
-    boxShadow: `var(--arene-avatar-surface, 0 0 ${color.transparent}), 0 0 0 2px var(--arene-avatar-cutout, ${color.background})`,
+    boxShadow: `0 0 0 2px var(--arene-avatar-cutout, ${color.background})`,
   },
 })
 
@@ -128,7 +127,7 @@ const countSizes = stylex.create({
 })
 
 const avatarStyles = {
-  base: styles.root,
+  base: [styles.root, styles.edge],
   sizes,
   image: styles.image,
   fallback: styles.fallback,
@@ -136,19 +135,23 @@ const avatarStyles = {
   badge: styles.badge,
   badgeSizes,
   group: styles.group,
-  count: styles.count,
+  count: [styles.count, styles.edge],
   countSizes,
   member: styles.member,
 }
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
-type AvatarProps = Omit<AvatarPrimitive.Root.Props, "className"> & Overrides & { size?: AvatarSize }
+type BaseStyle = { style?: CSSProperties }
 
-function Avatar({ size, xstyle, className, ...props }: AvatarProps) {
+type AvatarProps = Omit<AvatarPrimitive.Root.Props, "className" | "style"> &
+  Overrides &
+  BaseStyle & { size?: AvatarSize }
+
+function Avatar({ size, xstyle, className, style, ...props }: AvatarProps) {
   const group = use(AvatarGroupContext)
   const resolved = size ?? group?.size ?? "default"
-  const sx = stylex.props(styles.root, sizes[resolved], group && styles.member, xstyle)
+  const sx = stylex.props(styles.root, styles.edge, sizes[resolved], group && styles.member, xstyle)
 
   return (
     <AvatarContext value={{ size: resolved }}>
@@ -158,14 +161,17 @@ function Avatar({ size, xstyle, className, ...props }: AvatarProps) {
         {...sx}
         {...props}
         className={clsx(sx.className, className)}
+        style={{ ...sx.style, ...style }}
       />
     </AvatarContext>
   )
 }
 
-type AvatarImageProps = Omit<AvatarPrimitive.Image.Props, "className"> & Overrides
+type AvatarImageProps = Omit<AvatarPrimitive.Image.Props, "className" | "style"> &
+  Overrides &
+  BaseStyle
 
-function AvatarImage({ xstyle, className, ...props }: AvatarImageProps) {
+function AvatarImage({ xstyle, className, style, ...props }: AvatarImageProps) {
   const sx = stylex.props(styles.image, xstyle)
   return (
     <AvatarPrimitive.Image
@@ -173,13 +179,16 @@ function AvatarImage({ xstyle, className, ...props }: AvatarImageProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type AvatarFallbackProps = Omit<AvatarPrimitive.Fallback.Props, "className"> & Overrides
+type AvatarFallbackProps = Omit<AvatarPrimitive.Fallback.Props, "className" | "style"> &
+  Overrides &
+  BaseStyle
 
-function AvatarFallback({ xstyle, className, ...props }: AvatarFallbackProps) {
+function AvatarFallback({ xstyle, className, style, ...props }: AvatarFallbackProps) {
   const size = use(AvatarContext)?.size ?? "default"
   const sx = stylex.props(styles.fallback, fallbackSizes[size] ?? fallbackSizes.default, xstyle)
 
@@ -189,6 +198,7 @@ function AvatarFallback({ xstyle, className, ...props }: AvatarFallbackProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -263,6 +273,7 @@ function AvatarGroupCount({
   const size = group?.size ?? "default"
   const sx = stylex.props(
     styles.count,
+    styles.edge,
     countSizes[size] ?? countSizes.default,
     group && styles.member,
     xstyle,
@@ -291,5 +302,9 @@ export {
   AvatarGroupCount,
   AvatarImage,
   avatarStyles,
+  type AvatarFallbackProps,
+  type AvatarGroupProps,
+  type AvatarImageProps,
+  type AvatarProps,
   type AvatarSize,
 }

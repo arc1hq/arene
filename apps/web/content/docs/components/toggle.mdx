@@ -23,7 +23,7 @@ npm install @base-ui/react @stylexjs/stylex
 <Step>
 
 Set up the token layer and the StyleX compiler. See [Installation](/docs/installation)
-for `states.ts`, `state-styles.ts` and `interop.css` for icon sizing.
+for `states.ts`, `state-styles.ts`, `field-state.ts` and `interop.css` for icon sizing.
 Install [Button](/docs/components/button) for `buttonStyles` and `ButtonGroupContext`.
 
 </Step>
@@ -106,6 +106,7 @@ A surrounding `ToggleGroup` supplies `variant` and `size` when set on the group.
 | `onWell`        | Row-highlight hover for a ghost toggle on a well    |
 | `pressedOnWell` | The flat pill face a pressed toggle takes in a well |
 | `segment`       | Corner nested in a segmented group's well           |
+| `invalid`       | The destructive border and ring                     |
 | `disabled`      | Shared disabled opacity and pointer handling        |
 
 `ToggleGroupContext` carries group-level `variant` and `size` to the toggle, and

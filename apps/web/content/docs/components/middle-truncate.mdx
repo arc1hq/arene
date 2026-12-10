@@ -109,8 +109,11 @@ frame. Dragging the selection elsewhere, or a script that reads it, gets the
 text on screen, ellipsis included. Screen readers read the whole string, and a
 triple click selects all of it.
 
-When the pointer enters a string that is cut, the component sets `title` to the
-full string. Pass your own `title` to replace it.
+When the pointer enters a string that is cut, or the string takes focus because
+`render` made it a link or button, the component sets `title` to the full
+string. Pass your own `title` to replace it. Browsers show `title` only on
+hover, so where sighted keyboard users need the whole string, wrap the focusable
+element in a [Tooltip](/docs/components/tooltip) that shows it.
 
 ## API reference
 

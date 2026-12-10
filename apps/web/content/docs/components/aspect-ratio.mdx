@@ -1,0 +1,113 @@
+---
+title: Aspect Ratio
+description: A box that keeps a width-to-height ratio as its width changes.
+group: Components
+---
+
+<ComponentPreview name="aspect-ratio-demo" />
+
+## Installation
+
+<ComponentInstall name="aspect-ratio">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation).
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="aspect-ratio" title="components/ui/aspect-ratio.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { AspectRatio } from "@ui/base/aspect-ratio"
+```
+
+```tsx
+<AspectRatio ratio={16 / 9}>
+  <img src="/cover.jpg" alt="Cover" />
+</AspectRatio>
+```
+
+The box fills its container's width. Give an image inside it `width: 100%`,
+`height: 100%` and `object-fit: cover`.
+
+## Ratio
+
+`ratio` is width divided by height, such as `4 / 3`.
+
+<ComponentPreview name="aspect-ratio-ratios" />
+
+## Render
+
+Pass an element through `render` to put the ratio on it with no wrapper.
+
+<ComponentPreview name="aspect-ratio-render" />
+
+:::note
+Content taller than the ratio makes the box taller. Set `overflow: hidden`
+through `xstyle` to keep the ratio.
+:::
+
+## API reference
+
+`AspectRatio` renders a `div` through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render) and takes every `div`
+attribute.
+
+### AspectRatio
+
+| Prop        | Type                                               | Default   |
+| ----------- | -------------------------------------------------- | --------- |
+| `ratio`     | `number`                                           | `16 / 9`  |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<div />` |
+| `xstyle`    | `StyleXStyles`                                     | —         |
+| `className` | `string`                                           | —         |
+| `style`     | `CSSProperties`                                    | —         |
+
+`ratio` sets the inline `aspect-ratio`, so an `aspectRatio` in `xstyle` has no
+effect. Set it in `style` instead.
+
+### aspectRatioStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key    | What it is                          |
+| ------ | ----------------------------------- |
+| `base` | Full width and `position: relative` |
+
+### Data attributes
+
+| Attribute                  | On      | Effect                        |
+| -------------------------- | ------- | ----------------------------- |
+| `data-slot="aspect-ratio"` | the box | Targets the box from a parent |

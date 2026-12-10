@@ -1,4 +1,6 @@
 import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
+import { existsSync } from "node:fs"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
@@ -7,10 +9,14 @@ import remarkParse from "remark-parse"
 import { rawConfigSchema, registryItemSchema, registrySchema } from "shadcn/schema"
 import { unified } from "unified"
 import { visit } from "unist-util-visit"
+import { designTokens } from "../plugins/design-tokens.ts"
 import {
   buildRegistry,
+  componentSourcePath,
   componentsAddedBy,
+  libSourcePath,
   registryCatalog,
+  servedItems,
   setupItem,
 } from "../plugins/registry.ts"
 import { remarkRegistrySource } from "../plugins/remark-registry-source.ts"
@@ -23,7 +29,7 @@ const WEB_ROOT = path.resolve(import.meta.dirname, "..")
 const registry = await buildRegistry()
 const init = setupItem(registry, SITE)
 const items = [...registry.items.values()]
-const served = [init, ...items]
+const served = servedItems(registry, SITE)
 
 const item = (name: string) => {
   const found = registry.items.get(name)
@@ -53,6 +59,175 @@ const componentsJson = (value: Item) => {
 
 test("every served item parses with shadcn's item schema", () => {
   for (const value of served) parsed(value.name, registryItemSchema.safeParse(value))
+})
+
+test("the served items are init followed by every registry item", () => {
+  assert.deepEqual(served[0], init)
+  assert.deepEqual(
+    served.slice(1).map((value) => value.name),
+    items.map((value) => value.name),
+  )
+})
+
+const committed = (file: string) =>
+  execFileSync("git", ["log", "-1", "--format=%cs", "--", file], {
+    cwd: WEB_ROOT,
+    encoding: "utf8",
+  }).trim() || undefined
+
+test("meta.updated is the last commit date of each item's source file", () => {
+  for (const value of items) {
+    const source =
+      value.type === "registry:ui"
+        ? componentSourcePath(value.name)
+        : value.type === "registry:lib"
+          ? libSourcePath(value.name)
+          : undefined
+    if (!source) continue
+    assert.equal(value.meta?.updated, committed(source), value.name)
+  }
+  assert.match(item("button").meta?.updated ?? "", /^\d{4}-\d{2}-\d{2}$/)
+  assert.ok(item("theme").meta?.updated, "theme has no date")
+  assert.deepEqual(init.meta, item("theme").meta)
+})
+
+test("documented components and libs point docs at their page's Markdown twin", () => {
+  for (const value of served) {
+    const pageSlug =
+      value.type === "registry:ui"
+        ? `components/${value.name}`
+        : value.type === "registry:lib" &&
+            existsSync(path.join(WEB_ROOT, `content/docs/utilities/${value.name}.mdx`))
+          ? `utilities/${value.name}`
+          : undefined
+    if (value.type === "registry:lib" && !pageSlug) {
+      assert.equal(value.docs, undefined, value.name)
+      continue
+    }
+    if (!pageSlug) continue
+    const url = `${SITE}/docs/${pageSlug}.md`
+    assert.ok(value.docs?.endsWith(` docs: ${url}`), `${value.name}: ${value.docs}`)
+    assert.ok(existsSync(path.join(WEB_ROOT, `content/docs/${pageSlug}.mdx`)), pageSlug)
+  }
+  const shimmer = served.find((value) => value.name === "shimmer")
+  assert.ok(shimmer?.docs?.endsWith(`${SITE}/docs/utilities/shimmer.md`), shimmer?.docs)
+  const lint = served.find((value) => value.name === "lint")
+  assert.ok(lint?.docs?.endsWith(`${SITE}/docs/styling.md`), lint?.docs)
+  assert.ok(existsSync(path.join(WEB_ROOT, "content/docs/styling.mdx")))
+})
+
+test("the lint item writes the repo's lint plugin and an oxlint config that loads it", async () => {
+  const lint = item("lint")
+  const root = await readPackage("../../../package.json")
+  assert.equal(lint.type, "registry:item")
+  assert.deepEqual(
+    lint.devDependencies,
+    ["oxlint", "@stylexjs/eslint-plugin"].map((pkg) => `${pkg}@${root.devDependencies?.[pkg]}`),
+  )
+
+  const byTarget = new Map(lint.files.map((file) => [file.target, file]))
+  assert.deepEqual([...byTarget.keys()].sort(), ["~/.oxlintrc.json", "~/scripts/stylex-lint.mjs"])
+
+  const plugin = byTarget.get("~/scripts/stylex-lint.mjs")
+  const source = await readFile(
+    new URL("../../../scripts/stylex-lint.mjs", import.meta.url),
+    "utf8",
+  )
+  assert.equal(plugin?.content.trimEnd(), source.trimEnd())
+
+  const config = JSON.parse(byTarget.get("~/.oxlintrc.json")?.content ?? "{}") as {
+    jsPlugins: { name: string; specifier: string }[]
+    rules: Record<string, string>
+  }
+  assert.ok(config.jsPlugins.some(({ specifier }) => specifier === "./scripts/stylex-lint.mjs"))
+  assert.ok(config.jsPlugins.some(({ specifier }) => specifier === "@stylexjs/eslint-plugin"))
+  assert.equal(config.rules["arene/font-size-leading"], "error")
+  for (const rule of Object.keys(config.rules)) {
+    assert.ok(
+      config.jsPlugins.some(({ name }) => rule.startsWith(`${name}/`)),
+      `${rule} belongs to no shipped plugin`,
+    )
+  }
+})
+
+test("tokens.json is DTCG: typed groups, oklch colours with both modes, no CSS strings", async () => {
+  const tokens = (await designTokens()) as unknown as Record<
+    string,
+    Record<string, { $value: unknown; $extensions?: Record<string, { modes: unknown }> }> & {
+      $type: string
+    }
+  >
+  const themeSource = await readFile(
+    new URL("../../../packages/ui/src/theme/tokens.stylex.ts", import.meta.url),
+    "utf8",
+  )
+  const colorBlock = /export const color = stylex\.defineVars\(\{([\s\S]*?)\n\}\)/.exec(
+    themeSource,
+  )?.[1]
+  const colorNames = [...(colorBlock ?? "").matchAll(/^ {2}(\w+):/gm)].map(([, name]) => name)
+  assert.ok(colorNames.length > 10, "could not read the colour names")
+
+  const entries = (group: string) =>
+    Object.entries(tokens[group] ?? {}).filter(([name]) => !name.startsWith("$")) as [
+      string,
+      { $value: unknown; $extensions?: Record<string, { modes: unknown }> },
+    ][]
+
+  assert.deepEqual(
+    entries("color").map(([name]) => name),
+    colorNames.filter((name) => name !== "current"),
+  )
+  type Color = { colorSpace: string; components: number[]; alpha?: number }
+  const isColor = (value: unknown) => {
+    const color = value as Color
+    assert.ok(["oklch", "srgb"].includes(color.colorSpace), JSON.stringify(value))
+    assert.equal(color.components.length, 3)
+    assert.ok(color.components.every((component) => typeof component === "number"))
+    if (color.colorSpace === "oklch") {
+      const [lightness = -1] = color.components
+      assert.ok(lightness >= 0 && lightness <= 1, JSON.stringify(value))
+    }
+    if (color.alpha !== undefined) assert.ok(color.alpha >= 0 && color.alpha <= 1)
+    return color
+  }
+  const modes = (name: string) => {
+    const token = tokens.color?.[name]
+    const pair = token?.$extensions?.["style.arene"]?.modes as Record<string, unknown> | undefined
+    assert.ok(pair, `${name} has no modes`)
+    const { light, dark } = pair
+    assert.deepEqual(token?.$value, light, name)
+    return { light: isColor(light), dark: isColor(dark) }
+  }
+  for (const [name] of entries("color")) modes(name)
+
+  const destructive = modes("destructive")
+  const tinted = modes("destructiveBg")
+  assert.deepEqual(tinted.light.components, destructive.light.components)
+  assert.deepEqual(tinted.dark.components, destructive.dark.components)
+  assert.ok((tinted.light.alpha ?? 1) < 1)
+
+  assert.equal(tokens.color?.$type, "color")
+  for (const group of ["radius", "space", "text"]) {
+    assert.equal(tokens[group]?.$type, "dimension")
+    for (const [name, { $value }] of entries(group)) {
+      const { value, unit } = $value as { value: number; unit: string }
+      assert.ok(typeof value === "number" && ["px", "rem"].includes(unit), `${group}.${name}`)
+    }
+  }
+  assert.equal(tokens.leading?.$type, "number")
+  for (const [name, { $value }] of entries("leading")) {
+    assert.equal(typeof $value, "number", `leading.${name}`)
+  }
+  assert.equal(tokens.duration?.$type, "duration")
+  for (const [name, { $value }] of entries("duration")) {
+    assert.ok(["ms", "s"].includes(($value as { unit: string }).unit), `duration.${name}`)
+  }
+  assert.equal(tokens.ease?.$type, "cubicBezier")
+  for (const [name, { $value }] of entries("ease")) {
+    const points = $value as number[]
+    assert.equal(points.length, 4, `ease.${name}`)
+    assert.ok(points[0]! >= 0 && points[0]! <= 1 && points[2]! >= 0 && points[2]! <= 1)
+  }
 })
 
 test("the catalog parses with shadcn's registry schema and carries no file content", () => {
@@ -204,8 +379,9 @@ test("npm dependencies are pinned to the repo's versions", async () => {
 test("componentsAddedBy follows registry dependencies to every component, sorted by title", () => {
   const added = (name: string) => componentsAddedBy(registry, name).map(({ title }) => title)
 
-  assert.deepEqual(added("toggle-group"), ["Button", "Toggle"])
-  assert.deepEqual(added("button"), [])
+  assert.deepEqual(added("toggle-group"), ["Button", "Spinner", "Toggle"])
+  assert.deepEqual(added("button"), ["Spinner"])
+  assert.deepEqual(added("spinner"), [])
 
   const sidebar = added("sidebar")
   for (const title of ["Button", "Input", "Sheet", "Tooltip"]) {
@@ -290,13 +466,36 @@ test("<ComponentInstall> expands into command and manual install tabs", async ()
   const commands = find(command, (node) => node.type === "code").map((node) => node.value)
   assert.deepEqual(commands, ["npx shadcn@latest add @arene/toggle"])
   const links = find(command, (node) => node.type === "link").map((node) => node.url)
-  assert.deepEqual(links, ["/docs/installation", "/docs/components/button"])
+  assert.deepEqual(links, [
+    "/docs/installation",
+    "/docs/components/button",
+    "/docs/components/spinner",
+  ])
 
   const manual = find(panels.get("manual")!, (node) => node.type === "code")
   assert.deepEqual(
     manual.map((node) => node.value),
     [fence],
   )
+})
+
+test("<ComponentInstall> dates the command tab by the item's last commit", async () => {
+  const fence = `npm install ${(item("toggle").dependencies ?? []).map(unpinned).join(" ")}`
+  const tree = await expand(installPage(fence))
+  const [command] = find(tree, (node) =>
+    Boolean(node.attributes?.some(({ name, value }) => name === "value" && value === "command")),
+  )
+  assert.ok(command, "no command tab")
+
+  const updated = item("toggle").meta?.updated
+  assert.ok(updated, "toggle.tsx has no commit date")
+  const times = find(command, (node) => node.name === "time")
+  assert.deepEqual(
+    times.map((node) => node.attributes?.find(({ name }) => name === "dateTime")?.value),
+    [updated],
+  )
+  const [label] = find(times[0]!, (node) => node.type === "text").map((node) => node.value)
+  assert.match(String(label), /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/)
 })
 
 test("<ComponentInstall> rejects a manual fence that disagrees with the component's imports", async () => {

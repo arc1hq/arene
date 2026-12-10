@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useState, type CSSProperties, type ReactNode } from "react"
 import { useRender } from "@base-ui/react/use-render"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import * as stylex from "@stylexjs/stylex"
@@ -11,10 +11,13 @@ import { FileIcon } from "@phosphor-icons/react/dist/csr/File"
 import { FolderIcon } from "@phosphor-icons/react/dist/csr/Folder"
 import { FolderOpenIcon } from "@phosphor-icons/react/dist/csr/FolderOpen"
 
+import { collapsibleStyles } from "@ui/base/collapsible"
+import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
 import {
   color,
   duration,
+  ease,
   font,
   leading,
   radius,
@@ -32,12 +35,13 @@ const styles = stylex.create({
     borderRadius: `calc(${radius.lg} - ${space.s1})`,
     paddingInline: space.s2,
     paddingBlock: space.s1_5,
-    textAlign: "left",
+    textAlign: "start",
     fontFamily: font.mono,
     fontSize: text.code,
     lineHeight: leading.code,
     transitionProperty: "color, background-color, border-color",
     transitionDuration: duration.color,
+    transitionTimingFunction: ease.standard,
     "--arene-icon-size": space.s4,
   },
   hoverable: {
@@ -48,30 +52,27 @@ const styles = stylex.create({
     padding: space.s1,
     backgroundColor: color.tray,
   },
+  list: {
+    margin: 0,
+    padding: 0,
+    listStyleType: "none",
+  },
   panel: {
     borderRadius: radius.lg,
     padding: space.s1,
     backgroundColor: color.card,
     boxShadow: shadow.raised,
   },
-  trigger: {
-    cursor: { default: "pointer", ":disabled": "default" },
-    opacity: { default: 1, ":disabled": 0.5 },
-  },
+  trigger: { "--arene-collapsible-open": 0 },
+  triggerOpen: { "--arene-collapsible-open": 1 },
   muted: { color: color.mutedForeground },
   truncate: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   chevron: {
     color: color.mutedForeground,
-    marginInlineEnd: "-0.25rem",
+    marginInlineEnd: `calc(-1 * ${space.s1})`,
     width: space.s3_5,
     height: space.s3_5,
-    transitionProperty: "transform",
-    transitionDuration: {
-      default: duration.move,
-      "@media (prefers-reduced-motion: reduce)": "0s",
-    },
   },
-  chevronOpen: { transform: "rotate(90deg)" },
   children: {
     marginInlineStart: space.s3_5,
     display: "flex",
@@ -97,12 +98,18 @@ function Files({ render, ref, style, xstyle, className, children, ...props }: Fi
       className: clsx("not-typeset", sx.className, className),
       style: { ...sx.style, ...style },
       children: (
-        <div data-slot="files-panel" {...stylex.props(styles.panel)}>
+        <ul data-slot="files-panel" {...stylex.props(styles.list, styles.panel)}>
           {children}
-        </div>
+        </ul>
       ),
     },
   })
+}
+
+type FileProps = Omit<useRender.ComponentProps<"li">, "children"> & {
+  name: string
+  icon?: ReactNode
+  xstyle?: StyleXStyles
 }
 
 function File({
@@ -114,10 +121,10 @@ function File({
   xstyle,
   className,
   ...props
-}: Omit<FilesProps, "children"> & { name: string; icon?: ReactNode }) {
+}: FileProps) {
   const sx = stylex.props(styles.row, styles.hoverable, xstyle)
   return useRender({
-    defaultTagName: "div",
+    defaultTagName: "li",
     render,
     ref,
     props: {
@@ -136,44 +143,61 @@ function File({
   })
 }
 
+type FolderProps = Omit<
+  CollapsiblePrimitive.Root.Props,
+  "open" | "onOpenChange" | "className" | "style" | "render"
+> & {
+  name: string
+  disabled?: boolean
+  xstyle?: StyleXStyles
+  className?: string
+  style?: CSSProperties
+}
+
 function Folder({
   name,
   defaultOpen = false,
   disabled,
   xstyle,
   className,
+  style,
   children,
   ...props
-}: Omit<CollapsiblePrimitive.Root.Props, "open" | "onOpenChange" | "className"> & {
-  name: string
-  disabled?: boolean
-  xstyle?: StyleXStyles
-  className?: string
-}) {
+}: FolderProps) {
   const [open, setOpen] = useState(defaultOpen)
 
   const label = name.endsWith("/") ? name.slice(0, -1) : name
 
   const sx = stylex.props(xstyle)
-  const triggerSx = stylex.props(styles.row, styles.hoverable, styles.trigger, states.rowFocusRing)
 
   return (
     <CollapsiblePrimitive.Root
       data-slot="files-folder"
+      render={<li />}
       open={open}
       onOpenChange={setOpen}
       disabled={disabled}
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     >
       <CollapsiblePrimitive.Trigger
-        {...triggerSx}
-        className={clsx("arene-icons", triggerSx.className)}
+        {...stateStyles(
+          (state) => [
+            styles.row,
+            styles.hoverable,
+            styles.trigger,
+            state.open && styles.triggerOpen,
+            states.rowFocusRing,
+            state.disabled && states.disabledFocusable,
+          ],
+          { hook: "arene-icons" },
+        )}
       >
         <CaretRightIcon
           aria-hidden="true"
-          {...stylex.props(styles.chevron, open && styles.chevronOpen)}
+          {...stylex.props(styles.chevron, collapsibleStyles.chevronInline)}
         />
         <span {...stylex.props(styles.muted)}>
           {open ? <FolderOpenIcon aria-hidden="true" /> : <FolderIcon aria-hidden="true" />}
@@ -182,10 +206,10 @@ function Folder({
       </CollapsiblePrimitive.Trigger>
 
       <CollapsiblePrimitive.Panel data-slot="files-folder-panel">
-        <div {...stylex.props(styles.children)}>{children}</div>
+        <ul {...stylex.props(styles.list, styles.children)}>{children}</ul>
       </CollapsiblePrimitive.Panel>
     </CollapsiblePrimitive.Root>
   )
 }
 
-export { File, Files, Folder }
+export { File, Files, Folder, type FileProps, type FilesProps, type FolderProps }

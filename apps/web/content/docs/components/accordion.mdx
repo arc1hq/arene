@@ -17,7 +17,7 @@ group: Components
 Install the packages it imports:
 
 ```bash
-npm install @base-ui/react @stylexjs/stylex clsx
+npm install @base-ui/react @phosphor-icons/react @stylexjs/stylex clsx
 ```
 
 </Step>
@@ -28,9 +28,15 @@ Set up the token layer and the StyleX compiler, if you have not already. See
 [Installation](/docs/installation), and paste `states.ts` and `state-styles.ts`
 from the same page. The trigger takes its focus ring and its disabled dim from
 the first and reads Base UI's state through the second. The chevron reads the
-trigger's hover and open state through the `accordionTrigger` marker in
-`markers.stylex.ts`, also on that page. `interop.css` sizes any icon you put in
-a trigger.
+trigger's hover through the `accordionTrigger` marker in `markers.stylex.ts`,
+also on that page. `interop.css` sizes any icon you put in a trigger.
+
+</Step>
+
+<Step>
+
+Add [Collapsible](/docs/components/collapsible). The chevron turns with its
+`collapsibleStyles.chevron`, from the open state the trigger publishes.
 
 </Step>
 
@@ -168,7 +174,7 @@ content height, and a padded box of height `0` still draws its padding.
 | `data-slot="accordion-content"`            | the panel   | Targets the animated panel                   |
 | `data-starting-style`, `data-ending-style` | the panel   | Base UI writes them while the panel animates |
 | `data-open`, `data-disabled`               | item, panel | Base UI writes them                          |
-| `data-panel-open`, `data-disabled`         | the trigger | Base UI writes them; the chevron flips       |
+| `data-panel-open`, `data-disabled`         | the trigger | Base UI writes them                          |
 | `data-slot="accordion-trigger-icon"`       | the chevron | Targets the chevron from a parent            |
 
 ### CSS variables

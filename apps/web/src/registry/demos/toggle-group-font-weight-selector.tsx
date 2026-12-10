@@ -34,11 +34,11 @@ export default function ToggleGroupFontWeightSelector() {
         size="lg"
       >
         {(["light", "normal", "medium", "bold"] as const).map((weight) => (
-          <ToggleGroupItem key={weight} value={weight} aria-label={weight} xstyle={styles.item}>
-            <Text size="xl2" xstyle={weights[weight]}>
+          <ToggleGroupItem key={weight} value={weight} xstyle={styles.item}>
+            <Text size="xl2" aria-hidden="true" xstyle={weights[weight]}>
               Aa
             </Text>
-            <Text size="xs" tone="muted">
+            <Text size="xs" tone={weight === fontWeight ? undefined : "muted"}>
               {weight.charAt(0).toUpperCase() + weight.slice(1)}
             </Text>
           </ToggleGroupItem>

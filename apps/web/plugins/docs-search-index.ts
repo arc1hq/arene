@@ -9,6 +9,7 @@ import remarkParse from "remark-parse"
 import { unified } from "unified"
 import type { Plugin } from "vite"
 import type { SearchIndex } from "../src/lib/search-index"
+import { remarkLiteralDirectives } from "./remark-literal-directives"
 
 type TocItem = { title: string; url: string; depth: number }
 
@@ -21,6 +22,7 @@ const processor = unified()
   .use(remarkMdx)
   .use(remarkGfm)
   .use(remarkDirective)
+  .use(remarkLiteralDirectives)
   .use(remarkSteps)
   .use(remarkHeading)
 

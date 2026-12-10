@@ -97,13 +97,13 @@ Use `variant` to change the surface.
 
 <ComponentPreview name="bubble-variants" />
 
-| Variant       | Use                                                     |
-| ------------- | ------------------------------------------------------- |
-| `default`     | The primary fill, usually for the current user          |
-| `secondary`   | The neutral fill, usually for the other side            |
-| `outline`     | A hairline edge and no fill, for options and links      |
-| `ghost`       | No fill and no edge, for assistant text and rich output |
-| `destructive` | A destructive tint, for errors and failed actions       |
+| Variant       | Use                                                               |
+| ------------- | ----------------------------------------------------------------- |
+| `default`     | The primary fill, usually for the current user                    |
+| `secondary`   | The neutral fill, usually for the other side                      |
+| `outline`     | A hairline edge and no fill, for options and links                |
+| `ghost`       | No fill and no edge, for assistant text and rich output           |
+| `destructive` | The destructive tint, edge and ink, for errors and failed actions |
 
 The names match [Button](/docs/components/button) and
 [Badge](/docs/components/badge). A `ghost` bubble keeps the padding of the
@@ -226,6 +226,11 @@ Renders a `div`.
 | --------- | ------------------------------------------------------------------- | ----------------------------- |
 | `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive"` | `"default"`                   |
 | `align`   | `"start" \| "end"`                                                  | the message's, else `"start"` |
+| `labels`  | `Partial<BubbleLabels>`                                             | —                             |
+
+The `destructive` variant shows an error by colour alone, so its content starts
+with visually hidden text, `labels.destructive` (`"Error:"` by default, from
+`defaultBubbleLabels`).
 
 ### BubbleContent
 
@@ -261,17 +266,17 @@ and works on its own.
 
 The style maps behind the component. Spread them onto any element.
 
-| Key              | What it is                                                  |
-| ---------------- | ----------------------------------------------------------- |
-| `base`           | The bubble's column, its fit width and its 80% cap          |
-| `aligns`         | One entry per `align`, for the bubble and its content       |
-| `fullWidth`      | Lifts the width cap, as a `ghost` bubble does               |
-| `content`        | The surface's padding, radius, type, border and focus ring  |
-| `variants`       | The surface's fill and text colour, one entry per `variant` |
-| `reactions`      | The reaction chip: card fill, hairline, pill shape          |
-| `reactionSides`  | The chip's edge, one entry per `side`                       |
-| `reactionAligns` | The chip's corner, one entry per `align`                    |
-| `textInset`      | The inline padding that lines text up with a bubble's text  |
+| Key              | What it is                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `base`           | The bubble's column, its fit width and its 80% cap                                                                        |
+| `aligns`         | One entry per `align`, for the bubble and its content                                                                     |
+| `fullWidth`      | Lifts the width cap, as a `ghost` bubble does                                                                             |
+| `content`        | The surface's padding, radius, type, border and focus ring                                                                |
+| `variants`       | The surface's fill and text colour, one entry per `variant`. `destructive` is `status.destructive` from `theme/states.ts` |
+| `reactions`      | The reaction chip: card fill, hairline, pill shape                                                                        |
+| `reactionSides`  | The chip's edge, one entry per `side`                                                                                     |
+| `reactionAligns` | The chip's corner, one entry per `align`                                                                                  |
+| `textInset`      | The inline padding that lines text up with a bubble's text                                                                |
 
 ### Data attributes
 

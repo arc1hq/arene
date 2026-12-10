@@ -23,7 +23,7 @@ const styles = stylex.create({
     height: `var(--arene-icon-size, ${space.s4})`,
     flexShrink: 0,
     animationName: spin,
-    animationDuration: "1s",
+    animationDuration: { default: "1s", "@media (prefers-reduced-motion: reduce)": "3s" },
     animationTimingFunction: "linear",
     animationIterationCount: "infinite",
   },
@@ -32,7 +32,7 @@ const styles = stylex.create({
     borderRadius: radius.full,
     backgroundImage: "conic-gradient(from 0deg, transparent 15%, currentColor)",
     maskImage: "radial-gradient(farthest-side, transparent 72%, black 75%)",
-    animationDuration: "0.8s",
+    animationDuration: { default: "0.8s", "@media (prefers-reduced-motion: reduce)": "3s" },
   },
   dots: {
     display: "inline-flex",
@@ -46,12 +46,14 @@ const styles = stylex.create({
     borderRadius: radius.full,
     backgroundColor: "currentColor",
     animationName: blink,
-    animationDuration: "1.2s",
+    animationDuration: { default: "1.2s", "@media (prefers-reduced-motion: reduce)": "3s" },
     animationTimingFunction: "ease-in-out",
     animationIterationCount: "infinite",
   },
-  dot2: { animationDelay: "0.15s" },
-  dot3: { animationDelay: "0.3s" },
+  dot2: {
+    animationDelay: { default: "0.15s", "@media (prefers-reduced-motion: reduce)": "0.375s" },
+  },
+  dot3: { animationDelay: { default: "0.3s", "@media (prefers-reduced-motion: reduce)": "0.75s" } },
 })
 
 const variants = { default: null, ring: styles.ring, dots: styles.dots }
@@ -65,14 +67,20 @@ const spinnerStyles = {
 
 type SpinnerVariant = keyof typeof variants
 
+type SpinnerLabels = { loading: string }
+
+const defaultSpinnerLabels: SpinnerLabels = { loading: "Loading" }
+
 type SpinnerProps = useRender.ComponentProps<"svg"> & {
   variant?: SpinnerVariant
+  labels?: Partial<SpinnerLabels>
   xstyle?: StyleXStyles
   className?: string
 }
 
 function Spinner({
   variant = "default",
+  labels,
   render,
   ref,
   style,
@@ -82,6 +90,7 @@ function Spinner({
 }: SpinnerProps) {
   const sx = stylex.props(styles.base, variants[variant], xstyle)
   const glyph = variant === "default"
+  const { loading } = { ...defaultSpinnerLabels, ...labels }
 
   return useRender({
     defaultTagName: glyph ? "svg" : "span",
@@ -91,7 +100,7 @@ function Spinner({
       "data-slot": "spinner",
       "data-variant": variant,
       role: "status",
-      "aria-label": "Loading",
+      "aria-label": loading,
       ...(variant === "dots" && {
         children: spinnerStyles.dotDelays.map((delay, index) => (
           <span key={index} {...stylex.props(styles.dot, delay)} />
@@ -105,4 +114,11 @@ function Spinner({
   })
 }
 
-export { Spinner, spinnerStyles, type SpinnerVariant }
+export {
+  defaultSpinnerLabels,
+  Spinner,
+  spinnerStyles,
+  type SpinnerLabels,
+  type SpinnerProps,
+  type SpinnerVariant,
+}

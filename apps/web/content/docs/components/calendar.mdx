@@ -131,6 +131,11 @@ custom `DayButton` can wrap it rather than rebuild the day states.
 The month dropdown shows short month names. Pass `formatters` with your own
 `formatMonthDropdown` to change it.
 
+A day button is named like "1 June 2025, Sunday, today, selected", with the day
+number first so the name starts with the text on the button. Pass `labels` with
+your own `labelDayButton` to change it. With a `locale`, the locale's own day
+label is used instead.
+
 ### Cell size
 
 Every day, weekday and caption is `--arene-calendar-cell-size` square, `2rem`
@@ -138,7 +143,7 @@ by default. Set it through `xstyle` to resize the grid.
 
 ### calendarStyles
 
-The style maps behind the component: `root`, `parts` (keyed by DayPicker's part
+The style maps behind the component: `base`, `parts` (keyed by DayPicker's part
 names), `day`, `dayButton`, `outside`, `today`, `selected`, `disabled` and
 `range`.
 

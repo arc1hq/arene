@@ -200,13 +200,20 @@ scheme switch and local themes.
 
 ## Lint and build checks
 
-The component registry does not install these checks. Add them to your app
-alongside the compiler so mistakes in your own styles fail before release.
+Add these checks to your app alongside the compiler so mistakes in your own
+styles fail before release. Adding a component does not install them.
 
 ### Lint styles
 
-Install oxlint and the StyleX ESLint plugin. Oxlint's JavaScript plugins require
-Node 22.18 or newer.
+Oxlint's JavaScript plugins require Node 22.18 or newer.
+
+`npx shadcn@latest add @arene/lint` sets up this step. It writes the lint plugin
+to `scripts/stylex-lint.mjs` and an `.oxlintrc.json` that loads it with the
+StyleX rules from the config below, and installs oxlint and the StyleX ESLint
+plugin. If your project already has an `.oxlintrc.json`, decline the overwrite
+and merge the `jsPlugins` and `rules` from the config below instead.
+
+To set it up by hand, install oxlint and the StyleX ESLint plugin.
 
 ```bash
 npm install -D oxlint @stylexjs/eslint-plugin

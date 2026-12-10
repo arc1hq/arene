@@ -104,7 +104,7 @@ const inactiveDirections = stylex.create({
 })
 
 const messageScrollerStyles = {
-  root: styles.root,
+  base: styles.root,
   focused: states.fieldFocusedInset,
   viewport: styles.viewport,
   content: styles.content,
@@ -297,6 +297,11 @@ export {
   useMessageScrollerScrollable,
   useMessageScrollerVisibility,
   type MessageScrollerButtonDirection,
+  type MessageScrollerButtonProps,
+  type MessageScrollerContentProps,
+  type MessageScrollerItemProps,
+  type MessageScrollerProps,
+  type MessageScrollerViewportProps,
   type MessageScrollerDefaultScrollPosition,
   type MessageScrollerScrollable,
   type MessageScrollerScrollAlign,

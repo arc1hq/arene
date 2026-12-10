@@ -88,7 +88,7 @@ function Anchor({ href = "", children, ...props }: ComponentProps<"a">) {
 
 export const mdxComponents: MDXComponents = {
   a: Anchor,
-  img: (props: ComponentProps<"img">) => <ImageZoom {...props} />,
+  img: (props: ComponentProps<"img">) => <ImageZoom {...props} alt={props.alt ?? ""} />,
   pre: MDXPre,
   DocsAlert,
   AlertTitle,

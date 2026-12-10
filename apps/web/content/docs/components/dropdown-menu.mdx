@@ -35,7 +35,11 @@ background on button triggers.
 
 <Step>
 
-Paste this source into the file named in its title.
+Paste the shared menu styles and the component into the files named in their
+titles. Context Menu, Menubar, Combobox and Select read the same
+`menu-styles.ts`.
+
+<ComponentSource file="src/lib/menu-styles.ts" title="lib/menu-styles.ts" />
 
 <ComponentSource name="dropdown-menu" title="components/ui/dropdown-menu.tsx" />
 
@@ -91,6 +95,13 @@ groups.
 
 <ComponentPreview name="dropdown-menu-basic" />
 
+## Links
+
+Use `DropdownMenuLinkItem` for an item that navigates. It renders an `<a>`, so it
+shows the pointer cursor. `disabled` dims it and cancels the navigation.
+
+<ComponentPreview name="dropdown-menu-links" />
+
 ## Submenu
 
 Nest secondary actions in a `DropdownMenuSub`.
@@ -136,9 +147,8 @@ Pass `render` to replace a part's element or compose it with another component.
 
 Every part wraps the Base UI `Menu` part of the same name and accepts its
 props. See the [Base UI reference](https://base-ui.com/react/components/menu)
-for the full list. Each styled part also takes `xstyle` and `className`. The
-items and `DropdownMenuSubTrigger` also take `style`, which is real inline CSS
-merged over the style their Base UI state resolves to.
+for the full list. Each styled part also takes `xstyle`, `className` and
+`style`, which is real inline CSS merged over the style the part resolves to.
 
 ### DropdownMenuContent
 
@@ -149,13 +159,15 @@ merged over the style their Base UI state resolves to.
 | `align`       | `"start" \| "center" \| "end"`                                             | `"start"`  |
 | `alignOffset` | `number`                                                                   | `0`        |
 
-The popup is at least as wide as its trigger and never narrower than `8rem`.
+The popup is at least as wide as its trigger and never narrower than `9rem`.
 Set a wider floor through `xstyle`.
 
 ### DropdownMenuSubContent
 
-The same props, with `side="right"`, `sideOffset={0}` and `alignOffset={-3}`
-as defaults.
+The same props, with `side="right"` and `sideOffset={0}` as defaults. The
+default `alignOffset` is minus the popup's padding (`space.s1`), measured
+against the root font size, so the first item of the submenu lines up with the
+row that opened it. Submenus are never narrower than `9rem` either.
 
 ### DropdownMenuItem
 
@@ -181,9 +193,15 @@ styled like `DropdownMenuItem`. Use it for links instead of giving an item
 | `href`         | `string`  | —       |
 | `closeOnClick` | `boolean` | `false` |
 | `inset`        | `boolean` | —       |
+| `disabled`     | `boolean` | —       |
 
 The menu stays open on click, since a navigation usually unmounts it. Set
 `closeOnClick` on a link that opens a new tab or another app.
+
+Base UI's link item has no disabled state, so `disabled` is arene's: it sets
+`aria-disabled` and `data-disabled`, dims the row like a disabled item and
+cancels the navigation on click and on Enter. A link item shows the pointer
+cursor, since it is a real link; every other item shows the arrow.
 
 ### DropdownMenuCheckboxItem
 
@@ -200,6 +218,31 @@ The menu stays open on click, since a navigation usually unmounts it. Set
 | `value`         | `string`                  | —       |
 | `defaultValue`  | `string`                  | —       |
 | `onValueChange` | `(value: string) => void` | —       |
+
+### dropdownMenuStyles
+
+The style map behind the menu. Spread its entries onto any element through
+`xstyle`.
+
+| Key                          | What it is                                          |
+| ---------------------------- | --------------------------------------------------- |
+| `content`                    | The popup: surface, padding, radius, transition     |
+| `contentExit`                | The faster exit, merged while the popup closes      |
+| `subContent`                 | A submenu popup, lifted above its parent            |
+| `label`                      | A group label                                       |
+| `item`                       | An item's row, type and nested corner               |
+| `itemInset`                  | The leading pad that lines a row up with indicators |
+| `itemDestructive`            | The destructive item's text                         |
+| `itemHighlighted`            | The highlight fill and inset ring                   |
+| `itemHighlightedDestructive` | The destructive highlight                           |
+| `itemDisabled`               | The dimmed, inert item                              |
+| `separator`                  | The hairline that bleeds to the popup's edge        |
+| `shortcut`                   | The trailing shortcut text                          |
+
+The map lives in `lib/menu-styles.ts`, so Dropdown Menu, Context Menu and
+Menubar share one popup and one row. `content` merges `states.popupSurface`
+and sets `--arene-popup-radius`, and `item` merges `states.popupItem`, so a
+row's corner is that radius less the popup's padding.
 
 ### Data attributes
 

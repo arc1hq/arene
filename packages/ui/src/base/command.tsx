@@ -139,7 +139,7 @@ const styles = stylex.create({
 })
 
 const commandStyles = {
-  root: styles.root,
+  base: styles.root,
   list: styles.list,
   empty: styles.empty,
   group: styles.group,
@@ -297,7 +297,7 @@ function CommandInput({ xstyle, className, children, ...props }: CommandInputPro
   return (
     <div data-slot="command-input-wrapper" {...stylex.props(styles.inputWrapper)}>
       <InputGroup xstyle={[styles.inputFrame, xstyle]} className={className}>
-        <AutocompletePrimitive.Input render={<Input />} {...props} />
+        <AutocompletePrimitive.Input render={<Input />} aria-expanded {...props} />
         <InputGroupAddon>
           <MagnifyingGlassIcon aria-hidden="true" />
         </InputGroupAddon>
@@ -307,9 +307,10 @@ function CommandInput({ xstyle, className, children, ...props }: CommandInputPro
   )
 }
 
-type CommandListProps = Omit<AutocompletePrimitive.List.Props, "className"> & Overrides
+type CommandListProps = Omit<AutocompletePrimitive.List.Props, "className" | "style"> &
+  StateOverrides
 
-function CommandList({ xstyle, className, ...props }: CommandListProps) {
+function CommandList({ xstyle, className, style, ...props }: CommandListProps) {
   const sx = stylex.props(styles.list, xstyle)
   return (
     <AutocompletePrimitive.List
@@ -317,13 +318,15 @@ function CommandList({ xstyle, className, ...props }: CommandListProps) {
       {...sx}
       {...props}
       className={clsx("no-scrollbar", sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
-type CommandEmptyProps = Omit<AutocompletePrimitive.Empty.Props, "className"> & Overrides
+type CommandEmptyProps = Omit<AutocompletePrimitive.Empty.Props, "className" | "style"> &
+  StateOverrides
 
-function CommandEmpty({ xstyle, className, ...props }: CommandEmptyProps) {
+function CommandEmpty({ xstyle, className, style, ...props }: CommandEmptyProps) {
   const sx = stylex.props(styles.empty, xstyle)
   return (
     <AutocompletePrimitive.Empty
@@ -331,15 +334,16 @@ function CommandEmpty({ xstyle, className, ...props }: CommandEmptyProps) {
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
 
 type CommandGroupProps<Item> = Omit<
   AutocompletePrimitive.Group.Props,
-  "className" | "children" | "items"
+  "className" | "style" | "children" | "items"
 > &
-  Overrides & {
+  StateOverrides & {
     heading?: ReactNode
     items?: readonly Item[]
     children?: ReactNode | ((item: Item, index: number) => ReactNode)
@@ -350,6 +354,7 @@ function CommandGroup<Item>({
   items,
   xstyle,
   className,
+  style,
   children,
   ...props
 }: CommandGroupProps<Item>) {
@@ -361,6 +366,7 @@ function CommandGroup<Item>({
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     >
       {heading != null && (
         <AutocompletePrimitive.GroupLabel
@@ -379,16 +385,20 @@ function CommandGroup<Item>({
   )
 }
 
-type CommandSeparatorProps = Omit<AutocompletePrimitive.Separator.Props, "className"> & Overrides
+type CommandSeparatorProps = Omit<AutocompletePrimitive.Separator.Props, "className" | "style"> &
+  StateOverrides
 
-function CommandSeparator({ xstyle, className, ...props }: CommandSeparatorProps) {
+function CommandSeparator({ xstyle, className, style, ...props }: CommandSeparatorProps) {
   const sx = stylex.props(styles.separator, xstyle)
   return (
     <AutocompletePrimitive.Separator
       data-slot="command-separator"
+      role="none"
+      aria-orientation={undefined}
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     />
   )
 }
@@ -414,6 +424,8 @@ function CommandItem({ xstyle, style, className, ...props }: CommandItemProps) {
   )
 }
 
+type CommandShortcutProps = useRender.ComponentProps<"span"> & Overrides
+
 function CommandShortcut({
   render,
   ref,
@@ -421,7 +433,7 @@ function CommandShortcut({
   xstyle,
   className,
   ...props
-}: useRender.ComponentProps<"span"> & Overrides) {
+}: CommandShortcutProps) {
   const sx = stylex.props(styles.shortcut, xstyle)
   return useRender({
     defaultTagName: "span",
@@ -437,14 +449,9 @@ function CommandShortcut({
   })
 }
 
-function CommandFooter({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+type CommandFooterProps = useRender.ComponentProps<"div"> & Overrides
+
+function CommandFooter({ render, ref, style, xstyle, className, ...props }: CommandFooterProps) {
   const sx = stylex.props(styles.footer, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -472,4 +479,14 @@ export {
   CommandSeparator,
   CommandShortcut,
   commandStyles,
+  type CommandDialogProps,
+  type CommandEmptyProps,
+  type CommandFooterProps,
+  type CommandGroupProps,
+  type CommandInputProps,
+  type CommandItemProps,
+  type CommandListProps,
+  type CommandProps,
+  type CommandSeparatorProps,
+  type CommandShortcutProps,
 }

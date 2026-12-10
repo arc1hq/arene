@@ -127,7 +127,8 @@ Pass `render` to replace a part's element or compose it with another component.
 
 Every part wraps the Base UI `Popover` part of the same name and accepts its
 props. See the [Base UI reference](https://base-ui.com/react/components/popover)
-for the full list. Each styled part also takes `xstyle` and `className`.
+for the full list. Each styled part also takes `xstyle`, `className` and
+`style`, which is real inline CSS merged over the part's compiled styles.
 
 ### Popover
 
@@ -162,6 +163,17 @@ for the full list. Each styled part also takes `xstyle` and `className`.
 The popup is `18rem` wide and clamped to `--available-width`, so it narrows
 rather than overflowing a phone-width viewport. Change the width through
 `xstyle`.
+
+### popoverStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key           | What it is                                                     |
+| ------------- | -------------------------------------------------------------- |
+| `content`     | The popup: `states.popupSurface`, width, padding, radius, type |
+| `header`      | The title and description stack                                |
+| `title`       | The title's weight                                             |
+| `description` | The muted description                                          |
 
 ### Data attributes
 

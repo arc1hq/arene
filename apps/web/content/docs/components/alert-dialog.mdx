@@ -34,7 +34,10 @@ Copy `states.ts` for the shared popup surface and install the
 
 <Step>
 
-Paste this source into the file named in its title.
+Paste the shared modal styles and the component into your project. Dialog,
+Sheet and Drawer read the same `modal-styles.ts`.
+
+<ComponentSource file="src/lib/modal-styles.ts" title="lib/modal-styles.ts" />
 
 <ComponentSource name="alert-dialog" title="components/ui/alert-dialog.tsx" />
 
@@ -169,11 +172,10 @@ Renders `AlertDialog.Close` as a `Button` and closes the dialog on press.
 
 ### alertDialogStyles
 
-| Key       | Contents                                             |
-| --------- | ---------------------------------------------------- |
-| `surface` | The shared popup surface: fill, foreground, hairline |
-| `base`    | The popup box: radius, padding, grid, shadow, motion |
-| `sizes`   | `default` and `sm`, each a `maxWidth`                |
+| Key     | Contents                                                       |
+| ------- | -------------------------------------------------------------- |
+| `base`  | The shared popup surface and the popup box from `modal-styles` |
+| `sizes` | `default` and `sm`, each a `maxWidth`                          |
 
 ### Data attributes
 

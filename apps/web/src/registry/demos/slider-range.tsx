@@ -7,5 +7,13 @@ const styles = stylex.create({
 })
 
 export default function SliderRange() {
-  return <Slider defaultValue={[25, 50]} max={100} step={5} xstyle={styles.slider} />
+  return (
+    <Slider
+      getAriaLabel={(index) => (index === 0 ? "Minimum price" : "Maximum price")}
+      defaultValue={[25, 50]}
+      max={100}
+      step={5}
+      xstyle={styles.slider}
+    />
+  )
 }

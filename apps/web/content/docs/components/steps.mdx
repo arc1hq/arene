@@ -1,0 +1,147 @@
+---
+title: Steps
+description: A numbered sequence of steps, joined by a line down the side.
+group: Components
+---
+
+<ComponentPreview name="steps-demo" />
+
+## Installation
+
+<ComponentInstall name="steps">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation).
+
+</Step>
+
+<Step>
+
+Copy `mdx.css` from [Code Block](/docs/components/code-block#syntax-highlighting)
+and import it after `interop.css`. It draws the numbers and the line. Without
+it, the steps render as plain blocks.
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="steps" title="components/ui/steps.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { Step, Steps } from "@ui/base/steps"
+```
+
+```tsx
+<Steps>
+  <Step>
+    <h3>Install the packages</h3>
+    <p>Add StyleX, Base UI and the fonts.</p>
+  </Step>
+  <Step>
+    <h3>Add a component</h3>
+    <p>Run the CLI, or paste the source.</p>
+  </Step>
+</Steps>
+```
+
+Put each step's content inside its `Step`.
+
+## In MDX
+
+Fumadocs' `remarkSteps` plugin, configured with the classes `mdx-steps` and
+`mdx-step`, turns `### 1. Title` headings into steps. Put a `##` heading after
+the last step, or the content after it joins that step.
+
+```mdx
+### 1. Install the packages
+
+Add StyleX, Base UI and the fonts.
+
+### 2. Add a component
+
+Run the CLI, or paste the source.
+
+## Next section
+```
+
+Write the components by hand when a step has no heading, with a blank line
+inside each tag.
+
+```mdx
+<Steps>
+
+<Step>
+
+Install the packages it imports.
+
+</Step>
+
+</Steps>
+```
+
+## API reference
+
+Both parts render a `div` through Base UI's
+[`useRender`](https://base-ui.com/react/utils/use-render) and take every `div`
+attribute.
+
+### Steps
+
+| Prop        | Type                                               | Default   |
+| ----------- | -------------------------------------------------- | --------- |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<div />` |
+| `xstyle`    | `StyleXStyles`                                     | —         |
+| `className` | `string`                                           | —         |
+| `style`     | `CSSProperties`                                    | —         |
+
+`Steps` carries `role="list"` and the `mdx-steps` class.
+
+### Step
+
+| Prop        | Type                                               | Default   |
+| ----------- | -------------------------------------------------- | --------- |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<div />` |
+| `xstyle`    | `StyleXStyles`                                     | —         |
+| `className` | `string`                                           | —         |
+| `style`     | `CSSProperties`                                    | —         |
+
+`Step` carries `role="listitem"` and the `mdx-step` class. Its first child has
+no top margin, so a heading lines up with the number. Outside prose, pass
+`render={<ol />}` and `render={<li />}` to use list elements.
+
+### Data attributes
+
+| Attribute           | On       | Effect                         |
+| ------------------- | -------- | ------------------------------ |
+| `data-slot="steps"` | the list | Targets the list from a parent |
+| `data-slot="step"`  | a step   | Targets a step from a parent   |

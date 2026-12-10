@@ -25,8 +25,8 @@ npm install @base-ui/react @stylexjs/stylex clsx
 <Step>
 
 Set up the token layer and the StyleX compiler, if you have not already. See
-[Installation](/docs/installation), and paste `states.ts` from the same page.
-The badge's focus ring and invalid ring come from it. The badge also needs
+[Installation](/docs/installation), and paste `states.ts` and `field-state.ts`
+from the same page. The badge's focus ring and invalid ring come from them. The badge also needs
 `interop.css`, which sizes the icon.
 
 </Step>
@@ -61,7 +61,10 @@ import { Badge } from "@ui/base/badge"
 
 ## Variants
 
-Pick a style with `variant`.
+Pick a style with `variant`. `destructive`, `info`, `success` and `warning` are
+status tints. Each one is the shared `status` style for its hue: the hue's
+`Bg` fill, its `Border` edge and its `Ink` text, which reads at 4.5:1 or
+better.
 
 <ComponentPreview name="badge-variants" />
 
@@ -91,12 +94,14 @@ Pass `render` to change the element the badge renders.
 
 <ComponentPreview name="badge-link" />
 
-Badges have no built-in hover styles. Add a hover through `xstyle` when using
-`render` for a link or another interactive element.
+A badge rendered as a link or a button hovers one step darker, and the `link`
+variant underlines. A badge on a `span` never changes on hover.
 
 ## Custom colors
 
-Pass `xstyle` to change the background, border and text colors.
+For a hue the variants don't cover, pass that hue's `status` style from
+`theme/states.ts` as `xstyle`. `tip` has no variant, so this badge uses
+`status.tip`. A style of your own sets the edge through `--arene-border-color`.
 
 <ComponentPreview name="badge-colors" />
 
@@ -110,13 +115,14 @@ Renders a `span` through Base UI's
 [`useRender`](https://base-ui.com/react/utils/use-render), so it accepts
 `render` alongside every `span` attribute.
 
-| Prop           | Type                                                                          | Default     |
-| -------------- | ----------------------------------------------------------------------------- | ----------- |
-| `variant`      | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` |
-| `iconPosition` | `"start" \| "end" \| "both"`                                                  | —           |
-| `render`       | `ReactElement \| ((props, state) => ReactElement)`                            | `<span />`  |
-| `xstyle`       | `StyleXStyles`                                                                | —           |
-| `className`    | `string`                                                                      | —           |
+| Prop           | Type                                                                                                              | Default     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------- | ----------- |
+| `variant`      | `"default" \| "secondary" \| "destructive" \| "info" \| "success" \| "warning" \| "outline" \| "ghost" \| "link"` | `"default"` |
+| `iconPosition` | `"start" \| "end" \| "both"`                                                                                      | —           |
+| `render`       | `ReactElement \| ((props, state) => ReactElement)`                                                                | `<span />`  |
+| `xstyle`       | `StyleXStyles`                                                                                                    | —           |
+| `style`        | `CSSProperties`                                                                                                   | —           |
+| `className`    | `string`                                                                                                          | —           |
 
 `xstyle` is merged last, so it beats the variant. `className` is concatenated
 with no conflict resolution. Use it for plain-CSS hooks.
@@ -140,12 +146,13 @@ const sx = stylex.props(badgeStyles.base, badgeStyles.variants.outline)
 Merge `className` from the `stylex.props()` result by hand. A second
 `className` attribute beside the spread replaces it.
 
-| Key         | What it is                                 |
-| ----------- | ------------------------------------------ |
-| `base`      | Shape and type, with the shared focus ring |
-| `variants`  | One namespace per `variant`                |
-| `iconStart` | Leading-icon padding                       |
-| `iconEnd`   | Trailing-icon padding                      |
+| Key         | What it is                                                                             |
+| ----------- | -------------------------------------------------------------------------------------- |
+| `base`      | Shape and type, with the shared focus ring                                             |
+| `variants`  | One style per `variant`. The status variants are `status.<hue>` from `theme/states.ts` |
+| `iconStart` | Leading-icon padding                                                                   |
+| `iconEnd`   | Trailing-icon padding                                                                  |
+| `invalid`   | The destructive border and ring                                                        |
 
 `base` is two styles, the badge's own and the shared `states.focusRing`. Set a
 border of your own through `--arene-border-color` rather than `borderColor`. A
@@ -163,7 +170,7 @@ a Phosphor icon keeps its default `1em` size.
 
 ### CSS variables
 
-| Variable               | On        | Effect                                                            |
-| ---------------------- | --------- | ----------------------------------------------------------------- |
-| `--arene-icon-size`    | the badge | The icon's size, read by `interop.css`. Defaults to 12px          |
-| `--arene-border-color` | the badge | The resting border colour the focus ring reads. `outline` sets it |
+| Variable               | On        | Effect                                                                           |
+| ---------------------- | --------- | -------------------------------------------------------------------------------- |
+| `--arene-icon-size`    | the badge | The icon's size, read by `interop.css`. Defaults to 12px                         |
+| `--arene-border-color` | the badge | The resting border colour the focus ring reads. Transparent, except on `outline` |

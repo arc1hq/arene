@@ -346,4 +346,6 @@ export {
   TableRow,
   tableStyles,
   type TableAlign,
+  type TableProps,
+  type TableRowProps,
 }

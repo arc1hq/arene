@@ -30,7 +30,10 @@ provides the items and the shared group contexts.
 </Step>
 <Step>
 
-Paste this source into the file named in its title.
+Paste the shared spacing helper, which `spacing` reads, and the component into
+your project.
+
+<ComponentSource file="src/lib/spacing.ts" title="lib/spacing.ts" />
 
 <ComponentSource name="toggle-group" title="components/ui/toggle-group.tsx" />
 
@@ -92,6 +95,16 @@ none of its own.
 
 <ComponentPreview name="toggle-group-segmented" />
 
+### Segmented control
+
+For a view switcher, leave `multiple` off and name the group with
+`aria-label`. Pressing the pressed item again clears the value, so ignore an
+empty value in `onValueChange` to keep one view selected.
+
+<ComponentPreview name="toggle-group-view-switcher" />
+
+Use [Tabs](/docs/components/tabs) when each choice shows its own panel.
+
 ## Spacing
 
 With `variant="outline"`, use `spacing={0}` to join the items, or a spacing step to
@@ -125,23 +138,24 @@ Use `xstyle` to customize the items and `value` to keep one weight selected.
 
 ### ToggleGroup
 
-| Prop      | Type                                                             | Default     |
-| --------- | ---------------------------------------------------------------- | ----------- |
-| `variant` | `"default" \| "outline"`                                         | `"default"` |
-| `size`    | `"sm" \| "default" \| "lg"`                                      | `"default"` |
-| `spacing` | `0 \| 0.5 \| 1 \| 1.5 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12` | `2`         |
+| Prop      | Type                                             | Default     |
+| --------- | ------------------------------------------------ | ----------- |
+| `variant` | `"default" \| "outline"`                         | `"default"` |
+| `size`    | `"sm" \| "default" \| "lg"`                      | `"default"` |
+| `spacing` | `SpacingStep`, the same scale as `Stack`'s `gap` | `2`         |
 
 Group-level `variant` and `size` override item values. When omitted, each item
 uses its own value or its default.
 
 ### toggleGroupStyles
 
-| Key         | What it is                       |
-| ----------- | -------------------------------- |
-| `root`      | Fitted row with stretching items |
-| `vertical`  | Column layout                    |
-| `spacing`   | Gaps on the token scale          |
-| `segmented` | The well a segmented group draws |
+| Key              | What it is                                                                       |
+| ---------------- | -------------------------------------------------------------------------------- |
+| `base`           | Fitted row with stretching items                                                 |
+| `vertical`       | Column layout                                                                    |
+| `spacing`        | `gapStyles` from `lib/spacing.ts`                                                |
+| `segmented`      | The well a segmented group draws                                                 |
+| `segmentedSizes` | The well's radius and inset at each size, so its height and corner follow `size` |
 
 ### Data attributes
 

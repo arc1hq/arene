@@ -85,9 +85,13 @@ type EmptyMediaVariant = keyof typeof mediaVariants
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
-type DivProps = useRender.ComponentProps<"div"> & Overrides
+type EmptyProps = useRender.ComponentProps<"div"> & Overrides
 
-function Empty({ render, ref, style, xstyle, className, ...props }: DivProps) {
+type EmptyMediaProps = EmptyProps & { variant?: EmptyMediaVariant }
+
+type EmptyDescriptionProps = useRender.ComponentProps<"p"> & Overrides
+
+function Empty({ render, ref, style, xstyle, className, ...props }: EmptyProps) {
   const sx = stylex.props(styles.root, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -103,7 +107,7 @@ function Empty({ render, ref, style, xstyle, className, ...props }: DivProps) {
   })
 }
 
-function EmptyHeader({ render, ref, style, xstyle, className, ...props }: DivProps) {
+function EmptyHeader({ render, ref, style, xstyle, className, ...props }: EmptyProps) {
   const sx = stylex.props(styles.header, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -127,7 +131,7 @@ function EmptyMedia({
   xstyle,
   className,
   ...props
-}: DivProps & { variant?: EmptyMediaVariant }) {
+}: EmptyMediaProps) {
   const sx = stylex.props(
     styles.media,
     variant === "icon" && states.iconTile,
@@ -149,7 +153,7 @@ function EmptyMedia({
   })
 }
 
-function EmptyTitle({ render, ref, style, xstyle, className, ...props }: DivProps) {
+function EmptyTitle({ render, ref, style, xstyle, className, ...props }: EmptyProps) {
   const sx = stylex.props(styles.title, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -172,7 +176,7 @@ function EmptyDescription({
   xstyle,
   className,
   ...props
-}: useRender.ComponentProps<"p"> & Overrides) {
+}: EmptyDescriptionProps) {
   const sx = stylex.props(styles.description, xstyle)
   return useRender({
     defaultTagName: "p",
@@ -188,7 +192,7 @@ function EmptyDescription({
   })
 }
 
-function EmptyContent({ render, ref, style, xstyle, className, ...props }: DivProps) {
+function EmptyContent({ render, ref, style, xstyle, className, ...props }: EmptyProps) {
   const sx = stylex.props(styles.content, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -212,5 +216,8 @@ export {
   EmptyMedia,
   EmptyTitle,
   emptyStyles,
+  type EmptyDescriptionProps,
+  type EmptyMediaProps,
   type EmptyMediaVariant,
+  type EmptyProps,
 }

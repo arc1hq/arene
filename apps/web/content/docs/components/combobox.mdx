@@ -32,7 +32,9 @@ list, the items and the chips read their Base UI state through
 `state-styles.ts`. Include `interop.css` for icon sizing,
 button trigger backgrounds and hiding the chevron beside the clear button.
 
-Paste `field-state.ts` from the same installation page.
+Paste `field-state.ts` from the same installation page, and `lib/menu-styles.ts`
+from [Dropdown Menu](/docs/components/dropdown-menu), which holds the item,
+label and separator styles every menu shares.
 
 </Step>
 
@@ -250,6 +252,11 @@ Render a `ComboboxTrigger` as a `Button` and move `ComboboxInput` inside
 `ComboboxContent`, with `showTrigger={false}`. `ComboboxValue` shows the
 current value in the button.
 
+:::note
+The trigger has `role="combobox"`, which takes no name from its content. Label it
+with a `Field` and `FieldLabel`, or give it `aria-label`.
+:::
+
 <ComponentPreview name="combobox-popup" />
 
 ## Input group
@@ -286,12 +293,18 @@ inline CSS, merged over whatever their Base UI state resolves to.
 
 ### ComboboxInput
 
-| Prop           | Type      | Default |
-| -------------- | --------- | ------- |
-| `showTrigger`  | `boolean` | `true`  |
-| `showClear`    | `boolean` | `false` |
-| `disabled`     | `boolean` | `false` |
-| `aria-invalid` | `boolean` | —       |
+| Prop           | Type                      | Default                 |
+| -------------- | ------------------------- | ----------------------- |
+| `showTrigger`  | `boolean`                 | `true`                  |
+| `showClear`    | `boolean`                 | `false`                 |
+| `disabled`     | `boolean`                 | `false`                 |
+| `aria-invalid` | `boolean`                 | —                       |
+| `labels`       | `Partial<ComboboxLabels>` | `defaultComboboxLabels` |
+
+`labels` names the trigger and clear buttons for assistive technology. Its keys
+are `clear` (`"Clear"`), `open` (`"Open"`) and `remove` (`"Remove"`), and
+whatever you leave out keeps its English default. `ComboboxClear` and
+`ComboboxChip` take `labels` too.
 
 `xstyle` and `className` apply to the `InputGroup` frame, not the `<input>`.
 The popup anchors to the frame, so the popup is the frame's width, addons
@@ -302,7 +315,7 @@ included.
 | Prop          | Type                                                                       | Default    |
 | ------------- | -------------------------------------------------------------------------- | ---------- |
 | `side`        | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` |
-| `sideOffset`  | `number`                                                                   | `6`        |
+| `sideOffset`  | `number`                                                                   | `4`        |
 | `align`       | `"start" \| "center" \| "end"`                                             | `"start"`  |
 | `alignOffset` | `number`                                                                   | `0`        |
 | `anchor`      | `Element \| RefObject<Element>`                                            | —          |
@@ -325,34 +338,38 @@ list inside scrolls.
 
 ### ComboboxChip
 
-| Prop         | Type      | Default |
-| ------------ | --------- | ------- |
-| `showRemove` | `boolean` | `true`  |
+| Prop         | Type                      | Default                 |
+| ------------ | ------------------------- | ----------------------- |
+| `showRemove` | `boolean`                 | `true`                  |
+| `labels`     | `Partial<ComboboxLabels>` | `defaultComboboxLabels` |
+
+The remove button is 20px, and its hit area reaches past it to 26px.
 
 ### comboboxStyles
 
 The style maps behind the component. Spread them onto any element.
 
-| Key               | What it is                               |
-| ----------------- | ---------------------------------------- |
-| `content`         | The popup box: width, radius, transition |
-| `list`            | The scrolling list and its padding       |
-| `item`            | An item's row, type and nested corner    |
-| `itemHighlighted` | The highlight fill and inset ring        |
-| `itemDisabled`    | The dimmed, inert item                   |
-| `label`           | A group label                            |
-| `empty`           | The empty message                        |
-| `separator`       | The hairline between groups              |
-| `chips`           | The multi-select frame, ring and surface |
-| `chip`            | One chip                                 |
-| `chipsInput`      | The bare input inside the chips frame    |
+| Key               | What it is                                    |
+| ----------------- | --------------------------------------------- |
+| `content`         | The popup: surface, width, radius, transition |
+| `list`            | The scrolling list and its padding            |
+| `item`            | An item's row, type and nested corner         |
+| `itemHighlighted` | The highlight fill and inset ring             |
+| `itemDisabled`    | The dimmed, inert item                        |
+| `label`           | A group label                                 |
+| `empty`           | The empty message                             |
+| `separator`       | The hairline between groups                   |
+| `chips`           | The multi-select frame, ring and surface      |
+| `chip`            | One chip                                      |
+| `chipsInput`      | The bare input inside the chips frame         |
 
-`content` carries no surface. The fill and its hairline ring come from
-`popupSurface`. It sets `--arene-popup-radius`, and `item` merges
-`popupItem`, so a row's corner is that radius less the list's inset. A
+`content` merges `popupSurface` for the fill and its hairline ring. It sets `--arene-popup-radius`, and `item` merges
+`popupItem`, so a row's corner is that radius less the list's inset. `item`,
+`label` and `separator` come from `lib/menu-styles.ts`, shared with the menus
+and Select. A
 highlighted item is `itemHighlight` and `itemDisabled` is `disabled`. `chips` is
 the frame's box, `focusWithinRing`, `fieldSurface` and the drop with the halo
-beside it on `:focus-within`, all from `states` in `theme/states.ts`.
+beside it on `:focus-within`, with a `ring` edge while focused, all from `states` in `theme/states.ts`.
 
 ### Data attributes
 

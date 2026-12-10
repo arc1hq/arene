@@ -22,7 +22,7 @@ import { TerminalIcon } from "@phosphor-icons/react/dist/csr/Terminal"
 
 const styles = stylex.create({
   reasoning: { whiteSpace: "pre-wrap" },
-  error: { color: color.destructive },
+  error: { color: color.destructiveInk },
 })
 
 export default function TraceTurn() {

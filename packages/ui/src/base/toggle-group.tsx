@@ -13,39 +13,22 @@ import {
   type ToggleSize,
   type ToggleVariant,
 } from "@ui/base/toggle"
+import { gapStyles, type SpacingStep } from "@ui/lib/spacing"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
-import { color, radius, space } from "@ui/theme/tokens.stylex"
+import { color } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: { display: "flex", width: "fit-content", alignItems: "stretch" },
   vertical: { flexDirection: "column" },
-  segmented: {
-    "--arene-toggle-group-radius": radius.lg,
-    borderRadius: "var(--arene-toggle-group-radius)",
-    padding: "3px",
-    color: color.mutedForeground,
-  },
-})
-const spacingStyles = stylex.create({
-  0: { gap: space.s0 },
-  0.5: { gap: space.s0_5 },
-  1: { gap: space.s1 },
-  1.5: { gap: space.s1_5 },
-  2: { gap: space.s2 },
-  3: { gap: space.s3 },
-  4: { gap: space.s4 },
-  5: { gap: space.s5 },
-  6: { gap: space.s6 },
-  8: { gap: space.s8 },
-  10: { gap: space.s10 },
-  12: { gap: space.s12 },
+  segmented: { color: color.mutedForeground },
 })
 const toggleGroupStyles = {
-  root: styles.root,
+  base: styles.root,
   vertical: styles.vertical,
-  spacing: spacingStyles,
+  spacing: gapStyles,
   segmented: [states.well, styles.segmented],
+  segmentedSizes: { sm: states.wellSm, default: null, lg: null },
 }
 
 type ToggleGroupProps<Value extends string> = Omit<
@@ -54,7 +37,7 @@ type ToggleGroupProps<Value extends string> = Omit<
 > & {
   variant?: ToggleVariant
   size?: ToggleSize
-  spacing?: keyof typeof spacingStyles
+  spacing?: SpacingStep
   xstyle?: StyleXStyles
   className?: string
   style?: CSSProperties
@@ -90,8 +73,10 @@ function ToggleGroup<Value extends string = string>({
             (state) => [
               styles.root,
               state.orientation === "vertical" && styles.vertical,
-              spacingStyles[spacing],
-              segmented && [states.well, styles.segmented],
+              gapStyles[spacing],
+              segmented && states.well,
+              segmented && size === "sm" && states.wellSm,
+              segmented && styles.segmented,
               xstyle,
             ],
             { className, style },
@@ -108,4 +93,4 @@ function ToggleGroupItem<Value extends string = string>(props: ToggleProps<Value
   return <Toggle data-slot="toggle-group-item" {...props} />
 }
 
-export { ToggleGroup, ToggleGroupItem, toggleGroupStyles }
+export { ToggleGroup, ToggleGroupItem, toggleGroupStyles, type ToggleGroupProps }

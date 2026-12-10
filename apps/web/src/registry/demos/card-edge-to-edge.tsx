@@ -18,8 +18,6 @@ const styles = stylex.create({
     marginInline: "calc(-1 * var(--arene-card-spacing))",
     paddingInline: "var(--arene-card-spacing)",
     paddingBlock: space.s4,
-    maxHeight: "12rem",
-    overflowY: "auto",
     borderBlockStartWidth: 1,
     borderBlockStartStyle: "solid",
     lineHeight: leading.base,

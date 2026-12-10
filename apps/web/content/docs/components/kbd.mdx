@@ -92,7 +92,9 @@ Both parts render a `kbd` through Base UI's
 | `className` | `string`                                           | —         |
 
 A flat keycap, `1.25rem` tall and at least as wide, in the monospace face. It
-is not focusable.
+is not focusable. In a string child, the modifier glyphs ⌘ ⇧ ⌥ and ⌃ are set in
+the sans face, because the monospace face has none of them and its fallback
+draws them small and at uneven heights.
 
 ### KbdGroup
 

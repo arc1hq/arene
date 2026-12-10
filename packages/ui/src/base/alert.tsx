@@ -62,8 +62,8 @@ const variants = stylex.create({
     "--arene-alert-accent": color.warning,
   },
   destructive: {
-    borderColor: `color-mix(in oklab, ${color.destructive} 30%, transparent)`,
-    backgroundColor: `color-mix(in oklab, ${color.destructive} 6%, transparent)`,
+    borderColor: color.destructiveBorder,
+    backgroundColor: color.destructiveBg,
     "--arene-alert-accent": color.destructive,
   },
 })
@@ -75,6 +75,8 @@ type AlertVariant = keyof typeof variants
 type Overrides = { xstyle?: StyleXStyles; className?: string }
 
 type AlertProps = useRender.ComponentProps<"div"> & Overrides & { variant?: AlertVariant }
+
+type AlertPartProps = useRender.ComponentProps<"div"> & Overrides
 
 function Alert({
   render,
@@ -102,14 +104,7 @@ function Alert({
   })
 }
 
-function AlertTitle({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function AlertTitle({ render, ref, style, xstyle, className, ...props }: AlertPartProps) {
   const sx = stylex.props(styles.title, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -125,14 +120,7 @@ function AlertTitle({
   })
 }
 
-function AlertDescription({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function AlertDescription({ render, ref, style, xstyle, className, ...props }: AlertPartProps) {
   const sx = stylex.props(styles.description, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -148,14 +136,7 @@ function AlertDescription({
   })
 }
 
-function AlertAction({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"div"> & Overrides) {
+function AlertAction({ render, ref, style, xstyle, className, ...props }: AlertPartProps) {
   const sx = stylex.props(styles.action, xstyle)
   return useRender({
     defaultTagName: "div",
@@ -171,4 +152,13 @@ function AlertAction({
   })
 }
 
-export { Alert, AlertAction, AlertDescription, AlertTitle, alertStyles, type AlertVariant }
+export {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+  alertStyles,
+  type AlertPartProps,
+  type AlertProps,
+  type AlertVariant,
+}

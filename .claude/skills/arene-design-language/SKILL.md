@@ -47,29 +47,36 @@ The tokens and the code rules are in arene's guides: [Styling](https://www.arene
 
 ## Light
 
+- Every state that matters has to survive forced colours, where shadows and fills are repainted. A focus ring has a transparent outline underneath that the system paints; a state shown only by a fill gets an outline or a system colour.
 - Light falls from above. A raised part has a top highlight and a short drop shadow. A sunken part has a shade along its top inside edge. Depth comes only from light, never from hue.
 - A surface's edge is a hairline ring inside its shadow. A control's edge is a real border, because a ring outside the box makes a button look larger. Don't stack two outlines: if the panel inside a tray already has an edge, the tray has none.
-- Dark mode is the same light on a darker material. Elevation shows as lightness, highlights become faint, and shadows get much stronger, because a light shadow disappears on a dark background.
+- Dark mode is the same light on a darker material. Elevation shows as lightness, highlights become faint, and shadows get much stronger, because a light shadow disappears on a dark background. Each floating level is one step lighter than the one below it: page, card, popup. Two levels with the same fill read as one surface, however good the ring is.
+- A sunken part (a well) is darker than whatever holds it, in both schemes. Make it translucent rather than a fixed colour, so it stays below a page, a card or a tray alike.
+- A hairline is one device pixel: 0.5px on a 2x screen, 1px on a 1x screen. A soft 2px edge reads as blur, not as an edge. The rim inside a raised surface is unblurred and sits above children that have their own fill.
 
 ## Hierarchy and colour
 
 - Use colour first, `foreground` against `mutedForeground`. If that isn't enough, add one size step and weight 500. Labels are sentence case and never uppercase.
 - The neutrals carry no hue. Hue means status, and destructive is a tint everywhere except the destructive button.
+- Text in a hue uses that hue's ink (`infoInk`, `destructiveInk`), never the solid. The solid is tuned for icons and fills, and as text it falls short of 4.5:1.
 - Supporting glyphs such as chevrons and addons are muted. They can turn `foreground` when their trigger is hovered.
 
 ## Motion
 
 - Motion shows that a state changed, then stops. Colour fades. Geometry glides on a curve that never goes past 1, so nothing bounces. Popups scale from where they open.
+- An exit is faster than its entry. Someone who closes a dialog has finished with it and is waiting for what is underneath. A dialog, sheet, drawer, menu or other popup enters decelerating and leaves in three quarters of the time on an ease-in curve. A drawer dismissed by a swipe keeps its decelerating curve, because it is already moving under the finger.
 - Reduced motion turns movement off. The exception is motion that carries the information: a spinner keeps turning, and a sweep becomes a pulse.
 
 ## Small details
+
+- Controls keep the arrow cursor, as native apps do. Only links show the hand, because only a link navigates.
 
 - A transparent border at rest keeps the layout still when a state colours the border.
 - An active label thickens with a hairline text stroke instead of a heavier weight, so it doesn't reflow.
 - Digits that change in place use `tabular-nums`.
 - The press scale applies only under `(hover: hover)` and only to raised buttons outside a group. A 1px drop read as the button moving.
 - A select that opens over its trigger doesn't scale, so the chosen item stays over the text it covers.
-- A field focuses with a soft halo, because it stays focused while someone types. A row has no border, so its ring is solid to keep 3:1 contrast.
+- A field focuses by turning its border the ring colour and adding a soft halo. The halo alone stays on while someone types, but it is too faint to find, so the border carries the 3:1. A row has no border, so its ring is solid to keep 3:1 contrast.
 - A disabled group dims its members, not itself, so the opacity doesn't compound.
 - Inputs are 16px on small screens, because mobile browsers zoom into smaller fields.
 - An icon changes weight only to fix how it renders, such as bold at 11px.

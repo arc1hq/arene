@@ -1,11 +1,14 @@
-import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import type { Plugin } from "vite"
+import { changelogFeedPath } from "../src/config/site"
+import { releases } from "../src/lib/changelog"
 import { agentSkills, agentSkillsDir, agentSkillsIndex } from "./agent-skills"
+import { changelogFeed } from "./changelog-feed"
 import { readPages } from "./docs-markdown"
 import { sourcesEmbeddedBy } from "./embedded-sources"
+import { commitDates } from "./git-dates"
 
 type Options = {
   siteUrl: string
@@ -16,9 +19,9 @@ type Options = {
   registryDir: string
 }
 
-const WEB_ROOT = path.resolve(import.meta.dirname, "..")
 const API_CATALOG = "/.well-known/api-catalog"
 const LINKSET = 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"'
+const ATOM = "application/atom+xml; charset=utf-8"
 
 function apiCatalog({ siteUrl, docsEntryPath, registryDir }: Options) {
   const absolute = (pathname: string) => new URL(pathname, siteUrl).href
@@ -94,6 +97,7 @@ async function headersFile(options: Options) {
     [API_CATALOG, `  Content-Type: ${LINKSET}`],
     [llmsTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
     [llmsFullTxtPath, "  Content-Type: text/markdown; charset=utf-8"],
+    [changelogFeedPath, `  Content-Type: ${ATOM}`],
     [agentSkillsIndex, "  Content-Type: application/json; charset=utf-8"],
     [`${agentSkillsDir}/:name/SKILL.md`, "  Content-Type: text/markdown; charset=utf-8"],
     [
@@ -120,24 +124,13 @@ async function headersFile(options: Options) {
   return `${rules.map((rule) => rule.join("\n")).join("\n\n")}\n`
 }
 
-function lastCommitDate(files: string[]) {
-  try {
-    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
-      cwd: WEB_ROOT,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim()
-    return date || undefined
-  } catch {
-    return undefined
-  }
-}
-
 async function fixSitemap(file: string) {
   const pages = new Map((await readPages()).map((page) => [`/docs/${page.slug}`, page.file]))
   const xml = await readFile(file, "utf8")
+  const lastCommit = commitDates()
 
   const fixed = xml
+    .replace(/\s*<url>\s*<loc>[^<]*#[^<]*<\/loc>[\s\S]*?<\/url>/g, "")
     .replace(
       'xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"',
       'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -146,7 +139,7 @@ async function fixSitemap(file: string) {
       /<loc>([^<]+)<\/loc>(\s*)<lastmod>[^<]*<\/lastmod>/g,
       (match, loc: string, space: string) => {
         const doc = pages.get(new URL(loc).pathname)
-        const date = doc && lastCommitDate([doc, ...sourcesEmbeddedBy(doc)])
+        const date = doc && lastCommit([doc, ...sourcesEmbeddedBy(doc)])
         return date ? `<loc>${loc}</loc>${space}<lastmod>${date}</lastmod>` : match
       },
     )
@@ -166,6 +159,11 @@ export function agentDiscovery(options: Options): Plugin {
         if (pathname === API_CATALOG) {
           response.setHeader("Content-Type", LINKSET)
           response.end(apiCatalog(options))
+          return
+        }
+        if (pathname === changelogFeedPath) {
+          response.setHeader("Content-Type", ATOM)
+          response.end(changelogFeed(releases, options.siteUrl))
           return
         }
         try {
@@ -198,6 +196,11 @@ export function agentDiscovery(options: Options): Plugin {
         }
       }
       this.emitFile({ type: "asset", fileName: API_CATALOG.slice(1), source: apiCatalog(options) })
+      this.emitFile({
+        type: "asset",
+        fileName: changelogFeedPath.slice(1),
+        source: changelogFeed(releases, options.siteUrl),
+      })
       this.emitFile({ type: "asset", fileName: "_headers", source: await headersFile(options) })
     },
   }

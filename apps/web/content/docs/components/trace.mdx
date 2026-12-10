@@ -167,7 +167,7 @@ started yet.
 | `"pending"` | Work not yet started, such as a step in a plan: "Run git push".               |
 
 An error line turns destructive and keeps that colour on hover. A pending line
-is dimmed. A running line sweeps its title with
+dims its icons and keeps its text at full contrast. A running line sweeps its title with
 [`shimmerStyles.base`](/docs/utilities/shimmer). The icon is yours to choose;
 the examples use a [Spinner](/docs/components/spinner) while a step runs.
 
@@ -308,8 +308,10 @@ element wraps it.
 - `TraceIcon` is hidden from assistive technology, so `TraceTitle` is the
   accessible name. Write it as a sentence that says what happened, such as
   "Edited format-date.ts", not just "format-date.ts".
-- Status is shown with colour and motion, so put it in the title too: "Running
-  tsc --noEmit" while it runs, "Error running tsc --noEmit" when it fails.
+- Status is shown with colour, dimming and motion. A line with a `status` also
+  ends in visually hidden text from `labels` ("Running", "Error", "Pending"),
+  and a running line sets `aria-busy`. Pass `labels` to `Trace` to translate
+  them.
 - For a line that changes from running to done while it streams, pass
   `role="status"` to the line, so assistive technology announces the new
   title. The line has to stay mounted, because a live region announces changes
@@ -332,6 +334,13 @@ CSS, merged over the compiled styles.
 ### Trace
 
 A `div` that stacks its rows.
+
+| Prop     | Type                   | Default              |
+| -------- | ---------------------- | -------------------- |
+| `labels` | `Partial<TraceLabels>` | `defaultTraceLabels` |
+
+`labels` holds the hidden text each `status` adds, keyed by status name:
+`running`, `error` and `pending`.
 
 ### TraceLine
 
@@ -397,24 +406,26 @@ to any element.
 | `line`        | The row: icon gap, type, the muted colour, link and button styles |
 | `statuses`    | One entry per `status`, keyed by its name                         |
 | `icon`        | The icon slot                                                     |
+| `iconPending` | The dimmed icon of a pending line                                 |
 | `title`       | The truncating title                                              |
 | `description` | The mono metadata after the title                                 |
 | `content`     | The indented, guide-lined detail of an expanding row              |
 
 ### Data attributes
 
-| Attribute                                     | On                  | Effect                     |
-| --------------------------------------------- | ------------------- | -------------------------- |
-| `data-slot="trace"`                           | the root            | Targets the list           |
-| `data-slot="trace-line"`                      | the line            | Targets a line             |
-| `data-status`                                 | the line            | Reflects the `status` prop |
-| `data-slot="trace-icon"`                      | the icon slot       | Targets an icon            |
-| `data-slot="trace-title"`                     | the title           | Targets the title          |
-| `data-slot="trace-description"`               | the description     | Targets the description    |
-| `data-slot="trace-collapsible"`               | an expanding row    | Targets the row            |
-| `data-slot="trace-collapsible-trigger"`       | its trigger         | Targets the button         |
-| `data-slot="trace-collapsible-content"`       | its animated panel  | Targets the panel          |
-| `data-slot="trace-collapsible-content-inner"` | the guide-lined box | Targets the detail         |
+| Attribute                                     | On                  | Effect                      |
+| --------------------------------------------- | ------------------- | --------------------------- |
+| `data-slot="trace"`                           | the root            | Targets the list            |
+| `data-slot="trace-line"`                      | the line            | Targets a line              |
+| `data-status`                                 | the line            | Reflects the `status` prop  |
+| `data-slot="trace-status"`                    | the hidden status   | The status text for readers |
+| `data-slot="trace-icon"`                      | the icon slot       | Targets an icon             |
+| `data-slot="trace-title"`                     | the title           | Targets the title           |
+| `data-slot="trace-description"`               | the description     | Targets the description     |
+| `data-slot="trace-collapsible"`               | an expanding row    | Targets the row             |
+| `data-slot="trace-collapsible-trigger"`       | its trigger         | Targets the button          |
+| `data-slot="trace-collapsible-content"`       | its animated panel  | Targets the panel           |
+| `data-slot="trace-collapsible-content-inner"` | the guide-lined box | Targets the detail          |
 
 ### CSS variables
 

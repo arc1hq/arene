@@ -1,6 +1,6 @@
 "use client"
 
-import { use, useRef, type CSSProperties, type ReactNode } from "react"
+import { use, useId, useRef, type CSSProperties, type ReactNode } from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -9,7 +9,7 @@ import { CalendarBlankIcon } from "@phosphor-icons/react/dist/csr/CalendarBlank"
 import { focusableDay } from "@ui/base/calendar"
 import { PopoverContent } from "@ui/base/popover"
 import { selectStyles } from "@ui/base/select"
-import { FieldStateContext } from "@ui/lib/field-state"
+import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { stateStyles } from "@ui/lib/state-styles"
 import { color, space, width } from "@ui/theme/tokens.stylex"
 
@@ -31,7 +31,9 @@ type Overrides = { xstyle?: StyleXStyles; className?: string }
 
 type StateOverrides = Overrides & { style?: CSSProperties }
 
-function DatePicker<Payload>(props: PopoverPrimitive.Root.Props<Payload>) {
+type DatePickerProps<Payload> = PopoverPrimitive.Root.Props<Payload>
+
+function DatePicker<Payload>(props: DatePickerProps<Payload>) {
   return <PopoverPrimitive.Root {...props} />
 }
 
@@ -53,18 +55,30 @@ function DatePickerTrigger<Payload>({
   placeholder = "Pick a date",
   icon = <CalendarBlankIcon aria-hidden="true" />,
   "aria-invalid": ariaInvalid,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  id: idProp,
+  disabled,
   children,
   ...props
 }: DatePickerTriggerProps<Payload>) {
   const fieldState = use(FieldStateContext)
-  const invalid = ariaInvalid != null && ariaInvalid !== false
+  const invalid = isInvalid(ariaInvalid)
   const empty = children == null || children === false || children === ""
+  const generatedId = useId()
+  const id = idProp ?? generatedId
+  const valueId = `${id}-value`
+  const label = ariaLabelledBy ?? (ariaLabel == null ? undefined : id)
   return (
     <PopoverPrimitive.Trigger
       data-slot="date-picker-trigger"
+      id={id}
+      aria-label={ariaLabel}
+      aria-labelledby={label == null ? undefined : `${label} ${valueId}`}
       data-size={size}
       data-placeholder={empty || undefined}
       aria-invalid={invalid || undefined}
+      disabled={disabled ?? fieldState?.disabled}
       {...props}
       {...stateStyles(
         (state: PopoverPrimitive.Trigger.State) => [
@@ -72,7 +86,7 @@ function DatePickerTrigger<Payload>({
           selectStyles.sizes[size],
           styles.trigger,
           empty && selectStyles.triggerPlaceholder,
-          (fieldState?.valid === false || invalid) && selectStyles.invalid,
+          isInvalid(ariaInvalid, fieldState) && selectStyles.invalid,
           state.disabled && selectStyles.triggerDisabled,
           xstyle,
         ],
@@ -80,7 +94,9 @@ function DatePickerTrigger<Payload>({
       )}
     >
       <span {...stylex.props(styles.icon)}>{icon}</span>
-      <span {...stylex.props(styles.value)}>{empty ? placeholder : children}</span>
+      <span id={valueId} {...stylex.props(styles.value)}>
+        {empty ? placeholder : children}
+      </span>
     </PopoverPrimitive.Trigger>
   )
 }
@@ -97,15 +113,24 @@ function DatePickerContent({ ref, xstyle, initialFocus, ...props }: DatePickerCo
   }
 
   return (
-    <PopoverContent
-      ref={setRef}
-      data-slot="date-picker-content"
-      align="start"
-      initialFocus={initialFocus ?? (() => focusableDay(popup.current) ?? true)}
-      xstyle={[styles.content, xstyle]}
-      {...props}
-    />
+    <FieldStateContext value={null}>
+      <PopoverContent
+        ref={setRef}
+        data-slot="date-picker-content"
+        align="start"
+        initialFocus={initialFocus ?? (() => focusableDay(popup.current) ?? true)}
+        xstyle={[styles.content, xstyle]}
+        {...props}
+      />
+    </FieldStateContext>
   )
 }
 
-export { DatePicker, DatePickerContent, DatePickerTrigger }
+export {
+  DatePicker,
+  DatePickerContent,
+  DatePickerTrigger,
+  type DatePickerContentProps,
+  type DatePickerProps,
+  type DatePickerTriggerProps,
+}

@@ -9,7 +9,7 @@ import { clsx } from "clsx"
 
 import { FieldStateContext } from "@ui/lib/field-state"
 import { Button, type ButtonSize, type ButtonVariant } from "@ui/base/button"
-import { InputGroupContext } from "@ui/base/input"
+import { InputGroupContext, type InputSize } from "@ui/base/input"
 import { states } from "@ui/theme/states"
 import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
@@ -35,6 +35,7 @@ const styles = stylex.create({
     transitionTimingFunction: ease.standard,
     outlineStyle: "none",
   },
+  readOnlyFocused: { borderColor: color.ring },
   disabledFill: { backgroundColor: color.inputDisabledBg },
   addon: {
     display: "flex",
@@ -58,13 +59,38 @@ const styles = stylex.create({
     lineHeight: leading.sm,
     "--arene-icon-size": space.s4,
   },
+  compactText: {
+    fontSize: text.compact,
+    lineHeight: leading.compact,
+    "--arene-icon-size": space.s3_5,
+  },
   pullStart: { marginInlineStart: `calc(-1 * ${space.s1})` },
   pullEnd: { marginInlineEnd: `calc(-1 * ${space.s1})` },
 })
 
+const sizes = stylex.create({
+  default: {
+    "--arene-input-group-height": space.s8,
+    "--arene-input-group-radius": radius.lg,
+    minHeight: space.s8,
+  },
+  sm: {
+    "--arene-input-group-height": space.s7,
+    "--arene-input-group-radius": radius.md,
+    minHeight: space.s7,
+    borderRadius: radius.md,
+  },
+})
+
 const buttons = stylex.create({
-  xs: { boxShadow: "none", "--arene-button-radius": `calc(${radius.lg} - ${space.s1})` },
-  sm: { boxShadow: "none", "--arene-button-radius": `calc(${radius.lg} - ${space.s0_5})` },
+  xs: {
+    boxShadow: "none",
+    "--arene-button-radius": `max(0px, calc(var(--arene-input-group-radius, ${radius.lg}) - (var(--arene-input-group-height, ${space.s8}) - ${space.s6}) / 2))`,
+  },
+  sm: {
+    boxShadow: "none",
+    "--arene-button-radius": `max(0px, calc(var(--arene-input-group-radius, ${radius.lg}) - (var(--arene-input-group-height, ${space.s8}) - ${space.s7}) / 2))`,
+  },
 })
 
 const aligns = stylex.create({
@@ -96,12 +122,16 @@ const aligns = stylex.create({
 
 const inputGroupStyles = {
   base: [styles.group, states.fieldSurface],
+  sizes,
   focused: states.fieldFocused,
+  readOnly: states.fieldReadOnly,
+  readOnlyFocused: styles.readOnlyFocused,
   invalid: states.invalidRing,
   disabled: [styles.disabledFill, states.disabled],
   addon: styles.addon,
   aligns,
   text: styles.text,
+  compactText: styles.compactText,
   buttons,
 }
 
@@ -112,8 +142,10 @@ type InputGroupProps = Omit<
   "onFocus" | "onBlur"
 > &
   Overrides & {
+    size?: InputSize
     disabled?: boolean
     invalid?: boolean
+    readOnly?: boolean
     onFocus?: (event: FocusEvent<HTMLDivElement>) => void
     onBlur?: (event: FocusEvent<HTMLDivElement>) => void
   }
@@ -122,8 +154,10 @@ function InputGroup({
   render,
   ref,
   style,
+  size = "default",
   disabled: disabledProp = false,
   invalid: invalidProp = false,
+  readOnly = false,
   xstyle,
   className,
   onFocus,
@@ -138,7 +172,10 @@ function InputGroup({
   const sx = stylex.props(
     styles.group,
     states.fieldSurface,
+    sizes[size],
     focused && states.fieldFocused,
+    readOnly && states.fieldReadOnly,
+    readOnly && focused && styles.readOnlyFocused,
     invalid && states.invalidRing,
     disabled && styles.disabledFill,
     disabled && states.disabled,
@@ -149,7 +186,7 @@ function InputGroup({
     target instanceof Element && target.matches('[data-slot="input-group-control"]')
 
   return (
-    <InputGroupContext value={{ disabled, invalid }}>
+    <InputGroupContext value={{ disabled, invalid, size }}>
       {useRender({
         defaultTagName: "div",
         render,
@@ -157,7 +194,9 @@ function InputGroup({
         state: { disabled },
         props: {
           role: "group",
+          "aria-disabled": disabled || undefined,
           "data-slot": "input-group",
+          "data-size": size,
           ...sx,
           ...props,
           onFocus: (event: FocusEvent<HTMLDivElement>) => {
@@ -189,7 +228,8 @@ function InputGroupAddon({
   onClick,
   ...props
 }: InputGroupAddonProps) {
-  const sx = stylex.props(styles.addon, aligns[align], xstyle)
+  const compact = use(InputGroupContext)?.size === "sm"
+  const sx = stylex.props(styles.addon, compact && styles.compactText, aligns[align], xstyle)
 
   return (
     <InputGroupAddonContext value={{ align }}>
@@ -223,39 +263,41 @@ type InputGroupButtonProps = Omit<ComponentProps<typeof Button>, "size"> & {
   variant?: ButtonVariant
 }
 
+const compactButton = { xs: "xs", sm: "xs", "icon-xs": "icon-xs", "icon-sm": "icon-xs" } as const
+
 function InputGroupButton({
   variant = "ghost",
-  size = "xs",
+  size: sizeProp = "xs",
   xstyle,
   ...props
 }: InputGroupButtonProps) {
   const align = use(InputGroupAddonContext)?.align
+  const compact = use(InputGroupContext)?.size === "sm"
+  const size = compact ? compactButton[sizeProp] : sizeProp
 
   return (
-    <Button
-      data-slot="input-group-button"
-      variant={variant}
-      size={size}
-      xstyle={[
-        buttons[size === "xs" || size === "icon-xs" ? "xs" : "sm"],
-        align === "inline-start" && styles.pullStart,
-        align === "inline-end" && styles.pullEnd,
-        xstyle,
-      ]}
-      {...props}
-    />
+    <FieldStateContext value={null}>
+      <Button
+        data-slot="input-group-button"
+        variant={variant}
+        size={size}
+        xstyle={[
+          buttons[size === "xs" || size === "icon-xs" ? "xs" : "sm"],
+          align === "inline-start" && styles.pullStart,
+          align === "inline-end" && styles.pullEnd,
+          xstyle,
+        ]}
+        {...props}
+      />
+    </FieldStateContext>
   )
 }
 
-function InputGroupText({
-  render,
-  ref,
-  style,
-  xstyle,
-  className,
-  ...props
-}: useRender.ComponentProps<"span"> & Overrides) {
-  const sx = stylex.props(styles.text, xstyle)
+type InputGroupTextProps = useRender.ComponentProps<"span"> & Overrides
+
+function InputGroupText({ render, ref, style, xstyle, className, ...props }: InputGroupTextProps) {
+  const compact = use(InputGroupContext)?.size === "sm"
+  const sx = stylex.props(styles.text, compact && styles.compactText, xstyle)
 
   return useRender({
     defaultTagName: "span",
@@ -277,5 +319,9 @@ export {
   InputGroupButton,
   InputGroupText,
   inputGroupStyles,
+  type InputGroupAddonProps,
   type InputGroupAlign,
+  type InputGroupButtonProps,
+  type InputGroupProps,
+  type InputGroupTextProps,
 }

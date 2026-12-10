@@ -75,7 +75,9 @@ import {
 
 Carousel is [Embla Carousel](https://www.embla-carousel.com) with arene's
 parts around it. Embla handles dragging, swiping, snapping and looping. With
-focus inside the carousel, the arrow keys move between slides.
+focus inside the carousel, the arrow keys move between slides, except in an
+input, a textarea, a select, editable content or a slider, which keep their own
+arrow keys.
 
 ## Composition
 
@@ -159,15 +161,25 @@ another element. Each part takes `xstyle` and `className`.
 
 ### Carousel
 
-| Prop          | Type                            | Default        |
-| ------------- | ------------------------------- | -------------- |
-| `orientation` | `"horizontal" \| "vertical"`    | `"horizontal"` |
-| `opts`        | `CarouselOptions`               | —              |
-| `plugins`     | `ReadonlyArray<CarouselPlugin>` | —              |
-| `setApi`      | `(api: CarouselApi) => void`    | —              |
+| Prop          | Type                            | Default                 |
+| ------------- | ------------------------------- | ----------------------- |
+| `orientation` | `"horizontal" \| "vertical"`    | `"horizontal"`          |
+| `opts`        | `CarouselOptions`               | —                       |
+| `plugins`     | `ReadonlyArray<CarouselPlugin>` | —                       |
+| `setApi`      | `(api: CarouselApi) => void`    | —                       |
+| `labels`      | `Partial<CarouselLabels>`       | `defaultCarouselLabels` |
 
 It renders a `role="region"` with `aria-roledescription="carousel"`. Give it an
-`aria-label` that says what the slides are.
+`aria-label` that says what the slides are. A visually hidden polite live region
+inside it announces the new slide after a button, an arrow key or a drag moves
+the carousel. Autoplay and `scrollTo` from your own code stay silent.
+
+| Label          | Default                            |
+| -------------- | ---------------------------------- |
+| `previous`     | `"Previous slide"`                 |
+| `next`         | `"Next slide"`                     |
+| `slide`        | `(index, count) => "2 of 5"`       |
+| `announcement` | `(index, count) => "Slide 2 of 5"` |
 
 ### CarouselContent
 
@@ -180,14 +192,17 @@ it.
 
 ### CarouselItem
 
-A `role="group"` with `aria-roledescription="slide"`. Its `flexBasis` sets how
-much of the carousel one slide fills.
+A `role="group"` with `aria-roledescription="slide"`, named by `labels.slide`
+once Embla has measured. Its `flexBasis` sets how much of the carousel one slide
+fills. A slide outside the viewport is `inert`, so Tab skips its content, unless
+focus is already inside it.
 
 ### CarouselPrevious, CarouselNext
 
-[Buttons](/docs/components/button), `outline` and `icon-sm` by default, with
-`aria-label` set. They disable themselves at the first and last slide unless
-`opts.loop` is on. Pass children to replace the arrow.
+[Buttons](/docs/components/button), `outline` and `icon-sm` by default, named
+by `labels.previous` and `labels.next`. They disable themselves at the first and
+last slide unless `opts.loop` is on. A button that disables itself keeps focus,
+and Tab skips it once focus moves on. Pass children to replace the arrow.
 
 ### useCarousel
 
@@ -196,12 +211,13 @@ and `scrollNext` inside a `Carousel`, for building your own controls.
 
 ### Data attributes
 
-| Attribute                       | On           | Effect                |
-| ------------------------------- | ------------ | --------------------- |
-| `data-slot="carousel"`          | the root     | Carousel root         |
-| `data-orientation`              | the root     | Which way it scrolls  |
-| `data-slot="carousel-viewport"` | the viewport | The clipping viewport |
-| `data-slot="carousel-content"`  | the track    | The track of slides   |
-| `data-slot="carousel-item"`     | a slide      | One slide             |
-| `data-slot="carousel-previous"` | a button     | Previous button       |
-| `data-slot="carousel-next"`     | a button     | Next button           |
+| Attribute                        | On              | Effect                |
+| -------------------------------- | --------------- | --------------------- |
+| `data-slot="carousel"`           | the root        | Carousel root         |
+| `data-orientation`               | the root        | Which way it scrolls  |
+| `data-slot="carousel-viewport"`  | the viewport    | The clipping viewport |
+| `data-slot="carousel-content"`   | the track       | The track of slides   |
+| `data-slot="carousel-item"`      | a slide         | One slide             |
+| `data-slot="carousel-previous"`  | a button        | Previous button       |
+| `data-slot="carousel-next"`      | a button        | Next button           |
+| `data-slot="carousel-announcer"` | the live region | Announces the slide   |

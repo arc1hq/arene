@@ -34,7 +34,10 @@ for item icon sizing.
 
 <Step>
 
-Paste this source into the file named in its title.
+Paste the shared menu styles and the component into the files named in their
+titles. Dropdown Menu reads the same `menu-styles.ts`.
+
+<ComponentSource file="src/lib/menu-styles.ts" title="lib/menu-styles.ts" />
 
 <ComponentSource name="context-menu" title="components/ui/context-menu.tsx" />
 
@@ -153,9 +156,9 @@ Pass `render` to replace a part's element or compose it with another component.
 Every part wraps the Base UI `ContextMenu` part of the same name and accepts its
 props. See the
 [Base UI reference](https://base-ui.com/react/components/context-menu) for the
-full list. Each styled part also takes `xstyle` and `className`. The items and
-`ContextMenuSubTrigger` take `style` as well, which is real inline CSS applied
-over the compiled styles rather than a StyleX override.
+full list. Each styled part also takes `xstyle`, `className` and `style`, which
+is real inline CSS applied over the compiled styles rather than a StyleX
+override.
 
 `ContextMenu` takes the `Menu` root's props apart from `modal`, `openOnHover`,
 `delay` and `closeDelay`, which a context menu has no use for.
@@ -175,9 +178,10 @@ through `xstyle`.
 
 ### ContextMenuSubContent
 
-The same props, with `alignOffset={-3}` as its default, which pulls the submenu
-back by the popup padding so its first item lines up with the row that opened
-it.
+The same props. The default `alignOffset` is minus the popup's padding
+(`space.s1`), measured against the root font size, which pulls the submenu back
+so its first item lines up with the row that opened it. Submenus are never
+narrower than `9rem` either.
 
 ### ContextMenuItem
 
@@ -207,6 +211,31 @@ take `inset` too.
 | `value`         | `string`                  | —       |
 | `defaultValue`  | `string`                  | —       |
 | `onValueChange` | `(value: string) => void` | —       |
+
+### contextMenuStyles
+
+The style map behind the menu. Spread its entries onto any element through
+`xstyle`.
+
+| Key                          | What it is                                          |
+| ---------------------------- | --------------------------------------------------- |
+| `content`                    | The popup: surface, padding, radius, transition     |
+| `contentExit`                | The faster exit, merged while the popup closes      |
+| `subContent`                 | A submenu popup, lifted above its parent            |
+| `label`                      | A group label                                       |
+| `item`                       | An item's row, type and nested corner               |
+| `itemInset`                  | The leading pad that lines a row up with indicators |
+| `itemDestructive`            | The destructive item's text                         |
+| `itemHighlighted`            | The highlight fill and inset ring                   |
+| `itemHighlightedDestructive` | The destructive highlight                           |
+| `itemDisabled`               | The dimmed, inert item                              |
+| `separator`                  | The hairline that bleeds to the popup's edge        |
+| `shortcut`                   | The trailing shortcut text                          |
+
+The map lives in `lib/menu-styles.ts`, so Dropdown Menu, Context Menu and
+Menubar share one popup and one row. `content` merges `states.popupSurface`
+and sets `--arene-popup-radius`, and `item` merges `states.popupItem`, so a
+row's corner is that radius less the popup's padding.
 
 ### Data attributes
 

@@ -1,5 +1,6 @@
 "use client"
 
+import type { CSSProperties } from "react"
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
@@ -56,20 +57,30 @@ type ScrollBarOrientation = keyof typeof orientations
 type StyleProps = {
   xstyle?: StyleXStyles
   className?: string
+  style?: CSSProperties
 }
 
-type ScrollAreaViewportProps = Omit<ScrollAreaPrimitive.Viewport.Props, "className"> & StyleProps
+type ScrollAreaViewportProps = Omit<ScrollAreaPrimitive.Viewport.Props, "className" | "style"> &
+  StyleProps
 
-type ScrollAreaProps = Omit<ScrollAreaPrimitive.Root.Props, "className"> &
+type ScrollAreaProps = Omit<ScrollAreaPrimitive.Root.Props, "className" | "style"> &
   StyleProps & {
     viewportProps?: ScrollAreaViewportProps
   }
 
-function ScrollArea({ xstyle, className, viewportProps, children, ...props }: ScrollAreaProps) {
+function ScrollArea({
+  xstyle,
+  className,
+  style,
+  viewportProps,
+  children,
+  ...props
+}: ScrollAreaProps) {
   const sx = stylex.props(xstyle)
   const {
     xstyle: viewportXstyle,
     className: viewportClassName,
+    style: viewportStyle,
     ...viewportRest
   } = viewportProps ?? {}
   const viewportSx = stylex.props(styles.viewport, states.focusRing, viewportXstyle)
@@ -80,12 +91,14 @@ function ScrollArea({ xstyle, className, viewportProps, children, ...props }: Sc
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         {...viewportSx}
         {...viewportRest}
         className={clsx(viewportSx.className, viewportClassName)}
+        style={{ ...viewportSx.style, ...viewportStyle }}
       >
         <ScrollAreaPrimitive.Content data-slot="scroll-area-content">
           {children}
@@ -97,12 +110,21 @@ function ScrollArea({ xstyle, className, viewportProps, children, ...props }: Sc
   )
 }
 
-type ScrollBarProps = Omit<ScrollAreaPrimitive.Scrollbar.Props, "className" | "orientation"> &
+type ScrollBarProps = Omit<
+  ScrollAreaPrimitive.Scrollbar.Props,
+  "className" | "style" | "orientation"
+> &
   StyleProps & {
     orientation?: ScrollBarOrientation
   }
 
-function ScrollBar({ xstyle, className, orientation = "vertical", ...props }: ScrollBarProps) {
+function ScrollBar({
+  xstyle,
+  className,
+  style,
+  orientation = "vertical",
+  ...props
+}: ScrollBarProps) {
   const sx = stylex.props(styles.scrollbar, orientations[orientation], xstyle)
 
   return (
@@ -112,10 +134,19 @@ function ScrollBar({ xstyle, className, orientation = "vertical", ...props }: Sc
       {...sx}
       {...props}
       className={clsx(sx.className, className)}
+      style={{ ...sx.style, ...style }}
     >
       <ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" {...stylex.props(styles.thumb)} />
     </ScrollAreaPrimitive.Scrollbar>
   )
 }
 
-export { ScrollArea, ScrollBar, scrollAreaStyles, type ScrollBarOrientation }
+export {
+  ScrollArea,
+  ScrollBar,
+  scrollAreaStyles,
+  type ScrollAreaProps,
+  type ScrollAreaViewportProps,
+  type ScrollBarOrientation,
+  type ScrollBarProps,
+}

@@ -1,0 +1,6 @@
+# Native Select
+
+- `<select>` has no `readonly` attribute, and `disabled` drops the value from form data and from the tab order. `readOnly` is built from events instead: `mousedown` is cancelled so the list doesn't open (then focus is restored by hand, because cancelling `mousedown` also cancels focus), keys other than Tab, Shift and Escape are cancelled, and `change` restores the value held since focus in case a platform picker gets past both. Checked in desktop Chrome only; a touch picker is what the `change` guard is for.
+- The chevron needs a wrapper because a `<select>` has no `::after`. `:has()` is off the browser floor, so the wrapper learns `disabled` from props and the field, not from the select, and it carries `states.disabled` so the chevron dims with the control without compounding the opacity.
+- `xstyle`, `className` and `style` go to the wrapper. A width set on the select can't widen a `fit-content` wrapper, because the select's percentage width resolves against the wrapper's own intrinsic width.
+- Inside a `Field`, it renders through `FieldPrimitive.Control` the way `Textarea` does. Base UI's handlers are merged into the select's own, so the read-only `change` guard runs first and Base UI never sees the reverted change.

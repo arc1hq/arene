@@ -1,0 +1,157 @@
+---
+title: Native Select
+description: A styled native select, for forms, long lists and touch screens.
+group: Components
+---
+
+<ComponentPreview name="native-select-demo" />
+
+## Installation
+
+<ComponentInstall name="native-select">
+
+<Steps>
+
+<Step>
+
+Install the packages it imports:
+
+```bash
+npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
+```
+
+</Step>
+
+<Step>
+
+Set up the token layer and the StyleX compiler, if you have not already. See
+[Installation](/docs/installation), and paste `states.ts` and `field-state.ts`
+from the same page.
+
+</Step>
+
+<Step>
+
+Paste this source into the file named in its title.
+
+<ComponentSource name="native-select" title="components/ui/native-select.tsx" />
+
+</Step>
+
+<Step>
+
+Change the `@/` imports if your project uses different aliases.
+
+</Step>
+
+</Steps>
+
+</ComponentInstall>
+
+## Usage
+
+```tsx
+import { NativeSelect, NativeSelectOption } from "@ui/base/native-select"
+```
+
+```tsx
+<NativeSelect aria-label="Status" defaultValue="todo">
+  <NativeSelectOption value="todo">Todo</NativeSelectOption>
+  <NativeSelectOption value="done">Done</NativeSelectOption>
+</NativeSelect>
+```
+
+The browser draws the list. Use [Select](/docs/components/select) when the
+items need icons, descriptions or a styled list.
+
+## Groups
+
+Wrap options in `NativeSelectOptGroup` to label them.
+
+<ComponentPreview name="native-select-groups" />
+
+## Size
+
+`size="sm"` is 28px tall. Below the `md` breakpoint both sizes keep 16px text,
+so a phone does not zoom in.
+
+<ComponentPreview name="native-select-size" />
+
+## Field
+
+Inside a [Field](/docs/components/field), the select is the field's control.
+`FieldLabel` names it, and `FieldDescription` and `FieldError` describe it.
+
+<ComponentPreview name="native-select-field" />
+
+## Invalid and disabled
+
+Set `invalid` or `disabled` on `Field`. On a bare select, set `aria-invalid` or
+`disabled`.
+
+<ComponentPreview name="native-select-invalid" />
+
+<ComponentPreview name="native-select-disabled" />
+
+## Read-only
+
+A `readOnly` select stays focusable and submits its value, but the value
+can't change. Use `disabled` when the value should not be submitted.
+
+<ComponentPreview name="native-select-readonly" />
+
+## API reference
+
+`NativeSelect` renders a `<select>` inside a wrapper `div` that holds the
+chevron. It takes every `<select>` attribute except `multiple` and the native
+`size`.
+
+### NativeSelect
+
+| Prop           | Type                | Default     |
+| -------------- | ------------------- | ----------- |
+| `size`         | `"sm" \| "default"` | `"default"` |
+| `readOnly`     | `boolean`           | `false`     |
+| `disabled`     | `boolean`           | `false`     |
+| `aria-invalid` | `boolean`           | —           |
+| `xstyle`       | `StyleXStyles`      | —           |
+| `className`    | `string`            | —           |
+| `style`        | `CSSProperties`     | —           |
+
+`xstyle`, `className` and `style` apply to the wrapper. Set a `width` there and
+the select fills it. Every other prop, `ref` included, goes to the `<select>`.
+Inside a `Field`, the field's `disabled` and `invalid` win.
+
+### NativeSelectOption and NativeSelectOptGroup
+
+Plain `<option>` and `<optgroup>` elements. They take `xstyle`, `className` and
+`style`, but the browser ignores most styles on them.
+
+### nativeSelectStyles
+
+The style maps behind the component. Spread them onto any element.
+
+| Key        | What it is                           |
+| ---------- | ------------------------------------ |
+| `wrapper`  | The positioned box around the select |
+| `base`     | The select's frame, fill and type    |
+| `sizes`    | One namespace per `size`             |
+| `icon`     | The chevron                          |
+| `readOnly` | The muted read-only fill             |
+| `invalid`  | The destructive border and ring      |
+| `disabled` | The disabled dim, on the wrapper     |
+
+The wrapper sets the chevron's size per `size` through
+`--arene-native-select-icon-size`.
+
+### Data attributes
+
+| Attribute                                   | On                      | Effect                               |
+| ------------------------------------------- | ----------------------- | ------------------------------------ |
+| `data-slot="native-select-wrapper"`         | the wrapper             | Targets the wrapper                  |
+| `data-slot="native-select"`                 | the select              | Targets the select                   |
+| `data-slot="native-select-icon"`            | the chevron             | Targets the chevron                  |
+| `data-slot="native-select-option"`          | an option               | Targets an option                    |
+| `data-slot="native-select-optgroup"`        | a group                 | Targets a group                      |
+| `data-size`                                 | the wrapper, the select | Reflects the size                    |
+| `data-disabled`, `data-valid`, `data-dirty` | the select              | Base UI writes them inside a `Field` |

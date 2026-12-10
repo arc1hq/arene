@@ -72,6 +72,22 @@ error text around it.
 
 <ComponentPreview name="label-demo" />
 
+## Size
+
+`size="sm"` is 28px tall with a smaller radius and the compact type size, for
+dense toolbars and filters. Below the `md` breakpoint both sizes keep 16px
+text, so a phone does not zoom into the field.
+
+<ComponentPreview name="input-size" />
+
+## Read-only
+
+A `readOnly` input keeps its value selectable and focusable, but drops the
+hover edge and the focus halo and takes a muted fill, so it reads as a value
+rather than a place to type.
+
+<ComponentPreview name="input-readonly" />
+
 ## Disabled
 
 Set `disabled` on `Field` to disable its control and dim its label, or on a bare control directly.
@@ -143,28 +159,35 @@ Pass `render` to replace a part's element or compose it with another component.
 
 ### Input
 
-| Prop            | Type                                        | Default |
-| --------------- | ------------------------------------------- | ------- |
-| `type`          | every `<input>` type                        | `text`  |
-| `disabled`      | `boolean`                                   | `false` |
-| `aria-invalid`  | `boolean`                                   | —       |
-| `onValueChange` | `(value: string, details) => void`          | —       |
-| `render`        | `ReactElement \| (props, state) => Element` | —       |
-| `xstyle`        | `StyleXStyles`                              | —       |
-| `className`     | `string`                                    | —       |
+| Prop            | Type                                        | Default     |
+| --------------- | ------------------------------------------- | ----------- |
+| `type`          | every `<input>` type                        | `text`      |
+| `size`          | `"sm" \| "default"`                         | `"default"` |
+| `readOnly`      | `boolean`                                   | `false`     |
+| `disabled`      | `boolean`                                   | `false`     |
+| `aria-invalid`  | `boolean`                                   | —           |
+| `onValueChange` | `(value: string, details) => void`          | —           |
+| `render`        | `ReactElement \| (props, state) => Element` | —           |
+| `xstyle`        | `StyleXStyles`                              | —           |
+| `className`     | `string`                                    | —           |
 
-Inside an `InputGroup` the group's `disabled` and `invalid` win. An input can be
+`size` replaces the native `size` attribute; set a width through `xstyle`
+instead. Inside an `InputGroup` the group's `size`, `disabled` and `invalid` win. An input can be
 disabled on its own, but it cannot opt out of a disabled group.
 
 ### inputStyles
 
 The style maps behind the component. Spread them onto any element.
 
-| Key       | What it is                                                  |
-| --------- | ----------------------------------------------------------- |
-| `base`    | The control: frame, fill, type scale, placeholder, disabled |
-| `invalid` | The destructive border and ring                             |
-| `inGroup` | The frameless form an `InputGroup` member takes             |
+| Key            | What it is                                          |
+| -------------- | --------------------------------------------------- |
+| `base`         | The control: frame, fill, type scale, placeholder   |
+| `sizes`        | One namespace per `size`                            |
+| `readOnly`     | The muted fill, with no hover edge and no halo      |
+| `invalid`      | The destructive border and ring                     |
+| `disabled`     | The disabled dim, with pointer events off           |
+| `inGroup`      | The frameless form an `InputGroup` member takes     |
+| `inGroupSizes` | The frameless control's height in each group `size` |
 
 `base` is three styles, in merge order: the control's own, the shared
 `states.focusRing`, and `states.fieldSurface`, which is the hairline edge, the
@@ -178,4 +201,5 @@ A flat `borderColor` replaces the property with all of its conditions, so the ri
 | ------------------------------------------- | ------------------- | ------------------------------------------ |
 | `data-slot="input"`                         | a standalone input  | Targets the control from a parent          |
 | `data-slot="input-group-control"`           | an input in a group | What `InputGroup` watches to draw its ring |
+| `data-size`                                 | the control         | Reflects the size                          |
 | `data-disabled`, `data-valid`, `data-dirty` | the control         | Base UI writes them inside a `Field`       |

@@ -8,7 +8,7 @@ import { progressStyles } from "@ui/base/progress"
 import { stateStyles } from "@ui/lib/state-styles"
 
 const meterStyles = {
-  root: progressStyles.root,
+  base: progressStyles.base,
   track: progressStyles.track,
   indicator: progressStyles.indicator,
   label: progressStyles.label,
@@ -28,7 +28,7 @@ function Meter({
     <MeterPrimitive.Root
       data-slot="meter"
       {...props}
-      {...stateStyles(() => [meterStyles.root, xstyle], { className, style })}
+      {...stateStyles(() => [meterStyles.base, xstyle], { className, style })}
     >
       {children}
       <MeterTrack>
