@@ -5,17 +5,11 @@ order: 0
 group: Guides
 ---
 
-You don't install arene from npm. You add each component to your project as a
-source file, with the shadcn CLI or by copying it from these docs, and then edit
-it like any other file.
+Components are source files that you add to your project with the shadcn CLI or
+copy from these docs, then edit like your own code. There is no npm package.
 
-Before you add the first component, set up StyleX and add arene's theme files.
-The arene setup is written and tested for Vite + React + TypeScript. Other
-bundlers are not documented. File paths are relative to `src/`. Components are
-laid out for left-to-right text; right-to-left layouts are not supported yet.
-
-Follow every step, then render a component to check the setup. A successful
-build does not prove that the styles are correct.
+The setup targets Vite, React and TypeScript, with paths relative to `src/`.
+Components support left-to-right text only.
 
 ## Setup
 
@@ -23,9 +17,8 @@ build does not prove that the styles are correct.
 
 <InstallTab value="command">
 
-Run the setup item. It writes `components.json` with the `@arene` registry,
-`theme.css`, `interop.css` and the theme modules, then installs the StyleX
-runtime, the fonts and the compiler.
+The setup item writes `components.json`, the stylesheets and the theme modules,
+and installs StyleX, its compiler and the fonts.
 
 ```bash
 npx shadcn@latest add https://www.arene.style/r/init.json
@@ -58,8 +51,7 @@ npm install -D @stylexjs/unplugin
 
 <Step>
 
-Copy `theme.css`. It holds the element reset, the `color-scheme` switch that
-controls dark mode, and the font stacks.
+Copy `theme.css`, the element reset, color scheme and font stacks.
 
 <ComponentSource file="theme.css" title="styles/theme.css" />
 
@@ -67,11 +59,7 @@ controls dark mode, and the font stacks.
 
 <Step>
 
-Copy the token module. Colors are `defineVars`, and each one is a
-`light-dark()` pair. `radius` is also `defineVars`, so a theme can override it.
-The fixed scales, such as `space`, `width`, `text` and `shadow`, are
-`defineConsts`. The `interop` group publishes the flat custom
-properties that `theme.css` reads. See [Theming](/docs/theming) before changing these values.
+Copy the tokens. [Theming](/docs/theming) explains how to change them.
 
 <ComponentSource file="src/theme/tokens.stylex.ts" title="theme/tokens.stylex.ts" />
 
@@ -79,8 +67,7 @@ properties that `theme.css` reads. See [Theming](/docs/theming) before changing 
 
 <Step>
 
-Copy the breakpoints. In StyleX a media query is a key inside a property's
-value, not a block around the rule, so a breakpoint is a constant you import.
+Copy the breakpoints.
 
 <ComponentSource file="src/theme/breakpoints.stylex.ts" title="theme/breakpoints.stylex.ts" />
 
@@ -88,9 +75,7 @@ value, not a block around the rule, so a breakpoint is a constant you import.
 
 <Step>
 
-Copy the markers. A marker lets a part read an ancestor's state. An accordion's
-chevron uses one to change when its trigger is hovered. StyleX only compiles
-markers declared in a `.stylex.ts` file.
+Copy the markers, which let a part react to an ancestor's state.
 
 <ComponentSource file="src/theme/markers.stylex.ts" title="theme/markers.stylex.ts" />
 
@@ -98,9 +83,7 @@ markers declared in a `.stylex.ts` file.
 
 <Step>
 
-Copy the shared state styles: the focus ring, the invalid ring, the disabled dim
-and the two popup surfaces. Every component merges these into its own styles
-instead of repeating them.
+Copy the shared states, such as the focus ring and the disabled style.
 
 <ComponentSource file="src/theme/states.ts" title="theme/states.ts" />
 
@@ -108,21 +91,10 @@ instead of repeating them.
 
 <Step>
 
-Copy the width and visibility styles. Pass `widths.xs` through `xstyle` for a
-full-width element capped at 20rem. The keys are `narrow` (12rem), `xs` (20rem),
-`sm` (24rem), `md` (28rem), `lg` (32rem) and `xl3` (48rem). These styles read
-the `width` constants in `tokens.stylex.ts`. In a mixed style entry, read a
-constant directly, such as `maxWidth: width.md`, to keep the entry cohesive.
+Copy the width and visibility styles. [Layout](/docs/layout#content-widths) lists
+their keys.
 
 <ComponentSource file="src/theme/widths.ts" title="theme/widths.ts" />
-
-Choose a visibility style that names the element's visible display.
-`visibility.flexFromMd` is hidden below 48rem and flex from 48rem upward;
-`visibility.flexBelowMd` is flex below 48rem and hidden above it.
-The inline-flex pair uses `inlineFlexFromMd` and `inlineFlexBelowMd`.
-`flexFromSm`, `blockFromSm`, `blockFromMd` and `blockFromXl` show from 40rem,
-40rem, 48rem and 80rem respectively. Each style writes both display states,
-because StyleX replaces the whole display property when styles are merged.
 
 <ComponentSource file="src/theme/visibility.ts" title="theme/visibility.ts" />
 
@@ -130,10 +102,8 @@ because StyleX replaces the whole display property when styles are merged.
 
 <Step>
 
-Copy the state-styles helper. Base UI passes a part's state to `className` and
-`style` callbacks, and `stylex.props()` returns both a class and a style. The
-helper builds both callbacks from one list of styles, so a dynamic style keeps
-its inline variable.
+Copy the state-styles helper. It turns StyleX styles into Base UI's `className`
+and `style` callbacks.
 
 <ComponentSource file="src/lib/state-styles.ts" title="lib/state-styles.ts" />
 
@@ -141,9 +111,8 @@ its inline variable.
 
 <Step>
 
-Copy `interop.css`. It holds the rules StyleX can't express: `@property`
-registrations, the scroll-driven edge masks, sizing for icons inside components
-and the drawer's gesture rules.
+Copy `interop.css`, which holds the rules StyleX can't express, such as scroll
+masks and drawer gestures.
 
 <ComponentSource file="interop.css" title="styles/interop.css" />
 
@@ -155,15 +124,14 @@ and the drawer's gesture rules.
 
 </InstallTabs>
 
-The remaining steps edit files your project already has. The CLI can't edit
-them, so you do these steps on both paths.
+The CLI can't edit files your project already has, so both paths finish with
+these steps.
 
 <Steps>
 
 <Step>
 
-Add the StyleX plugin to your Vite config. Put it first in the array, so it
-compiles your source before the React plugin transforms it.
+Add the StyleX plugin to your Vite config, first in the array.
 
 ```ts title="vite.config.ts"
 import path from "node:path"
@@ -184,27 +152,21 @@ export default defineConfig({
 })
 ```
 
-You need all four options:
+| Option                  | Without it                                                  |
+| ----------------------- | ----------------------------------------------------------- |
+| `aliases`               | The compiler can't resolve `@/theme/tokens.stylex`.         |
+| `useCSSLayers`          | The reset's `* { margin: 0 }` overrides every StyleX style. |
+| `resolve.tsconfigPaths` | Vite can't resolve `@/` imports.                            |
+| `build.cssTarget`       | The minifier rewrites `light-dark()` and the colors break.  |
 
-- `aliases` lets the compiler resolve `@/theme/tokens.stylex`. Without it the
-  build fails with "Could not resolve the path to the imported file".
-- `useCSSLayers` puts the reset layer from `theme.css` under every StyleX class.
-  Without it the reset's `* { margin: 0 }` overrides every StyleX declaration.
-- `resolve.tsconfigPaths` lets Vite resolve the same `@/` imports.
-- `build.cssTarget` stops Vite's CSS minifier from rewriting `light-dark()`,
-  which every color token uses.
-
-The plugin appends the compiled CSS to your bundle. You don't need an `@import`
-or a virtual module.
+The compiled CSS goes into your bundle, with no `@import` needed.
 
 </Step>
 
 <Step>
 
-Set `browserslist`. The StyleX compiler passes it to lightningcss as the target.
-With the default list, lightningcss replaces `light-dark()` with a polyfill that
-only works in a production bundle, so the color tokens stop working in dev. The
-list below is Baseline 2024, the same browser versions as `cssTarget` above.
+Set `browserslist` to the same browsers as `cssTarget`. With the default list,
+the compiler rewrites `light-dark()` into a polyfill that fails in dev.
 
 ```json title="package.json"
 {
@@ -216,10 +178,9 @@ list below is Baseline 2024, the same browser versions as `cssTarget` above.
 
 <Step>
 
-Point `@/*` at `src/` in both `tsconfig.json` and `tsconfig.app.json`. Vite and
-TypeScript read `tsconfig.app.json`. The shadcn CLI reads only the root file to
-decide where a component goes, and without the alias there it writes into a
-folder literally named `@`. If you copy by hand, nothing reads the root entry.
+Point `@/*` at `src/` in both `tsconfig.json` and `tsconfig.app.json`. Vite reads
+the app file. The shadcn CLI reads only the root file, and without the alias it
+writes components into a folder named `@`.
 
 ```json title="tsconfig.json"
 {
@@ -237,18 +198,16 @@ folder literally named `@`. If you copy by hand, nothing reads the root entry.
 }
 ```
 
-In `tsconfig.node.json`, which type-checks `vite.config.ts`, set
-`"module": "esnext"` and `"moduleResolution": "bundler"`. Under the template's
-`nodenext`, TypeScript reads the StyleX plugin's default export as a namespace,
-and `tsc -b` fails with "This expression is not callable".
+In `tsconfig.node.json`, set `"module": "esnext"` and
+`"moduleResolution": "bundler"`. With the template's `nodenext`, `tsc -b` fails
+on the StyleX plugin with "This expression is not callable".
 
 </Step>
 
 <Step>
 
-Delete the template's `src/index.css` and its import. It sets `--border` and
-`color-scheme` on `:root` outside any layer, which overrides arene's values.
-Then import both stylesheets at the top of your entry file, `theme.css` first.
+Delete the template's `src/index.css` and its import, because it overrides the
+theme. Import both stylesheets at the top of your entry file, `theme.css` first.
 
 ```tsx title="main.tsx"
 import "./styles/theme.css"
@@ -259,8 +218,7 @@ import "./styles/interop.css"
 
 <Step>
 
-Add your first component. The CLI also adds the arene components and helpers
-it imports, and installs its npm dependencies.
+Add your first component. The CLI also adds what it imports.
 
 ```bash
 npx shadcn@latest add @arene/button
@@ -268,15 +226,13 @@ npx shadcn@latest add @arene/button
 
 Without the CLI, follow the **Manual** tab on the component's page.
 
-Then render it and check that it is styled. A missing compiler alias throws.
-An alias pointing at the wrong existing file leaves an undefined hashed `var()`
-in the CSS. Add the [lint and build checks](/docs/styling#lint-and-build-checks)
-to catch these mistakes in your project.
+Render it and check that it is styled, since a passing build doesn't prove that.
+The [lint and build checks](/docs/styling#lint-and-build-checks) catch the
+usual setup mistakes.
 
 :::note
-The first `vite` start after installing can show an "Invalid empty selector"
-overlay from the StyleX plugin. Reload the page once. The production build is
-not affected.
+The first `vite` start can show an "Invalid empty selector" overlay. Reload the
+page once.
 :::
 
 </Step>
@@ -285,9 +241,8 @@ not affected.
 
 ## Existing components.json
 
-If the project already has a `components.json`, the setup item would ask to
-overwrite it. Add the registry to your existing file instead, then add the
-theme and the compiler:
+The setup item would overwrite your `components.json`. Add the registry to it
+instead, then add the theme and the compiler:
 
 ```bash
 npx shadcn@latest registry add @arene=https://www.arene.style/r/{name}.json
@@ -303,64 +258,43 @@ npm install -D @stylexjs/unplugin
 
 Then make the edits under [Setup](#setup), from the Vite config on.
 
-Set `"rsc": true` in `components.json`. With `false`, the CLI strips
-`"use client"` from about half the files it writes, and `--diff` reports changes
-that aren't there. Vite ignores the directive. Leave `tailwind.cssVariables` at
-its default, `true`.
+Set `"rsc": true` in `components.json`, or the CLI strips `"use client"` from
+some files and `--diff` reports changes that aren't there. Leave
+`tailwind.cssVariables` at `true`.
 
 :::warn
-Don't add arene to a project that uses shadcn/ui components. Both write
-`button.tsx`, `input.tsx`, `dialog.tsx`, `label.tsx`, `field.tsx` and more into
-the same `ui` alias, so arene's files overwrite shadcn/ui's. Both also define
-`--background`, `--foreground`, `--border`, `--card`, `--muted`, `--primary`,
-`--ring`, `--font-sans` and `--font-mono` on `:root`. This path is for a
-`components.json` that pulls from other registries.
+Don't mix arene with shadcn/ui components. Both write files such as
+`button.tsx` to the same folder and define the same CSS variables, so one
+overwrites the other.
 :::
 
 ## Updating
 
-Nothing updates a component after you add it. To see what changed upstream, run
-`add` with `--diff` and the file's path. Without a path, the CLI shows only the
-first five files.
+Your copies never update on their own. To see what changed upstream, pass
+`--diff` and the file's path. Without a path, the CLI shows only five files.
 
 ```bash
 npx shadcn@latest add @arene/button --diff src/components/ui/button.tsx
 ```
 
-To get new theme modules such as `widths.ts` and `visibility.ts`, add the theme
-without `--overwrite` and decline replacement of files you have edited:
+| To                       | Run                                      |
+| ------------------------ | ---------------------------------------- |
+| Replace a component      | `add @arene/<name> --overwrite`          |
+| Get new theme modules    | `add @arene/theme`, decline edited files |
+| Replace every theme file | `add @arene/theme --overwrite`           |
 
-```bash
-npx shadcn@latest add @arene/theme
-```
-
-For new entries in existing files, such as `states.ts` or `tokens.stylex.ts`,
-compare the upstream source in [Setup](#setup) and merge the missing entries
-into your local files before using the updated component. Declining replacement
-keeps the old file, so it does not add those entries.
-
-Or copy the missing modules from [Setup](#setup). Adding a component does not
-bring new theme modules because theme imports are skipped as dependencies.
-
-`--overwrite` rewrites the component, along with the arene components and
-helpers it pulls in. It never writes the theme files, so it keeps your edits to
-`tokens.stylex.ts`. To get theme updates, re-run the setup item or add the theme
-with `--overwrite`. Both replace your edits to the token files.
-
-```bash
-npx shadcn@latest add @arene/theme --overwrite
-```
+Updating a component never writes the theme files, so your token edits are safe.
+When it needs a key your `states.ts` or `tokens.stylex.ts` lacks, copy that key
+from [Setup](#setup). `--overwrite` on the theme discards your edits.
 
 ## Writing UI
 
-Read [Styling](/docs/styling) for overrides, tokens and checks, and
-[Layout](/docs/layout) for composing a page. [Theming](/docs/theming) explains
-changing tokens, scoping a theme and dark mode.
+Next, read [Styling](/docs/styling), [Layout](/docs/layout) and
+[Theming](/docs/theming).
 
 ### Field state
 
-`Field` shares its state with its layout parts through `field-state.ts`. The CLI
-adds the file with any component that imports it. If you copy by hand, copy it
-from here when a component's manual steps name it.
+`field-state.ts` shares a field's state with its layout parts. The CLI adds it
+when needed. Copy it from here when a component's manual steps name it.
 
 <ComponentSource file="src/lib/field-state.ts" title="lib/field-state.ts" />

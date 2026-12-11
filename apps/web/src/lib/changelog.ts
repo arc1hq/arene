@@ -33,28 +33,13 @@ export const releases: Release[] = [
     title: "Accessibility and surfaces",
     summary: "Every component page passes axe at WCAG 2.2 AA in both schemes.",
     changes: [
-      {
-        kind: "breaking",
-        text: "Components read new tokens and shared states",
-        migration:
-          "Run `npx shadcn@latest add @arene/theme --overwrite`, then re-apply your token edits.",
-        doc: "installation",
-      },
-      {
-        kind: "breaking",
-        text: "Style maps start with `base` instead of `root`, and some keys are renamed",
-        migration: "`npx shadcn@latest add <name> --diff` shows each rename.",
-      },
-      {
-        kind: "breaking",
-        text: "Props or markup changed in Data Table, Image Zoom, Toast, Files and Toggle Group",
-        migration: "Each component's page has the current API.",
-      },
-      {
-        kind: "added",
-        text: "Link, Native Select, Aspect Ratio, Autocomplete and Attachment Dropzone",
-      },
-      { kind: "added", text: "Button `loading` and Dialog `size`", doc: "components/button" },
+      { kind: "added", text: "Link", doc: "components/link" },
+      { kind: "added", text: "Native Select", doc: "components/native-select" },
+      { kind: "added", text: "Aspect Ratio", doc: "components/aspect-ratio" },
+      { kind: "added", text: "Autocomplete", doc: "components/autocomplete" },
+      { kind: "added", text: "Attachment Dropzone", doc: "components/attachment" },
+      { kind: "added", text: "Button `loading`", doc: "components/button" },
+      { kind: "added", text: "Dialog `size`", doc: "components/dialog" },
       { kind: "added", text: "Themeable `radius`", doc: "theming" },
       {
         kind: "changed",

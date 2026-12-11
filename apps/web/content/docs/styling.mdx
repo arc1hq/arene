@@ -5,44 +5,43 @@ group: Guides
 order: 1
 ---
 
-Write your app's styles with `stylex.create()`. Use arene's tokens for design
-values and pass styles to components through `xstyle`.
+Write styles with `stylex.create()`, read design values from arene's tokens, and
+pass styles to components through `xstyle`.
 
 ## Override props
 
-`xstyle` takes StyleX styles. Each component merges it last, so your declarations
-win over its own. It can take an array of styles, including conditional entries.
+| Prop        | Takes                     | Use it for                                     |
+| ----------- | ------------------------- | ---------------------------------------------- |
+| `xstyle`    | StyleX styles or an array | Anything that must beat the component's style. |
+| `className` | A plain CSS class         | A hook for your own stylesheet.                |
+| `style`     | Inline CSS                | Values known only at runtime.                  |
 
-`className` is a hook for plain CSS. Components concatenate it without resolving
-conflicts. Use `xstyle` when a declaration must override the component's style.
-
-`style` is ordinary inline CSS. Use it for values you only know at runtime,
-such as a measured width. Keep design values in compiled styles.
+Components merge `xstyle` last, so it always wins. `className` is appended
+without resolving conflicts, so don't rely on it to override.
 
 ## Tokens
 
-Import tokens from `theme/tokens.stylex.ts`. The groups have different jobs:
+Import tokens from `theme/tokens.stylex.ts`.
 
-| Group      | Use                                                                           |
-| ---------- | ----------------------------------------------------------------------------- |
-| `color`    | Semantic colors and control materials, with light and dark values.            |
-| `interop`  | Flat custom properties for CSS, including the reset's border and ring colors. |
-| `space`    | Gaps, padding and control dimensions.                                         |
-| `width`    | Named content widths.                                                         |
-| `radius`   | Corner radii.                                                                 |
-| `shadow`   | Focus rings, control shadows and raised surfaces.                             |
-| `font`     | Sans and mono font stacks.                                                    |
-| `text`     | Font sizes.                                                                   |
-| `leading`  | The line height paired with each font size.                                   |
-| `tracking` | Letter spacing.                                                               |
-| `duration` | Transition durations.                                                         |
-| `ease`     | Transition timing functions.                                                  |
-| `layer`    | Stacking levels for raised, overlay, sticky and popup elements.               |
+| Group      | Holds                                                             |
+| ---------- | ----------------------------------------------------------------- |
+| `color`    | Semantic colors, each with a light and a dark value.              |
+| `interop`  | The same colors as plain custom properties, for hand-written CSS. |
+| `space`    | Gaps, padding and control dimensions.                             |
+| `line`     | The hairline border width.                                        |
+| `width`    | Named content widths.                                             |
+| `radius`   | Corner radii.                                                     |
+| `shadow`   | Focus rings, control shadows and raised surfaces.                 |
+| `font`     | Sans and mono font stacks.                                        |
+| `text`     | Font sizes.                                                       |
+| `leading`  | The line height for each font size.                               |
+| `tracking` | Letter spacing.                                                   |
+| `duration` | Transition durations.                                             |
+| `ease`     | Transition timing functions.                                      |
+| `layer`    | Stacking levels for raised, overlay, sticky and popup elements.   |
 
-Always write `fontSize` and `lineHeight` together. `text.sm` is only a size.
-Without `leading.sm`, it inherits the ancestor's line height and changes the
-spacing of the type scale. The leading tokens are unitless ratios, so their
-line boxes scale with the font size.
+Always set `lineHeight` with `fontSize`. Without it, the text inherits its
+parent's line height.
 
 ```ts
 import * as stylex from "@stylexjs/stylex"
@@ -55,124 +54,122 @@ const styles = stylex.create({
 
 ## Keep entries whole
 
-A shared style replaces a whole entry or carries shared behaviour. Do not turn
-each CSS property into a named style and assemble a component from those names.
-A reader should see what an entry does without following a list of fragments.
-
-This fragments a caption into utilities:
+Write one entry per element, with every property it needs. Don't split an
+element into one-property utilities.
 
 ```ts
+// Avoid
 const styles = stylex.create({
   small: { fontSize: text.sm, lineHeight: leading.sm },
   muted: { color: color.mutedForeground },
-  narrow: { maxWidth: width.sm },
 })
 
-const sx = stylex.props(styles.small, styles.muted, styles.narrow)
-```
-
-Keep the caption together instead:
-
-```ts
+// Prefer
 const styles = stylex.create({
   caption: {
     fontSize: text.sm,
     lineHeight: leading.sm,
     color: color.mutedForeground,
-    maxWidth: width.sm,
   },
 })
-
-const sx = stylex.props(styles.caption)
 ```
 
-Both versions use `text`, `leading`, `color` and `width` from
-`theme/tokens.stylex.ts`. Repeating a token in two cohesive entries is fine.
-Extract a style when the entries have the same job, or when they share behaviour
-such as a focus ring. StyleX deduplicates atomic declarations in the output;
-you do not need a utility for each declaration to reduce CSS.
+Repeating a token in two entries costs nothing, because StyleX emits each
+declaration once. Extract a shared style only for shared behaviour, such as a
+focus ring.
 
 ## Merge once per element
 
-Pass every style for an element to one `stylex.props()` call. Later styles win
-for properties they define, including all conditions on that property.
-Concatenating the classes from two calls leaves competing atomic declarations
-in the element's class list. Stylesheet order then decides which wins.
+Pass every style for an element to one `stylex.props()` call. Two calls produce
+competing classes, and stylesheet order picks the winner.
 
-```ts
+```tsx
 const sx = stylex.props(styles.caption, selected && styles.selected)
+
+<p {...sx} />
+<p {...sx} className={clsx(sx.className, "my-hook")} />
 ```
 
-Spread the complete result onto your element. It can include `style` as well
-as `className`, because dynamic StyleX styles use inline variables. If you add
-a plain CSS hook, combine it with `sx.className` and keep `sx.style`. A separate
-`className` attribute beside the spread overwrites the spread's class.
+Spread the whole result, because dynamic styles put variables in `style`. To add
+a class, combine it with `sx.className`. A separate `className` attribute
+replaces the spread's class.
 
 ## Reuse exported styles
 
-Components export style maps for use on other elements. `buttonStyles` has
-`base`, `variants` and `sizes`; `textStyles` has `sizes`, `tones` and `weights`.
-On your own element, merge the exported styles in that element's
-`stylex.props()` call. A style map supplies appearance, not keyboard behaviour
-or semantics.
+Components export their styles, such as `buttonStyles` and `textStyles`. Merge
+them into your element's `stylex.props()` call. They bring the appearance but
+not the keyboard behaviour or semantics.
 
 <ComponentPreview name="button-as-link" />
 
-On a arene component, pass a style through `xstyle` so the receiving component
-merges it correctly. This applies one whole tone entry:
+On an arene component, pass the style through `xstyle` instead:
 
 ```tsx
-import { Stack } from "@ui/base/stack"
-import { textStyles } from "@ui/base/text"
-
-;<Stack xstyle={textStyles.tones.muted}>Updated today</Stack>
+<Stack xstyle={textStyles.tones.muted}>Updated today</Stack>
 ```
 
 ## Breakpoints
 
-Import `breakpoints` from `theme/breakpoints.stylex.ts`. A media query is a key
-inside a property's value. Write `default` alongside the breakpoint so the
-property has a value on both sides. The scale is `sm` at 40rem, `md` at 48rem,
-`lg` at 64rem and `xl` at 80rem, with `maxSm` through `maxXl` for below each one.
+Import `breakpoints` from `theme/breakpoints.stylex.ts`. In StyleX, a media
+query is a key inside the property's value. Always include `default`.
 
-The [Layout guide](/docs/layout#responsive-direction) shows this on a Stack.
+```ts
+flexDirection: { default: "column", [breakpoints.md]: "row" },
+```
+
+| Key  | Matches       | Below-key |
+| ---- | ------------- | --------- |
+| `sm` | width ≥ 40rem | `maxSm`   |
+| `md` | width ≥ 48rem | `maxMd`   |
+| `lg` | width ≥ 64rem | `maxLg`   |
+| `xl` | width ≥ 80rem | `maxXl`   |
+
+[Responsive direction](/docs/layout#responsive-direction) shows this on a Stack.
 
 ## Shared states
 
-Import `states` from `theme/states.ts` for shared behaviour and materials.
-It includes focus and invalid rings, disabled dimming, row highlights, popup
-surfaces, field surfaces, keys and wells. It also provides `srOnly`, popup
-positioning and transition states. `transparent` sets opacity to zero;
-`popupTransparent` also scales down. `popupSlide` maps popup sides to slide
-styles. `instant` sets the transition duration to zero.
+`states` in `theme/states.ts` holds the styles that many components repeat.
 
-Merge a state only when it applies. `states.disabled` changes appearance and
-pointer events; it does not set the native `disabled` attribute. On Base UI
-parts, use their state callbacks. The `stateStyles` helper from
-`lib/state-styles.ts` returns both callbacks, preserving the inline variables
-from `stylex.props()`.
+| Kind     | Keys                                                                         |
+| -------- | ---------------------------------------------------------------------------- |
+| Focus    | `focusRing`, `focusWithinRing`, `rowFocusRing`, `ring`                       |
+| Invalid  | `invalidRing`                                                                |
+| Disabled | `disabled`, `disabledFocusable`                                              |
+| Fields   | `fieldSurface`, `fieldFocused`, `fieldFocusedInset`, `fieldReadOnly`         |
+| Choices  | `choice`, `choiceHover`, `choiceChecked`                                     |
+| Surfaces | `popupSurface`, `keySurface`, `key`, `well`, `wellSm`, `wellItem`, `wellKey` |
+| Items    | `popupItem`, `itemHighlight`, `itemHighlightDestructive`, `iconTile`         |
+| Motion   | `transparent`, `popupTransparent`, `popupExit`, `instant`                    |
+| Other    | `srOnly`, `positioner`, `trayFooter`                                         |
 
-For your own control, merge its entry before `states.focusRing` so the shared
-state owns the border color and focus shadow, including their focus conditions.
-It reads `--arene-border-color` for the resting border. Set that variable in
-the control entry instead of a flat `borderColor`, which would replace the
-focus condition if merged after the state. These two entries do not compete
-for properties, so reversing them currently gives the same result.
+`popupSlide` maps a popup's side to its enter offset, and `status` holds the
+info, success, warning, tip and destructive tints.
+
+Merge a state only when it applies. `states.disabled` dims and blocks the
+pointer, but it doesn't set the `disabled` attribute.
+
+On a Base UI part, `stateStyles` from `lib/state-styles.ts` turns one list of
+styles into the part's `className` and `style` callbacks.
+
+For your own control, set the resting border through `--arene-border-color`
+rather than `borderColor`. `states.focusRing` reads that variable, and a flat
+`borderColor` would replace its focus color.
 
 <ComponentPreview name="styling-control" />
 
 ### Ancestor state
 
-For state your component knows, merge a conditional style. For an ancestor's
-state, use `stylex.when.ancestor()` with a marker. Declare your own marker in a
-`.stylex.ts` file, which is required for the compiler to recognize it:
+To style a child by its ancestor's state, use `stylex.when.ancestor()` with a
+marker. Declare the marker in a `.stylex.ts` file, because the compiler only
+finds markers there.
 
 ```ts title="theme/markers.stylex.ts"
+import * as stylex from "@stylexjs/stylex"
+
 export const card = stylex.defineMarker()
 ```
 
-Import `stylex` from `@stylexjs/stylex` in that file. Add the marker to the
-ancestor's `stylex.props()` call, then use it in the child's property value:
+Add `card` to the ancestor's `stylex.props()` call, then read it in the child:
 
 ```ts
 color: {
@@ -181,53 +178,63 @@ color: {
 },
 ```
 
-Use context when children need an ancestor's data, such as orientation, rather
-than a CSS state. Keep selectors for DOM you do not render in plain CSS.
+For data such as orientation, use React context instead.
 
 ## Focus, motion and color schemes
 
-Keep keyboard focus visible. Reuse `states.focusRing` or `states.rowFocusRing`
-when you style a control. Do not remove the outline without a replacement.
+Keep focus visible. Reuse `states.focusRing` or `states.rowFocusRing`, and never
+remove an outline without a replacement.
 
-Name the properties you transition. For motion, put
-`"@media (prefers-reduced-motion: reduce)": "0s"` inside `transitionDuration`.
-The control example above does this for color changes. Progress indicators
-that must communicate activity can keep an opacity pulse under reduced motion.
+Name each property you transition, and set its duration to `0s` under reduced
+motion:
 
-Color tokens already use `light-dark()`. Read the same token in either scheme;
-you do not need a dark selector. See [Theming](/docs/theming#dark-mode) for the
-scheme switch and local themes.
+```ts
+transitionDuration: {
+  default: duration.color,
+  "@media (prefers-reduced-motion: reduce)": "0s",
+},
+```
+
+Color tokens switch with the color scheme on their own. See
+[Dark mode](/docs/theming#dark-mode) for the switch.
 
 ## Lint and build checks
 
-Add these checks to your app alongside the compiler so mistakes in your own
-styles fail before release. Adding a component does not install them.
+These checks catch style mistakes before release. Adding a component doesn't
+install them.
 
 ### Lint styles
 
-Oxlint's JavaScript plugins require Node 22.18 or newer.
+The lint item installs oxlint and the StyleX ESLint plugin, and writes
+`scripts/stylex-lint.mjs` and `.oxlintrc.json`. Oxlint's JavaScript plugins need
+Node 22.18 or newer.
 
-`npx shadcn@latest add @arene/lint` sets up this step. It writes the lint plugin
-to `scripts/stylex-lint.mjs` and an `.oxlintrc.json` that loads it with the
-StyleX rules from the config below, and installs oxlint and the StyleX ESLint
-plugin. If your project already has an `.oxlintrc.json`, decline the overwrite
-and merge the `jsPlugins` and `rules` from the config below instead.
+```bash
+npx shadcn@latest add @arene/lint
+```
 
-To set it up by hand, install oxlint and the StyleX ESLint plugin.
+If you already have an `.oxlintrc.json`, decline the overwrite and merge the
+`jsPlugins` and `rules` below into it.
+
+To set it up by hand, install the packages:
 
 ```bash
 npm install -D oxlint @stylexjs/eslint-plugin
 ```
 
-Copy the lint plugin to `scripts/stylex-lint.mjs` at your project root. It
-rejects a `fontSize` without `lineHeight` in the same StyleX style object.
+Copy the plugin to `scripts/stylex-lint.mjs`. It rejects a `fontSize` without a
+`lineHeight`.
 
 <ComponentSource file="scripts/stylex-lint.mjs" title="scripts/stylex-lint.mjs" />
 
-Copy this config to the root, or merge its `jsPlugins` and `rules` into your
-existing oxlint config. These are the rules arene runs: `valid-styles` checks
-style values, `no-unused` checks unused styles, `valid-shorthands` rejects
-unsupported shorthands, and `enforce-extension` checks token module filenames.
+Copy the config to your project root.
+
+| Rule                | Checks                             |
+| ------------------- | ---------------------------------- |
+| `valid-styles`      | Style values.                      |
+| `no-unused`         | Styles that nothing reads.         |
+| `valid-shorthands`  | Shorthands StyleX doesn't support. |
+| `enforce-extension` | Token module filenames.            |
 
 <ComponentSource file=".oxlintrc.json" title=".oxlintrc.json" />
 
@@ -237,26 +244,23 @@ npx oxlint
 
 ### Check compiled tokens
 
-Copy this Vite plugin to `plugins/stylex-token-check.ts` at your project root.
-It checks all emitted CSS together and rejects hashed StyleX variables without
-a definition. It runs at build time, not in dev, and does not check arbitrary
-custom properties or whether a token has the intended value.
+A compiler alias that points at the wrong file leaves an undefined `var()` in
+the CSS, and the page renders unstyled. This Vite plugin fails the production
+build when that happens. Copy it to `plugins/stylex-token-check.ts`.
 
 <ComponentSource
   file="apps/web/plugins/stylex-token-check.ts"
   title="plugins/stylex-token-check.ts"
 />
 
-Add it after your StyleX and React plugins in `vite.config.ts`:
+Add it after the StyleX and React plugins:
 
-```ts
+```ts title="vite.config.ts"
 import { stylexTokenCheck } from "./plugins/stylex-token-check"
 
 // In defineConfig:
 plugins: [stylex({ /* Keep the options from Installation. */ }), react(), stylexTokenCheck()],
 ```
 
-A missing compiler alias throws during compilation. An alias pointing at the
-wrong existing file can instead leave an undefined hashed `var()` in the CSS.
-This check catches that second case. Keep the alias and browser targets from
-[Installation](/docs/installation#setup), then run your production build.
+It runs only in the build, and it doesn't check whether a token has the value
+you meant.

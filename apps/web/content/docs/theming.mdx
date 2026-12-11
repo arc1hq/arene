@@ -5,56 +5,48 @@ group: Guides
 order: 3
 ---
 
-Your project has its own copy of the theme files, added by
-[Installation](/docs/installation). Most values live in
-`theme/tokens.stylex.ts`, and every component reads them from there.
+Every component reads its values from your copy of `theme/tokens.stylex.ts`.
+Edit that file to change the theme.
 
 ## Edit tokens
 
-Colors are CSS variables, defined with `stylex.defineVars()`. Write each one as a
-`light-dark()` pair with the light value first. When you change `primary`, check
-that `primaryForeground` is still readable on it in both schemes.
+| Group                           | Defined with   | Override per element |
+| ------------------------------- | -------------- | -------------------- |
+| `color`, `radius`, `line`       | `defineVars`   | Yes                  |
+| `space`, `text`, and the others | `defineConsts` | No                   |
 
-`radius` is a set of variables too. Inner corners are calculated from the outer
-radius, so they change when it does.
+Write each color as a `light-dark()` pair, light value first. When you change
+`primary`, check that `primaryForeground` is still readable on it in both
+schemes.
 
-`space`, `width`, `text` and `duration` are constants, defined with
-`stylex.defineConsts()`. The compiler copies their values into each style, so
-the only way to change them is to edit the file. If you change a `text` size,
-change its `leading` ratio as well.
+Inner corners are calculated from `radius`, so they follow it. If you change a
+`text` size, change its `leading` too.
 
-The `interop` group exposes some colors as plain custom properties, such as
-`--border`, for the CSS in `theme.css`. Each one points at a color token, so it
-follows your edits. The font stacks are in `styles/theme.css`.
+The font stacks are in `styles/theme.css`.
 
 ## Theme part of a page
 
-`stylex.createTheme()` overrides some variables for one element and everything
-inside it. Pass the result to `stylex.props()` on a wrapper element. Variables
-you leave out keep their default values. `xstyle` does not accept a theme, so
-the wrapper has to be a plain element.
+`stylex.createTheme()` overrides variables for one element and its children.
+Pass the result to `stylex.props()` on a plain wrapper element, since `xstyle`
+doesn't take a theme. Variables you leave out keep their defaults.
 
 <ComponentPreview name="theming-scope" />
 
-The same works for `radius`. The second copy below sets smaller `md`, `lg` and
-`xl` values, and the selected tab's corner shrinks with them.
+The same works for `radius`. Here the second copy has smaller corners.
 
 <ComponentPreview name="theming-radius" />
 
-Popups render in a portal at the end of `<body>`, outside the wrapper, so they
-keep the default theme. To theme them as well, apply the theme to `<body>`, or
-pass a `container` to the `Portal` in your copy of the component.
+Popups render at the end of `<body>`, outside the wrapper, so they keep the
+default theme. To include them, apply the theme to `<body>` or pass a
+`container` to the component's `Portal`.
 
 ## Dark mode
 
-Every color token is a `light-dark()` pair, and `theme.css` sets
-`color-scheme: light dark` on `:root`. With no extra code, the page follows the
-OS setting.
+The page follows the OS setting with no extra code.
 
-To let people choose, add a `light` or `dark` class to `<html>`. Each class sets
-`color-scheme`, so every token switches with it. Add the class before the page
-paints, or it shows the OS theme for a moment first. This script does that with
-the saved choice:
+To let people choose, add a `light` or `dark` class to `<html>`. Add it before
+the page paints, or the OS theme flashes first. This script applies the saved
+choice:
 
 ```html title="index.html"
 <script>
@@ -68,26 +60,28 @@ the saved choice:
 ```
 
 :::note
-The script and your theme switcher have to use the same `localStorage` key. If
-they don't, the script never finds the saved theme.
+The script and your theme switcher must use the same `localStorage` key.
 :::
 
-`light-dark()` only takes colors. Any other value that changes with the theme,
-such as a transform, needs two rules. A `.dark` rule covers the chosen theme,
-and the same rule inside
-`@media (prefers-color-scheme: dark) { :root:not(.light) … }` covers the OS
-setting.
+`light-dark()` only takes colors. Any other value that changes with the theme
+needs two rules:
 
-## Update without losing edits
+```css
+.dark .logo {
+  filter: invert(1);
+}
 
-`add` updates a component and the arene helpers it imports. It never touches the
-theme files. If a newer component uses a theme key or module you don't have,
-copy it into your files. `states.ts` gains keys this way as components change.
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .logo {
+    filter: invert(1);
+  }
+}
+```
 
-`add @arene/theme --overwrite` replaces every theme file and discards your
-edits, so read the diff first. [Updating](/docs/installation#updating) has the
-commands.
+## Updating
 
-The default tokens are also published at
-`https://www.arene.style/r/tokens.json` in the Design Tokens Community Group
-format, for design tools. That file does not include your edits.
+Adding or updating a component never touches the theme files.
+[Updating](/docs/installation#updating) covers new theme keys and modules.
+
+The default tokens are also at `https://www.arene.style/r/tokens.json`, in the
+Design Tokens Community Group format.
