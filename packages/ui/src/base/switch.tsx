@@ -11,6 +11,7 @@ import { states } from "@ui/theme/states"
 import { color, duration, ease, radius, shadow, space } from "@ui/theme/tokens.stylex"
 
 const switchTrackBg = `light-dark(${color.input}, color-mix(in oklab, ${color.input} 80%, transparent))`
+const switchTrackHoverBg = `light-dark(color-mix(in oklab, ${color.input}, ${color.foreground} 8%), ${color.input})`
 const switchThumbCheckedBg = `light-dark(${color.background}, ${color.primaryForeground})`
 
 const styles = stylex.create({
@@ -22,7 +23,7 @@ const styles = stylex.create({
     borderRadius: radius.full,
     borderWidth: 1,
     borderStyle: "solid",
-    "--arene-border-color": color.choiceEdge,
+    "--arene-border-color": color.transparent,
     backgroundColor: switchTrackBg,
     backgroundOrigin: "border-box",
     transitionProperty: "background-color, border-color, box-shadow",
@@ -33,6 +34,12 @@ const styles = stylex.create({
       position: "absolute",
       insetInline: `calc(-1 * ${space.s3})`,
       insetBlock: `calc(-1 * ${space.s2})`,
+    },
+  },
+  hover: {
+    backgroundColor: {
+      default: switchTrackBg,
+      "@media (hover: hover)": { default: switchTrackBg, ":hover": switchTrackHoverBg },
     },
   },
   checked: {
@@ -78,7 +85,7 @@ const sizes = stylex.create({
 const switchStyles = {
   base: styles.root,
   sizes,
-  hover: states.choiceHover,
+  hover: styles.hover,
   checked: styles.checked,
   disabled: states.disabled,
   invalid: states.invalidRing,
@@ -105,7 +112,7 @@ function Switch({ size = "default", xstyle, style, className, ...props }: Switch
       {...stateStyles(
         (state) => [
           styles.root,
-          !state.readOnly && states.choiceHover,
+          !state.readOnly && styles.hover,
           states.focusRing,
           sizes[size],
           isInvalid(props["aria-invalid"], state, fieldState) && states.invalidRing,

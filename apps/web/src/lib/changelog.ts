@@ -28,6 +28,19 @@ export const changeKinds: { value: ChangeKind; label: string }[] = [
 
 export const releases: Release[] = [
   {
+    id: "2026-12-13",
+    date: "2026-12-13",
+    title: "Borderless switch",
+    summary: "The unchecked switch drops its outline.",
+    changes: [
+      {
+        kind: "changed",
+        text: "The unchecked switch has no edge, and `switchStyles.hover` darkens the track instead",
+        doc: "components/switch",
+      },
+    ],
+  },
+  {
     id: "2026-12-10",
     date: "2026-12-10",
     title: "Accessibility and surfaces",

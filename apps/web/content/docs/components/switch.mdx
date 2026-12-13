@@ -165,9 +165,9 @@ The style maps behind the component. Spread them onto any element.
 
 | Key            | What it is                                         |
 | -------------- | -------------------------------------------------- |
-| `base`         | The track: shape, edge, fill, hit area             |
+| `base`         | The track: shape, fill, hit area                   |
 | `sizes`        | The `sm` and `default` track sizes, keyed by name  |
-| `hover`        | The unchecked edge one step darker under a pointer |
+| `hover`        | The unchecked fill one step darker under a pointer |
 | `checked`      | The primary fill, with the edge matching it        |
 | `disabled`     | The dimmed, non-interactive state                  |
 | `invalid`      | The destructive border and ring                    |
@@ -180,8 +180,8 @@ without adding a size.
 
 `base` carries no focus ring. The ring, `disabled` and `invalid` all come from
 `states` in `theme/states.ts`, and the ring reads a resting border colour from
-`--arene-border-color`. The unchecked track sets it to `color.choiceEdge`, the
-3:1 edge the checkbox and radio use, and `checked` sets it to the fill.
+`--arene-border-color`. The unchecked track sets it to transparent, so the
+track reads as one fill, and `checked` sets it to the fill.
 
 ### Data attributes
 
