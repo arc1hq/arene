@@ -38,7 +38,7 @@ export const changelogFeedPath = "/changelog.xml"
 
 export type NavItem = {
   label: string
-  to?: "/docs" | "/changelog"
+  to?: "/docs" | "/changelog" | "/studio"
   splat?: string
   activePrefix: string
 }
@@ -46,6 +46,7 @@ export type NavItem = {
 export const navItems: NavItem[] = [
   { label: "Docs", to: "/docs", activePrefix: "/docs" },
   { label: "Changelog", to: "/changelog", activePrefix: "/changelog" },
+  { label: "Theme toggle", to: "/studio", activePrefix: "/studio" },
 ]
 
 export function activeNavItem(pathname: string) {

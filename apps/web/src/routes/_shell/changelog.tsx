@@ -6,13 +6,13 @@ import {
   color,
   duration,
   ease,
-  font,
   leading,
   radius,
   shadow,
   space,
   text,
 } from "@ui/theme/tokens.stylex"
+import { InlineCode } from "@/components/inline-code"
 import { changelogFeedPath, siteConfig } from "@/config/site"
 import {
   changeKinds,
@@ -133,7 +133,6 @@ const styles = stylex.create({
     fontSize: text.sm,
     lineHeight: leading.sm,
   },
-  code: { fontFamily: font.mono },
   migration: {
     marginBlockStart: space.s1,
     color: color.mutedForeground,
@@ -244,7 +243,7 @@ function ReleaseEntry({ release, eager }: { release: Release; eager: boolean }) 
                         <ChangeText change={change} />
                         {change.kind === "breaking" && (
                           <p {...stylex.props(styles.migration)}>
-                            <InlineCode text={change.migration} />
+                            <Markup text={change.migration} />
                           </p>
                         )}
                       </li>
@@ -260,23 +259,24 @@ function ReleaseEntry({ release, eager }: { release: Release; eager: boolean }) 
   )
 }
 
-function InlineCode({ text }: { text: string }) {
-  return text.split("`").map((part, index) =>
-    index % 2 === 1 ? (
-      <code key={index} {...stylex.props(styles.code)}>
-        {part}
-      </code>
-    ) : (
-      part
-    ),
-  )
+function Markup({ text }: { text: string }) {
+  return text
+    .split("`")
+    .map((part, index) => (index % 2 === 1 ? <InlineCode key={index}>{part}</InlineCode> : part))
 }
 
 function ChangeText({ change }: { change: Change }) {
-  if (!change.doc) return <InlineCode text={change.text} />
+  if (change.page) {
+    return (
+      <Link to={change.page} {...stylex.props(styles.link)}>
+        <Markup text={change.text} />
+      </Link>
+    )
+  }
+  if (!change.doc) return <Markup text={change.text} />
   return (
     <Link to="/docs/$" params={{ _splat: change.doc }} {...stylex.props(styles.link)}>
-      <InlineCode text={change.text} />
+      <Markup text={change.text} />
     </Link>
   )
 }

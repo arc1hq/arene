@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as ShellRouteRouteImport } from './routes/_shell/route'
 import { Route as ShellChangelogRouteImport } from './routes/_shell/changelog'
+import { Route as ShellStudioRouteImport } from './routes/_shell/studio'
 import { Route as ShellDocsIndexRouteImport } from './routes/_shell/docs/index'
 import { Route as ShellDocsSplatRouteImport } from './routes/_shell/docs/$'
 
@@ -35,6 +36,11 @@ const ShellChangelogRoute = ShellChangelogRouteImport.update({
   path: '/changelog',
   getParentRoute: () => ShellRouteRoute,
 } as any)
+const ShellStudioRoute = ShellStudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
 const ShellDocsIndexRoute = ShellDocsIndexRouteImport.update({
   id: '/docs/',
   path: '/docs/',
@@ -50,6 +56,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/changelog': typeof ShellChangelogRoute
+  '/studio': typeof ShellStudioRoute
   '/docs/$': typeof ShellDocsSplatRoute
   '/docs/': typeof ShellDocsIndexRoute
 }
@@ -57,6 +64,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/changelog': typeof ShellChangelogRoute
+  '/studio': typeof ShellStudioRoute
   '/docs/$': typeof ShellDocsSplatRoute
   '/docs': typeof ShellDocsIndexRoute
 }
@@ -66,20 +74,22 @@ export interface FileRoutesById {
   '/_shell': typeof ShellRouteRouteWithChildren
   '/404': typeof R404Route
   '/_shell/changelog': typeof ShellChangelogRoute
+  '/_shell/studio': typeof ShellStudioRoute
   '/_shell/docs/$': typeof ShellDocsSplatRoute
   '/_shell/docs/': typeof ShellDocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/404' | '/changelog' | '/docs/$' | '/docs/'
+  fullPaths: '/' | '/404' | '/changelog' | '/studio' | '/docs/$' | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/changelog' | '/docs/$' | '/docs'
+  to: '/' | '/404' | '/changelog' | '/studio' | '/docs/$' | '/docs'
   id:
     | '__root__'
     | '/'
     | '/_shell'
     | '/404'
     | '/_shell/changelog'
+    | '/_shell/studio'
     | '/_shell/docs/$'
     | '/_shell/docs/'
   fileRoutesById: FileRoutesById
@@ -120,6 +130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellChangelogRouteImport
       parentRoute: typeof ShellRouteRoute
     }
+    '/_shell/studio': {
+      id: '/_shell/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof ShellStudioRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
     '/_shell/docs/': {
       id: '/_shell/docs/'
       path: '/docs'
@@ -139,12 +156,14 @@ declare module '@tanstack/react-router' {
 
 interface ShellRouteRouteChildren {
   ShellChangelogRoute: typeof ShellChangelogRoute
+  ShellStudioRoute: typeof ShellStudioRoute
   ShellDocsSplatRoute: typeof ShellDocsSplatRoute
   ShellDocsIndexRoute: typeof ShellDocsIndexRoute
 }
 
 const ShellRouteRouteChildren: ShellRouteRouteChildren = {
   ShellChangelogRoute: ShellChangelogRoute,
+  ShellStudioRoute: ShellStudioRoute,
   ShellDocsSplatRoute: ShellDocsSplatRoute,
   ShellDocsIndexRoute: ShellDocsIndexRoute,
 }

@@ -9,6 +9,7 @@ const outDir = process.argv[2] ?? "public/changelog"
 const port = 9333
 
 const shots = JSON.parse(process.argv[3] ?? "null") ?? [
+  { name: "2026-12-15", path: "/studio", width: 1440 },
   { name: "2026-11-11", path: "/docs/components/message-scroller", stage: 0, inset: 6 },
   { name: "2026-11-10", path: "/docs/components/data-table", stage: 0, inset: 6 },
   { name: "2026-11-09", path: "/docs/components/button", width: 1440 },

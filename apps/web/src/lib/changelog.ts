@@ -1,6 +1,6 @@
 export type ChangeKind = "breaking" | "added" | "changed" | "fixed"
 
-type ChangeBase = { text: string; doc?: string }
+type ChangeBase = { text: string; doc?: string; page?: "/studio" }
 
 export type Change =
   | (ChangeBase & { kind: Exclude<ChangeKind, "breaking"> })
@@ -28,15 +28,26 @@ export const changeKinds: { value: ChangeKind; label: string }[] = [
 
 export const releases: Release[] = [
   {
-    id: "2026-12-13",
-    date: "2026-12-13",
-    title: "Borderless switch",
-    summary: "The unchecked switch drops its outline.",
+    id: "2026-12-15",
+    date: "2026-12-15",
+    title: "Theme toggle studio",
+    summary:
+      "Design the switch between light and dark as a view transition, then copy the code that runs it.",
+    shot: {
+      alt: "The theme toggle studio, with a preview card beside its effect, origin, duration and easing controls",
+      width: 2880,
+      height: 1800,
+    },
     changes: [
       {
-        kind: "changed",
-        text: "The unchecked switch has no edge, and `switchStyles.hover` darkens the track instead",
-        doc: "components/switch",
+        kind: "added",
+        text: "Theme toggle studio: seven effects, each with its own options",
+        page: "/studio",
+      },
+      { kind: "added", text: "A custom easing curve with undo and redo" },
+      {
+        kind: "added",
+        text: "Typed `toggleTheme` and CSS to copy, highlighted as you change them",
       },
     ],
   },

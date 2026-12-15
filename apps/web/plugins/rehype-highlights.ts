@@ -1,5 +1,4 @@
-import { codeToTokens, isSupportedLanguage } from "@pierre/highlights"
-import { githubDarkDefault, githubLightDefault } from "@pierre/highlights/themes"
+import { isSupportedLanguage } from "@pierre/highlights"
 import { splitTokens, tokensToHast } from "@shikijs/core"
 import type { CodeToHastOptions } from "@shikijs/core"
 import {
@@ -9,6 +8,7 @@ import {
 import type { Element, ElementContentMap, Root } from "hast"
 import { toHtml } from "hast-util-to-html"
 import { visit } from "unist-util-visit"
+import { tokenize as tokenizeCode, type Tokens } from "../src/lib/highlight-code"
 
 type MdxJsxFlowElement = ElementContentMap["mdxJsxFlowElement"]
 type MdxJsxAttribute = Extract<MdxJsxFlowElement["attributes"][number], { type: "mdxJsxAttribute" }>
@@ -17,27 +17,6 @@ type AttributeExpression = Exclude<MdxJsxAttribute["value"], string | null | und
 type Program = NonNullable<NonNullable<AttributeExpression["data"]>["estree"]>
 
 const defaults = rehypeCodeDefaultOptions()
-const themes = { light: githubLightDefault, dark: githubDarkDefault }
-
-type Tokens = ReturnType<typeof codeToTokens>["tokens"]
-
-function mergeWhitespace(tokens: Tokens): Tokens {
-  return tokens.map((line) => {
-    const merged: Tokens[number] = []
-    let carry = ""
-    let carryOffset = 0
-    line.forEach((token, index) => {
-      if (/^\s+$/.test(token.content) && line[index + 1]) {
-        if (!carry) carryOffset = token.offset
-        carry += token.content
-        return
-      }
-      merged.push(carry ? { ...token, offset: carryOffset, content: carry + token.content } : token)
-      carry = ""
-    })
-    return merged
-  })
-}
 
 function sameStyle(a: Tokens[number][number], b: Tokens[number][number]) {
   return a.fontStyle === b.fontStyle && JSON.stringify(a.htmlStyle) === JSON.stringify(b.htmlStyle)
@@ -88,8 +67,7 @@ function unwrapWhitespace(root: Root) {
 
 function tokenize(source: string, language: string) {
   const lang = isSupportedLanguage(language) ? language : "plaintext"
-  const result = codeToTokens(source, { lang, themes, defaultColor: false })
-  result.tokens = mergeWhitespace(result.tokens)
+  const result = tokenizeCode(source, lang)
   result.themeName = "github-light-default github-dark-default"
   if (SHELL_LANGS.includes(language)) {
     result.tokens = splitTokens(mergeWords(result.tokens), whitespaceBoundaries(source))

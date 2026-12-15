@@ -24,7 +24,8 @@ function content(release: Release, absolute: (pathname: string) => string) {
     if (changes.length === 0) return []
     const items = changes.map((change) => {
       const text = inline(change.text)
-      const linked = change.doc ? `<a href="${absolute(`/docs/${change.doc}`)}">${text}</a>` : text
+      const href = change.doc ? `/docs/${change.doc}` : change.page
+      const linked = href ? `<a href="${absolute(href)}">${text}</a>` : text
       const migration = change.kind === "breaking" ? `<p>${inline(change.migration)}</p>` : ""
       return `<li>${linked}${migration}</li>`
     })

@@ -2,6 +2,7 @@
 @import "@arene/ui/interop.css";
 @import "@arene/ui/mdx.css";
 @import "./typeset.css";
+@import "../lib/theme-effects/transition.css";
 
 :root {
   --header-height: 3.5rem;
