@@ -5,6 +5,7 @@ import { color, duration, ease, layer, radius, shadow, space } from "./tokens.st
 const invalidBorder = `light-dark(${color.destructive}, color-mix(in oklab, ${color.destructive} 75%, transparent))`
 const inputBg = `light-dark(transparent, color-mix(in oklab, ${color.input} 30%, transparent))`
 const fieldEdge = "light-dark(oklch(0 0 0 / 10%), oklch(1 0 0 / 8%))"
+const keyBottom = "light-dark(oklch(0 0 0 / 1.6%), transparent)"
 const readOnlyBg = `light-dark(${color.muted}, ${color.transparent})`
 
 export const states = stylex.create({
@@ -93,7 +94,7 @@ export const states = stylex.create({
   key: {
     "--arene-border-color": color.keyEdge,
     backgroundColor: color.keyBg,
-    backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, transparent)`,
+    backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, ${keyBottom})`,
     backgroundOrigin: "border-box",
     "--arene-key-surface": shadow.key,
   },

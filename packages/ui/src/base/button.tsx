@@ -15,6 +15,7 @@ import {
   ease,
   layer,
   leading,
+  line,
   radius,
   shadow,
   space,
@@ -27,7 +28,9 @@ const buttonDestructiveForeground = "oklch(0.985 0 0)"
 const buttonDestructiveEdge = "oklch(0 0 0 / 20%)"
 const buttonDestructiveSheen = "oklch(1 0 0 / 20%)"
 const buttonReflection = "oklch(1 0 0 / 10%)"
-const keyHoverBg = "light-dark(oklch(0.96 0 0), oklch(0.3 0 0))"
+const keyHoverBg = "light-dark(oklch(0.982 0 0), oklch(0.317 0 0))"
+const groupShadow =
+  "inset var(--arene-button-inset, 0 1px 0) var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent)"
 
 type ButtonGroupOrientation = "horizontal" | "vertical"
 
@@ -107,6 +110,7 @@ const variantStyles = stylex.create({
   },
   outline: {
     backgroundColor: { default: color.keyBg, ":hover": keyHoverBg },
+    "--arene-button-inset": `0 0 0 ${line.hairline}`,
     "--arene-button-highlight": color.keyHighlight,
     "--arene-button-drop": color.keyDrop,
     color: color.foreground,
@@ -222,9 +226,8 @@ const group = stylex.create({
     position: "relative",
     zIndex: { default: null, ":focus-visible": layer.raised },
     boxShadow: {
-      default:
-        "inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent)",
-      ":focus-visible": `inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent), ${shadow.ring}`,
+      default: groupShadow,
+      ":focus-visible": `${groupShadow}, ${shadow.ring}`,
     },
     borderStartStartRadius: {
       default: 0,
@@ -248,9 +251,8 @@ const group = stylex.create({
     position: "relative",
     zIndex: { default: null, ":focus-visible": layer.raised },
     boxShadow: {
-      default:
-        "inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent)",
-      ":focus-visible": `inset 0 1px 0 var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent), ${shadow.ring}`,
+      default: groupShadow,
+      ":focus-visible": `${groupShadow}, ${shadow.ring}`,
     },
     borderStartStartRadius: {
       default: 0,

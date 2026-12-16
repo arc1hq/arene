@@ -33,10 +33,10 @@ export const color = stylex.defineVars({
   buttonDestructiveHighlight: "oklch(1 0 0 / 16%)",
   buttonDrop: "light-dark(oklch(0 0 0 / 20%), oklch(0 0 0 / 50%))",
   secondaryHoverBg: "light-dark(oklch(0.94 0 0), oklch(0.3 0 0))",
-  keyBg: "light-dark(oklch(0.98 0 0), oklch(0.27 0 0))",
-  keyTop: "light-dark(oklch(1 0 0), oklch(1 0 0 / 5%))",
-  keyEdge: "light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 36%))",
-  keyHighlight: "light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 7%))",
+  keyBg: "light-dark(oklch(1 0 0), oklch(0.285 0 0))",
+  keyTop: "light-dark(transparent, oklch(1 0 0 / 3%))",
+  keyEdge: "oklch(0 0 0 / 16%)",
+  keyHighlight: "light-dark(oklch(1 0 0 / 80%), oklch(1 0 0 / 16%))",
   keyDrop: "light-dark(oklch(0 0 0 / 4%), oklch(0 0 0 / 30%))",
 
   tray: "light-dark(oklch(0.985 0 0), oklch(0.17 0 0))",
@@ -138,7 +138,7 @@ export const shadow = stylex.defineConsts({
 
   buttonPrimary: `inset 0 1px 0 ${color.buttonPrimaryHighlight}, 0 1px 2px ${color.buttonDrop}`,
   buttonDestructive: `inset 0 1px 0 ${color.buttonDestructiveHighlight}, 0 1px 2px ${color.buttonDrop}`,
-  key: `inset 0 1px 0 ${color.keyHighlight}, 0 1px 1px ${color.keyDrop}`,
+  key: `inset 0 0 0 ${line.hairline} ${color.keyHighlight}, 0 1px 2px -0.5px light-dark(oklch(0 0 0 / 12%), transparent), 0 1px 2px 0.5px light-dark(transparent, oklch(0 0 0 / 40%))`,
 
   popup: `inset 0 0 0 ${line.hairline} ${color.raisedHighlight}, 0 0 0 ${line.hairline} ${color.popupRing}, 0 1px 2px -0.5px ${color.popupShadowNear}, 0 4px 12px -2px ${color.popupShadowFar}`,
   popupLifted: `inset 0 0 0 ${line.hairline} ${color.raisedHighlight}, 0 0 0 ${line.hairline} ${color.popupRing}, 0 2px 4px -1px ${color.popupShadowNear}, 0 16px 40px -8px ${color.popupShadowFar}`,

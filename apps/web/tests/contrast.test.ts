@@ -14,7 +14,7 @@ const sets = [
   {
     minimum: 4.5,
     pairs: [
-      ...on("foreground", ["background", "card"]),
+      ...on("foreground", ["background", "card", "keyBg"]),
       ["popoverForeground", "popover"],
       ...on("mutedForeground", [...surfaces, "muted", "tray", "sidebar"]),
       ["primaryForeground", "primary"],
