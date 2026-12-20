@@ -49,6 +49,11 @@ export const releases: Release[] = [
         kind: "added",
         text: "Typed `toggleTheme` and CSS to copy, highlighted as you change them",
       },
+      {
+        kind: "fixed",
+        text: "With Reverse on, switching back to dark no longer hides the light page behind black",
+        page: "/studio",
+      },
     ],
   },
   {

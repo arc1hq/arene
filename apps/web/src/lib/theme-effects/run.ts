@@ -35,24 +35,27 @@ export function runThemeTransition(
   const transition = document.startViewTransition(apply)
   running = transition
   pending = dark
+  const animations: Animation[] = []
 
   transition.ready
     .then(() => {
       for (const layer of ["new", "old"] as const) {
         const frames = played[layer]
         if (!frames) continue
-        root.animate(frames, {
+        const animation = root.animate(frames, {
           duration: timing.duration,
           easing: timing.easing,
           direction: backwards ? "reverse" : "normal",
           fill: "both",
           pseudoElement: `::view-transition-${layer}(root)`,
         })
+        animations.push(animation)
       }
     })
     .catch(() => {})
 
   void transition.finished.finally(() => {
+    for (const animation of animations) animation.cancel()
     if (running !== transition) return
     running = undefined
     pending = undefined
