@@ -199,9 +199,7 @@
 .mdx-steps {
   counter-reset: mdx-step;
   margin-block: 1.75rem;
-  margin-inline-start: 0.75rem;
-  padding-inline-start: 2rem;
-  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 2.75rem;
 }
 
 .mdx-step {
@@ -222,21 +220,28 @@
   content: counter(mdx-step);
   position: absolute;
   top: 0;
-  left: calc(-2rem - 0.75rem);
+  inset-inline-start: -2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 9999px;
-  border: 1px solid var(--border);
-  background-color: var(--card);
-  box-shadow: 0 0 0 4px var(--background);
+  border: 1px solid transparent;
+  background-color: var(--muted);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   line-height: 1;
   color: var(--foreground);
+}
+
+.mdx-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 1.5rem 0;
+  inset-inline-start: calc(-2rem - 0.5px);
+  border-inline-start: 1px solid var(--border);
 }
 
 @keyframes mdx-folder-open {
