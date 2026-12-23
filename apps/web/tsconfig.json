@@ -12,8 +12,7 @@
   "include": [
     "src",
     "plugins",
-    "e2e",
-    "playwright.config.ts",
+    "scripts/serve.ts",
     "source.config.ts",
     "vite.config.ts",
     "www",

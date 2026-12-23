@@ -20,7 +20,6 @@
 - The count rolls up from zero on a first visit and from the cached count when a newer one arrives. A cached count shows still, so reloads don't replay the roll. An inline script right after the label writes it over the prerendered word before the first paint, because React reads the cache only after hydration and every reload flashed Star first. The label span carries `suppressHydrationWarning` for that, and a layout effect hands the slot to the rolling count in the same frame.
 - It is the header's one primary button, with one glyph, the GitHub mark, which fades to a star on hover. As a ghost its padding showed only on hover, so the mark and count looked loosely spaced at rest; as an outline button it competed with the search field.
 - The count is moved down 1px and its end padding is 1px short. Geist's digits sit high in their line box and carry a side bearing, so centring the boxes left the ink 1.4px above the mark's. The offset is a whole pixel because browsers snap text to one, and 1.5px landed as 2px. Check it by the ink, not by the element's box.
-- `e2e/site.spec.ts` stubs the API. A rate-limited response logs a console error, which would fail every hydration test.
 
 ## Search
 
