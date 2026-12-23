@@ -1,7 +1,7 @@
 # arene
 
 <a href="https://www.arene.style">
-  <img src=".github/banner.gif" width="1000" alt="The arene mascot rolls over plain browser controls and turns them into arene components, first in light and then in dark, while three cursors look on" />
+  <img src=".github/banner.svg" width="1000" alt="The arene mascot, a hexagon with two eyes, rolls over plain browser controls and turns them into arene components, then rolls back and turns everything dark, while three cursors comment" />
 </a>
 
 An opinionated React design system built on [Base UI](https://base-ui.com) and [StyleX](https://stylexjs.com).
