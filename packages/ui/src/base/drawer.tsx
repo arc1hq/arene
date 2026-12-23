@@ -102,7 +102,7 @@ const styles = stylex.create({
       content: "''",
       position: "absolute",
       pointerEvents: "none",
-      backgroundColor: `var(--arene-drawer-bleed, ${color.popover})`,
+      backgroundColor: `var(--arene-drawer-bleed, ${color.surfaceContainerHigh})`,
     },
   },
 

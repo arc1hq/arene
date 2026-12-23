@@ -5,6 +5,7 @@ import { formatReleaseDate } from "../src/lib/changelog"
 import { toConsumerSource } from "./consumer-source"
 import { clear, walk, type Attribute, type Node } from "./mdx-tree"
 import { recordEmbed } from "./embedded-sources"
+import { defaultPlaygroundCode, PLAYGROUND_LIB, PLAYGROUNDS_DIR } from "./playground-source"
 import {
   buildRegistry,
   componentSourcePath,
@@ -265,6 +266,7 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
   return async (tree: Node, file: File) => {
     const jobs: Promise<void>[] = []
     const demoImports = new Map<string, string>()
+    const playgroundImports = new Map<string, { component: string; definition: string }>()
     const installs: { node: Node; parent?: Node }[] = []
 
     walk(tree, (node, parent) => {
@@ -298,6 +300,42 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
         return
       }
 
+      if (node.name === "ComponentPlayground") {
+        const name = attr(node, "name")
+        if (!name) throw new Error("<ComponentPlayground> needs a `name` attribute")
+
+        if (importDemos) {
+          const index = playgroundImports.size
+          const locals = playgroundImports.get(name) ?? {
+            component: `Playground${index}`,
+            definition: `PlaygroundControls${index}`,
+          }
+          playgroundImports.set(name, locals)
+          node.attributes = [
+            ...(node.attributes ?? []),
+            identifierAttribute("component", locals.component),
+            identifierAttribute("definition", locals.definition),
+          ]
+        }
+
+        const directory = path.resolve(file.cwd, PLAYGROUNDS_DIR)
+        for (const target of [
+          path.join(directory, `${name}.tsx`),
+          path.join(directory, `${name}.controls.ts`),
+          path.resolve(file.cwd, PLAYGROUND_LIB),
+        ]) {
+          file.data._compiler?.addDependency(target)
+          if (file.path) recordEmbed(path.resolve(file.cwd, file.path), target)
+        }
+
+        jobs.push(
+          defaultPlaygroundCode(file.cwd, name).then((value) => {
+            node.children = [...(node.children ?? []), { type: "code", lang: "tsx", value }]
+          }),
+        )
+        return
+      }
+
       if (node.name === "ComponentPreview") {
         const name = attr(node, "name")
         if (!name) throw new Error("<ComponentPreview> needs a `name` attribute")
@@ -325,16 +363,25 @@ export function remarkRegistrySource({ importDemos = true }: Options = {}) {
     }
     for (const { node, parent } of installs) adoptHeading(node, parent)
 
-    if (demoImports.size > 0) {
-      const demos = path.resolve(file.cwd, ROOTS.demo.dir)
-      const page = file.path && path.dirname(path.resolve(file.cwd, file.path))
-      const imports = [...demoImports].map(([name, local]) => {
-        const target = path.join(demos, `${name}${ROOTS.demo.suffix}`)
-        const relative = page ? path.relative(page, target) : target
-        return importDefault(local, page && !relative.startsWith(".") ? `./${relative}` : relative)
-      })
-      tree.children = [...imports, ...(tree.children ?? [])]
+    const page = file.path && path.dirname(path.resolve(file.cwd, file.path))
+    const importFrom = (local: string, dir: string, source: string) => {
+      const target = path.join(path.resolve(file.cwd, dir), source)
+      const relative = page ? path.relative(page, target) : target
+      return importDefault(local, page && !relative.startsWith(".") ? `./${relative}` : relative)
     }
+    tree.children = [
+      ...[...demoImports].map(([name, local]) =>
+        importFrom(local, ROOTS.demo.dir, `${name}${ROOTS.demo.suffix}`),
+      ),
+      ...(playgroundImports.size > 0
+        ? [importFrom("ComponentPlayground", "src/components", "component-playground.tsx")]
+        : []),
+      ...[...playgroundImports].flatMap(([name, locals]) => [
+        importFrom(locals.component, PLAYGROUNDS_DIR, `${name}.tsx`),
+        importFrom(locals.definition, PLAYGROUNDS_DIR, `${name}.controls.ts`),
+      ]),
+      ...(tree.children ?? []),
+    ]
 
     walk(tree, (node) => {
       if (node.type !== "code" || !node.value || !REWRITTEN_LANGS.has(node.lang ?? "")) return

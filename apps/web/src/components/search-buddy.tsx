@@ -71,7 +71,7 @@ const styles = stylex.create({
     touchAction: "manipulation",
   },
   sclera: {
-    fill: color.background,
+    fill: color.surface,
   },
 })
 

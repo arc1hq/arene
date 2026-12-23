@@ -9,6 +9,8 @@
       "entry": [
         "src/routes/**/*.tsx",
         "src/registry/demos/*.tsx",
+        "src/components/component-playground.tsx",
+        "src/registry/playgrounds/*.{ts,tsx}",
         "plugins/*.ts",
         "tests/*.test.ts",
         "e2e/*.ts"

@@ -1,6 +1,7 @@
 import path from "node:path"
 import type { EnvironmentModuleNode, Plugin } from "vite"
 import { docsEmbedding } from "./embedded-sources"
+import { PLAYGROUND_LIB } from "./playground-source"
 import { TOOLING_SOURCES } from "./remark-registry-source"
 
 const WATCHED = [
@@ -8,8 +9,10 @@ const WATCHED = [
   "../../packages/ui/src/lib",
   "../../packages/ui/src/theme",
   "src/registry/demos",
+  "src/registry/playgrounds",
 ]
 const WATCHED_FILES = [
+  PLAYGROUND_LIB,
   "../../packages/ui/theme.css",
   "../../packages/ui/interop.css",
   ...Object.values(TOOLING_SOURCES),

@@ -12,7 +12,7 @@ import { color, duration, ease, radius, shadow, space } from "@ui/theme/tokens.s
 
 const switchTrackBg = `light-dark(${color.input}, color-mix(in oklab, ${color.input} 80%, transparent))`
 const switchTrackHoverBg = `light-dark(color-mix(in oklab, ${color.input}, ${color.foreground} 8%), ${color.input})`
-const switchThumbCheckedBg = `light-dark(${color.background}, ${color.primaryForeground})`
+const switchThumbCheckedBg = `light-dark(${color.surface}, ${color.primaryForeground})`
 
 const styles = stylex.create({
   root: {

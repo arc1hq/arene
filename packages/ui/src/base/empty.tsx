@@ -20,7 +20,7 @@ const styles = stylex.create({
     rowGap: space.s6,
     padding: { default: space.s6, [breakpoints.md]: space.s12 },
     borderRadius: radius.xl,
-    backgroundColor: color.tray,
+    backgroundColor: color.surfaceContainerLow,
     color: color.foreground,
     textAlign: "center",
     textWrap: "balance",

@@ -11,3 +11,6 @@
 - `CommandDialog` opens and closes with no transition on the panel or the overlay. A palette is opened from the keyboard to type into straight away, and the dialog's fade and scale read as lag.
 - `CommandInput` sets `aria-expanded`: Base UI leaves it off an inline Autocomplete, and a `combobox` without it is invalid ARIA. The list is always shown, so it is always `true`.
 - `CommandSeparator` is `role="none"` with no `aria-orientation`. A `listbox` may own only options and groups, and the groups already carry the boundary in their labels.
+- `CommandEmpty` stays mounted between the input and the list, so the tray's gap would count twice around it. While empty it pulls back by one inset.
+- The root sets `--arene-tray-panel-bg` to `surfaceContainerHigh`, over the `surfaceContainer` that `trayPanel` defaults to, because the palette floats and each floating level is lighter in dark mode.
+- The dialog's rim is its own element after the children, because the tray fills the popup and covers an inset shadow, and `xstyle` does not type pseudo-elements. Without it the dark palette had no edge against the dimmed page.

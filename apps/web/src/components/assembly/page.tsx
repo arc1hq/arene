@@ -22,7 +22,7 @@ const styles = stylex.create({
     height: "100%",
     paddingInline: space.s6,
     overflow: "hidden",
-    backgroundColor: color.background,
+    backgroundColor: color.surface,
     color: color.foreground,
     fontSize: text.base,
     lineHeight: leading.base,

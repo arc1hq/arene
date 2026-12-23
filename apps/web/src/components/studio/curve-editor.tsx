@@ -35,7 +35,7 @@ const styles = stylex.create({
   arm: { stroke: color.mutedForeground },
   curve: { stroke: color.foreground },
   end: { fill: color.foreground },
-  handle: { fill: color.card, stroke: color.foreground },
+  handle: { fill: color.surfaceContainer, stroke: color.foreground },
   active: { fill: color.foreground },
   fields: {
     display: "grid",

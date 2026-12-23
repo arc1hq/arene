@@ -46,8 +46,23 @@
     font-family: var(--font-sans);
   }
 
+  :where(
+    button,
+    select,
+    summary,
+    [role="button"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"],
+    [role="tab"],
+    [role^="menuitem"],
+    [role="option"]
+  ) {
+    cursor: var(--arene-cursor, default);
+  }
+
   body {
-    background-color: var(--background);
+    background-color: var(--surface);
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

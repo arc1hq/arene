@@ -11,7 +11,7 @@ import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
 import { color, space } from "@ui/theme/tokens.stylex"
 
-const pressedBg = "light-dark(oklch(0.93 0 0), oklch(0.3 0 0))"
+const pressedBg = "light-dark(oklch(0.93 0 0), oklch(0.34 0 0))"
 const outlineEdge = `light-dark(${color.border}, ${color.input})`
 const outlineHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.input} 50%, transparent))`
 
@@ -108,7 +108,7 @@ function Toggle<Value extends string = string>({
           state.pressed && !group?.onWell && styles.pressed,
           state.pressed &&
             group?.onWell && [states.key, states.keySurface, styles.pressedKey, states.wellKey],
-          isInvalid(props["aria-invalid"]) && states.invalidRing,
+          isInvalid(props["aria-invalid"]) && [states.invalidRing, buttonStyles.groupInvalid],
           state.disabled && states.disabled,
           joined && buttonStyles.group[joined.orientation],
           xstyle,

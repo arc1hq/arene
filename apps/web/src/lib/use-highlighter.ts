@@ -10,13 +10,18 @@ export async function loadHighlighter() {
 }
 
 export function useHighlighter() {
-  const [highlight, setHighlight] = useState(() => loaded)
+  const [highlight, setHighlight] = useState<Highlight | null | undefined>(() => loaded)
   useEffect(() => {
-    if (highlight) return
+    if (highlight !== undefined) return
     let live = true
-    void loadHighlighter().then((loader) => {
-      if (live) setHighlight(() => loader)
-    })
+    void loadHighlighter().then(
+      (loader) => {
+        if (live) setHighlight(() => loader)
+      },
+      () => {
+        if (live) setHighlight(null)
+      },
+    )
     return () => {
       live = false
     }

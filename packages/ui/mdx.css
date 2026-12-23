@@ -311,7 +311,7 @@
   padding: 0;
   border: 1px solid var(--ring);
   border-radius: 0.5rem;
-  background-color: var(--background);
+  background-color: var(--surface);
   color: var(--foreground);
   box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent);
   outline: 2px solid transparent;
@@ -375,7 +375,7 @@
 }
 
 [data-rmiz-modal-overlay="visible"] {
-  background-color: var(--background);
+  background-color: var(--surface);
 }
 
 [data-rmiz-modal-overlay="hidden"] {

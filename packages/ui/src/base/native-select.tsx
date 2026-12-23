@@ -36,7 +36,6 @@ const styles = stylex.create({
     fontSize: { default: text.base, [breakpoints.md]: text.sm },
     lineHeight: { default: leading.base, [breakpoints.md]: leading.sm },
     color: color.foreground,
-    cursor: "default",
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,

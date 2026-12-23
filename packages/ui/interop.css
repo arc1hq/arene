@@ -176,7 +176,8 @@
 
 [data-variant="outline"][aria-haspopup][aria-expanded="true"],
 [data-variant="ghost"][aria-haspopup][aria-expanded="true"],
-[data-variant="secondary"][aria-haspopup][aria-expanded="true"] {
+[data-variant="secondary"][aria-haspopup][aria-expanded="true"],
+[data-variant="destructive"][aria-haspopup][aria-expanded="true"] {
   background-color: var(--arene-menu-open-bg);
   color: var(--arene-menu-open-fg);
 }
@@ -188,6 +189,11 @@
 
 [data-sidebar="menu-action"][aria-expanded="true"] {
   opacity: 1;
+}
+
+[data-slot="input-otp-slot"]::selection {
+  background-color: transparent;
+  color: currentcolor;
 }
 
 :where([data-slot="combobox-clear"] ~ [data-slot="combobox-trigger"]) {
@@ -291,7 +297,8 @@
     [data-slot="select-separator"],
     [data-slot="sidebar-separator"],
     [data-slot="toolbar-separator"],
-    [data-slot="field-separator-line"]
+    [data-slot="field-separator-line"],
+    [data-slot="input-otp-separator-dash"]
   ) {
     forced-color-adjust: none;
     background-color: CanvasText;

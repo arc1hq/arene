@@ -14,11 +14,11 @@ import { InputGroup, InputGroupButton } from "@ui/base/input-group"
 import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
-import { space } from "@ui/theme/tokens.stylex"
+import { color, space } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   root: { display: "flex", flexDirection: "column", gap: space.s2 },
-  group: { flexWrap: "nowrap", paddingInline: space.s1 },
+  group: { color: color.foreground, flexWrap: "nowrap", paddingInline: space.s1 },
   input: { textAlign: "center", fontVariantNumeric: "tabular-nums" },
   undim: { opacity: 1 },
   scrubArea: {

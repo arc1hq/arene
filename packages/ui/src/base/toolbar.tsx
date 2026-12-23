@@ -23,6 +23,7 @@ const styles = stylex.create({
   vertical: { flexDirection: "column", alignItems: "stretch" },
   group: { display: "flex", alignItems: "center", gap: space.s1 },
   separator: { marginInline: space.s1, marginBlock: space.s1 },
+  separatorHorizontal: { width: "auto" },
   ghostOnWell: {
     backgroundColor: { default: null, ":hover": color.itemHighlightBg },
     "--arene-menu-open-bg": color.itemHighlightBg,
@@ -183,6 +184,7 @@ function ToolbarSeparator({ xstyle, className, style, ...props }: ToolbarSeparat
           separatorStyles.base,
           separatorStyles.orientations[state.orientation],
           styles.separator,
+          state.orientation === "horizontal" && styles.separatorHorizontal,
           xstyle,
         ],
         { className, style },

@@ -71,7 +71,7 @@ const styles = stylex.create({
     borderStyle: "solid",
     "--arene-border-color": color.transparent,
     borderColor: "var(--arene-border-color)",
-    backgroundColor: color.card,
+    backgroundColor: color.surfaceContainer,
     "--arene-field-card-surface": shadow.raised,
     boxShadow: "var(--arene-field-card-surface)",
     transitionProperty: "color, background-color, border-color, box-shadow",
@@ -116,7 +116,7 @@ const styles = stylex.create({
     width: "fit-content",
     marginInline: "auto",
     paddingInline: space.s2,
-    backgroundColor: color.background,
+    backgroundColor: color.surface,
     color: color.mutedForeground,
   },
   error: {

@@ -102,14 +102,6 @@ const styles = stylex.create({
     lineHeight: leading.code,
     "--code-pad-x": space.s4,
   },
-  rootTray: {
-    "--arene-code-block-radius": radius.xl,
-    "--arene-code-block-inset": space.s1,
-    borderRadius: "var(--arene-code-block-radius)",
-    padding: "var(--arene-code-block-inset)",
-    backgroundColor: color.tray,
-  },
-
   header: {
     display: "flex",
     height: space.s9,
@@ -133,21 +125,6 @@ const styles = stylex.create({
   actions: { display: "flex", alignItems: "center", gap: space.s0_5 },
 
   panel: { position: "relative", overflow: "clip", color: color.foreground },
-  panelRaised: {
-    borderRadius: `max(0px, calc(var(--arene-code-block-radius, ${radius.xl}) - var(--arene-code-block-inset, ${space.s1})))`,
-    backgroundColor: color.card,
-    boxShadow: shadow.raisedOuter,
-    "::after": {
-      content: "''",
-      position: "absolute",
-      inset: 0,
-      zIndex: layer.overlay,
-      borderRadius: "inherit",
-      boxShadow: shadow.rim,
-      pointerEvents: "none",
-    },
-  },
-
   floatingAnchor: { position: "sticky", top: 0, zIndex: layer.overlay, height: 0 },
 
   floatingActions: {
@@ -157,7 +134,7 @@ const styles = stylex.create({
     zIndex: layer.overlay,
     padding: space.s0_5,
     borderRadius: radius.lg,
-    backgroundColor: color.card,
+    backgroundColor: color.surfaceContainer,
     boxShadow: shadow.raised,
     color: color.mutedForeground,
     transitionProperty: "opacity",
@@ -179,7 +156,7 @@ const styles = stylex.create({
     alignItems: "center",
     paddingInlineStart: space.s6,
     paddingInlineEnd: space.s2_5,
-    backgroundImage: `linear-gradient(to right, transparent, ${color.card} ${space.s4})`,
+    backgroundImage: `linear-gradient(to right, transparent, ${color.surfaceContainer} ${space.s4})`,
     color: color.mutedForeground,
   },
   inlineActionsWrap: {
@@ -218,7 +195,7 @@ const styles = stylex.create({
     height: space.s4,
     borderRadius: radius.sm,
     backgroundColor: color.foreground,
-    color: color.background,
+    color: color.surface,
   },
   prefixBadgeWrap: { marginBlockStart: `calc((${codeLeading} * 1em - ${space.s4}) / 2)` },
   prefixGlyph: { width: space.s3, height: space.s3 },
@@ -288,14 +265,6 @@ const styles = stylex.create({
     },
   },
   copyGlyphHidden: { transform: "scale(0.5)", opacity: 0 },
-
-  tabsRoot: {
-    "--arene-code-block-radius": radius.xl,
-    "--arene-code-block-inset": space.s1,
-    borderRadius: "var(--arene-code-block-radius)",
-    padding: "var(--arene-code-block-inset)",
-    backgroundColor: color.tray,
-  },
 })
 
 type CodeBlockRootProps = useRender.ComponentProps<"figure"> &
@@ -343,7 +312,7 @@ function CodeBlockRoot({
   }
   const { overflows, scrolls } = useOverflows(viewportRef)
 
-  const sx = stylex.props(styles.root, frame === "tray" && styles.rootTray, codeBlockMarker, xstyle)
+  const sx = stylex.props(styles.root, frame === "tray" && states.tray, codeBlockMarker, xstyle)
 
   const element = useRender({
     defaultTagName: "figure",
@@ -508,7 +477,7 @@ function CodeBlockPanel({
   const [focused, setFocused] = useState(false)
   const sx = stylex.props(
     styles.panel,
-    frame !== "flush" && styles.panelRaised,
+    frame !== "flush" && [states.trayPanel, states.trayPanelRim],
     focused && states.fieldFocusedInset,
     xstyle,
   )
@@ -884,7 +853,7 @@ function CodeBlockTabs({
   ...props
 }: CodeBlockTabsProps) {
   const [value, onValueChange] = useTabGroup(defaultValue, groupId, persist)
-  const sx = stylex.props(styles.tabsRoot, xstyle)
+  const sx = stylex.props(states.tray, xstyle)
 
   const element = useRender({
     defaultTagName: "div",

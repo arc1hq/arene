@@ -6,7 +6,7 @@ import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft"
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check"
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown"
-import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
+import { FilesIcon } from "@phosphor-icons/react/dist/csr/Files"
 import type { IconProps } from "@phosphor-icons/react"
 import { Button, buttonStyles } from "@ui/base/button"
 import { ButtonGroup, ButtonGroupSeparator } from "@ui/base/button-group"
@@ -86,7 +86,7 @@ function CopyPage({ markdownPath }: { markdownPath: string }) {
   return (
     <ButtonGroup aria-label="Page">
       <Button variant="outline" size="sm" iconPosition="start" onClick={copy}>
-        {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+        {copied ? <CheckIcon aria-hidden="true" /> : <FilesIcon aria-hidden="true" />}
         Copy page
       </Button>
       <ButtonGroupSeparator />

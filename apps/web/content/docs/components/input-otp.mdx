@@ -4,7 +4,7 @@ description: Accepts a one-time password one character per slot, with paste and 
 group: Components
 ---
 
-<ComponentPreview name="input-otp-demo" />
+<ComponentPlayground name="input-otp" />
 
 ## Installation
 
@@ -17,7 +17,7 @@ group: Components
 Install the packages it imports:
 
 ```bash
-npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
+npm install @base-ui/react @stylexjs/stylex clsx
 ```
 
 </Step>
@@ -27,8 +27,8 @@ npm install @base-ui/react @stylexjs/stylex clsx @phosphor-icons/react
 Set up the token layer and the StyleX compiler, if you have not already. See
 [Installation](/docs/installation), and paste `states.ts` from the same page. A
 slot's field surface, its focus ring and its invalid ring come from it, and so does the dim a
-disabled field takes. The field also needs `interop.css`, which sizes the
-separator's glyph.
+disabled field takes. The field also needs `interop.css`, which sizes a
+separator's icon and hides the selection block on a focused character.
 
 Paste `field-state.ts` and `state-styles.ts` from the same installation page.
 
@@ -97,8 +97,8 @@ count.
 
 ## Separator
 
-Put `InputOTPSeparator` between two groups. It renders a dash; pass a child to
-use a different glyph.
+Put `InputOTPSeparator` between two groups. It renders a short dash; pass a
+child to use a different glyph.
 
 <ComponentPreview name="input-otp-separator" />
 
@@ -117,8 +117,8 @@ Use the `mask` prop to obscure the code on a shared screen.
 
 ## Size
 
-`size="sm"` makes each slot 28px square with a smaller radius and the compact
-type size. A `readOnly` OTP keeps its slots focusable and gives them the muted
+A slot is 36px square. `size="sm"` makes it 28px square with the small type
+size. A `readOnly` OTP keeps its slots focusable and gives them the muted
 fill of a read-only [Input](/docs/components/input).
 
 <ComponentPreview name="input-otp-size" />
@@ -207,8 +207,8 @@ root names the group. An `aria-label` you pass to a slot after the first wins.
 
 ### InputOTPGroup
 
-A row of slots. The group squares its slots' inner corners and drops their
-shared borders, so a slot rendered outside a group stays a box of its own.
+A row of slots, set closer together than the groups are. Each slot is a field of
+its own, with the same surface as an [Input](/docs/components/input).
 
 ### InputOTPSlot
 
@@ -218,39 +218,39 @@ One character. Takes every `<input>` attribute and Base UI's `render`. Its
 ### InputOTPSeparator
 
 Base UI's `Separator`, carrying `role="separator"`. The default child is a
-Phosphor `MinusIcon`.
+short dash.
 
 ### inputOTPStyles
 
 The style maps behind the component. Spread them onto any element.
 
-| Key            | What it is                                         |
-| -------------- | -------------------------------------------------- |
-| `base`         | The root row and its gap                           |
-| `disabled`     | The dimmed, non-interactive state                  |
-| `group`        | A run of slots, carrying the drop once             |
-| `slot`         | One slot: box, field surface, stacking order       |
-| `sizes`        | One namespace per `size`: box, type and radius     |
-| `groupSizes`   | The group's radius in each `size`                  |
-| `slotJoined`   | A member's squared corners, shared border, no drop |
-| `slotReadOnly` | The muted fill, with no hover edge and no halo     |
-| `slotInvalid`  | The destructive border and ring                    |
-| `separator`    | The glyph between two groups                       |
+| Key            | What it is                                     |
+| -------------- | ---------------------------------------------- |
+| `base`         | The root row and the gap between groups        |
+| `disabled`     | The dimmed, non-interactive state              |
+| `group`        | A run of slots and the gap between them        |
+| `slot`         | One slot: box, type and field surface          |
+| `sizes`        | One namespace per `size`: box and type         |
+| `slotReadOnly` | The muted fill, with no hover edge and no halo |
+| `slotInvalid`  | The destructive border, with its ring on focus |
+| `separator`    | The mark between two groups                    |
+| `dash`         | The default separator's dash                   |
 
 `slot` is three styles, in merge order: the slot's own, the shared
-`states.focusRing` and `states.fieldSurface`. `slotInvalid` is `invalidRing` and
-`disabled` is `disabled`, both from `states` in `theme/states.ts`. Set a slot
+`states.focusRing` and `states.fieldSurface`. `slotInvalid` adds to
+`states.invalidRing`, and `disabled` is `states.disabled`. Set a slot
 border of your own through `--arene-border-color` rather than `borderColor`. A
 flat `borderColor` replaces the property with all of its conditions, so the ring loses its focus colour.
 
 ### Data attributes
 
-| Attribute                                         | On          | Effect                                                |
-| ------------------------------------------------- | ----------- | ----------------------------------------------------- |
-| `data-slot="input-otp"`                           | the root    | Targets the field from a parent                       |
-| `data-slot="input-otp-group"`                     | a group     | Targets a group from a parent                         |
-| `data-slot="input-otp-slot"`                      | a slot      | Targets a slot from a parent                          |
-| `data-slot="input-otp-separator"`                 | a separator | Targets a separator from a parent                     |
-| `data-complete`                                   | the root    | Present once every slot is filled                     |
-| `data-filled`                                     | root, slot  | Present when the value, or that slot, has a character |
-| `data-disabled`, `data-readonly`, `data-required` | root, slot  | Base UI writes them                                   |
+| Attribute                                         | On               | Effect                                                |
+| ------------------------------------------------- | ---------------- | ----------------------------------------------------- |
+| `data-slot="input-otp"`                           | the root         | Targets the field from a parent                       |
+| `data-slot="input-otp-group"`                     | a group          | Targets a group from a parent                         |
+| `data-slot="input-otp-slot"`                      | a slot           | Targets a slot from a parent                          |
+| `data-slot="input-otp-separator"`                 | a separator      | Targets a separator from a parent                     |
+| `data-slot="input-otp-separator-dash"`            | the default dash | Targets the dash inside a separator                   |
+| `data-complete`                                   | the root         | Present once every slot is filled                     |
+| `data-filled`                                     | root, slot       | Present when the value, or that slot, has a character |
+| `data-disabled`, `data-readonly`, `data-required` | root, slot       | Base UI writes them                                   |

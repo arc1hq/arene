@@ -8,6 +8,7 @@ import { Button } from "@ui/base/button"
 import { FieldSeparator } from "@ui/base/field"
 import { HStack, VStack } from "@ui/base/stack"
 import { Text } from "@ui/base/text"
+import { states } from "@ui/theme/states"
 import { duration, ease, space } from "@ui/theme/tokens.stylex"
 import { SegmentRow, SelectRow, SliderRow, SwitchRow } from "@/components/studio/controls"
 import { CurveEditor, cubicBezier, curveOf } from "@/components/studio/curve-editor"
@@ -39,14 +40,15 @@ const styles = stylex.create({
   viewport: {
     display: "grid",
     overflow: "hidden",
-    marginInline: `calc(-1 * ${space.s1})`,
+    marginInline: `calc(-1 * ${space.s4})`,
     marginBlock: `calc(-1 * ${space.s1})`,
   },
   page: {
     gridRow: "1",
     gridColumn: "1",
     minWidth: 0,
-    padding: space.s1,
+    paddingBlock: space.s1,
+    paddingInline: space.s4,
     transitionProperty: "translate, opacity",
     transitionDuration: {
       default: duration.slide,
@@ -149,7 +151,7 @@ export function Inspector({ draft, update }: { draft: Draft; update: Update }) {
     }))
 
   return (
-    <div {...stylex.props(styles.inspector)}>
+    <div {...stylex.props(states.trayPanel, styles.inspector)}>
       <div {...stylex.props(styles.viewport)}>
         <div inert={curve} {...stylex.props(styles.page, curve && styles.left)}>
           <VStack gap={4}>

@@ -172,6 +172,10 @@ function tokenColor(groups: TokenGroups, name: string, scheme: Scheme) {
   return parseOklch(schemeValues(findToken(groups, "color", name).value)[scheme])
 }
 
+export function tokenLightness(groups: TokenGroups, name: string, scheme: Scheme) {
+  return tokenColor(groups, name, scheme).l
+}
+
 export function contrastRatio(groups: TokenGroups, fg: string, bg: string, scheme: Scheme) {
   return contrastBetween(tokenColor(groups, fg, scheme), tokenColor(groups, bg, scheme))
 }

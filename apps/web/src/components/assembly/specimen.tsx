@@ -150,7 +150,7 @@ const box = stylex.create({
     transitionProperty: "border-radius, background-color",
     ...settle,
   },
-  surface: { borderRadius: radius.xl, backgroundColor: color.tray },
+  surface: { borderRadius: radius.xl, backgroundColor: color.surfaceContainerLow },
 })
 
 const grid = stylex.create({
@@ -178,7 +178,7 @@ const panel = stylex.create({
       inset: 0,
       zIndex: -1,
       borderRadius: PANEL_RADIUS,
-      backgroundColor: color.card,
+      backgroundColor: color.surfaceContainer,
       boxShadow: shadow.raised,
       pointerEvents: "none",
       opacity: 0,

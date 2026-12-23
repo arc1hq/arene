@@ -7,6 +7,7 @@ import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
 import { stateStyles } from "@ui/lib/state-styles"
+import { states } from "@ui/theme/states"
 import { duration, ease } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
@@ -76,10 +77,18 @@ function CollapsibleTrigger({ xstyle, style, className, ...props }: CollapsibleT
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
       {...props}
-      {...stateStyles((state) => [styles.trigger, state.open && styles.triggerOpen, xstyle], {
-        className,
-        style,
-      })}
+      {...stateStyles(
+        (state) => [
+          styles.trigger,
+          state.open && styles.triggerOpen,
+          state.disabled && states.disabledFocusable,
+          xstyle,
+        ],
+        {
+          className,
+          style,
+        },
+      )}
     />
   )
 }

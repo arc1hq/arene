@@ -41,7 +41,7 @@ export function tokenize(source: string, lang: Parameters<typeof codeToTokens>[1
   return result
 }
 
-export function highlightCode(source: string, lang: "typescript" | "css") {
+export function highlightCode(source: string, lang: "typescript" | "tsx" | "css") {
   const result = tokenize(source, lang)
   const html = result.tokens
     .map(

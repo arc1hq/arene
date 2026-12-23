@@ -23,14 +23,18 @@ import {
 } from "@ui/theme/tokens.stylex"
 
 const buttonGhostHoverBg = `light-dark(${color.muted}, color-mix(in oklab, ${color.muted} 50%, transparent))`
-const buttonDestructiveFill = `light-dark(color-mix(in oklab, ${color.destructive} 90%, oklch(0 0 0)), oklch(0.5 0.2 25))`
-const buttonDestructiveForeground = "oklch(0.985 0 0)"
-const buttonDestructiveEdge = "oklch(0 0 0 / 20%)"
-const buttonDestructiveSheen = "oklch(1 0 0 / 20%)"
+const buttonDestructiveBg = `color-mix(in oklab, ${color.destructive} 10%, transparent)`
+const buttonDestructiveHoverBg = `color-mix(in oklab, ${color.destructive} 16%, transparent)`
 const buttonReflection = "oklch(1 0 0 / 10%)"
-const keyHoverBg = "light-dark(oklch(0.982 0 0), oklch(0.317 0 0))"
-const groupShadow =
-  "inset var(--arene-button-inset, 0 1px 0) var(--arene-button-highlight, transparent), 0 1px 0 var(--arene-button-drop, transparent)"
+const keyHoverBg = "light-dark(oklch(0.982 0 0), oklch(0.345 0 0))"
+const outlineSeam = `light-dark(${color.keyEdge}, oklch(1 0 0 / 7%))`
+const groupInvalidEdge = `light-dark(${color.destructive}, color-mix(in oklab, ${color.destructive} 75%, transparent))`
+const groupEdge = `var(--arene-group-edge, var(--arene-border-color, ${color.border}))`
+const groupSeam = `var(--arene-group-edge, var(--arene-button-seam, var(--arene-border-color, ${color.border})))`
+const groupFocusEdge = `var(--arene-group-focus-edge, ${color.ring})`
+const groupFocusRing = `var(--arene-group-focus-ring, ${shadow.ring})`
+const groupHighlight = "var(--arene-button-highlight, transparent)"
+const groupShadow = `inset 0 var(--arene-group-rim-top) 0 ${groupHighlight}, inset 0 calc(-1 * var(--arene-group-rim-bottom)) 0 ${groupHighlight}, inset var(--arene-group-rim-start) 0 0 ${groupHighlight}, inset calc(-1 * var(--arene-group-rim-end)) 0 0 ${groupHighlight}, 0 1px 0 var(--arene-button-drop, transparent)`
 
 type ButtonGroupOrientation = "horizontal" | "vertical"
 
@@ -90,6 +94,12 @@ const styles = stylex.create({
       mixBlendMode: "overlay",
     },
   },
+  groupInvalid: {
+    borderColor: groupInvalidEdge,
+    "--arene-group-edge": groupInvalidEdge,
+    "--arene-group-focus-edge": groupInvalidEdge,
+    "--arene-group-focus-ring": shadow.ringInvalid,
+  },
   loading: { position: "relative" },
   loadingContent: { display: "contents", color: color.transparent },
   spinner: { position: "absolute", inset: 0, margin: "auto" },
@@ -109,8 +119,9 @@ const variantStyles = stylex.create({
     "--arene-button-drop": color.buttonDrop,
   },
   outline: {
-    backgroundColor: { default: color.keyBg, ":hover": keyHoverBg },
-    "--arene-button-inset": `0 0 0 ${line.hairline}`,
+    backgroundColor: { default: color.surfaceContainerHighest, ":hover": keyHoverBg },
+    "--arene-button-rim": line.hairline,
+    "--arene-button-seam": outlineSeam,
     "--arene-button-highlight": color.keyHighlight,
     "--arene-button-drop": color.keyDrop,
     color: color.foreground,
@@ -132,19 +143,18 @@ const variantStyles = stylex.create({
     "--arene-menu-open-fg": color.foreground,
   },
   destructive: {
-    backgroundColor: buttonDestructiveFill,
-    color: buttonDestructiveForeground,
+    "--arene-border-color": color.transparent,
+    backgroundColor: { default: buttonDestructiveBg, ":hover": buttonDestructiveHoverBg },
+    color: color.destructiveInk,
     borderColor: {
-      default: buttonDestructiveEdge,
-      ":focus-visible": `color-mix(in oklab, ${color.destructive} 40%, transparent)`,
+      default: color.transparent,
+      ":focus-visible": color.destructive,
     },
-    boxShadow: {
-      default: shadow.buttonDestructive,
-      ":focus-visible": `${shadow.buttonDestructive}, ${shadow.ringInvalid}`,
-    },
-    "--arene-button-sheen": buttonDestructiveSheen,
-    "--arene-button-highlight": color.buttonDestructiveHighlight,
-    "--arene-button-drop": color.buttonDrop,
+    "--arene-group-focus-edge": color.destructive,
+    "--arene-group-focus-ring": shadow.ringInvalid,
+    boxShadow: { default: null, ":focus-visible": shadow.ringInvalid },
+    "--arene-menu-open-bg": buttonDestructiveHoverBg,
+    "--arene-menu-open-fg": color.destructiveInk,
   },
   link: {
     "--arene-border-color": color.transparent,
@@ -223,11 +233,22 @@ const iconEnd = stylex.create({
 
 const group = stylex.create({
   horizontal: {
+    "--arene-group-lead": { default: "-1px", ":nth-child(1 of [data-slot])": "0px" },
+    "--arene-group-rim-top": "var(--arene-button-rim, 1px)",
+    "--arene-group-rim-bottom": "var(--arene-button-rim, 0px)",
+    "--arene-group-rim-start": {
+      default: "0px",
+      ":nth-child(1 of [data-slot])": "var(--arene-button-rim, 0px)",
+    },
+    "--arene-group-rim-end": {
+      default: "0px",
+      ":nth-last-child(1 of [data-slot])": "var(--arene-button-rim, 0px)",
+    },
     position: "relative",
     zIndex: { default: null, ":focus-visible": layer.raised },
     boxShadow: {
       default: groupShadow,
-      ":focus-visible": `${groupShadow}, ${shadow.ring}`,
+      ":focus-visible": `var(--arene-group-lead) 0 ${groupFocusEdge}, ${groupShadow}, ${groupFocusRing}`,
     },
     borderStartStartRadius: {
       default: 0,
@@ -246,13 +267,32 @@ const group = stylex.create({
       ":nth-last-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderInlineStartWidth: { default: 0, ":nth-child(1 of [data-slot])": 1 },
+    "--arene-group-trail": {
+      default: groupSeam,
+      ":nth-last-child(1 of [data-slot])": groupEdge,
+    },
+    borderInlineEndColor: {
+      default: "var(--arene-group-trail)",
+      ":focus-visible": groupFocusEdge,
+    },
   },
   vertical: {
+    "--arene-group-lead": { default: "-1px", ":nth-child(1 of [data-slot])": "0px" },
+    "--arene-group-rim-top": {
+      default: "0px",
+      ":nth-child(1 of [data-slot])": "var(--arene-button-rim, 1px)",
+    },
+    "--arene-group-rim-bottom": {
+      default: "0px",
+      ":nth-last-child(1 of [data-slot])": "var(--arene-button-rim, 0px)",
+    },
+    "--arene-group-rim-start": "var(--arene-button-rim, 0px)",
+    "--arene-group-rim-end": "var(--arene-button-rim, 0px)",
     position: "relative",
     zIndex: { default: null, ":focus-visible": layer.raised },
     boxShadow: {
       default: groupShadow,
-      ":focus-visible": `${groupShadow}, ${shadow.ring}`,
+      ":focus-visible": `0 var(--arene-group-lead) ${groupFocusEdge}, ${groupShadow}, ${groupFocusRing}`,
     },
     borderStartStartRadius: {
       default: 0,
@@ -271,6 +311,14 @@ const group = stylex.create({
       ":nth-last-child(1 of [data-slot])": "var(--arene-button-radius)",
     },
     borderBlockStartWidth: { default: 0, ":nth-child(1 of [data-slot])": 1 },
+    "--arene-group-trail": {
+      default: groupSeam,
+      ":nth-last-child(1 of [data-slot])": groupEdge,
+    },
+    borderBlockEndColor: {
+      default: "var(--arene-group-trail)",
+      ":focus-visible": groupFocusEdge,
+    },
   },
 })
 
@@ -283,6 +331,7 @@ const buttonStyles = {
   iconStart,
   iconEnd,
   group,
+  groupInvalid: styles.groupInvalid,
   disabled: states.disabled,
   disabledFocusable: states.disabledFocusable,
 }
@@ -315,7 +364,7 @@ function Button({
 }: ButtonProps) {
   const grouped = use(ButtonGroupContext)
   const fieldState = use(FieldStateContext)
-  const glossy = variant === "default" || variant === "destructive"
+  const glossy = variant === "default"
   const raised = glossy || variant === "outline"
   const invalid = isInvalid(props["aria-invalid"], fieldState)
 
@@ -339,7 +388,7 @@ function Button({
           (iconPosition === "start" || iconPosition === "both") && iconStart[size],
           (iconPosition === "end" || iconPosition === "both") && iconEnd[size],
           grouped && group[grouped.orientation],
-          invalid && states.invalidRing,
+          invalid && [states.invalidRing, styles.groupInvalid],
           loading && styles.loading,
           state.disabled &&
             !loading &&

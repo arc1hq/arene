@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react"
 import { useNavigate, useRouterState } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
-import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy"
+import { FilesIcon } from "@phosphor-icons/react/dist/csr/Files"
 import { SunHorizonIcon } from "@phosphor-icons/react/dist/csr/SunHorizon"
 import type { IconProps } from "@phosphor-icons/react"
 import {
@@ -234,7 +234,7 @@ export default function SearchPalette({ open, onOpenChange }: SearchPaletteProps
         ? [
             {
               value: "action:copy",
-              icon: CopyIcon,
+              icon: FilesIcon,
               label: "Copy page as Markdown",
               keywords: "copy markdown md page llm clipboard",
               run: () => {

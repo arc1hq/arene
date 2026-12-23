@@ -10,7 +10,7 @@
 - `useIsMobile` hard-codes `(width < 48rem)` because `breakpoints.md` carries the `@media` prefix, which `matchMedia` rejects. Its server snapshot is `false`, so prerendered HTML always has the desktop panel.
 - The mobile sheet keeps `data-slot="sheet-content"` (shadcn overwrites it with `sidebar`) and adds `data-sidebar` and `data-mobile`.
 - Rows use `states.rowFocusRing`, not `states.focusRing`. Rows have no border to colour and the 30% halo alone is under 3:1. The `outline` variant writes its own `boxShadow`, so it repeats `shadow.rowRing` in its `:focus-visible` entry. The active fill (`rowActive`) writes no shadow for the same reason.
-- `SidebarInset` in the `inset` variant is `color.card`, not the page `background`, because dark mode's `background` is darker than the tray and the page would look sunk into it.
+- `SidebarInset` in the `inset` variant is `color.surfaceContainer`, not the page `surface`, so the content reads as a raised panel on the `surfaceContainerLow` wrapper.
 - `SidebarMenuSkeleton` derives its width from a hash of `useId()`, not `Math.random()`, so server and client agree.
 - `SidebarPanel` renders the host for the static and desktop branches, so switching branch (a resize, a new `collapsible`) never calls `useRender` conditionally.
 - Peek is provider state, not a third `state`. A peeking panel is still collapsed: the gap stays shut and only the fixed container slides in over the page. Its shadow (`shadow.peekLeft`/`peekRight`) falls toward the page only, because the popup shadow's ring doubled the panel's border. Closing waits `SIDEBAR_PEEK_CLOSE_DELAY` so the pointer can cross from a `peek` trigger to the panel. Opening clears the peek, so a click mid-peek pins the panel in place.

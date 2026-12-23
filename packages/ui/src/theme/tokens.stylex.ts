@@ -1,17 +1,19 @@
 import * as stylex from "@stylexjs/stylex"
 
 export const color = stylex.defineVars({
-  background: "light-dark(oklch(1 0 0), oklch(0.145 0 0))",
+  surfaceContainerLowest: "light-dark(oklch(0.965 0 0), oklch(0.14 0 0))",
+  surfaceContainerLow: "light-dark(oklch(0.985 0 0), oklch(0.165 0 0))",
+  surface: "light-dark(oklch(1 0 0), oklch(0.21 0 0))",
+  surfaceContainer: "light-dark(oklch(1 0 0), oklch(0.235 0 0))",
+  surfaceContainerHigh: "light-dark(oklch(1 0 0), oklch(0.27 0 0))",
+  surfaceContainerHighest: "light-dark(oklch(1 0 0), oklch(0.31 0 0))",
+
   foreground: "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
-  card: "light-dark(oklch(1 0 0), oklch(0.205 0 0))",
-  cardForeground: "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
-  popover: "light-dark(oklch(1 0 0), oklch(0.245 0 0))",
-  popoverForeground: "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
   primary: "light-dark(oklch(0.205 0 0), oklch(0.922 0 0))",
   primaryForeground: "light-dark(oklch(0.985 0 0), oklch(0.205 0 0))",
-  secondary: "light-dark(oklch(0.97 0 0), oklch(0.269 0 0))",
+  secondary: "light-dark(oklch(0.97 0 0), oklch(0.3 0 0))",
   secondaryForeground: "light-dark(oklch(0.205 0 0), oklch(0.985 0 0))",
-  muted: "light-dark(oklch(0.97 0 0), oklch(0.269 0 0))",
+  muted: "light-dark(oklch(0.97 0 0), oklch(0.3 0 0))",
   mutedForeground: "light-dark(oklch(0.53 0 0), oklch(0.708 0 0))",
   destructive: "light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216))",
   destructiveInk: "light-dark(oklch(0.5 0.2 27), oklch(0.8 0.13 22))",
@@ -20,27 +22,23 @@ export const color = stylex.defineVars({
   destructiveBorder: (): string => `color-mix(in oklab, ${color.destructive} 30%, transparent)`,
   border: "light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%))",
   input: "light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%))",
-  ring: "light-dark(oklch(0.6 0 0), oklch(0.556 0 0))",
-  choiceEdge: "light-dark(oklch(0.65 0 0), oklch(0.52 0 0))",
-  choiceHoverEdge: "light-dark(oklch(0.5 0 0), oklch(0.65 0 0))",
+  ring: "light-dark(oklch(0.6 0 0), oklch(0.6 0 0))",
+  choiceEdge: "light-dark(oklch(0.65 0 0), oklch(0.56 0 0))",
+  choiceHoverEdge: "light-dark(oklch(0.5 0 0), oklch(0.69 0 0))",
 
   overlay: "light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%))",
-  sidebar: "light-dark(oklch(0.985 0 0), oklch(0.205 0 0))",
 
   buttonPrimaryEdge: "light-dark(oklch(0 0 0 / 40%), oklch(0 0 0 / 10%))",
   buttonPrimaryHighlight: "light-dark(oklch(1 0 0 / 16%), oklch(1 0 0 / 60%))",
   buttonPrimarySheen: "light-dark(oklch(1 0 0 / 14%), oklch(1 0 0 / 40%))",
-  buttonDestructiveHighlight: "oklch(1 0 0 / 16%)",
   buttonDrop: "light-dark(oklch(0 0 0 / 20%), oklch(0 0 0 / 50%))",
-  secondaryHoverBg: "light-dark(oklch(0.94 0 0), oklch(0.3 0 0))",
-  keyBg: "light-dark(oklch(1 0 0), oklch(0.285 0 0))",
+  secondaryHoverBg: "light-dark(oklch(0.94 0 0), oklch(0.33 0 0))",
   keyTop: "light-dark(transparent, oklch(1 0 0 / 3%))",
   keyEdge: "oklch(0 0 0 / 16%)",
   keyHighlight: "light-dark(oklch(1 0 0 / 80%), oklch(1 0 0 / 16%))",
   keyDrop: "light-dark(oklch(0 0 0 / 4%), oklch(0 0 0 / 30%))",
 
-  tray: "light-dark(oklch(0.985 0 0), oklch(0.17 0 0))",
-  raisedHighlight: "light-dark(transparent, oklch(1 0 0 / 8%))",
+  raisedHighlight: "light-dark(transparent, oklch(1 0 0 / 11%))",
   raisedShadow: "light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 32%))",
   raisedRing: "light-dark(oklch(0 0 0 / 12%), oklch(0 0 0 / 50%))",
   popupRing: "light-dark(oklch(0 0 0 / 14%), oklch(0 0 0 / 60%))",
@@ -53,7 +51,7 @@ export const color = stylex.defineVars({
   inputDisabledBg: (): string =>
     `light-dark(color-mix(in oklab, ${color.input} 50%, transparent), color-mix(in oklab, ${color.input} 80%, transparent))`,
   grooveShadow: "light-dark(oklch(0 0 0 / 3.5%), oklch(0 0 0 / 18%))",
-  thumbBg: (): string => `light-dark(${color.background}, ${color.foreground})`,
+  thumbBg: (): string => `light-dark(${color.surface}, ${color.foreground})`,
   thumbEdge: "oklch(0 0 0 / 8%)",
   thumbHoverEdge: "oklch(0 0 0 / 24%)",
   thumbShade: "oklch(0 0 0 / 3%)",
@@ -62,9 +60,8 @@ export const color = stylex.defineVars({
   fieldHalo: "light-dark(oklch(0 0 0 / 6%), oklch(1 0 0 / 12%))",
   fieldDrop: "light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 24%))",
   fieldBg: (): string =>
-    `light-dark(${color.background}, color-mix(in oklab, ${color.input} 30%, transparent))`,
-  well: "light-dark(oklch(0 0 0 / 4%), oklch(1 0 0 / 5%))",
-  wellKey: "light-dark(oklch(1 0 0), oklch(0.3 0 0))",
+    `light-dark(${color.surface}, color-mix(in oklab, ${color.input} 30%, transparent))`,
+  well: "light-dark(oklch(0 0 0 / 4%), oklch(0 0 0 / 28%))",
   wellKeyEdge: "light-dark(transparent, oklch(0 0 0 / 60%))",
 
   infoBorder:
@@ -105,10 +102,10 @@ export const color = stylex.defineVars({
 })
 
 export const interop = stylex.defineVars({
-  "--background": color.background,
+  "--surface": color.surface,
   "--foreground": color.foreground,
   "--border": color.border,
-  "--card": color.card,
+  "--surface-container": color.surfaceContainer,
   "--muted": color.muted,
   "--muted-foreground": color.mutedForeground,
   "--primary": color.primary,
@@ -137,7 +134,6 @@ export const shadow = stylex.defineConsts({
   rowRing: `0 0 0 2px ${color.ring}`,
 
   buttonPrimary: `inset 0 1px 0 ${color.buttonPrimaryHighlight}, 0 1px 2px ${color.buttonDrop}`,
-  buttonDestructive: `inset 0 1px 0 ${color.buttonDestructiveHighlight}, 0 1px 2px ${color.buttonDrop}`,
   key: `inset 0 0 0 ${line.hairline} ${color.keyHighlight}, 0 1px 2px -0.5px light-dark(oklch(0 0 0 / 12%), transparent), 0 1px 2px 0.5px light-dark(transparent, oklch(0 0 0 / 40%))`,
 
   popup: `inset 0 0 0 ${line.hairline} ${color.raisedHighlight}, 0 0 0 ${line.hairline} ${color.popupRing}, 0 1px 2px -0.5px ${color.popupShadowNear}, 0 4px 12px -2px ${color.popupShadowFar}`,

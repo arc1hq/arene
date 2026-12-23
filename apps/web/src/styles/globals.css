@@ -65,7 +65,7 @@
 
 ::selection {
   background: var(--foreground);
-  color: var(--background);
+  color: var(--surface);
 }
 
 [data-slot="toc-item"][data-active="true"] {

@@ -24,7 +24,7 @@ import { shell } from "@/styles/tokens.stylex"
 
 const docsSections = docGroups().map(({ group, items }) => [group, items] as const)
 
-const pageTheme = stylex.createTheme(color, { sidebar: color.background })
+const pageTheme = stylex.createTheme(color, { surfaceContainerLow: color.surface })
 
 const styles = stylex.create({
   scope: { display: "contents" },

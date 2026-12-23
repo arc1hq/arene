@@ -4,7 +4,7 @@ description: A set of layered sections of content, known as tab panels, that are
 group: Components
 ---
 
-<ComponentPreview name="tabs-demo" />
+<ComponentPlayground name="tabs" />
 
 ## Installation
 
@@ -97,7 +97,9 @@ list's fill.
 ## Vertical
 
 Use `orientation="vertical"` on `Tabs` to stack the triggers and put the panels
-beside them. The `line` bar moves to the list's inline end.
+beside them. The `line` bar and its rule move to the list's inline end. A panel's
+first line of text sits level with the first trigger; set `paddingTop: 0` through
+`xstyle` on `TabsContent` when the panel starts with a box, such as a card.
 
 <ComponentPreview name="tabs-vertical" />
 

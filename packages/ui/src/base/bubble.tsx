@@ -74,7 +74,7 @@ const styles = stylex.create({
     paddingInline: space.s1,
     paddingBlock: space.s0_5,
     borderRadius: radius.full,
-    backgroundColor: color.card,
+    backgroundColor: color.surfaceContainer,
     boxShadow: `0 0 0 1px ${color.border}`,
     color: color.foreground,
     fontSize: text.sm,

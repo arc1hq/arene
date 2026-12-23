@@ -26,29 +26,18 @@ import {
   width,
 } from "@ui/theme/tokens.stylex"
 
-const panelRadius = `calc(var(--arene-command-radius, ${radius.xl}) - ${space.s1})`
-
 const styles = stylex.create({
   root: {
-    display: "flex",
     width: "100%",
     height: "100%",
-    flexDirection: "column",
     overflow: "hidden",
-    "--arene-command-radius": radius.xl,
-    borderRadius: "var(--arene-command-radius)",
-    padding: space.s1,
-    backgroundColor: color.tray,
-    color: color.popoverForeground,
-  },
-  inputWrapper: {
-    paddingInline: space.s1,
+    "--arene-tray-panel-bg": color.surfaceContainerHigh,
+    color: color.foreground,
   },
   inputFrame: {
     minHeight: space.s10,
-    borderColor: color.transparent,
-    backgroundColor: color.transparent,
-    boxShadow: "none",
+    borderWidth: 0,
+    paddingInline: space.s1,
   },
   list: {
     flexGrow: 1,
@@ -57,8 +46,10 @@ const styles = stylex.create({
     overflowX: "hidden",
     overflowY: "auto",
     overscrollBehavior: "contain",
-    borderRadius: panelRadius,
-    backgroundColor: { default: color.popover, ":empty": color.transparent },
+    backgroundColor: {
+      default: "var(--arene-tray-panel-bg)",
+      ":empty": color.transparent,
+    },
     boxShadow: { default: shadow.raised, ":empty": "none" },
     scrollPaddingTop: space.s1,
     scrollPaddingBottom: space.s1,
@@ -66,6 +57,7 @@ const styles = stylex.create({
   },
   empty: {
     paddingBlock: { default: space.s8, ":empty": 0 },
+    marginBlockStart: { default: 0, ":empty": `calc(-1 * var(--arene-tray-inset, ${space.s1}))` },
     textAlign: "center",
     fontSize: text.sm,
     lineHeight: leading.sm,
@@ -90,9 +82,8 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: space.s2,
-    cursor: "default",
     userSelect: "none",
-    borderRadius: `max(0px, calc(var(--arene-command-radius, ${radius.xl}) - 2 * ${space.s1}))`,
+    borderRadius: `max(0px, calc(var(--arene-tray-radius, ${radius.xl}) - var(--arene-tray-inset, ${space.s1}) - ${space.s1}))`,
     paddingInline: space.s2,
     paddingBlock: space.s1_5,
     fontSize: text.sm,
@@ -112,8 +103,7 @@ const styles = stylex.create({
     alignItems: "center",
     gap: space.s4,
     paddingInline: space.s2,
-    paddingBlockStart: space.s2,
-    paddingBlockEnd: space.s1,
+    paddingBlock: space.s1,
     fontSize: text.xs,
     lineHeight: leading.xs,
     color: color.mutedForeground,
@@ -131,6 +121,13 @@ const styles = stylex.create({
     boxShadow: { default: "none", [breakpoints.md]: shadow.popupLifted },
     "--arene-command-list-height": { default: null, [breakpoints.maxMd]: "none" },
   },
+  dialogRim: {
+    position: "absolute",
+    inset: 0,
+    borderRadius: "inherit",
+    boxShadow: { default: "none", [breakpoints.md]: shadow.rim },
+    pointerEvents: "none",
+  },
   dialogViewport: {
     alignItems: "start",
     padding: { default: 0, [breakpoints.md]: space.s4 },
@@ -139,8 +136,9 @@ const styles = stylex.create({
 })
 
 const commandStyles = {
-  base: styles.root,
-  list: styles.list,
+  base: [states.tray, states.trayStack, styles.root],
+  input: [states.trayPanel, styles.inputFrame],
+  list: [states.trayPanel, styles.list],
   empty: styles.empty,
   group: styles.group,
   heading: styles.heading,
@@ -182,7 +180,7 @@ function Command<Item>({
   keepHighlight = true,
   ...props
 }: CommandProps<Item>) {
-  const sx = stylex.props(styles.root, xstyle)
+  const sx = stylex.props(states.tray, states.trayStack, styles.root, xstyle)
 
   return useRender({
     defaultTagName: "div",
@@ -285,6 +283,7 @@ function CommandDialog({
         <DialogTitle xstyle={states.srOnly}>{title}</DialogTitle>
         <DialogDescription xstyle={states.srOnly}>{description}</DialogDescription>
         {children}
+        <div aria-hidden="true" {...stylex.props(styles.dialogRim)} />
       </DialogContent>
     </Dialog>
   )
@@ -295,8 +294,8 @@ type CommandInputProps = Omit<AutocompletePrimitive.Input.Props, "className" | "
 
 function CommandInput({ xstyle, className, children, ...props }: CommandInputProps) {
   return (
-    <div data-slot="command-input-wrapper" {...stylex.props(styles.inputWrapper)}>
-      <InputGroup xstyle={[styles.inputFrame, xstyle]} className={className}>
+    <div data-slot="command-input-wrapper">
+      <InputGroup xstyle={[states.trayPanel, styles.inputFrame, xstyle]} className={className}>
         <AutocompletePrimitive.Input render={<Input />} aria-expanded {...props} />
         <InputGroupAddon>
           <MagnifyingGlassIcon aria-hidden="true" />
@@ -311,7 +310,7 @@ type CommandListProps = Omit<AutocompletePrimitive.List.Props, "className" | "st
   StateOverrides
 
 function CommandList({ xstyle, className, style, ...props }: CommandListProps) {
-  const sx = stylex.props(styles.list, xstyle)
+  const sx = stylex.props(states.trayPanel, styles.list, xstyle)
   return (
     <AutocompletePrimitive.List
       data-slot="command-list"

@@ -2,16 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
 import { Heading } from "@ui/base/heading"
 import { VStack } from "@ui/base/stack"
-import {
-  color,
-  duration,
-  ease,
-  leading,
-  radius,
-  shadow,
-  space,
-  text,
-} from "@ui/theme/tokens.stylex"
+import { states } from "@ui/theme/states"
+import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 import { InlineCode } from "@/components/inline-code"
 import { changelogFeedPath, siteConfig } from "@/config/site"
 import {
@@ -100,18 +92,10 @@ const styles = stylex.create({
     textWrap: "pretty",
   },
   frame: {
-    "--changelog-frame-radius": radius.xl2,
-    "--changelog-frame-inset": space.s1_5,
-    padding: "var(--changelog-frame-inset)",
-    borderRadius: "var(--changelog-frame-radius)",
-    backgroundColor: color.tray,
+    "--arene-tray-radius": radius.xl2,
+    "--arene-tray-inset": space.s1_5,
   },
-  panel: {
-    overflow: "hidden",
-    borderRadius: "calc(var(--changelog-frame-radius) - var(--changelog-frame-inset))",
-    backgroundColor: color.card,
-    boxShadow: shadow.raised,
-  },
+  panel: { overflow: "hidden" },
   shot: { width: "100%", height: "auto" },
   changes: {
     display: "grid",
@@ -210,8 +194,8 @@ function ReleaseEntry({ release, eager }: { release: Release; eager: boolean }) 
         </VStack>
 
         {shot && (
-          <figure {...stylex.props(styles.frame)}>
-            <div {...stylex.props(styles.panel)}>
+          <figure {...stylex.props(states.tray, styles.frame)}>
+            <div {...stylex.props(states.trayPanel, styles.panel)}>
               {(["light", "dark"] as const).map((scheme) => (
                 <img
                   key={scheme}

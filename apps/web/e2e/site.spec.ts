@@ -8,6 +8,15 @@ const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
 )
 const componentPaths = paths.filter((path) => path.startsWith("/docs/components/"))
 
+test.beforeEach(async ({ page }) => {
+  await page.route("https://api.github.com/**", (route) =>
+    route.fulfill({
+      json: { stargazers_count: 842 },
+      headers: { "Access-Control-Allow-Origin": "*" },
+    }),
+  )
+})
+
 for (const path of paths) {
   test(`${path} hydrates without errors`, async ({ page }, info) => {
     test.skip(info.project.name !== "light", "hydration does not depend on the scheme")

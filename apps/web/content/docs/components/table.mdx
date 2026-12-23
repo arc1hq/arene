@@ -4,7 +4,7 @@ description: Rows and columns of data, with a header, a body and a footer.
 group: Components
 ---
 
-<ComponentPreview name="table-demo" />
+<ComponentPlayground name="table" />
 
 ## Installation
 
@@ -25,7 +25,7 @@ npm install @base-ui/react @stylexjs/stylex clsx
 <Step>
 
 Set up the token layer and the StyleX compiler, if you have not already. See
-[Installation](/docs/installation).
+[Installation](/docs/installation), and paste `states.ts` from the same page.
 
 </Step>
 
@@ -210,7 +210,8 @@ The style maps behind the component. Spread them onto any element.
 
 ### CSS variables
 
-| Variable                     | On       | Effect                                                  |
-| ---------------------------- | -------- | ------------------------------------------------------- |
-| `--arene-table-radius`       | the tray | The tray's corner radius, 12px. The panel's is 4px less |
-| `--arene-table-panel-radius` | the tray | The panel's corner, derived from the tray's             |
+| Variable                     | On       | Effect                                                             |
+| ---------------------------- | -------- | ------------------------------------------------------------------ |
+| `--arene-tray-radius`        | the tray | The tray's corner radius, 12px. The panel's is this less the inset |
+| `--arene-tray-inset`         | the tray | The tray's padding around the panel, 4px                           |
+| `--arene-table-panel-radius` | the tray | The panel's corner, derived from the tray's                        |

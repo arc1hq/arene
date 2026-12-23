@@ -1,0 +1,38 @@
+---
+title: Cursor
+description: Which cursor each part shows, and how to give controls the hand.
+group: Foundations
+order: 3
+---
+
+Controls keep the arrow, as they do in native apps. Only links show the hand,
+because only a link navigates.
+
+## Which cursor
+
+| Cursor                   | Used for                                                    |
+| ------------------------ | ----------------------------------------------------------- |
+| `default`                | Buttons, tabs, switches, checkboxes, selects and menu items |
+| `pointer`                | Links, including a menu item that is a link                 |
+| `text`                   | Text fields and their addons                                |
+| `not-allowed`            | A disabled control that can still take focus                |
+| `grab`                   | A drawer's swipe handle                                     |
+| `ew-resize`, `ns-resize` | The scrub area of a number field                            |
+
+A disabled control takes no pointer events, so it shows the cursor of whatever
+is behind it.
+
+## Use the hand for controls
+
+Set `--arene-cursor` to `pointer`. Put it on `:root` for the whole app, or on
+one element for the controls inside it.
+
+```css title="styles/theme.css"
+:root {
+  --arene-cursor: pointer;
+}
+```
+
+<ComponentPreview name="cursor-pointer" />
+
+Text fields, disabled controls and scrub areas keep their own cursors.

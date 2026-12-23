@@ -75,7 +75,7 @@ function RootComponent() {
       <head>
         <HeadContent />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181818" />
         {import.meta.env.DEV && (
           <>
             <link rel="stylesheet" href="/virtual:stylex.css" suppressHydrationWarning />

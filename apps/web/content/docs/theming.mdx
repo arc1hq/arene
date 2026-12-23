@@ -19,8 +19,9 @@ Write each color as a `light-dark()` pair, light value first. When you change
 `primary`, check that `primaryForeground` is still readable on it in both
 schemes.
 
-Inner corners are calculated from `radius`, so they follow it. If you change a
-`text` size, change its `leading` too.
+[Color](/docs/color), [Corner radius](/docs/radius), [Shadows](/docs/shadows)
+and [Cursor](/docs/cursor) cover each group of values. If you change a `text`
+size, change its `leading` too.
 
 The font stacks are in `styles/theme.css`.
 
@@ -32,9 +33,7 @@ doesn't take a theme. Variables you leave out keep their defaults.
 
 <ComponentPreview name="theming-scope" />
 
-The same works for `radius`. Here the second copy has smaller corners.
-
-<ComponentPreview name="theming-radius" />
+The same works for `radius`, as [Corner radius](/docs/radius#change-it) shows.
 
 Popups render at the end of `<body>`, outside the wrapper, so they keep the
 default theme. To include them, apply the theme to `<body>` or pass a

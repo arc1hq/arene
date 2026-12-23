@@ -7,16 +7,8 @@ import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
 
-import {
-  color,
-  duration,
-  ease,
-  leading,
-  radius,
-  shadow,
-  space,
-  text,
-} from "@ui/theme/tokens.stylex"
+import { states } from "@ui/theme/states"
+import { color, duration, ease, leading, shadow, space, text } from "@ui/theme/tokens.stylex"
 
 type TableSection = "header" | "body" | "footer"
 
@@ -24,14 +16,11 @@ const TableSectionContext = createContext<TableSection>("body")
 
 const styles = stylex.create({
   container: {
-    "--arene-table-radius": radius.xl,
-    "--arene-table-panel-radius": `max(0px, calc(var(--arene-table-radius) - ${space.s1}))`,
+    "--arene-table-panel-radius":
+      "max(0px, calc(var(--arene-tray-radius) - var(--arene-tray-inset)))",
     position: "relative",
     width: "100%",
     overflowX: "auto",
-    padding: space.s1,
-    borderRadius: "var(--arene-table-radius)",
-    backgroundColor: color.tray,
   },
   table: {
     width: "100%",
@@ -52,7 +41,7 @@ const styles = stylex.create({
       inset: 0,
       zIndex: -1,
       borderRadius: "var(--arene-table-panel-radius)",
-      backgroundColor: color.card,
+      backgroundColor: color.surfaceContainer,
       boxShadow: shadow.raised,
       pointerEvents: "none",
     },
@@ -117,7 +106,7 @@ const aligns = stylex.create({
 })
 
 const tableStyles = {
-  container: styles.container,
+  container: [states.tray, styles.container],
   table: styles.table,
   body: styles.body,
   footer: styles.footer,
@@ -146,7 +135,7 @@ function Table({ render, ref, style, xstyle, className, containerProps, ...props
     style: containerStyle,
     ...containerRest
   } = containerProps ?? {}
-  const containerSx = stylex.props(styles.container, containerXstyle)
+  const containerSx = stylex.props(states.tray, styles.container, containerXstyle)
   const sx = stylex.props(styles.table, xstyle)
   const table = useRender({
     defaultTagName: "table",

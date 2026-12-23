@@ -7,7 +7,6 @@ import { OTPField } from "@base-ui/react/otp-field"
 import * as stylex from "@stylexjs/stylex"
 import type { StyleXStyles } from "@stylexjs/stylex"
 import { clsx } from "clsx"
-import { MinusIcon } from "@phosphor-icons/react/dist/csr/Minus"
 
 import { stateStyles } from "@ui/lib/state-styles"
 import { FieldStateContext, isInvalid } from "@ui/lib/field-state"
@@ -16,7 +15,6 @@ import {
   color,
   duration,
   ease,
-  layer,
   leading,
   radius,
   shadow,
@@ -36,66 +34,51 @@ const InputOTPContext = createContext<{
   labels: InputOTPLabels
 } | null>(null)
 
-const InputOTPGroupContext = createContext<boolean>(false)
-
 const styles = stylex.create({
-  root: {
-    display: "flex",
-    alignItems: "center",
-    gap: space.s2,
-  },
-  group: {
-    display: "flex",
-    alignItems: "center",
-    borderRadius: radius.lg,
-    boxShadow: shadow.field,
-  },
-  groupSm: { borderRadius: radius.md },
+  root: { display: "flex", alignItems: "center", gap: space.s2_5 },
+  group: { display: "flex", alignItems: "center", gap: space.s1_5 },
   slot: {
     minWidth: 0,
     textAlign: "center",
     color: color.foreground,
+    fontVariantNumeric: "tabular-nums",
     borderStyle: "solid",
     borderWidth: 1,
-    borderRadius: "var(--arene-otp-radius)",
-    position: "relative",
-    zIndex: { default: null, ":focus-visible": layer.raised },
+    borderRadius: radius.lg,
     transitionProperty: "color, background-color, border-color, box-shadow",
     transitionDuration: duration.color,
     transitionTimingFunction: ease.standard,
   },
-  slotJoined: {
-    borderInlineStartWidth: { default: 0, ":first-child": 1 },
-    borderStartStartRadius: { default: 0, ":first-child": "var(--arene-otp-radius)" },
-    borderEndStartRadius: { default: 0, ":first-child": "var(--arene-otp-radius)" },
-    borderStartEndRadius: { default: 0, ":last-child": "var(--arene-otp-radius)" },
-    borderEndEndRadius: { default: 0, ":last-child": "var(--arene-otp-radius)" },
-    boxShadow: { default: "none", ":focus-visible": shadow.fieldFocus },
+  slotInvalid: {
+    boxShadow: { default: shadow.field, ":focus-visible": shadow.ringInvalid },
   },
-  readOnlyJoined: { boxShadow: "none" },
   separator: {
-    display: "flex",
-    alignItems: "center",
     alignSelf: "center",
+    flexShrink: 0,
     color: color.mutedForeground,
     "--arene-icon-size": space.s4,
+  },
+  dash: {
+    display: "block",
+    width: space.s2,
+    height: 2,
+    borderRadius: radius.full,
+    backgroundColor: `color-mix(in oklab, ${color.mutedForeground} 50%, transparent)`,
   },
 })
 
 const sizes = stylex.create({
   default: {
-    width: space.s8,
-    height: space.s8,
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    "--arene-otp-radius": radius.lg,
+    width: space.s9,
+    height: space.s9,
+    fontSize: text.base,
+    lineHeight: leading.base,
   },
   sm: {
     width: space.s7,
     height: space.s7,
-    fontSize: text.compact,
-    lineHeight: leading.compact,
-    "--arene-otp-radius": radius.md,
+    fontSize: text.sm,
+    lineHeight: leading.sm,
   },
 })
 
@@ -105,13 +88,12 @@ const inputOTPStyles = {
   base: styles.root,
   disabled: states.disabled,
   group: styles.group,
-  groupSizes: { default: null, sm: styles.groupSm },
   slot: [styles.slot, states.focusRing, states.fieldSurface],
   sizes,
-  slotJoined: styles.slotJoined,
   slotReadOnly: states.fieldReadOnly,
-  slotInvalid: states.invalidRing,
+  slotInvalid: [states.invalidRing, styles.slotInvalid],
   separator: styles.separator,
+  dash: styles.dash,
 }
 
 type Overrides = { xstyle?: StyleXStyles; className?: string }
@@ -153,25 +135,20 @@ function InputOTP({
 type InputOTPGroupProps = useRender.ComponentProps<"div"> & Overrides
 
 function InputOTPGroup({ render, ref, style, xstyle, className, ...props }: InputOTPGroupProps) {
-  const size = use(InputOTPContext)?.size
-  const sx = stylex.props(styles.group, size === "sm" && styles.groupSm, xstyle)
+  const sx = stylex.props(styles.group, xstyle)
 
-  return (
-    <InputOTPGroupContext value>
-      {useRender({
-        defaultTagName: "div",
-        render,
-        ref,
-        props: {
-          "data-slot": "input-otp-group",
-          ...sx,
-          ...props,
-          className: clsx(sx.className, className),
-          style: { ...sx.style, ...style },
-        },
-      })}
-    </InputOTPGroupContext>
-  )
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref,
+    props: {
+      "data-slot": "input-otp-group",
+      ...sx,
+      ...props,
+      className: clsx(sx.className, className),
+      style: { ...sx.style, ...style },
+    },
+  })
 }
 
 type InputOTPSlotProps = Omit<OTPField.Input.Props, "className" | "style"> &
@@ -186,7 +163,6 @@ function InputOTPSlot({
   ...props
 }: InputOTPSlotProps) {
   const fieldState = use(FieldStateContext)
-  const joined = use(InputOTPGroupContext)
   const root = use(InputOTPContext)
   const invalid = (root?.invalid ?? false) || isInvalid(ariaInvalid)
   const { slot } = root?.labels ?? defaultInputOTPLabels
@@ -220,10 +196,11 @@ function InputOTPSlot({
           states.focusRing,
           states.fieldSurface,
           sizes[root?.size ?? "default"],
-          joined && styles.slotJoined,
           state.readOnly && states.fieldReadOnly,
-          joined && state.readOnly && styles.readOnlyJoined,
-          (invalid || isInvalid(undefined, state, fieldState)) && states.invalidRing,
+          (invalid || isInvalid(undefined, state, fieldState)) && [
+            states.invalidRing,
+            styles.slotInvalid,
+          ],
           xstyle,
         ],
         { className, style },
@@ -260,7 +237,13 @@ function InputOTPSeparator({
       className={clsx("arene-icons", sx.className, className)}
       style={{ ...sx.style, ...style }}
     >
-      {children ?? <MinusIcon aria-hidden="true" />}
+      {children ?? (
+        <span
+          aria-hidden="true"
+          data-slot="input-otp-separator-dash"
+          {...stylex.props(styles.dash)}
+        />
+      )}
     </OTPField.Separator>
   )
 }

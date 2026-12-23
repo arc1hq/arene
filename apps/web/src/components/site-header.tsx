@@ -1,21 +1,18 @@
 import { useRef } from "react"
 import { Link } from "@tanstack/react-router"
 import * as stylex from "@stylexjs/stylex"
-import { clsx } from "clsx"
-import { buttonStyles } from "@ui/base/button"
 import { SidebarTrigger, useSidebar } from "@ui/base/sidebar"
 import { HStack } from "@ui/base/stack"
 import { breakpoints } from "@ui/theme/breakpoints.stylex"
 import { color, duration, ease, space } from "@ui/theme/tokens.stylex"
 import { visibility } from "@ui/theme/visibility"
-import GitHubIcon from "@icons/GitHubIcon"
 import type { Vec } from "@/components/assembly/contract"
 import { AreneFace } from "@/components/arene-face"
 import { DocsSearch } from "@/components/docs-search"
+import { GitHubStars } from "@/components/github-stars"
 import { NavItems } from "@/components/nav-items"
 import { PaperPlane } from "@/components/paper-plane"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { siteConfig } from "@/config/site"
 import { useHeaderHidden } from "@/lib/header-hidden"
 import { shell, shellLayer } from "@/styles/tokens.stylex"
 
@@ -26,7 +23,7 @@ const styles = stylex.create({
     top: 0,
     zIndex: shellLayer.header,
     height: shell.headerHeight,
-    backgroundColor: `color-mix(in oklab, ${color.background} 80%, transparent)`,
+    backgroundColor: `color-mix(in oklab, ${color.surface} 80%, transparent)`,
     backdropFilter: "blur(4px)",
     borderBlockEndWidth: 1,
     borderBlockEndStyle: "solid",
@@ -57,16 +54,9 @@ const styles = stylex.create({
   lifted: { position: "relative" },
   triggerEnd: { marginInlineStart: { default: null, [breakpoints.md]: "auto" } },
   mark: { width: space.s6, height: space.s6 },
-  githubIcon: { width: space.s4, height: space.s4 },
   bar: { height: "100%", minWidth: 0, flexGrow: 1, paddingInline: space.s4 },
   trailing: { marginInlineStart: "auto" },
 })
-
-const githubSx = stylex.props(
-  buttonStyles.base,
-  buttonStyles.variants.ghost,
-  buttonStyles.sizes["icon-sm"],
-)
 
 export function SiteHeader() {
   const { state, isMobile, setPeeking } = useSidebar()
@@ -111,17 +101,7 @@ export function SiteHeader() {
           <HStack align="center" gap={0.5} xstyle={styles.trailing}>
             <DocsSearch />
             <ThemeToggle />
-            <a
-              href={siteConfig.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              data-variant="ghost"
-              {...githubSx}
-              className={clsx("arene-icons", githubSx.className)}
-            >
-              <GitHubIcon {...stylex.props(styles.githubIcon)} />
-            </a>
+            <GitHubStars />
           </HStack>
         </HStack>
       </HStack>

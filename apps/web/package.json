@@ -19,6 +19,7 @@
     "@arene/icons": "workspace:*",
     "@arene/ui": "workspace:*",
     "@hookform/resolvers": "^5.9.1",
+    "@number-flow/react": "^0.6.2",
     "@phosphor-icons/react": "^2.1.10",
     "@pierre/highlights": "^0.3.0",
     "@stylexjs/stylex": "0.19.0",

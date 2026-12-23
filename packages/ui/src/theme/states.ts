@@ -75,8 +75,8 @@ export const states = stylex.create({
   disabledFocusable: { opacity: 0.5, cursor: "not-allowed" },
 
   popupSurface: {
-    backgroundColor: color.popover,
-    color: color.popoverForeground,
+    backgroundColor: color.surfaceContainerHigh,
+    color: color.foreground,
     boxShadow: shadow.popup,
     outlineStyle: "none",
   },
@@ -93,7 +93,7 @@ export const states = stylex.create({
 
   key: {
     "--arene-border-color": color.keyEdge,
-    backgroundColor: color.keyBg,
+    backgroundColor: color.surfaceContainerHighest,
     backgroundImage: `linear-gradient(to bottom, ${color.keyTop}, ${keyBottom})`,
     backgroundOrigin: "border-box",
     "--arene-key-surface": shadow.key,
@@ -191,7 +191,7 @@ export const states = stylex.create({
 
   wellKey: {
     "--arene-border-color": color.wellKeyEdge,
-    backgroundColor: color.wellKey,
+    backgroundColor: color.surfaceContainerHighest,
     backgroundImage: "none",
     "--arene-key-surface": shadow.wellKey,
   },
@@ -206,16 +206,50 @@ export const states = stylex.create({
     justifyContent: "center",
     flexShrink: 0,
     borderRadius: radius.lg,
-    backgroundColor: color.card,
+    backgroundColor: color.surfaceContainer,
     boxShadow: `0 0 0 1px ${color.border}`,
     color: color.foreground,
+  },
+
+  tray: {
+    "--arene-tray-radius": radius.xl,
+    "--arene-tray-inset": space.s1,
+    borderRadius: "var(--arene-tray-radius)",
+    padding: "var(--arene-tray-inset)",
+    backgroundColor: color.surfaceContainerLowest,
+  },
+
+  trayStack: {
+    display: "flex",
+    flexDirection: "column",
+    gap: `var(--arene-tray-inset, ${space.s1})`,
+  },
+
+  trayPanel: {
+    borderRadius: `max(0px, calc(var(--arene-tray-radius, ${radius.xl}) - var(--arene-tray-inset, ${space.s1})))`,
+    backgroundColor: `var(--arene-tray-panel-bg, ${color.surfaceContainer})`,
+    boxShadow: shadow.raised,
+  },
+
+  trayPanelRim: {
+    position: "relative",
+    boxShadow: shadow.raisedOuter,
+    "::after": {
+      content: "''",
+      position: "absolute",
+      inset: 0,
+      zIndex: layer.overlay,
+      borderRadius: "inherit",
+      boxShadow: shadow.rim,
+      pointerEvents: "none",
+    },
   },
 
   trayFooter: {
     position: "relative",
     padding: `var(--arene-tray-spacing, ${space.s3})`,
     paddingBlockStart: `calc(${radius.xl} + var(--arene-tray-spacing, ${space.s3}))`,
-    backgroundColor: color.tray,
+    backgroundColor: color.surfaceContainerLowest,
     "::before": {
       content: "''",
       position: "absolute",
@@ -224,7 +258,7 @@ export const states = stylex.create({
       height: `calc(${radius.xl} + ${space.s1})`,
       borderEndStartRadius: radius.xl,
       borderEndEndRadius: radius.xl,
-      backgroundColor: `var(--arene-tray-body-bg, ${color.popover})`,
+      backgroundColor: `var(--arene-tray-body-bg, ${color.surfaceContainerHigh})`,
       boxShadow: shadow.raised,
       clipPath: `inset(${space.s1} 0 calc(-1 * ${space.s2}) 0)`,
       pointerEvents: "none",

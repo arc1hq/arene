@@ -1,0 +1,58 @@
+---
+title: Shadows
+description: Elevation levels, control shadows, focus rings and hairlines.
+group: Foundations
+order: 2
+---
+
+A shadow says that a part floats, can be pressed, or sits above its tray.
+Anything else stays flat.
+
+## Elevation
+
+The higher a part floats, the further its shadow spreads. Pair each level with
+its [surface](/docs/color#surfaces).
+
+<ComponentPreview name="shadow-elevation" />
+
+| Token         | Surface                | Used for                                |
+| ------------- | ---------------------- | --------------------------------------- |
+| `raised`      | `surfaceContainer`     | Cards, and the panels inside a tray     |
+| `popup`       | `surfaceContainerHigh` | Popovers and other small floating parts |
+| `popupLifted` | `surfaceContainerHigh` | Menus, dialogs, drawers and toasts      |
+
+In dark mode a shadow is hard to see, so the lighter surface carries most of the
+elevation and a faint inner highlight draws the edge.
+
+## Controls
+
+| Token               | Used for                                  |
+| ------------------- | ----------------------------------------- |
+| `key`               | Outline buttons                           |
+| `buttonPrimary`     | The default button                        |
+| `wellKey`           | The selected tab or segment               |
+| `thumb`             | Switch and slider thumbs                  |
+| `field`             | Text fields                               |
+| `well` and `groove` | Sunken parts such as tab lists and tracks |
+
+## Focus
+
+| Token         | Used for                                   |
+| ------------- | ------------------------------------------ |
+| `ring`        | A focused control                          |
+| `ringInvalid` | An invalid control                         |
+| `rowRing`     | A focused row or card, which has no border |
+| `fieldFocus`  | The halo of a focused text field           |
+
+Use `states.focusRing` rather than the shadow alone. It also draws an outline
+that stays visible in Windows High Contrast. A focused control that has its own
+shadow lists both, so it keeps its lift.
+
+## Hairlines
+
+A surface's edge is a ring inside its shadow, so it takes no space. The ring is
+`line.hairline`, one device pixel: 0.5px on a 2x screen and 1px on a 1x screen.
+
+An inner ring paints under the children. When they have their own fill, use
+`raisedOuter` on the part and draw `rim` on an `::after` above them, which is
+what `states.trayPanelRim` does.

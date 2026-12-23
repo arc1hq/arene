@@ -50,14 +50,15 @@ The tokens and the code rules are in arene's guides: [Styling](https://www.arene
 - Every state that matters has to survive forced colours, where shadows and fills are repainted. A focus ring has a transparent outline underneath that the system paints; a state shown only by a fill gets an outline or a system colour.
 - Light falls from above. A raised part has a top highlight and a short drop shadow. A sunken part has a shade along its top inside edge. Depth comes only from light, never from hue.
 - A surface's edge is a hairline ring inside its shadow. A control's edge is a real border, because a ring outside the box makes a button look larger. Don't stack two outlines: if the panel inside a tray already has an edge, the tray has none.
-- Dark mode is the same light on a darker material. Elevation shows as lightness, highlights become faint, and shadows get much stronger, because a light shadow disappears on a dark background. Each floating level is one step lighter than the one below it: page, card, popup. Two levels with the same fill read as one surface, however good the ring is.
+- Dark mode is the same light on a darker material. Elevation shows as lightness, highlights become faint, and shadows get much stronger, because a light shadow disappears on a dark background. Surfaces form one ladder, `surfaceContainerLowest`, `surfaceContainerLow`, `surface`, `surfaceContainer`, `surfaceContainerHigh`, `surfaceContainerHighest`, and each is one step lighter than the one below it: tray, sidebar, page, card, popup, key. The page is a dark grey rather than near-black, because a recess needs room to be darker than the page. Two levels with the same fill read as one surface, however good the ring is.
 - A sunken part (a well) is darker than whatever holds it, in both schemes. Make it translucent rather than a fixed colour, so it stays below a page, a card or a tray alike.
+- **A tray holds panels, and the gap between them equals the inset around them.** The tray is darker than the page, so the panels read as raised without a heavier shadow. Split it by what the user does: the field and the results are each a panel, a preview and its code are too, while titles and key hints sit on the tray. In arene, merge `states.tray`, `states.trayStack` and `states.trayPanel`, which take the padding, gap and corners from one pair of variables.
 - A hairline is one device pixel: 0.5px on a 2x screen, 1px on a 1x screen. A soft 2px edge reads as blur, not as an edge. The rim inside a raised surface is unblurred and sits above children that have their own fill.
 
 ## Hierarchy and colour
 
 - Use colour first, `foreground` against `mutedForeground`. If that isn't enough, add one size step and weight 500. Labels are sentence case and never uppercase.
-- The neutrals carry no hue. Hue means status, and destructive is a tint everywhere except the destructive button.
+- The neutrals carry no hue. Hue means status, and destructive is a tint everywhere, the destructive button included.
 - Text in a hue uses that hue's ink (`infoInk`, `destructiveInk`), never the solid. The solid is tuned for icons and fills, and as text it falls short of 4.5:1.
 - Supporting glyphs such as chevrons and addons are muted. They can turn `foreground` when their trigger is hovered.
 

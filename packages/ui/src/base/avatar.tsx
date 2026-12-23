@@ -61,7 +61,7 @@ const styles = stylex.create({
     borderRadius: radius.full,
     backgroundColor: color.primary,
     color: color.primaryForeground,
-    boxShadow: `0 0 0 2px var(--arene-avatar-cutout, ${color.background})`,
+    boxShadow: `0 0 0 2px var(--arene-avatar-cutout, ${color.surface})`,
   },
   group: { display: "flex", alignItems: "center" },
   count: {
@@ -80,7 +80,7 @@ const styles = stylex.create({
       default: `calc(-1 * ${space.s2})`,
       ":nth-child(1 of [data-slot])": 0,
     },
-    boxShadow: `0 0 0 2px var(--arene-avatar-cutout, ${color.background})`,
+    boxShadow: `0 0 0 2px var(--arene-avatar-cutout, ${color.surface})`,
   },
 })
 

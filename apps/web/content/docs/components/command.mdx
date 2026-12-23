@@ -130,9 +130,9 @@ Command
 `CommandEmpty` sits before `CommandList`, not inside it. The list is a
 listbox, and a status message is not one of its options.
 
-`Command` is a tray, and `CommandList` is the raised panel inside it. The
-input and `CommandFooter` sit on the tray. When nothing matches, the list
-drops its panel and the empty message shows on the tray.
+`Command` is a tray. The input and `CommandList` are raised panels inside it,
+and `CommandFooter` sits on the tray. When nothing matches, the list drops its
+panel and the empty message shows on the tray.
 
 ## Groups
 
@@ -252,6 +252,7 @@ The style maps behind the component. Spread them onto any element.
 | Key               | What it is                          |
 | ----------------- | ----------------------------------- |
 | `base`            | The tray: surface, radius, padding  |
+| `input`           | The raised panel around the field   |
 | `list`            | The raised, scrolling results panel |
 | `empty`           | The empty message                   |
 | `group`           | A group's padding                   |

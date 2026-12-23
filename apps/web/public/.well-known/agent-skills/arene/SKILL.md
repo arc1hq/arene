@@ -107,6 +107,9 @@ Read the guides before styling:
 - `https://www.arene.style/docs/styling.md`
 - `https://www.arene.style/docs/layout.md`
 - `https://www.arene.style/docs/theming.md`
+- `https://www.arene.style/docs/color.md`
+- `https://www.arene.style/docs/radius.md`
+- `https://www.arene.style/docs/shadows.md`
 
 Use Stack for one axis, Grid for columns and Container for centered padded
 content. Parents own padding and gaps; children have no margins. Text inherits

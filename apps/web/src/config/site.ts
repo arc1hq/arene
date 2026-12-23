@@ -19,7 +19,7 @@ export const siteConfig = {
   },
 }
 
-export const docsGroupOrder = ["", "Guides", "Components", "Utilities"]
+export const docsGroupOrder = ["", "Guides", "Foundations", "Components", "Utilities"]
 
 export const docsUngroupedLabel = "Get started"
 

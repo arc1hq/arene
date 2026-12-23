@@ -6,7 +6,7 @@ import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 const styles = stylex.create({
   column: { backgroundColor: color.muted, borderRadius: radius.md, paddingBlock: space.s2 },
   content: {
-    backgroundColor: color.background,
+    backgroundColor: color.surface,
     borderRadius: radius.sm,
     paddingInline: space.s3,
     paddingBlock: space.s1_5,

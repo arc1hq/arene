@@ -20,9 +20,9 @@ import {
   width,
 } from "@ui/theme/tokens.stylex"
 
-const tooltipFill = `light-dark(${color.foreground}, oklch(0.3 0 0))`
+const tooltipFill = `light-dark(${color.foreground}, ${color.surfaceContainerHighest})`
 
-const tooltipInk = `light-dark(${color.background}, ${color.foreground})`
+const tooltipInk = `light-dark(${color.surface}, ${color.foreground})`
 
 const tooltipShadow = `inset 0 1px 0 light-dark(${color.buttonPrimaryHighlight}, ${color.transparent}), ${shadow.rim}, 0 4px 12px -2px ${color.popupShadowFar}`
 

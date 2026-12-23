@@ -43,7 +43,7 @@ const styles = stylex.create({
 const variants = stylex.create({
   default: {
     borderColor: color.border,
-    backgroundColor: color.card,
+    backgroundColor: color.surfaceContainer,
     "--arene-alert-accent": color.foreground,
   },
   info: {

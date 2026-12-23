@@ -10,7 +10,7 @@ import { clsx } from "clsx"
 import { ButtonGroupContext, buttonStyles, type ButtonGroupOrientation } from "@ui/base/button"
 import { color, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
-const separatorColor = "light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 36%))"
+const separatorColor = "light-dark(oklch(0 0 0 / 6%), oklch(0.6 0 0 / 14%))"
 
 const styles = stylex.create({
   group: { display: "flex", width: "fit-content", alignItems: "stretch" },
@@ -36,8 +36,8 @@ const styles = stylex.create({
     flexShrink: 0,
     backgroundColor: separatorColor,
   },
-  separatorVertical: { width: 1, marginInlineStart: -1 },
-  separatorHorizontal: { height: 1, marginBlockStart: -1 },
+  separatorVertical: { width: 1, marginBlock: 1, marginInlineStart: -1 },
+  separatorHorizontal: { height: 1, marginInline: 1, marginBlockStart: -1 },
 })
 
 type ButtonGroupProps = useRender.ComponentProps<"div"> & {

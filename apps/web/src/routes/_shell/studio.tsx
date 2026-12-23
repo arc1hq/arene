@@ -1,5 +1,4 @@
 import {
-  Fragment,
   useDeferredValue,
   useMemo,
   useState,
@@ -13,10 +12,12 @@ import * as stylex from "@stylexjs/stylex"
 import { MoonIcon } from "@phosphor-icons/react/dist/csr/Moon"
 import { SunIcon } from "@phosphor-icons/react/dist/csr/Sun"
 import { Button } from "@ui/base/button"
-import { CodeBlock, Pre } from "@ui/base/code-block"
+import { CodeBlock } from "@ui/base/code-block"
 import { Heading } from "@ui/base/heading"
 import { VStack } from "@ui/base/stack"
-import { color, leading, radius, shadow, space, text, width } from "@ui/theme/tokens.stylex"
+import { states } from "@ui/theme/states"
+import { color, leading, space, text, width } from "@ui/theme/tokens.stylex"
+import { HighlightedPre } from "@/components/highlighted-pre"
 import { InlineCode } from "@/components/inline-code"
 import { defaultDraft, Inspector } from "@/components/studio/inspector"
 import { useTheme } from "@/components/theme-provider"
@@ -42,13 +43,11 @@ const styles = stylex.create({
   },
   frame: {
     display: "grid",
+    gap: "var(--arene-tray-inset)",
     gridTemplateColumns: {
       default: "minmax(0, 1fr)",
       "@media (min-width: 64rem)": `minmax(0, 1fr) ${width.xs}`,
     },
-    borderRadius: radius.xl,
-    padding: space.s1,
-    backgroundColor: color.tray,
   },
   stage: {
     display: "flex",
@@ -58,9 +57,6 @@ const styles = stylex.create({
     gap: space.s3,
     minHeight: { default: "16rem", "@media (min-width: 64rem)": "24rem" },
     padding: space.s8,
-    borderRadius: radius.lg,
-    backgroundColor: color.card,
-    boxShadow: shadow.raised,
   },
   hint: {
     color: color.mutedForeground,
@@ -140,11 +136,11 @@ function Studio() {
         <p {...stylex.props(styles.description)}>{description}</p>
       </header>
 
-      <div {...stylex.props(styles.frame)}>
+      <div {...stylex.props(states.tray, styles.frame)}>
         <div
           role="presentation"
           onClick={pointer ? toggle : undefined}
-          {...stylex.props(styles.stage)}
+          {...stylex.props(states.trayPanel, styles.stage)}
         >
           <Button
             variant="outline"
@@ -204,30 +200,17 @@ function Source({
   title: string
   lang: "typescript" | "css"
   source: string
-  highlight: Highlight | undefined
+  highlight: Highlight | null | undefined
   prerendered: { source: string; html: string; style: Record<string, string> }[]
 }) {
   const highlighted = useMemo(() => {
     const result = prerendered.find((entry) => entry.source === source) ?? highlight?.(source, lang)
-    return result && { style: result.style as CSSProperties, inner: { __html: result.html } }
+    return result && { style: result.style as CSSProperties, html: result.html }
   }, [highlight, source, lang, prerendered])
 
   return (
     <CodeBlock title={title} className="highlights" style={highlighted?.style}>
-      <Pre>
-        {highlighted ? (
-          <code key="highlighted" dangerouslySetInnerHTML={highlighted.inner} />
-        ) : (
-          <code key="plain">
-            {source.split("\n").map((line, i) => (
-              <Fragment key={i}>
-                {i > 0 && "\n"}
-                <span className="line">{line}</span>
-              </Fragment>
-            ))}
-          </code>
-        )}
-      </Pre>
+      <HighlightedPre source={source} html={highlighted?.html} />
     </CodeBlock>
   )
 }

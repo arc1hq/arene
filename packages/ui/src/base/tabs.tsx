@@ -25,7 +25,7 @@ const pillRadius = `var(--tabs-indicator-radius, max(0px, calc(var(--arene-well-
 const styles = stylex.create({
   root: { display: "flex", gap: space.s2 },
   rootHorizontal: { flexDirection: "column" },
-  rootVertical: { flexDirection: "row" },
+  rootVertical: { flexDirection: "row", gap: space.s5 },
 
   list: {
     position: "relative",
@@ -123,12 +123,13 @@ const styles = stylex.create({
   },
   lineVertical: {
     top: "var(--active-tab-top)",
-    right: "-0.25rem",
+    right: "-0.5px",
     height: "var(--active-tab-height)",
     width: "2px",
   },
 
   content: { flexGrow: 1, fontSize: text.sm, lineHeight: leading.sm, outlineStyle: "none" },
+  contentVertical: { paddingTop: `calc(${space.s0_5} + ${space.s1} + 1px)` },
 })
 
 const lineList = stylex.create({
@@ -141,6 +142,18 @@ const lineList = stylex.create({
       insetInline: 0,
       bottom: "-0.5px",
       height: 1,
+      backgroundColor: color.border,
+    },
+  },
+  lineVertical: {
+    gap: space.s1,
+    paddingBlock: space.s0_5,
+    "::before": {
+      content: "''",
+      position: "absolute",
+      insetBlock: space.s0_5,
+      right: 0,
+      width: 1,
       backgroundColor: color.border,
     },
   },
@@ -200,7 +213,9 @@ function TabsList({
   const orientation = use(TabsOrientationContext)
   const vertical = orientation === "vertical"
 
-  const rowStyles = [styles.list, vertical && styles.listVertical, listVariants[variant], xstyle]
+  const variantStyles =
+    vertical && variant === "line" ? lineList.lineVertical : listVariants[variant]
+  const rowStyles = [styles.list, vertical && styles.listVertical, variantStyles, xstyle]
   const sx = stylex.props(...rowStyles)
 
   return (
@@ -311,7 +326,8 @@ type TabsContentProps = Omit<TabsPrimitive.Panel.Props, "className" | "style"> &
 }
 
 function TabsContent({ xstyle, className, style, ...props }: TabsContentProps) {
-  const sx = stylex.props(styles.content, xstyle)
+  const vertical = use(TabsOrientationContext) === "vertical"
+  const sx = stylex.props(styles.content, vertical && styles.contentVertical, xstyle)
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"

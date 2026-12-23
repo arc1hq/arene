@@ -4,7 +4,7 @@ description: Displays code, terminal output and tool results in a raised panel, 
 group: Components
 ---
 
-<ComponentPreview name="code-block-demo" />
+<ComponentPlayground name="code-block" />
 
 `CodeBlock` shows code and program output: source files, terminal sessions, tool
 calls and model output. It renders whatever you put in its `<pre>` as is, so
@@ -403,11 +403,11 @@ another surface. The docs' preview cards use it for the source under each demo.
 
 ### CSS variables
 
-| Variable                    | On            | Effect                                                           |
-| --------------------------- | ------------- | ---------------------------------------------------------------- |
-| `--code-pad-x`              | the figure    | Inline padding of the text, `1rem`                               |
-| `--code-pad-start`          | the viewport  | Start padding of the text. `--code-pad-x` when unset             |
-| `--code-pad-end`            | the viewport  | End padding of the text. `--code-pad-x`, or room for the actions |
-| `--code-gutter`             | `.highlights` | The width of the line-number gutter                              |
-| `--arene-code-block-radius` | the tray      | The tray's radius. The panel's is this less the inset            |
-| `--arene-code-block-inset`  | the tray      | The tray's padding around the panel                              |
+| Variable              | On            | Effect                                                           |
+| --------------------- | ------------- | ---------------------------------------------------------------- |
+| `--code-pad-x`        | the figure    | Inline padding of the text, `1rem`                               |
+| `--code-pad-start`    | the viewport  | Start padding of the text. `--code-pad-x` when unset             |
+| `--code-pad-end`      | the viewport  | End padding of the text. `--code-pad-x`, or room for the actions |
+| `--code-gutter`       | `.highlights` | The width of the line-number gutter                              |
+| `--arene-tray-radius` | the tray      | The tray's radius. The panel's is this less the inset            |
+| `--arene-tray-inset`  | the tray      | The tray's padding around the panel                              |

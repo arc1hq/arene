@@ -55,7 +55,6 @@ export const menuParts = stylex.create({
     width: "100%",
     alignItems: "center",
     gap: space.s1_5,
-    cursor: "default",
     userSelect: "none",
     paddingInline: space.s1_5,
     paddingBlock: space.s1,

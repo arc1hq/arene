@@ -4,7 +4,7 @@ description: A button for actions, with styles that a link can reuse.
 group: Components
 ---
 
-<ComponentPreview name="button-demo" />
+<ComponentPlayground name="button" />
 
 ## Installation
 
@@ -128,8 +128,8 @@ Pass an `xstyle` with `borderRadius: radius.full` for a pill.
 
 ## Pressed
 
-The raised variants, `default`, `outline` and `destructive`, shrink slightly
-while pressed. `secondary` and `ghost` are flat and do not change. The rule is inside
+The raised variants, `default` and `outline`, shrink slightly
+while pressed. `secondary`, `ghost` and `destructive` are flat and do not change. The rule is inside
 `@media (hover: hover)`, so it does not apply on touch screens. A button inside a
 [ButtonGroup](/docs/components/button-group) does not shrink either.
 
@@ -186,18 +186,19 @@ const sx = stylex.props(buttonStyles.base, buttonStyles.variants.outline, button
 Merge `className` from the `stylex.props()` result by hand. A second
 `className` attribute beside the spread replaces it.
 
-| Key                 | What it is                                                            |
-| ------------------- | --------------------------------------------------------------------- |
-| `base`              | Shape and type, with the shared focus ring                            |
-| `variants`          | One namespace per `variant`, including hover styles                   |
-| `sizes`             | One namespace per `size`                                              |
-| `iconStart`         | Leading-icon padding, keyed by size                                   |
-| `iconEnd`           | Trailing-icon padding, keyed by size                                  |
-| `pressable`         | The press scale, applied by `Button` to a lone raised variant         |
-| `gloss`             | The sheen and reflection line, applied to `default` and `destructive` |
-| `group`             | Inner-edge radii and shared borders, keyed by group orientation       |
-| `disabled`          | The disabled dim, with pointer events off                             |
-| `disabledFocusable` | The dim for a disabled part that stays focusable                      |
+| Key                 | What it is                                                      |
+| ------------------- | --------------------------------------------------------------- |
+| `base`              | Shape and type, with the shared focus ring                      |
+| `variants`          | One namespace per `variant`, including hover styles             |
+| `sizes`             | One namespace per `size`                                        |
+| `iconStart`         | Leading-icon padding, keyed by size                             |
+| `iconEnd`           | Trailing-icon padding, keyed by size                            |
+| `pressable`         | The press scale, applied by `Button` to a lone raised variant   |
+| `gloss`             | The sheen and reflection line, applied to `default`             |
+| `group`             | Inner-edge radii and shared borders, keyed by group orientation |
+| `groupInvalid`      | The invalid edge inside a group, merged after the invalid ring  |
+| `disabled`          | The disabled dim, with pointer events off                       |
+| `disabledFocusable` | The dim for a disabled part that stays focusable                |
 
 `base` carries no disabled state. Merge `disabled` (or `disabledFocusable`)
 yourself when the element can be disabled, keyed on its state rather than

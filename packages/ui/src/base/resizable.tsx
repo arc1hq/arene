@@ -37,7 +37,7 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: color.border,
-    backgroundColor: color.background,
+    backgroundColor: color.surface,
   },
 })
 

@@ -36,7 +36,7 @@ const styles = stylex.create({
     position: "relative",
     height: "100svh",
     overflow: "hidden",
-    backgroundColor: color.background,
+    backgroundColor: color.surface,
   },
   board: {
     position: "absolute",

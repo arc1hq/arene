@@ -42,7 +42,7 @@ import {
   text,
 } from "@ui/theme/tokens.stylex"
 
-const sidebarAccent = "light-dark(oklch(0.95 0 0), oklch(0.269 0 0))"
+const sidebarAccent = "light-dark(oklch(0.95 0 0), oklch(0.28 0 0))"
 
 const SIDEBAR_COOKIE_NAME = "arene-sidebar"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -77,6 +77,8 @@ type SidebarContextValue = {
   isMobile: boolean
   toggleSidebar: () => void
   variant: SidebarVariant
+  side: SidebarSide
+  setSide: (side: SidebarSide) => void
   peeking: boolean
   setPeeking: (peeking: boolean) => void
   instant: boolean
@@ -109,7 +111,7 @@ const styles = stylex.create({
     "--arene-sidebar-width": "16rem",
     "--arene-sidebar-width-icon": "3rem",
   },
-  wrapperInset: { backgroundColor: color.tray },
+  wrapperInset: { backgroundColor: color.surfaceContainerLow },
   root: {
     display: { default: "none", [breakpoints.md]: "block" },
     color: color.foreground,
@@ -165,7 +167,7 @@ const styles = stylex.create({
     width: "100%",
     height: "100%",
     flexDirection: "column",
-    backgroundColor: color.sidebar,
+    backgroundColor: color.surfaceContainerLow,
   },
   innerFloating: {
     borderRadius: radius.lg,
@@ -186,14 +188,14 @@ const styles = stylex.create({
     height: "100%",
     width: "var(--arene-sidebar-width)",
     flexDirection: "column",
-    backgroundColor: color.sidebar,
+    backgroundColor: color.surfaceContainerLow,
     color: color.foreground,
   },
   sheet: {
     width: "18rem",
     padding: 0,
     gap: 0,
-    backgroundColor: color.sidebar,
+    backgroundColor: color.surfaceContainerLow,
     color: color.foreground,
     "--arene-sidebar-width": "18rem",
   },
@@ -227,7 +229,7 @@ const styles = stylex.create({
   railRightCollapsed: { cursor: "w-resize" },
   railOffcanvas: {
     transform: "translateX(0)",
-    backgroundColor: { default: null, ":hover": color.sidebar },
+    backgroundColor: { default: null, ":hover": color.surfaceContainerLow },
     "::after": { left: "100%" },
   },
   railLeftOffcanvas: { right: `calc(-1 * ${space.s2})` },
@@ -238,17 +240,17 @@ const styles = stylex.create({
     width: "100%",
     flexGrow: 1,
     flexDirection: "column",
-    backgroundColor: color.background,
+    backgroundColor: color.surface,
   },
   insetVariant: {
     margin: { default: null, [breakpoints.md]: space.s2 },
-    marginInlineStart: { default: null, [breakpoints.md]: 0 },
     borderRadius: { default: null, [breakpoints.md]: radius.xl },
-    backgroundColor: { default: color.background, [breakpoints.md]: color.card },
+    backgroundColor: { default: color.surface, [breakpoints.md]: color.surfaceContainer },
     boxShadow: { default: null, [breakpoints.md]: shadow.raised },
   },
-  insetVariantCollapsed: { marginInlineStart: { default: null, [breakpoints.md]: space.s2 } },
-  input: { backgroundColor: { default: color.background, ":disabled": color.inputDisabledBg } },
+  insetBesideLeft: { marginInlineStart: { default: null, [breakpoints.md]: 0 } },
+  insetBesideRight: { marginInlineEnd: { default: null, [breakpoints.md]: 0 } },
+  input: { backgroundColor: { default: color.surface, ":disabled": color.inputDisabledBg } },
   separator: { marginInline: space.s2, width: "auto", backgroundColor: color.border },
   contentIcon: { overflow: "hidden" },
   group: { position: "relative", width: "100%" },
@@ -448,7 +450,7 @@ const menuButtonVariants = stylex.create({
   default: {},
   outline: {
     backgroundColor: {
-      default: color.background,
+      default: color.surface,
       ":hover": color.itemHighlightBg,
       ":active": color.itemHighlightBg,
     },
@@ -637,6 +639,8 @@ function SidebarProvider({
 
   const state: SidebarState = open ? "expanded" : "collapsed"
 
+  const [side, setSide] = useState<SidebarSide>("left")
+
   const contextValue = useMemo<SidebarContextValue>(
     () => ({
       state,
@@ -647,6 +651,8 @@ function SidebarProvider({
       setOpenMobile,
       toggleSidebar,
       variant,
+      side,
+      setSide,
       peeking,
       setPeeking,
       instant,
@@ -661,6 +667,7 @@ function SidebarProvider({
       openMobile,
       toggleSidebar,
       variant,
+      side,
       peeking,
       setPeeking,
       instant,
@@ -714,12 +721,15 @@ function Sidebar({
     openMobile,
     setOpenMobile,
     variant,
+    setSide,
     peeking,
     setPeeking,
     instant,
     panelId,
     labels,
   } = useSidebar()
+
+  useLayoutEffect(() => setSide(side), [setSide, side])
 
   if (collapsible === "none") {
     const sx = stylex.props(styles.none, xstyle)
@@ -930,12 +940,14 @@ function SidebarRail({
 type SidebarInsetProps = useRender.ComponentProps<"main"> & Overrides
 
 function SidebarInset({ render, ref, style, xstyle, className, ...props }: SidebarInsetProps) {
-  const { variant, state } = useSidebar()
+  const { variant, side, state } = useSidebar()
   const inset = variant === "inset"
   const sx = stylex.props(
     styles.inset,
     inset && styles.insetVariant,
-    inset && state === "collapsed" && styles.insetVariantCollapsed,
+    inset &&
+      state === "expanded" &&
+      (side === "left" ? styles.insetBesideLeft : styles.insetBesideRight),
     xstyle,
   )
 

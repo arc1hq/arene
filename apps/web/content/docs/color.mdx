@@ -1,0 +1,74 @@
+---
+title: Color
+description: The surface ladder, text, fills, edges and status colors.
+group: Foundations
+order: 0
+---
+
+Colors are in `color` in `theme/tokens.stylex.ts`. Each is a `light-dark()`
+pair, so a component never needs a dark variant.
+
+## Surfaces
+
+Six tokens make one ladder, from the most recessed to the most raised. In dark
+mode each level is lighter than the one below it. In light mode the
+two lowest are faint grays, the rest are white, and shadows tell them apart.
+
+<ComponentPreview name="color-surfaces" />
+
+| Token                     | Used for                                | Comes with                           |
+| ------------------------- | --------------------------------------- | ------------------------------------ |
+| `surfaceContainerLowest`  | Trays that hold panels, and footers     | —                                    |
+| `surfaceContainerLow`     | The sidebar and the empty state         | —                                    |
+| `surface`                 | The page                                | —                                    |
+| `surfaceContainer`        | Cards, and the panels inside a tray     | `shadow.raised`                      |
+| `surfaceContainerHigh`    | Menus, popovers, dialogs and palettes   | `shadow.popup`, `shadow.popupLifted` |
+| `surfaceContainerHighest` | Outline buttons, tab pills and tooltips | `shadow.key`                         |
+
+Pick a level by what holds the part, and go one step up for something raised on
+it. Text is `foreground` or `mutedForeground` on every level. `muted` and
+`secondary` are fills for small parts such as avatars and quiet buttons, not levels.
+
+To change the whole theme's depth, edit the six values together and keep them in
+order. A page close to black leaves the trays no room to sink below it.
+
+## Text and fills
+
+| Token               | Used for                                        |
+| ------------------- | ----------------------------------------------- |
+| `foreground`        | Headings, values and body text                  |
+| `mutedForeground`   | Hints, captions and supporting icons            |
+| `primary`           | The main button, checked controls and links     |
+| `primaryForeground` | Text on `primary`                               |
+| `muted`             | Small neutral fills such as avatars and keycaps |
+| `secondary`         | Quiet buttons and badges                        |
+
+Text reaches 4.5:1 on every surface in both schemes.
+
+## Edges
+
+| Token        | Used for                                           |
+| ------------ | -------------------------------------------------- |
+| `border`     | Dividers and table rules                           |
+| `input`      | Switch tracks and the tint of a field in dark mode |
+| `ring`       | The border of a focused control                    |
+| `choiceEdge` | The outline of an unchecked checkbox or radio      |
+
+Cards and popups have no border. Their edge is part of their
+[shadow](/docs/shadows).
+
+## Status
+
+`destructive`, `success`, `warning`, `info` and `tip` each have the same set.
+
+| Suffix    | Used for                                   |
+| --------- | ------------------------------------------ |
+| None      | Icons and solid marks                      |
+| `Ink`     | Text                                       |
+| `Bg`      | A tinted background                        |
+| `HoverBg` | The background of a hovered link or button |
+| `Border`  | The edge of a tinted part                  |
+
+Write status text in the `Ink` color. The plain color is tuned for icons and is
+too light to read as text. `status` in `theme/states.ts` combines a tint, its
+border and its ink.

@@ -14,17 +14,7 @@ import { FolderOpenIcon } from "@phosphor-icons/react/dist/csr/FolderOpen"
 import { collapsibleStyles } from "@ui/base/collapsible"
 import { stateStyles } from "@ui/lib/state-styles"
 import { states } from "@ui/theme/states"
-import {
-  color,
-  duration,
-  ease,
-  font,
-  leading,
-  radius,
-  shadow,
-  space,
-  text,
-} from "@ui/theme/tokens.stylex"
+import { color, duration, ease, font, leading, radius, space, text } from "@ui/theme/tokens.stylex"
 
 const styles = stylex.create({
   row: {
@@ -32,7 +22,7 @@ const styles = stylex.create({
     width: "100%",
     alignItems: "center",
     gap: space.s2,
-    borderRadius: `calc(${radius.lg} - ${space.s1})`,
+    borderRadius: `max(0px, calc(var(--arene-tray-radius, ${radius.xl}) - var(--arene-tray-inset, ${space.s1}) - ${space.s1}))`,
     paddingInline: space.s2,
     paddingBlock: space.s1_5,
     textAlign: "start",
@@ -47,22 +37,12 @@ const styles = stylex.create({
   hoverable: {
     backgroundColor: { default: null, ":hover": color.itemHighlightBg },
   },
-  root: {
-    borderRadius: radius.xl,
-    padding: space.s1,
-    backgroundColor: color.tray,
-  },
   list: {
     margin: 0,
     padding: 0,
     listStyleType: "none",
   },
-  panel: {
-    borderRadius: radius.lg,
-    padding: space.s1,
-    backgroundColor: color.card,
-    boxShadow: shadow.raised,
-  },
+  panel: { padding: space.s1 },
   trigger: { "--arene-collapsible-open": 0 },
   triggerOpen: { "--arene-collapsible-open": 1 },
   muted: { color: color.mutedForeground },
@@ -86,7 +66,7 @@ const styles = stylex.create({
 type FilesProps = useRender.ComponentProps<"div"> & { xstyle?: StyleXStyles }
 
 function Files({ render, ref, style, xstyle, className, children, ...props }: FilesProps) {
-  const sx = stylex.props(styles.root, xstyle)
+  const sx = stylex.props(states.tray, xstyle)
   return useRender({
     defaultTagName: "div",
     render,
@@ -98,7 +78,7 @@ function Files({ render, ref, style, xstyle, className, children, ...props }: Fi
       className: clsx("not-typeset", sx.className, className),
       style: { ...sx.style, ...style },
       children: (
-        <ul data-slot="files-panel" {...stylex.props(styles.list, styles.panel)}>
+        <ul data-slot="files-panel" {...stylex.props(styles.list, states.trayPanel, styles.panel)}>
           {children}
         </ul>
       ),

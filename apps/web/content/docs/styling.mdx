@@ -138,12 +138,31 @@ flexDirection: { default: "column", [breakpoints.md]: "row" },
 | Fields   | `fieldSurface`, `fieldFocused`, `fieldFocusedInset`, `fieldReadOnly`         |
 | Choices  | `choice`, `choiceHover`, `choiceChecked`                                     |
 | Surfaces | `popupSurface`, `keySurface`, `key`, `well`, `wellSm`, `wellItem`, `wellKey` |
+| Trays    | `tray`, `trayStack`, `trayPanel`, `trayPanelRim`, `trayFooter`               |
 | Items    | `popupItem`, `itemHighlight`, `itemHighlightDestructive`, `iconTile`         |
 | Motion   | `transparent`, `popupTransparent`, `popupExit`, `instant`                    |
-| Other    | `srOnly`, `positioner`, `trayFooter`                                         |
+| Other    | `srOnly`, `positioner`                                                       |
 
 `popupSlide` maps a popup's side to its enter offset, and `status` holds the
 info, success, warning, tip and destructive tints.
+
+### Trays
+
+A tray is a recessed frame that holds raised panels. `Command`, `CodeBlock`,
+`Table` and `Files` are all built from these styles, and your own surfaces can be too:
+
+```tsx
+<div {...stylex.props(states.tray, states.trayStack)}>
+  <div {...stylex.props(states.trayPanel)}>Preview</div>
+  <div {...stylex.props(states.trayPanel)}>Options</div>
+</div>
+```
+
+`tray` sets `--arene-tray-radius` and `--arene-tray-inset`. The padding, the gap
+between panels and each panel's corner all come from those two, so change the
+variables on the tray rather than the values on each part. Merge `trayPanelRim`
+after `trayPanel` when the panel's children have their own fill and would cover
+its edge. Leave it off a panel that scrolls.
 
 Merge a state only when it applies. `states.disabled` dims and blocks the
 pointer, but it doesn't set the `disabled` attribute.

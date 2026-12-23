@@ -30,7 +30,7 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: cursorColor,
-    backgroundColor: color.background,
+    backgroundColor: color.surface,
   },
   topLeft: { left: HANDLE_OFFSET, top: HANDLE_OFFSET },
   topRight: { right: HANDLE_OFFSET, top: HANDLE_OFFSET },

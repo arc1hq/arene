@@ -27,6 +27,7 @@ const styles = stylex.create({
     gap: space.s0_5,
     listStyleType: "none",
   },
+  item: { display: "flex" },
   ellipsis: {
     display: "flex",
     alignItems: "center",
@@ -49,6 +50,7 @@ const styles = stylex.create({
 const paginationStyles = {
   nav: styles.nav,
   content: styles.content,
+  item: styles.item,
   ellipsis: styles.ellipsis,
   text: styles.text,
   disabled: states.disabledFocusable,
@@ -106,7 +108,7 @@ function PaginationItem({
   className,
   ...props
 }: useRender.ComponentProps<"li"> & Overrides) {
-  const sx = stylex.props(xstyle)
+  const sx = stylex.props(styles.item, xstyle)
   return useRender({
     defaultTagName: "li",
     render,

@@ -3,82 +3,58 @@ import * as stylex from "@stylexjs/stylex"
 import { clsx } from "clsx"
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft"
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight"
-import { color, duration, ease, leading, radius, space, text } from "@ui/theme/tokens.stylex"
+import { buttonStyles } from "@ui/base/button"
+import { HStack } from "@ui/base/stack"
+import { states } from "@ui/theme/states"
+import { color, space } from "@ui/theme/tokens.stylex"
 import type { DocMeta } from "@/lib/docs"
 
 const styles = stylex.create({
   nav: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: space.s3,
     marginBlockStart: space.s16,
+    paddingBlockStart: space.s4,
+    borderBlockStartWidth: 1,
+    borderBlockStartStyle: "solid",
   },
-  card: {
-    display: "flex",
-    flexDirection: "column",
-    gap: space.s1,
-    minWidth: 0,
-    paddingInline: space.s4,
-    paddingBlock: space.s3,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderStyle: "solid",
-    backgroundColor: { default: null, ":hover": color.itemHighlightBg },
-    outlineStyle: { default: "none", ":focus-visible": "solid" },
-    outlineWidth: 2,
-    outlineColor: color.ring,
-    transitionProperty: "background-color",
-    transitionDuration: duration.color,
-    transitionTimingFunction: ease.standard,
-  },
-  next: { gridColumnStart: "2", alignItems: "flex-end", textAlign: "end" },
-  label: {
-    display: "flex",
-    alignItems: "center",
-    gap: space.s1,
-    color: color.mutedForeground,
-    fontSize: text.xs,
-    lineHeight: leading.xs,
-    "--arene-icon-size": space.s3,
-  },
-  title: {
-    maxWidth: "100%",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-    fontSize: text.sm,
-    lineHeight: leading.sm,
-    fontWeight: 500,
-  },
+  link: { minWidth: 0, color: { default: color.mutedForeground, ":hover": color.foreground } },
+  prev: { marginInlineStart: `calc(-1 * ${space.s2})` },
+  next: { marginInlineStart: "auto", marginInlineEnd: `calc(-1 * ${space.s2})` },
+  title: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
 })
+
+function PagerLink({ doc, direction }: { doc: DocMeta; direction: "previous" | "next" }) {
+  const next = direction === "next"
+  const sx = stylex.props(
+    buttonStyles.base,
+    buttonStyles.variants.ghost,
+    buttonStyles.sizes.default,
+    next ? buttonStyles.iconEnd.default : buttonStyles.iconStart.default,
+    styles.link,
+    next ? styles.next : styles.prev,
+  )
+
+  return (
+    <Link
+      to="/docs/$"
+      params={{ _splat: doc.slug }}
+      {...sx}
+      className={clsx("arene-icons", sx.className)}
+    >
+      {!next && <ArrowLeftIcon aria-hidden="true" />}
+      <span {...stylex.props(states.srOnly)}>{next ? "Next page:" : "Previous page:"}</span>
+      <span {...stylex.props(styles.title)}>{doc.title}</span>
+      {next && <ArrowRightIcon aria-hidden="true" />}
+    </Link>
+  )
+}
 
 export function DocsPager({ prev, next }: { prev?: DocMeta; next?: DocMeta }) {
   if (!prev && !next) return null
-  const card = (end: boolean) => {
-    const sx = stylex.props(styles.card, end && styles.next)
-    return { ...sx, className: clsx("arene-icons", sx.className) }
-  }
 
   return (
-    <nav aria-label="Pages" {...stylex.props(styles.nav)}>
-      {prev && (
-        <Link to="/docs/$" params={{ _splat: prev.slug }} {...card(false)}>
-          <span {...stylex.props(styles.label)}>
-            <ArrowLeftIcon aria-hidden="true" />
-            Previous
-          </span>
-          <span {...stylex.props(styles.title)}>{prev.title}</span>
-        </Link>
-      )}
-      {next && (
-        <Link to="/docs/$" params={{ _splat: next.slug }} {...card(true)}>
-          <span {...stylex.props(styles.label)}>
-            Next
-            <ArrowRightIcon aria-hidden="true" />
-          </span>
-          <span {...stylex.props(styles.title)}>{next.title}</span>
-        </Link>
-      )}
-    </nav>
+    <HStack render={<nav aria-label="Pages" />} align="center" gap={4} xstyle={styles.nav}>
+      {prev && <PagerLink doc={prev} direction="previous" />}
+      {next && <PagerLink doc={next} direction="next" />}
+    </HStack>
   )
 }
